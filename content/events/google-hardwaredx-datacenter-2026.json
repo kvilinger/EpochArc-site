@@ -1,0 +1,82 @@
+{
+  "id": "google-hardwaredx-datacenter-2026",
+  "slug": "google-hardwaredx-datacenter-2026",
+  "title": {
+    "en": "Google Publishes HardwareDx, a Graph Foundation Model Deployed for Automated AI Datacenter Diagnostics",
+    "zhHans": "谷歌发表 NeurIPS 2026 论文披露 HardwareDx 图基础模型，用于 AI 数据中心硬件自动诊断"
+  },
+  "searchSummary": {
+    "en": "Google researchers published arXiv:2611.23398 (accepted to NeurIPS 2026) detailing HardwareDx, a graph foundation model deployed across 50+ ML clusters that Google reports reduced production downtime by 18.3% on GPUs and 16.1% on TPUs.",
+    "zhHans": "谷歌研究团队于 arXiv 发布已被 NeurIPS 2026 接收的论文（2611.23398），披露在 50 余个机器学习集群投产的图基础模型 HardwareDx，称其将 GPU 与 TPU 生产停机时间分别降低 18.3% 与 16.1%。"
+  },
+  "summary": {
+    "en": "On November 17, 2026, Google researchers—including Amin Vahdat and Vahab Mirrokni—submitted arXiv:2611.23398 (accepted to NeurIPS 2026) introducing HardwareDx, a domain-specific graph foundation model for automated datacenter machine diagnosis and repair. Pretrained across diverse server topologies to transfer structural representations to new hardware generations, HardwareDx ran in production at Google for six months across more than 50 machine-learning clusters, where Google reported 18.3% lower GPU production downtime, 16.1% lower TPU downtime, 28.3% faster GPU hardware quality assurance (QA), and 25.1% faster TPU QA time (at >95% precision and >95% recall for component fault classification).",
+    "zhHans": "2026 年 11 月 17 日，包含 Amin Vahdat 与 Vahab Mirrokni 在内的谷歌研究团队在 arXiv 提交已被 NeurIPS 2026 接收的论文（arXiv:2611.23398），介绍用于数据中心服务器自动化故障诊断与维修的领域图基础模型 HardwareDx。该模型跨多种硬件拓扑进行预训练，可将结构表征迁移至新一代硬件，并已在谷歌超过 50 个机器学习集群中投产运行六个月；谷歌报告称，该系统在组件故障分类上实现超 95% 精确率与召回率，将 GPU 与 TPU 生产停机时间分别降低 18.3% 和 16.1%，并将 GPU 与 TPU 硬件质检（QA）耗时分别缩短 28.3% 与 25.1%。"
+  },
+  "narrative": {
+    "en": "As multi-million-dollar frontier training runs become acutely sensitive to single-node hardware failures, hyperscalers are increasingly applying foundation models directly to the upkeep of their own compute fleets. Highlighted by Import AI #483 on November 30 as an early milestone toward self-healing datacenters, HardwareDx combines sensor telemetry and LLM-generated text features over machine topology graphs so a single model generalizes across GPU and TPU platforms rather than relying on brittle platform-specific expert rules. Although the paper is accepted to NeurIPS 2026 and details six months of internal operation across 50+ Google ML clusters, HardwareDx remains a closed, proprietary internal Google system with zero external availability, zero third-party replication, and no independently verified external economic spillover; accordingly, consistent with v2.4 rules on self-reported company telemetry, the event is rated L1 with zero scored impact.",
+    "zhHans": "随着耗资数百万美元的前沿模型训练任务对单节点硬件故障愈发敏感，超大规模云厂商正越来越多地直接动用基础模型维护自身算力集群。Import AI 第 483 期于 11 月 30 日将其评为“自愈型数据中心”的早期案例：HardwareDx 在机器拓扑图上融合传感器遥测与大模型生成的文本特征，使单一模型能够跨 GPU 与 TPU 平台泛化，替代维护成本高昂的专用专家规则。尽管该论文已被 NeurIPS 2026 接收并披露了在谷歌 50 余个机器学习集群上为期六个月的内部运行结果，但 HardwareDx 属于封闭的谷歌内部专有系统，既未对外开放使用、亦无第三方数据中心复现或外部经济外溢证据；按 v2.4 对单一公司内部自报指标的审慎口径，本事件评为 L1、影响分记为 0。"
+  },
+  "date": "2026-11-17",
+  "datePrecision": "day",
+  "categories": [
+    "capability"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 0,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [],
+  "claims": [
+    {
+      "id": "c12-fact",
+      "text": {
+        "en": "On November 17, 2026, Google researchers submitted arXiv:2611.23398 (accepted to NeurIPS 2026) describing HardwareDx, a graph foundation model running for six months across 50+ Google ML clusters, reporting >95% precision at >95% recall on component fault classification, 18.3% GPU and 16.1% TPU downtime reductions, and 28.3% GPU and 25.1% TPU QA speedups.",
+        "zhHans": "2026 年 11 月 17 日，谷歌研究团队在 arXiv 提交已被 NeurIPS 2026 接收的论文（2611.23398），介绍在谷歌 50 余个机器学习集群运行六个月的图基础模型 HardwareDx，报告其组件故障分类精确率与召回率均超 95%，GPU 与 TPU 停机时间分别降低 18.3% 与 16.1%，质检时间分别缩短 28.3% 与 25.1%。"
+      },
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea011-c12-arxiv",
+        "ea011-c12-importai"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea011-c12-arxiv",
+      "supports": [
+        "c12-fact"
+      ]
+    },
+    {
+      "sourceId": "ea011-c12-importai",
+      "supports": [
+        "c12-fact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "google-suncatcher-orbital-tpu-demo-2026",
+    "google-crusoe-wyoming-site-transfer-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-11-30",
+    "updatedAt": "2026-11-30",
+    "reviewedAt": "2026-11-30",
+    "lastSourceCheckAt": "2026-11-30",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea011-20261130/google-hardwaredx-datacenter-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-11-30",
+        "changeType": "created",
+        "summary": "EA-011 v2.4 staging event created and independently audited by antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883"
+      }
+    ],
+    "publishedAt": "2026-11-30"
+  }
+}

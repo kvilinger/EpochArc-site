@@ -1,0 +1,185 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "nvidia-pirated-books-adobe-amended-complaint-2026",
+  "subjectDigest": "952fd82f2ae808f9832e35938d094e1cc873c9d136f5fc59bf0c2433c1826e9a",
+  "inputsDigest": "82e81523767ff4350c05033903f8fff0f9476f5eeab83ccf0e41e46a32bf7a03",
+  "evidenceCutoff": "2026-11-30",
+  "runId": "latest-data-full-2026-11-30",
+  "candidateId": "nvidia-pirated-books-adobe-amended-complaint-20261129",
+  "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewMethod": "independent_model",
+  "coreFactClaimIds": [
+    "c15-fact"
+  ],
+  "identity": {
+    "seriesId": "us-ai-training-copyright-litigation",
+    "action": "filing-of-second-consolidated-amended-complaint-against-nvidia",
+    "stage": "proposed",
+    "dateBasis": "Federal court filing stamp 'Filed 11/24/26' on ECF No. 499 (following ECF No. 496 leave order 'Filed 11/23/26').",
+    "deduplicationReason": "Distinct procedural pleading expansion adding BitTorrent distribution and partner-sharing claims in Nazemian v. NVIDIA; separate from Ninth Circuit Copilot DMCA ruling.",
+    "comparedEventIds": [
+      "california-ag-openai-suit-2026",
+      "ninth-circuit-github-copilot-dmca-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is a federal copyright litigation filing expanding civil legal claims (CLASS-01: court actions belong under governance)."
+  },
+  "significance": {
+    "rationale": "Notable expansion of AI copyright litigation from training to alleged BitTorrent seeding and commercial data sharing, held at L1 with zero impact because it is an unadjudicated civil pleading.",
+    "whyNotHigher": "L2-GOVERNANCE requires a binding or precedential court/regulatory action; filing an amended complaint is a procedural step with zero liability finding (IDENT-01).",
+    "whyNotLower": "Verified directly from N.D. Cal. ECF Nos. 496 and 499 court PDFs with notable partner-sharing allegations merits L1.",
+    "comparisonEventIds": [
+      "california-ag-openai-suit-2026",
+      "ninth-circuit-github-copilot-dmca-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "Leave to amend (ECF No. 496) and filing a Second Consolidated Amended Complaint (ECF No. 499) are procedural steps, not merits rulings or binding legal precedent.",
+            "evidenceIds": [
+              "c15-ev-leave-1",
+              "c15-ev-sac-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": false,
+            "rationale": "Civil pleading binds no non-party entities and has not been adjudicated.",
+            "evidenceIds": [
+              "c15-ev-sac-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "No independent legal analysis of a binding precedent exists prior to adjudication.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "debated",
+    "reason": "Contested civil allegations pending NVIDIA's answer, summary judgment, and discovery.",
+    "evidenceIds": [
+      "c15-ev-tf-lim"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Active adversarial federal copyright litigation with key uploading and sharing allegations pleaded 'on information and belief' and NVIDIA's response pending.",
+    "evidenceIds": [
+      "c15-ev-sac-lim",
+      "c15-ev-tf-lim"
+    ]
+  },
+  "limitations": [
+    "All factual claims about BitTorrent seeding and partner data sharing are unadjudicated plaintiff allegations in ECF No. 499, not established court findings.",
+    "NVIDIA's formal response to the amended complaint had not yet been filed as of 2026-11-30.",
+    "Independent read-only subagent session 6ddab421-a624-4d5f-8cad-aa1a5fd81883 issued Round 2 verdict ACCEPT after verifying all 11 Round 1 blocking fixes and 8 polishes (same-model-family distinct-session review, not a cross-model calibration experiment; does not substitute for human PUB-01 approval)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across ECF Nos. 496/499, dates Nov 23/24, aria2c/put.io, Anna's Archive/LibGen, 250M-page Adobe PDF Extraction Project, Cohere/Imbue, and 'on information and belief' caveat."
+  },
+  "evidence": [
+    {
+      "id": "c15-ev-sac-1",
+      "sourceId": "ea011-c15-sac-pdf",
+      "claimId": "c15-fact",
+      "originId": "ndcal-4-24-cv-01454-doc499-2026-11-24",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Page 1 court filing header",
+      "quote": "Case 4:24-cv-01454-JST     Document 499     Filed 11/24/26     Page 1 of 26",
+      "url": "https://torrentfreak.com/images/nazemian-nvidia-sac.pdf",
+      "artifact": "governance/evidence/ea011-20261130/sources/c15-nazemian-sac.txt",
+      "sha256": "9ea04b99e1afe49dfe019e26c28c45ede75a3d5d736e5753e1575619c0e1a65c"
+    },
+    {
+      "id": "c15-ev-sac-2",
+      "sourceId": "ea011-c15-sac-pdf",
+      "claimId": "c15-fact",
+      "originId": "ndcal-4-24-cv-01454-doc499-2026-11-24",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 69",
+      "quote": "shadow libraries using software called aria2c and a service called put.io, which use the BitTorrent",
+      "url": "https://torrentfreak.com/images/nazemian-nvidia-sac.pdf",
+      "artifact": "governance/evidence/ea011-20261130/sources/c15-nazemian-sac.txt",
+      "sha256": "9ea04b99e1afe49dfe019e26c28c45ede75a3d5d736e5753e1575619c0e1a65c"
+    },
+    {
+      "id": "c15-ev-leave-1",
+      "sourceId": "ea011-c15-leave-order",
+      "claimId": "c15-fact",
+      "originId": "ndcal-4-24-cv-01454-doc496-2026-11-23",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Page 1 order holding & docket stamp",
+      "quote": "The Court will \ngrant Plaintiffs’ motion to modify the scheduling order and for leave to amend and deny both \nmotions for relief from nondispositive order of magistrate judge.",
+      "url": "https://torrentfreak.com/images/nazemian-nvidia-leave.pdf",
+      "artifact": "governance/evidence/ea011-20261130/sources/c15-nazemian-leave.txt",
+      "sha256": "40cefb25fb11b826b135646fafb6af2f72d4e5bfca51073ce7655b706a0cb370"
+    },
+    {
+      "id": "c15-ev-tf-1",
+      "sourceId": "ea011-c15-torrentfreak",
+      "claimId": "c15-fact",
+      "originId": "torrentfreak-2026-11-25-nvidia-sac",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Pirated Books for Adobe & partner paragraphs",
+      "quote": "The complaint also mentions partnerships with Cohere and Imbue that involved sharing NVIDIA’s base training data and offering books acquired from shadow libraries.",
+      "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c15-nv-pirated-tf.txt",
+      "sha256": "189bb3ed35e4258bae52ebc14cc45ac7216f5fa3a10509edd8520caf915ee509"
+    },
+    {
+      "id": "c15-ev-sac-lim",
+      "sourceId": "ea011-c15-sac-pdf",
+      "claimId": "c15-limitation",
+      "originId": "ndcal-4-24-cv-01454-doc499-2026-11-24",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 70",
+      "quote": "with Adobe, Inc. involving 250 million pages acquired in part from shadow libraries such as Anna’s \nArchive and LibGen (which, on information and belief, included Plaintiﬀs’ books).",
+      "url": "https://torrentfreak.com/images/nazemian-nvidia-sac.pdf",
+      "artifact": "governance/evidence/ea011-20261130/sources/c15-nazemian-sac.txt",
+      "sha256": "9ea04b99e1afe49dfe019e26c28c45ede75a3d5d736e5753e1575619c0e1a65c"
+    },
+    {
+      "id": "c15-ev-tf-lim",
+      "sourceId": "ea011-c15-torrentfreak",
+      "claimId": "c15-limitation",
+      "originId": "torrentfreak-2026-11-25-nvidia-sac",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Uploading section",
+      "quote": "However, the claim that they were also uploaded to others is made “on information and belief,” which essentially means the authors don’t have direct knowledge of it.",
+      "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c15-nv-pirated-tf.txt",
+      "sha256": "189bb3ed35e4258bae52ebc14cc45ac7216f5fa3a10509edd8520caf915ee509"
+    }
+  ],
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewerModel": "gemini-4-neon-xhigh"
+}

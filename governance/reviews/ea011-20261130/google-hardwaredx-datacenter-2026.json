@@ -1,0 +1,137 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-hardwaredx-datacenter-2026",
+  "subjectDigest": "676afbc26d63f6fe76f8baec0f0883855c11598c947b4f3ee6f4a51a861919c4",
+  "inputsDigest": "3c75daa768f3cf27ac2ff3678f7ab7c9536d47617b43e772cd41c3566bf80399",
+  "evidenceCutoff": "2026-11-30",
+  "runId": "latest-data-full-2026-11-30",
+  "candidateId": "google-hardwaredx-self-healing-datacenter-20261130",
+  "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewMethod": "independent_model",
+  "coreFactClaimIds": [
+    "c12-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-automated-datacenter-operations",
+    "action": "publication-of-hardwaredx-production-paper",
+    "stage": "disclosed",
+    "dateBasis": "Actual arXiv submission date 2026-11-17 for arXiv:2611.23398 (publicly disclosing internal deployment that ran for 6 months prior on an unspecified start date; featured in Import AI #483 on 2026-11-30).",
+    "deduplicationReason": "Distinct Google NeurIPS 2026 paper on AI-driven hardware diagnostics; separate from Google Project Suncatcher orbital TPU demo.",
+    "comparedEventIds": [
+      "google-suncatcher-orbital-tpu-demo-2026",
+      "google-synthid-bio-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is a technical capability paper demonstrating a domain-specific graph foundation model for automated multi-platform hardware fault diagnosis."
+  },
+  "significance": {
+    "rationale": "Peer-reviewed NeurIPS 2026 production-scale AI infrastructure diagnostic model, held at L1 with zero scored impact because operational improvements are closed single-company internal telemetry with no external availability or replication.",
+    "whyNotHigher": "L2-CAPABILITY requires a previously infeasible task and independent replication; datacenter fault diagnosis existed previously and HardwareDx has not been replicated outside Google.",
+    "whyNotLower": "Accepted NeurIPS 2026 paper directly verified via full 28-page arXiv:2611.23398 PDF merits L1 documentation.",
+    "comparisonEventIds": [
+      "google-suncatcher-orbital-tpu-demo-2026",
+      "google-synthid-bio-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-CAPABILITY",
+        "criteria": {
+          "previously_infeasible_task": {
+            "value": false,
+            "rationale": "Automated datacenter diagnostics existed via rule-based/expert systems; HardwareDx improves cross-topology generalization and efficiency rather than solving a previously infeasible task.",
+            "evidenceIds": [
+              "c12-ev-arxiv-1"
+            ]
+          },
+          "comparable_baseline": {
+            "value": true,
+            "rationale": "Evaluated against Google's existing production diagnostic baselines across GPU and TPU fleets.",
+            "evidenceIds": [
+              "c12-ev-arxiv-1"
+            ]
+          },
+          "independent_replication": {
+            "value": null,
+            "rationale": "Proprietary internal Google fleet system with no independent external datacenter replication.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Metrics are documented in a peer-reviewed NeurIPS 2026 paper but come solely from Google's proprietary fleet without external replication or public release.",
+    "evidenceIds": []
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No dispute over the paper's publication or findings.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Downtime, QA speedup, and >95% precision/recall figures are internal Google operational telemetry across proprietary fleets; consistent with C08 (Amazon internal use), closed single-company internal metrics are not scored as external economic_disruption.",
+    "Full 28-page arXiv:2611.23398 PDF was captured directly; Import AI #483 serves as contextual secondary reporting referencing the same Google paper origin.",
+    "Independent read-only subagent session 6ddab421-a624-4d5f-8cad-aa1a5fd81883 issued Round 2 verdict ACCEPT after verifying all 11 Round 1 blocking fixes and 8 polishes (same-model-family distinct-session review, not a cross-model calibration experiment; does not substitute for human PUB-01 approval)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across arXiv:2611.23398, NeurIPS 2026 acceptance, 18.3% GPU / 16.1% TPU downtime, 28.3% GPU / 25.1% TPU QA speedup, >95% precision/recall, 6 months, and 50+ ML clusters."
+  },
+  "evidence": [
+    {
+      "id": "c12-ev-arxiv-1",
+      "sourceId": "ea011-c12-arxiv",
+      "claimId": "c12-fact",
+      "originId": "google-arxiv-2611-23398-hardwaredx",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Page 1 Abstract",
+      "quote": "Real-world evaluations demonstrate that it\nreduces production downtime by 18.3% on GPU platforms and 16.1% on TPUs.\nFurthermore, it significantly accelerates hardware deployment, cutting quality\nassurance (QA) time by 28.3% for GPUs and 25.1% for TPUs.",
+      "url": "https://arxiv.org/pdf/2611.23398",
+      "artifact": "governance/evidence/ea011-20261130/sources/c12-arxiv-hardwaredx-pdf.txt",
+      "sha256": "4bd03445f3ded66d7e53c3eea20e4aa5abc53cc3c55d7a357fadfd5560af30ba"
+    },
+    {
+      "id": "c12-ev-arxiv-2",
+      "sourceId": "ea011-c12-arxiv",
+      "claimId": "c12-fact",
+      "originId": "google-arxiv-2611-23398-hardwaredx",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Page 2 Introduction",
+      "quote": "running for 6 months at Google across 50+ ML clusters.\nOur empirical evaluation shows that HARDWAREDX classifies each component as (faulty, not-faulty)\nwith >95% precision at >95% recall.",
+      "url": "https://arxiv.org/pdf/2611.23398",
+      "artifact": "governance/evidence/ea011-20261130/sources/c12-arxiv-hardwaredx-pdf.txt",
+      "sha256": "4bd03445f3ded66d7e53c3eea20e4aa5abc53cc3c55d7a357fadfd5560af30ba"
+    },
+    {
+      "id": "c12-ev-importai-1",
+      "sourceId": "ea011-c12-importai",
+      "claimId": "c12-fact",
+      "originId": "google-arxiv-2611-23398-hardwaredx",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "HardwareDx section",
+      "quote": "It works well: HardwareDx has been running at Google for 6 months across 50+ clusters dedicated to machine learning.",
+      "url": "https://importai.substack.com/p/import-ai-483-googles-self-healing",
+      "artifact": "governance/evidence/ea011-20261130/sources/c12-importai-483.txt",
+      "sha256": "793b053c18f216e103a11f6d1603ab1cbccb5d07f6b9386d5cf3684f7aac1d23"
+    }
+  ],
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewerModel": "gemini-4-neon-xhigh"
+}

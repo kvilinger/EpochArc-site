@@ -1,0 +1,182 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "character-ai-bankruptcy-chat-auction-ags-2026",
+  "subjectDigest": "e71f1191217761b4c67d89be78a04365d03bdaa5e6d55ba9eea17d5ce96c0dbe",
+  "inputsDigest": "3eca8623ad3d3d78cb2a3fcc5dae9aa654d32761de607ce764c69d85d9be1487",
+  "evidenceCutoff": "2026-11-30",
+  "runId": "latest-data-full-2026-11-30",
+  "candidateId": "character-ai-bankruptcy-chat-auction-ags-20261125",
+  "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewMethod": "independent_model",
+  "coreFactClaimIds": [
+    "c02-fact"
+  ],
+  "identity": {
+    "seriesId": "character-ai-bankruptcy-user-data-dispute",
+    "action": "coalition-bankruptcy-objection-to-chat-asset-auction",
+    "stage": "proposed",
+    "dateBasis": "Filing and official California Attorney General press release dated Tuesday, November 24, 2026.",
+    "deduplicationReason": "Distinct multi-state bankruptcy objection targeting Character.AI's proposed December 1 user-chat asset auction.",
+    "comparedEventIds": [
+      "california-ag-openai-suit-2026",
+      "eight-state-openai-safety-lawsuits-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is a coordinated multi-state enforcement objection in federal bankruptcy court."
+  },
+  "significance": {
+    "rationale": "Major multi-state privacy and child-safety legal intervention in a consumer-AI bankruptcy, held at L1 because no binding court order has been issued yet.",
+    "whyNotHigher": "L2-GOVERNANCE requires a binding or precedential action; a party objection asking the court to deny a sale is procedural (stage=proposed), not an adjudication.",
+    "whyNotLower": "Verified 42-AG coalition bankruptcy filing covering 21M+ user accounts clearly meets L1 governance criteria.",
+    "comparisonEventIds": [
+      "california-ag-openai-suit-2026",
+      "eight-state-openai-safety-lawsuits-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "The attorneys general filed an objection asking the bankruptcy court to deny the proposed December 1 auction; no binding judicial order was entered by 2026-11-30.",
+            "evidenceIds": [
+              "c02-ev-oag-2"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": false,
+            "rationale": "Objection addresses a specific debtor asset sale in Character.AI's Chapter 11 proceeding.",
+            "evidenceIds": [
+              "c02-ev-oag-2"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "No independent legal-scholar or law-firm analysis of a final bankruptcy precedent exists prior to court ruling.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Bankruptcy court decision on the December 1 auction is pending as of 2026-11-30.",
+    "evidenceIds": []
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Active bankruptcy dispute between 42 state attorneys general opposing the sale on child-safety/privacy grounds and Character.AI's proposed asset auction terms.",
+    "evidenceIds": [
+      "c02-ev-oag-lim",
+      "c02-ev-tc-lim"
+    ]
+  },
+  "limitations": [
+    "Note: CA AG press release lead and signatory list confirm 42 attorneys general (California + 40 states + DC), although an internal quote in the release printed '45'; we verified the exact 42 signatory count directly from the release's signatory roster.",
+    "Court ruling on the December 1 auction is pending as of evidence cutoff 2026-11-30.",
+    "Independent read-only subagent session 6ddab421-a624-4d5f-8cad-aa1a5fd81883 issued Round 2 verdict ACCEPT after verifying all 11 Round 1 blocking fixes and 8 polishes (same-model-family distinct-session review, not a cross-model calibration experiment; does not substitute for human PUB-01 approval)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across 42 AG count, 21M+ accounts, 2.1M+ minors, December 1 auction date, Smirks and Pangs Acquisition LLC, and $350,000 break-up fee."
+  },
+  "evidence": [
+    {
+      "id": "c02-ev-oag-1",
+      "sourceId": "ea011-c02-ca-oag",
+      "claimId": "c02-fact",
+      "originId": "ca-oag-2026-11-24-characterai-objection",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Press release paragraph 1",
+      "quote": "California Attorney General Rob Bonta joined a bipartisan coalition of 42 attorneys general in opposing Character.AI’s plan to sell its platform and the private chat histories of more than 21 million U.S. accounts — more than 2.1 million of them registered to minors",
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-opposes-asset-sale-characterai-amid-child-safety-concerns",
+      "artifact": "governance/evidence/ea011-20261130/sources/c02-ca-oag.txt",
+      "sha256": "3520d3cbdcbf74860489cd7e52cfd72db27cdd9ab589bb2ba048f7054c0dff7a"
+    },
+    {
+      "id": "c02-ev-oag-2",
+      "sourceId": "ea011-c02-ca-oag",
+      "claimId": "c02-fact",
+      "originId": "ca-oag-2026-11-24-characterai-objection",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Penultimate paragraph",
+      "quote": "The states ask the court to deny the proposed sale terms, reject Smirks as the lead bidder and deny its proposed $350,000 “break-up fee”",
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-opposes-asset-sale-characterai-amid-child-safety-concerns",
+      "artifact": "governance/evidence/ea011-20261130/sources/c02-ca-oag.txt",
+      "sha256": "3520d3cbdcbf74860489cd7e52cfd72db27cdd9ab589bb2ba048f7054c0dff7a"
+    },
+    {
+      "id": "c02-ev-tc-1",
+      "sourceId": "ea011-c02-techcrunch",
+      "claimId": "c02-fact",
+      "originId": "techcrunch-2026-11-25-characterai-ags",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 4",
+      "quote": "Only one anonymous bidder for the chat data has been disclosed so far: Smirks and Pangs Acquisition LLC (Smirks), which was set up as a Delaware company on November 13, 2026.",
+      "url": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c02-charai-tc.txt",
+      "sha256": "7252719335625303e0a4ddd1d37fa661c2de8b82600fb7e5b2858f0b9476cf0a"
+    },
+    {
+      "id": "c02-ev-bi-1",
+      "sourceId": "ea011-c02-bi",
+      "claimId": "c02-fact",
+      "originId": "bi-2026-11-27-characterai-ags",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "the December 1 auction would also sell private information such as account details, IP addresses, and other metadata, as well as internal risk scores the company assigned users.",
+      "url": "https://www.businessinsider.com/state-attorneys-want-to-stop-characterai-from-selling-private-chat-2026-11",
+      "artifact": "governance/evidence/ea011-20261130/sources/c02-charai-bi.txt",
+      "sha256": "c3110622420a989e2566e8000d02c40df7059fb68ed9d59d20726ad858f6f9fd"
+    },
+    {
+      "id": "c02-ev-oag-lim",
+      "sourceId": "ea011-c02-ca-oag",
+      "claimId": "c02-limitation",
+      "originId": "ca-oag-2026-11-24-characterai-objection",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Bidder ties paragraph",
+      "quote": "The only employee it would have to hire is Character.AI’s top lawyer, even though the company told the court the bidder has no ties to it.",
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-opposes-asset-sale-characterai-amid-child-safety-concerns",
+      "artifact": "governance/evidence/ea011-20261130/sources/c02-ca-oag.txt",
+      "sha256": "3520d3cbdcbf74860489cd7e52cfd72db27cdd9ab589bb2ba048f7054c0dff7a"
+    },
+    {
+      "id": "c02-ev-tc-lim",
+      "sourceId": "ea011-c02-techcrunch",
+      "claimId": "c02-limitation",
+      "originId": "techcrunch-2026-11-25-characterai-ags",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 1",
+      "quote": "Now, a coalition of 42 state attorneys general is intervening in Character.ai’s bankruptcy proceedings in an effort to stop the chatbot maker from selling off sensitive user data",
+      "url": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c02-charai-tc.txt",
+      "sha256": "7252719335625303e0a4ddd1d37fa661c2de8b82600fb7e5b2858f0b9476cf0a"
+    }
+  ],
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewerModel": "gemini-4-neon-xhigh"
+}

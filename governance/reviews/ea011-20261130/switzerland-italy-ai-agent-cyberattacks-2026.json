@@ -1,0 +1,195 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "switzerland-italy-ai-agent-cyberattacks-2026",
+  "subjectDigest": "e5c78d80815e65e4ef352751f92307a85a7206a6af834122cc8e066c10b3d6e6",
+  "inputsDigest": "b8c9f822735ad1c8cb8bccdeda791bc6e41ae49bb4a7da07836b2f8bf82cac97",
+  "evidenceCutoff": "2026-11-30",
+  "runId": "latest-data-full-2026-11-30",
+  "candidateId": "switzerland-italy-ai-agent-cyberattacks-20261125",
+  "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewMethod": "independent_model",
+  "coreFactClaimIds": [
+    "c03-fact"
+  ],
+  "identity": {
+    "seriesId": "european-ai-agent-cyberattack-disclosures",
+    "action": "national-cert-confirmations-of-ai-agent-intrusions",
+    "stage": "disclosed",
+    "dateBasis": "Date 2026-11-26 when Swiss NCSC director Florian Schütz publicly confirmed the 5-attack / 4-compromise tally on SRF (following the Nov 24 initial advisory and alongside Italy CSIRT and UK NCSC warnings).",
+    "deduplicationReason": "Distinct national-CERT disclosures in Switzerland, Italy, and UK confirming multiple private-sector and critical-infrastructure AI-agent compromises; separate from the earlier Nov 19 EU Commission cloud intrusion disclosure.",
+    "comparedEventIds": [
+      "eu-commission-ai-cyberattack-disclosure-2026",
+      "openrouter-inference-provider-incidents-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is disclosure of real-world malicious AI-agent cyber intrusions and offensive misuse warnings."
+  },
+  "significance": {
+    "rationale": "Confirmed real-world AI-agent compromises of critical infrastructure operators across multiple European national cyber advisories, held at L1 because concrete external remedial actions beyond defensive advisories are not documented.",
+    "whyNotHigher": "L2-SAFETY requires documented external_remedial_action (such as tool/model takedown, enforced mitigation, or victim remediation verified externally); the agencies issued voluntary defensive guidance while keeping victims unnamed.",
+    "whyNotLower": "Verified national cyber agency disclosures confirming successful critical-infrastructure intrusions clearly meet L1 with material negative risk impact (-2).",
+    "comparisonEventIds": [
+      "eu-commission-ai-cyberattack-disclosure-2026",
+      "openrouter-inference-provider-incidents-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY",
+        "criteria": {
+          "documented_incident": {
+            "value": true,
+            "rationale": "Swiss NCSC confirmed four successful IT system compromises out of five AI-agent cyberattacks including two against critical infrastructure operators.",
+            "evidenceIds": [
+              "c03-ev-thn-1",
+              "c03-ev-thn-2"
+            ]
+          },
+          "external_remedial_action": {
+            "value": null,
+            "rationale": "Agencies issued urgent patching and network-isolation advisories, but no concrete external takedown, vendor patch campaign, or verified victim remediation action is documented in public reports.",
+            "evidenceIds": []
+          },
+          "independent_investigation": {
+            "value": null,
+            "rationale": "Primary Swiss NCSC and Italian CSIRT investigation bulletins were not directly captured; secondary security-press reports describe agency findings without direct primary forensic documentation.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "risk_creation",
+      "observation": "observed",
+      "evidenceIds": [
+        "c03-ev-thn-imp",
+        "c03-ev-indcyber-imp"
+      ],
+      "observedSince": "2026-11-26",
+      "observedUntil": "2026-11-30",
+      "baseline": "Autonomous AI-agent intrusions against critical infrastructure operators were previously assessed largely as emerging or theoretical risks.",
+      "outcome": "Swiss NCSC confirmed four successful IT compromises out of five AI-agent attacks (including two critical infrastructure operators across at least two sectors), alongside Italian CSIRT warnings of mass autonomous-agent campaigns.",
+      "materialChange": true
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Victims remain unnamed, attribution is unknown, and operational damage was limited ('no major disruptions reported').",
+    "evidenceIds": [
+      "c03-ev-thn-2"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No substantive dispute over the national agencies' incident confirmations.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Swiss NCSC's Nov 24 written advisory URL and BleepingComputer (HTTP 403) were not directly captured; facts were corroborated across three independent Tier 2 security outlets covering distinct Swiss, Italian, and UK official statements.",
+    "The exact '4 of 5' and '2 of 3' SRF interview tally is reported by The Hacker News alone, while Industrial Cyber independently confirms Swiss NCSC's critical-infrastructure compromises across at least two sectors and CSIRT Italia's mass autonomous-agent campaigns.",
+    "Swiss NCSC named ARTEX and CyberStrikeAI as publicly accessible examples, not specifically as the tools used in the five Swiss intrusions.",
+    "Independent read-only subagent session 6ddab421-a624-4d5f-8cad-aa1a5fd81883 issued Round 2 verdict ACCEPT after verifying all 11 Round 1 blocking fixes and 8 polishes (same-model-family distinct-session review, not a cross-model calibration experiment; does not substitute for human PUB-01 approval)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity on 4-of-5 compromises, 2-of-3 critical infrastructure intrusions across >=2 sectors, no major disruptions, Italian CSIRT framework list, and UK NCSC September rise."
+  },
+  "evidence": [
+    {
+      "id": "c03-ev-thn-1",
+      "sourceId": "ea011-c03-thn",
+      "claimId": "c03-fact",
+      "originId": "srf-swiss-ncsc-2026-11-26-schuetz-interview",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Attackers using AI agents have broken into computer systems at Swiss organizations in four of five confirmed attacks, the first such cases in the country, the country's cybersecurity agency said yesterday.",
+      "url": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
+      "artifact": "governance/evidence/ea011-20261130/sources/c03-swiss-thn.txt",
+      "sha256": "ea1f790fe1f69aebde5bb4300b19c540e8d237551203240a32a7c3423df335fd"
+    },
+    {
+      "id": "c03-ev-thn-2",
+      "sourceId": "ea011-c03-thn",
+      "claimId": "c03-fact",
+      "originId": "srf-swiss-ncsc-2026-11-26-schuetz-interview",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "Three of the attacks targeted critical infrastructure operators, and two of those succeeded, with no major disruptions reported. The victims have not been named, and it is not known who is behind the attacks.",
+      "url": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
+      "artifact": "governance/evidence/ea011-20261130/sources/c03-swiss-thn.txt",
+      "sha256": "ea1f790fe1f69aebde5bb4300b19c540e8d237551203240a32a7c3423df335fd"
+    },
+    {
+      "id": "c03-ev-indcyber-1",
+      "sourceId": "ea011-c03-indcyber",
+      "claimId": "c03-fact",
+      "originId": "italian-csirt-2026-11-advisory",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "Italy’s national CSIRT has issued a similar warning, reporting mass compromise campaigns driven by autonomous AI agents.",
+      "url": "https://industrialcyber.co/ai/swiss-italian-agencies-warn-of-escalating-ai-driven-attacks-as-autonomous-agents-compromise-organizations-critical-infrastructure/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c03-swiss-indcyber.txt",
+      "sha256": "e1d4405dad656183853282429b46e09241d7f266344a52503065872f6a1d60ab"
+    },
+    {
+      "id": "c03-ev-cyberscoop-1",
+      "sourceId": "ea011-c03-cyberscoop",
+      "claimId": "c03-fact",
+      "originId": "uk-ncsc-2026-11-24-ai-cyber-advisory",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "On Tuesday, three officials from the National Cyber Security Centre said they had observed “a marked rise” in AI-assisted cyberattacks since September.",
+      "url": "https://cyberscoop.com/uk-ncsc-ai-assisted-cyberattacks/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c03-uk-ncsc-cyberscoop.txt",
+      "sha256": "5fc1c86896b8ff44ea4ca2aef053c613eddf3a5584da991b78bcaee4c1572781"
+    },
+    {
+      "id": "c03-ev-thn-imp",
+      "sourceId": "ea011-c03-thn",
+      "claimId": "c03-impact",
+      "originId": "swiss-ncsc-2026-11-24-advisory",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Advisory quote",
+      "quote": "\"These cases represent a shift in the cyber threat landscape,\" the advisory said.",
+      "url": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
+      "artifact": "governance/evidence/ea011-20261130/sources/c03-swiss-thn.txt",
+      "sha256": "ea1f790fe1f69aebde5bb4300b19c540e8d237551203240a32a7c3423df335fd"
+    },
+    {
+      "id": "c03-ev-indcyber-imp",
+      "sourceId": "ea011-c03-indcyber",
+      "claimId": "c03-impact",
+      "originId": "italian-csirt-2026-11-advisory",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2 framework details",
+      "quote": "where campaigns used penetration-testing frameworks, including ARTEX, CyberStrikeAI, DeepSeek Harness in its Red Team Mode, and PentAGI, to automate every classic phase of an attack.",
+      "url": "https://industrialcyber.co/ai/swiss-italian-agencies-warn-of-escalating-ai-driven-attacks-as-autonomous-agents-compromise-organizations-critical-infrastructure/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c03-swiss-indcyber.txt",
+      "sha256": "e1d4405dad656183853282429b46e09241d7f266344a52503065872f6a1d60ab"
+    }
+  ],
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewerModel": "gemini-4-neon-xhigh"
+}

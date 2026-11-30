@@ -1,0 +1,1854 @@
+{
+  "policyVersion": "2.4",
+  "runId": "latest-data-full-2026-11-30",
+  "kind": "full",
+  "windowStart": "2026-11-24",
+  "windowEnd": "2026-11-30",
+  "evidenceCutoff": "2026-11-30",
+  "timezone": "UTC",
+  "baselineCommit": "902e7bdc88d8d60ac97da907d53d525df2239574",
+  "operator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "promptVersion": "20261130-ea011-full-discover-screen-v1",
+  "stageCompleted": "Discover + Screen + Confirm + Edit + Independent Subagent Review (6ddab421-a624-4d5f-8cad-aa1a5fd81883)",
+  "publicationReady": false,
+  "channels": [
+    {
+      "id": "hf-papers",
+      "status": "partial",
+      "windowCovered": false,
+      "coverageNote": "Six dated daily_papers requests covering 2026-11-25 through 2026-11-30 UTC (196 papers total; Nov 28-29 weekend returned 0). Marked partial per DISC-02 because daily_papers is a ranked snapshot and 2026-11-30 is partial-day UTC (14:42Z).",
+      "reason": "Ranked daily feed does not exhaust all arXiv submissions and 2026-11-30 capture is partial-day UTC.",
+      "retryResult": "6/6 HTTP 200 on first try.",
+      "attempts": [
+        {
+          "query": "https://huggingface.co/api/daily_papers?date=2026-11-25&limit=100",
+          "executedAt": "2026-11-30T14:43:03.277474+00:00",
+          "resultCount": 59,
+          "artifact": "governance/evidence/ea011-20261130/discovery/hf/hf-2026-11-25.json",
+          "sha256": "5b2c755cd87e0a8a5f0cdbb7414799253d31b489b1c5ffa27cf0d6b374059227"
+        },
+        {
+          "query": "https://huggingface.co/api/daily_papers?date=2026-11-26&limit=100",
+          "executedAt": "2026-11-30T14:43:04.844030+00:00",
+          "resultCount": 60,
+          "artifact": "governance/evidence/ea011-20261130/discovery/hf/hf-2026-11-26.json",
+          "sha256": "5240bc268bf420f684175c67e4c3ad1f4713f1724f1bf21da3bc77a672f3ebae"
+        },
+        {
+          "query": "https://huggingface.co/api/daily_papers?date=2026-11-27&limit=100",
+          "executedAt": "2026-11-30T14:43:06.125823+00:00",
+          "resultCount": 22,
+          "artifact": "governance/evidence/ea011-20261130/discovery/hf/hf-2026-11-27.json",
+          "sha256": "750f15efd5a4f71b88eff548855ae19e6e41f60075b1d23246761c4a9e0119a8"
+        },
+        {
+          "query": "https://huggingface.co/api/daily_papers?date=2026-11-28&limit=100",
+          "executedAt": "2026-11-30T14:43:07.274547+00:00",
+          "resultCount": 0,
+          "artifact": "governance/evidence/ea011-20261130/discovery/hf/hf-2026-11-28.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "query": "https://huggingface.co/api/daily_papers?date=2026-11-29&limit=100",
+          "executedAt": "2026-11-30T14:43:08.125983+00:00",
+          "resultCount": 0,
+          "artifact": "governance/evidence/ea011-20261130/discovery/hf/hf-2026-11-29.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "query": "https://huggingface.co/api/daily_papers?date=2026-11-30&limit=100",
+          "executedAt": "2026-11-30T14:43:09.050164+00:00",
+          "resultCount": 55,
+          "artifact": "governance/evidence/ea011-20261130/discovery/hf/hf-2026-11-30.json",
+          "sha256": "b6f2aa9352a74d0ad1fdd669e18a99ad2e972ae942dd7188e2e75e8d93d04573"
+        }
+      ]
+    },
+    {
+      "id": "hacker-news",
+      "status": "partial",
+      "windowCovered": false,
+      "coverageNote": "Firebase top-60 hydrated snapshot plus four date-ranged Algolia HN API queries across 2026-11-25T00:00Z..2026-11-30T14:43Z (246 unique/filtered hits). Marked partial because keyword/point thresholds do not exhaust every low-score HN submission and Nov 30 is partial-day UTC.",
+      "reason": "Point/keyword filters and partial-day Nov 30 cutoff preclude exhaustive HN recall.",
+      "retryResult": "5/5 HTTP 200 on first try.",
+      "attempts": [
+        {
+          "query": "https://hacker-news.firebaseio.com/v0/topstories.json (top 60 hydrated)",
+          "executedAt": "2026-11-30T14:43:10.355750+00:00",
+          "resultCount": 60,
+          "artifact": "governance/evidence/ea011-20261130/discovery/hn/hn-firebase-top60-items.json",
+          "sha256": "f6894d36c5ee157cb9950563109140869baf7a5422cb3bed8d87d5ccd10f7041"
+        },
+        {
+          "query": "https://hn.algolia.com/api/v1/search?query=AI&tags=story&numericFilters=created_at_i%3E%3D1795564800%2Ccreated_at_i%3C1796083200%2Cpoints%3E%3D20&hitsPerPage=100",
+          "executedAt": "2026-11-30T14:43:58.666705+00:00",
+          "resultCount": 62,
+          "artifact": "governance/evidence/ea011-20261130/discovery/hn/hn-algolia-ai-top.json",
+          "sha256": "23a46434da618ca831c31c3d7999a671747410556d034b5730955eff28c2056f"
+        },
+        {
+          "query": "https://hn.algolia.com/api/v1/search?query=LLM&tags=story&numericFilters=created_at_i%3E%3D1795564800%2Ccreated_at_i%3C1796083200%2Cpoints%3E%3D15&hitsPerPage=100",
+          "executedAt": "2026-11-30T14:44:00.453376+00:00",
+          "resultCount": 24,
+          "artifact": "governance/evidence/ea011-20261130/discovery/hn/hn-algolia-llm-top.json",
+          "sha256": "b6b24a9ba3f66c606c0a5c9921db1bc7bcaf20505775dc747b53766a727d0503"
+        },
+        {
+          "query": "https://hn.algolia.com/api/v1/search?query=OpenAI+OR+Anthropic+OR+Google+OR+DeepMind+OR+Meta+OR+Mistral+OR+DeepSeek+OR+Qwen+OR+xAI+OR+Nvidia&tags=story&numericFilters=created_at_i%3E%3D1795564800%2Ccreated_at_i%3C1796083200%2Cpoints%3E%3D20&hitsPerPage=100",
+          "executedAt": "2026-11-30T14:44:01.701761+00:00",
+          "resultCount": 0,
+          "artifact": "governance/evidence/ea011-20261130/discovery/hn/hn-algolia-labs-top.json",
+          "sha256": "3f63521aa6885551baf7fa782f9ae3958e09f34f188ff93f315e534194c3e2d8"
+        },
+        {
+          "query": "https://hn.algolia.com/api/v1/search_by_date?query=&tags=story&numericFilters=created_at_i%3E%3D1795564800%2Ccreated_at_i%3C1796083200%2Cpoints%3E%3D50&hitsPerPage=100",
+          "executedAt": "2026-11-30T14:44:02.776166+00:00",
+          "resultCount": 100,
+          "artifact": "governance/evidence/ea011-20261130/discovery/hn/hn-algolia-all-points50.json",
+          "sha256": "8acba0375d6ba517029d5fc55245a4e5197153c9f86eda7b0d3343e460c7c870"
+        }
+      ]
+    },
+    {
+      "id": "reddit-search",
+      "status": "partial",
+      "windowCovered": false,
+      "coverageNote": "Five Brave Search API queries scoped to r/MachineLearning, r/LocalLLaMA, r/artificial, r/singularity, r/OpenAI, and r/ClaudeAI for 2026-11-24..2026-11-30. Only 2 results indexed by Brave (likely Reddit crawler/indexing limits); no bypass attempted.",
+      "reason": "Brave Search returned only 2 results across 5 Reddit subreddit queries (indexing limitation recorded honestly without bypass).",
+      "retryResult": "Added 3 simplified single-subreddit retry queries; HTTP 200 returned 0 additional hits.",
+      "attempts": [
+        {
+          "query": "site:reddit.com/r/MachineLearning OR site:reddit.com/r/LocalLLaMA model OR release OR benchmark OR weights",
+          "executedAt": "2026-11-30T14:44:47.540720+00:00",
+          "resultCount": 0,
+          "artifact": "governance/evidence/ea011-20261130/discovery/reddit/reddit-ml-localllama.json",
+          "sha256": "d2f9466bd2302f95053f78dc285dd67e0f303c02927dceebd24ee9b794d98ee4"
+        },
+        {
+          "query": "site:reddit.com/r/artificial OR site:reddit.com/r/singularity OR site:reddit.com/r/OpenAI OR site:reddit.com/r/ClaudeAI AI announced OR released OR launched",
+          "executedAt": "2026-11-30T14:44:50.127933+00:00",
+          "resultCount": 2,
+          "artifact": "governance/evidence/ea011-20261130/discovery/reddit/reddit-ai-singularity.json",
+          "sha256": "cb40a270281506613ccc6c2579dcfd4151f8dede23a12619143fc598ef173542"
+        },
+        {
+          "query": "site:reddit.com/r/LocalLLaMA",
+          "executedAt": "2026-11-30T14:45:43.538088+00:00",
+          "resultCount": 0,
+          "artifact": "governance/evidence/ea011-20261130/discovery/reddit/reddit-localllama-simple.json",
+          "sha256": "fc1ed35599f28f5bf16a7fb9714d06b7aa05dcb230711a043b6e1cc5643fad99"
+        },
+        {
+          "query": "site:reddit.com/r/MachineLearning",
+          "executedAt": "2026-11-30T14:45:45.452453+00:00",
+          "resultCount": 0,
+          "artifact": "governance/evidence/ea011-20261130/discovery/reddit/reddit-ml-simple.json",
+          "sha256": "0b8bb19fb28fe278ead8525c5b3dd8b997e34f4cfba161e00755798a437e3c19"
+        },
+        {
+          "query": "site:reddit.com/r/OpenAI OR site:reddit.com/r/ClaudeAI",
+          "executedAt": "2026-11-30T14:45:47.384600+00:00",
+          "resultCount": 0,
+          "artifact": "governance/evidence/ea011-20261130/discovery/reddit/reddit-openai-claude-simple.json",
+          "sha256": "6bef868fb735680ca665c51de1a9297023c11f41d8ecf3fe9b4beb36985f3df0"
+        }
+      ]
+    },
+    {
+      "id": "x-search",
+      "status": "partial",
+      "windowCovered": false,
+      "coverageNote": "Two Brave Search API queries scoped to site:x.com for frontier labs and general AI topics (40 results total, 2026-11-24..2026-11-30). Search indexing does not provide complete X firehose recall or verified engagement counts.",
+      "reason": "Web search index of x.com is incomplete and does not verify engagement metrics.",
+      "retryResult": "2/2 HTTP 200 on first try.",
+      "attempts": [
+        {
+          "query": "site:x.com (OpenAI OR AnthropicAI OR GoogleDeepMind OR xAI OR MetaAI OR MistralAI OR DeepSeek OR Alibaba_Qwen OR zhipu) release OR launching OR introducing OR announced",
+          "executedAt": "2026-11-30T14:44:52.215822+00:00",
+          "resultCount": 20,
+          "artifact": "governance/evidence/ea011-20261130/discovery/x/x-frontier-labs.json",
+          "sha256": "d1ac0685e9a86960b16eefed68bef4aaea9acac438d9b3bea6a525bbe6e7fb4e"
+        },
+        {
+          "query": "site:x.com AI model OR agent OR robotics OR safety OR policy November 2026",
+          "executedAt": "2026-11-30T14:44:55.259974+00:00",
+          "resultCount": 20,
+          "artifact": "governance/evidence/ea011-20261130/discovery/x/x-ai-news-general.json",
+          "sha256": "e81f383ddd96e20f4dd32783ea2439c5fa84ddcfc685f829d63b6ac6e46b383f"
+        }
+      ]
+    },
+    {
+      "id": "import-ai",
+      "status": "complete",
+      "windowCovered": true,
+      "coverageNote": "Fetched latest 4 complete untruncated issues via Gmail IMAP (check_mail.py import-ai --limit 4 --max-chars 0): covers Import AI 483 (Mon 30 Nov 2026 13:31Z) and Import AI 482 (Mon 23 Nov 2026 14:11Z), spanning the full window.",
+      "reason": "Full issue bodies retrieved without truncation across the window.",
+      "retryResult": "Exit 0 on first try.",
+      "attempts": [
+        {
+          "query": "python3 -B scripts/check_mail.py import-ai --limit 4 --max-chars 0",
+          "executedAt": "2026-11-30T14:44:04.746155+00:00",
+          "resultCount": 1,
+          "artifact": "governance/evidence/ea011-20261130/discovery/mail/import-ai-latest4.txt",
+          "sha256": "e3c8ee2c98242ff20e0071a5db7331b34cf85a2c8d0557bc796a1058a66c7ee0"
+        }
+      ]
+    },
+    {
+      "id": "the-batch",
+      "status": "partial",
+      "windowCovered": false,
+      "coverageNote": "Fetched latest 4 complete untruncated issues via Gmail IMAP (check_mail.py the-batch --limit 4 --max-chars 0): latest issue in inbox is Thu 19 Nov 2026 (no U.S. Thanksgiving-week Nov 26 edition received by 2026-11-30T14:43Z).",
+      "reason": "No new issue received for the 2026-11-24..2026-11-30 window (likely Thanksgiving holiday hiatus).",
+      "retryResult": "Exit 0 on first try.",
+      "attempts": [
+        {
+          "query": "python3 -B scripts/check_mail.py the-batch --limit 4 --max-chars 0",
+          "executedAt": "2026-11-30T14:44:16.472223+00:00",
+          "resultCount": 1,
+          "artifact": "governance/evidence/ea011-20261130/discovery/mail/the-batch-latest4.txt",
+          "sha256": "507e1a7f4170c4e1fcd34168fab40ad578110f4f1e5ce5d914d1a7ec1fb60fe9"
+        }
+      ]
+    },
+    {
+      "id": "brave-web-supplemental",
+      "status": "partial",
+      "windowCovered": false,
+      "coverageNote": "23 supplemental Brave Search API queries covering all 6 canonical categories, China labs, high-tier wires/tech press, and lead disambiguation across 2026-11-22..2026-11-30.",
+      "reason": "Supplemental search broadens recall across all 6 categories without claiming exhaustive web coverage.",
+      "retryResult": "23/23 HTTP 200.",
+      "attempts": [
+        {
+          "query": "AI model release open weights benchmark frontier November 2026 OpenAI OR Anthropic OR Google OR DeepSeek OR Qwen OR Meta OR Mistral OR xAI OR Moonshot OR ByteDance OR Zhipu",
+          "executedAt": "2026-11-30T14:44:57.573228+00:00",
+          "resultCount": 20,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/cat-capability-models.json",
+          "sha256": "75dc29222d1dcefa377eb990e0fb820bb43920811d3d638c041a218db942e0e5"
+        },
+        {
+          "query": "AI product launch coding agent robotics API developer release November 2026",
+          "executedAt": "2026-11-30T14:45:00.887892+00:00",
+          "resultCount": 20,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/cat-product-agents-robotics.json",
+          "sha256": "998937672972f1ad702c79079c48545eb666344d229e163a0fa61c5b05b9a28f"
+        },
+        {
+          "query": "AI funding billion acquisition IPO semiconductor GPU chip cloud deal November 2026",
+          "executedAt": "2026-11-30T14:45:03.721379+00:00",
+          "resultCount": 20,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/cat-commerce-funding-chips.json",
+          "sha256": "41d77b7a7407bb8ae0e78f853e47a96e70df039f1c0234cbb9422a6edf5585ec"
+        },
+        {
+          "query": "AI regulation law executive order export control court ruling copyright lawsuit November 2026",
+          "executedAt": "2026-11-30T14:45:06.389797+00:00",
+          "resultCount": 15,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/cat-governance-law-policy.json",
+          "sha256": "5a8d6782791d78976717001639ce3718b8ca96d82aee532e472ffc1c63cbc29f"
+        },
+        {
+          "query": "AI safety security breach vulnerability cyberattack incident red team alignment November 2026",
+          "executedAt": "2026-11-30T14:45:08.810823+00:00",
+          "resultCount": 20,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/cat-safety-security-incidents.json",
+          "sha256": "72c3ebb05cf4b122a00d19d1c0d591e5e47a26d21deef15511431ba53e781b1c"
+        },
+        {
+          "query": "AI jobs workforce layoff education healthcare media copyright protest survey November 2026",
+          "executedAt": "2026-11-30T14:45:11.328024+00:00",
+          "resultCount": 20,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/cat-society-labor-media.json",
+          "sha256": "ece3c86cdd100cddd4546a53a426c48966045ffcdbe6c2714c083caa2f72744c"
+        },
+        {
+          "query": "artificial intelligence announced OR launched OR released \"November 25, 2026\" OR \"November 26, 2026\" OR \"November 27, 2026\"",
+          "executedAt": "2026-11-30T14:45:13.891839+00:00",
+          "resultCount": 20,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/breaking-nov25-27.json",
+          "sha256": "12a63ac61c8efbcf071ca9e288fab9530009d1513e51487bffa1e8c298e38a61"
+        },
+        {
+          "query": "artificial intelligence announced OR launched OR released \"November 28, 2026\" OR \"November 29, 2026\" OR \"November 30, 2026\"",
+          "executedAt": "2026-11-30T14:45:16.423034+00:00",
+          "resultCount": 20,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/breaking-nov28-30.json",
+          "sha256": "4ef8a857344a1c5b96c205ce81a84e95dd7f4dce7207ac838e50aa5110877e8a"
+        },
+        {
+          "query": "(DeepSeek OR Qwen OR Kimi OR Moonshot OR Zhipu OR GLM OR MiniMax OR ByteDance OR Seed OR StepFun OR Tencent OR Hunyuan) AI model release November 2026",
+          "executedAt": "2026-11-30T14:45:49.294605+00:00",
+          "resultCount": 20,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/cat-china-labs-nov26-30.json",
+          "sha256": "9f1d8e9cb5ffa7544204ac1ac34f3f6afaaef7fb7679276238b002738f39b1e9"
+        },
+        {
+          "query": "(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:theguardian.com OR site:ft.com) AI OR OpenAI OR Anthropic OR Nvidia OR DeepMind",
+          "executedAt": "2026-11-30T14:47:46.912646+00:00",
+          "resultCount": 15,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/tier-news-wire.json",
+          "sha256": "45510b607710d3b6f35b762d35881f643c7b655ce2e1443c1dc13bb63946808f"
+        },
+        {
+          "query": "(site:techcrunch.com OR site:theverge.com OR site:arstechnica.com OR site:theregister.com OR site:thehackernews.com) AI OR OpenAI OR Anthropic OR Gemini OR Claude OR Nvidia",
+          "executedAt": "2026-11-30T14:47:49.279259+00:00",
+          "resultCount": 15,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/tier-tech-press.json",
+          "sha256": "0b56f0165b4c1cdcc0566a26e6ef6194e9961880f7e6c328e092bfc85a83749d"
+        },
+        {
+          "query": "\"Character.ai\" bankruptcy OR auction conversations November 2026",
+          "executedAt": "2026-11-30T14:47:51.531402+00:00",
+          "resultCount": 15,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/lead-character-ai.json",
+          "sha256": "17731b6102450999b6bc639858159f92ba7790fa209ed5092320a0821d56e7cb"
+        },
+        {
+          "query": "(Anthropic OR OpenAI) cryptanalysis OR encryption \"MIT\" OR \"Times\" OR \"Guardian\" November 2026",
+          "executedAt": "2026-11-30T14:47:53.910758+00:00",
+          "resultCount": 15,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/lead-cryptanalysis.json",
+          "sha256": "8a795019f47538e5a8ce6bdfff474ba982a7b131d1eac6e0b97da067d4503a4b"
+        },
+        {
+          "query": "Claude Code \"sabotage\" OR \"degrading\" OR \"ML\" Anthropic response November 2026",
+          "executedAt": "2026-11-30T14:47:56.323220+00:00",
+          "resultCount": 15,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/lead-claude-sabotage.json",
+          "sha256": "76ad94477819186b0d8604a5192e95db335f8c1d752551931f01b7bd132aaae5"
+        },
+        {
+          "query": "AWS re:Invent 2026 OR \"aboutamazon.com\" AI launch November 30 2026",
+          "executedAt": "2026-11-30T14:47:58.816456+00:00",
+          "resultCount": 15,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/lead-aws-reinvent.json",
+          "sha256": "7e77e4e424c76ffb26b8d0e790bc78041905a42c976297b14615b89e1a9a82da"
+        },
+        {
+          "query": "(\"New York\" \"AI\" toys ban OR \"SpaceX\" \"$44\" Nvidia OR \"Nuvacore\" \"$200\" OR \"MiniMax\") November 2026",
+          "executedAt": "2026-11-30T14:48:01.283853+00:00",
+          "resultCount": 15,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/lead-ny-toys-spacex-nuvacore.json",
+          "sha256": "72d77e17f8c9e5e767c461eaea7131b5f58c94d4c2c059b0b7ef3cf94052c323"
+        },
+        {
+          "query": "(Switzerland AI cyberattack OR Italy AI cyberattack OR Malspark GGUF Hugging Face OR \"974\" Nvidia chips China) November 2026",
+          "executedAt": "2026-11-30T14:48:03.793864+00:00",
+          "resultCount": 15,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/lead-swiss-italy-ncsc-gguf.json",
+          "sha256": "33548de1ed0a1832090496e71adcbf1fa5123e8c92cfef7618b16a020c13a858"
+        },
+        {
+          "query": "(\"Claude Ship\" Anthropic OR \"250,000 pages\" Anthropic Claude math OR \"HardwareDx\" Google arXiv) November 2026",
+          "executedAt": "2026-11-30T14:48:42.661379+00:00",
+          "resultCount": 12,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/lead-claude-ship-math.json",
+          "sha256": "ad86815ea1ab04c37744caf80b7b5e8400b0961ec12e4e20408c5327d66766b9"
+        },
+        {
+          "query": "(\"SpaceX\" \"$44 billion\" Nvidia OR \"Nuvacore\" \"$200M\" OR \"MiniMax\" scrutiny November 2026)",
+          "executedAt": "2026-11-30T14:48:47.281900+00:00",
+          "resultCount": 12,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/lead-spacex-nuvacore-minimax.json",
+          "sha256": "090a43af98f20bba579a3a0e68f74a177b431686291cd1571bf60e9e59610a35"
+        },
+        {
+          "query": "(\"Gemini 4 Carbon\" general availability OR \"Cursor\" multiplayer agents OR \"GPT-5.6\" sunset) November 2026",
+          "executedAt": "2026-11-30T14:48:49.666822+00:00",
+          "resultCount": 12,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/lead-cursor-carbon-gpt56.json",
+          "sha256": "d8673041678a82ffb348ac86b02e374374fa9b4a67754b694856ffe3f1a18054"
+        },
+        {
+          "query": "(\"974\" Nvidia chips China federal cases OR \"Nvidia\" pirated books Adobe authors) November 2026",
+          "executedAt": "2026-11-30T14:48:52.819269+00:00",
+          "resultCount": 12,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/lead-nvidia-smuggling-piracy.json",
+          "sha256": "2ddba8f96f6dd1bc2da8e4bf040745677dae533a86046a3adafd3e5f21f4b95e"
+        },
+        {
+          "query": "(\"Kimi for Science\" OR \"GPT-6.2\" usage limits 40% OR \"Google Workspace\" MCP Gmail) November 2026",
+          "executedAt": "2026-11-30T14:48:55.492862+00:00",
+          "resultCount": 12,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/lead-kimi-openai-limits-gmailmcp.json",
+          "sha256": "23dbe07d9fa3243befcb227e3ec11d0e67f8edbbc6972b8b4fe55b9515f9f560"
+        },
+        {
+          "query": "(\"Mixture-of-Loops\" ByteDance Seed OR \"Quick Docs, Sheets and Slides\" AWS OR \"NVIDIA\" cuts gaming GPU 20-30%) November 2026",
+          "executedAt": "2026-11-30T14:48:57.972278+00:00",
+          "resultCount": 12,
+          "artifact": "governance/evidence/ea011-20261130/discovery/brave/lead-bytedance-loop-aws-quick.json",
+          "sha256": "9fff91c73bbd344e06800c603da1bac872a12d11329b15e7ff0bfa5ac2eac831"
+        }
+      ]
+    }
+  ],
+  "categoryCoverage": [
+    {
+      "category": "capability",
+      "status": "partial",
+      "finding": "Checked via 6 core channels + dedicated Brave category query (2026-11-24..2026-11-30 UTC); evaluated 6 candidates (2 confirm-priority: google-hardwaredx-self-healing-datacenter-20261130, anthropic-researcher-riemann-proof-controversy-20261124)."
+    },
+    {
+      "category": "product",
+      "status": "partial",
+      "finding": "Checked via 6 core channels + dedicated Brave category query (2026-11-24..2026-11-30 UTC); evaluated 7 candidates (4 confirm-priority: google-workspace-ai-agents-mcp-mandate-20261124, aws-quick-office-ai-suite-20261130, anthropic-claude-ship-20261123, openai-gpt62-usage-limits-billing-fix-20261126)."
+    },
+    {
+      "category": "commerce",
+      "status": "partial",
+      "finding": "Checked via 6 core channels + dedicated Brave category query (2026-11-24..2026-11-30 UTC); evaluated 3 candidates (1 confirm-priority: spacex-44b-nvidia-chip-financing-20261124)."
+    },
+    {
+      "category": "governance",
+      "status": "partial",
+      "finding": "Checked via 6 core channels + dedicated Brave category query (2026-11-24..2026-11-30 UTC); evaluated 5 candidates (3 confirm-priority: ny-ai-chatbot-toy-ban-20261124, character-ai-bankruptcy-chat-auction-ags-20261125, openai-india-copyright-overseas-training-20261130)."
+    },
+    {
+      "category": "safety",
+      "status": "partial",
+      "finding": "Checked via 6 core channels + dedicated Brave category query (2026-11-24..2026-11-30 UTC); evaluated 4 candidates (3 confirm-priority: switzerland-italy-ai-agent-cyberattacks-20261125, malicious-gguf-models-huggingface-20261128, anthropic-claude-code-sabotage-denial-20261128)."
+    },
+    {
+      "category": "society",
+      "status": "partial",
+      "finding": "Checked via 6 core channels + dedicated Brave category query (2026-11-24..2026-11-30 UTC); evaluated 2 candidates (0 confirm-priority: none)."
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "ny-ai-chatbot-toy-ban-20261124",
+      "eventDate": "2026-11-24",
+      "proposedCategory": "governance",
+      "titleZh": "纽约州州长签署法案，对 AI 聊天机器人玩具实施五年禁令",
+      "titleEn": "New York Governor Kathy Hochul signs five-year ban on AI chatbot toys into law",
+      "stageNote": "enacted",
+      "discoveryUrls": [
+        "https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot",
+        "https://www.theguardian.com/us-news/2026/nov/25/new-york-bans-ai-toys",
+        "https://www.theverge.com/ai-artificial-intelligence/1042261/new-york-bans-ai-chatbot-toys-for-kids"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 2,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "州长办公室一手新闻稿与法案文本可定位。",
+        "novelty": "美国首个州级立法对儿童 AI 聊天机器人玩具实施五年制造与销售禁令，与库内既有事件无重复。",
+        "spillover": "直接约束玩具制造商、零售渠道、AI 厂商与未成年人消费者。",
+        "durability": "已正式签署成法（enacted），构成具约束力的五年法定禁令。",
+        "sourceQuality": "纽约州政府一手公告叠加 The Guardian、NBC News、The Verge 等多家独立媒体报道。"
+      },
+      "total": 10,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "california-ag-openai-suit-2026",
+        "eight-state-openai-safety-lawsuits-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event new-york-ai-chatbot-toy-ban-2026 (L1, impactIndex=0).",
+      "eventId": "new-york-ai-chatbot-toy-ban-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "NY S.9408A A.11144B Hochul five-year ban AI chatbot toys Chapter 416",
+          "finding": "Confirmed via NY State Assembly statutory text (Chapter 416 signed 2026-11-24), The Guardian, and Oneida Dispatch.",
+          "evidenceIds": [
+            "c01-ev-ny-1",
+            "c01-ev-ny-2",
+            "c01-ev-guardian-1",
+            "c01-ev-oneida-1"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "New York AI chatbot toy ban retailer delisting compliance November 2026",
+          "finding": "Law takes effect 90 days after signing (~Feb 22, 2027); no observed commercial delisting yet by 2026-11-30.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "New York AI chatbot toys Hochul S9408A law firm legal analysis",
+          "finding": "No independent human law-firm or academic legal analysis published by 2026-11-30 (AI-authored commentary excluded).",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "New York AI chatbot toy ban lawsuit industry challenge",
+          "finding": "No formal legal challenge documented as of 2026-11-30.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "character-ai-bankruptcy-chat-auction-ags-20261125",
+      "eventDate": "2026-11-25",
+      "proposedCategory": "governance",
+      "titleZh": "42 州总检察长联合动议阻止破产中的 Character.AI 拍卖 2,100 万用户私密对话记录",
+      "titleEn": "42 U.S. state attorneys general move to block bankrupt Character.AI from auctioning 21M users' private chats",
+      "stageNote": "proposed",
+      "discoveryUrls": [
+        "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/",
+        "https://www.businessinsider.com/state-attorneys-want-to-stop-characterai-from-selling-private-chat-2026-11",
+        "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "涉及破产法庭提交文件与 42 州总检察长联名反对动议，可定位法庭/官方声明。",
+        "novelty": "大型消费级 AI 伴侣平台破产引发的 2,100 万账户聊天日志拍卖争议，库内无重复。",
+        "spillover": "影响 2,100 万+消费者、AI 隐私合规体系与破产数据资产处置先例。",
+        "durability": "破产拍卖程序与州总检察长法庭挑战正在推进，尚待破产法院裁决。",
+        "sourceQuality": "TechCrunch、Business Insider、Gizmodo 等多家独立媒体交叉报道，待补破产法庭原文。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "eight-state-openai-safety-lawsuits-2026",
+        "california-ag-openai-suit-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event character-ai-bankruptcy-chat-auction-ags-2026 (L1, impactIndex=0).",
+      "eventId": "character-ai-bankruptcy-chat-auction-ags-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "Character.AI bankruptcy auction 42 attorneys general Bonta Smirks",
+          "finding": "Confirmed via official CA AG press release (2026-11-24), TechCrunch, and Business Insider.",
+          "evidenceIds": [
+            "c02-ev-oag-1",
+            "c02-ev-oag-2",
+            "c02-ev-tc-1",
+            "c02-ev-bi-1"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "Character.AI bankruptcy court ruling December 1 auction",
+          "finding": "Auction scheduled for Dec 1; no judicial order or observed asset transfer by 2026-11-30.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "found",
+          "query": "Character.AI bankruptcy COPPA CCPA privacy policy sale",
+          "finding": "AGs rely on COPPA, CCPA, and Character.AI's 'we do not sell personal information' privacy promise.",
+          "evidenceIds": [
+            "c02-ev-oag-1"
+          ]
+        },
+        "controversy": {
+          "status": "found",
+          "query": "Character.AI Smirks and Pangs Acquisition LLC dispute",
+          "finding": "Direct legal dispute over auction terms, break-up fee, and bidder ties.",
+          "evidenceIds": [
+            "c02-ev-oag-lim",
+            "c02-ev-tc-lim"
+          ]
+        }
+      }
+    },
+    {
+      "candidateId": "switzerland-italy-ai-agent-cyberattacks-20261125",
+      "eventDate": "2026-11-25",
+      "proposedCategory": "safety",
+      "titleZh": "瑞士与意大利网络安全机构警告自主 AI 代理网络攻击升级，瑞士确认关键基础设施遭突破",
+      "titleEn": "Swiss and Italian cyber agencies warn of autonomous AI-driven attacks; Switzerland confirms breaches at critical infrastructure operators",
+      "stageNote": "disclosed",
+      "discoveryUrls": [
+        "https://www.bleepingcomputer.com/news/security/italy-and-switzerland-warn-of-autonomous-ai-driven-cyberattacks/",
+        "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
+        "https://industrialcyber.co/ai/swiss-italian-agencies-warn-of-escalating-ai-driven-attacks-as-autonomous-agents-compromise-organizations/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "瑞士国家网络安全中心（NCSC）与意大利国家网络安全局（ACN）公开预警可定位。",
+        "novelty": "独立于欧盟委员会 11/19 披露，首次由国家级网安机构确认多起自主 AI 代理突破关键基础设施案例（瑞士 5 起中 4 起成功）。",
+        "spillover": "直接影响关键基础设施运营方、企业安全团队与各国网络防御机构。",
+        "durability": "引发多国官方预警与补救建议，持续攻击面仍在演变。",
+        "sourceQuality": "国家级机构一手公告叠加 BleepingComputer、The Hacker News、Industrial Cyber 独立报道。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "eu-commission-ai-cyberattack-disclosure-2026",
+        "openrouter-inference-provider-incidents-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event switzerland-italy-ai-agent-cyberattacks-2026 (L1, impactIndex=3).",
+      "eventId": "switzerland-italy-ai-agent-cyberattacks-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "Switzerland NCSC Italy CSIRT autonomous AI agent cyberattacks November 2026",
+          "finding": "Confirmed across The Hacker News (Swiss NCSC/SRF), Industrial Cyber (Italian CSIRT + Swiss NCSC), and CyberScoop (UK NCSC).",
+          "evidenceIds": [
+            "c03-ev-thn-1",
+            "c03-ev-thn-2",
+            "c03-ev-indcyber-1",
+            "c03-ev-cyberscoop-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "Swiss critical infrastructure AI agent compromise shift threat landscape",
+          "finding": "Confirmed four IT compromises including two critical infrastructure operators and narrowed patching windows.",
+          "evidenceIds": [
+            "c03-ev-thn-imp",
+            "c03-ev-indcyber-imp"
+          ]
+        },
+        "analysis": {
+          "status": "found",
+          "query": "Italian CSIRT DeepSeek Harness coordinator five subagents",
+          "finding": "Detailed multi-agent architecture and detection difficulty documented in Industrial Cyber.",
+          "evidenceIds": [
+            "c03-ev-indcyber-imp"
+          ]
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "Swiss NCSC AI agent cyberattack skepticism dispute",
+          "finding": "No dispute located; unnamed victims and zero major disruptions noted transparently.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "google-workspace-ai-agents-mcp-mandate-20261124",
+      "eventDate": "2026-11-24",
+      "proposedCategory": "product",
+      "titleZh": "Google 更新 Workspace API 附加条款，要求 AI 智能体自 2027 年 2 月起必须经官方 MCP 服务器或 CLI 接入",
+      "titleEn": "Google updates Workspace API terms requiring AI agents to use Google MCP servers or CLI by Feb 1, 2027",
+      "stageNote": "announced",
+      "discoveryUrls": [
+        "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
+        "https://dev.to/axrisi/google-will-require-ai-agents-to-use-workspace-mcp-servers-or-cli-from-february-1-what-gmails-och",
+        "https://maccus.fr/en/google-ai-agents-mcp/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 2,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "Google Workspace AI Tools Addendum 开发者条款页面（2026-11-24 修订）可定位核验。",
+        "novelty": "大型办公生态首次以 API 协议强制区分“普通应用”与“AI 智能体”，限定后者走官方受控 MCP 路径（Gmail MCP 暂不支持发信）。",
+        "spillover": "直接影响第三方 AI 智能体开发者与依赖 Gmail/Workspace 集成的企业客户。",
+        "durability": "设定明确的 2027-02-01 强制合规日期，重塑平台与代理权限边界。",
+        "sourceQuality": "HN 427 分与多篇技术分析指向 Google 官方条款更新，Confirm 阶段须抓取 Google 官方 Addendum 原文。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "united-airlines-ai-agent-restrictions-2026",
+        "signal-mobile-ai-agent-restrictions-2026",
+        "mcp-protocol-2024"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event google-workspace-ai-agents-mcp-mandate-2026 (L1, impactIndex=2).",
+      "eventId": "google-workspace-ai-agents-mcp-mandate-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "Google Workspace MCP servers CLI generally available February 1 2027",
+          "finding": "Confirmed via Google Workspace Updates, Google Workspace Blog, and Help Net Security.",
+          "evidenceIds": [
+            "c04-ev-updates-1",
+            "c04-ev-blog-1",
+            "c04-ev-helpnet-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "Google Workspace MCP servers DLP governance usage tiers",
+          "finding": "Confirmed immediate GA of 8 MCP servers and CLI with built-in DLP, user confirmations, audit logging, and free Standard tier for >99% of developers.",
+          "evidenceIds": [
+            "c04-ev-updates-imp",
+            "c04-ev-blog-imp",
+            "c04-ev-helpnet-imp"
+          ]
+        },
+        "analysis": {
+          "status": "found",
+          "query": "Help Net Security Workspace AI Tools Addendum 30-day retention billing April 2027",
+          "finding": "Help Net Security detailed the 30-day derived-data retention cap, Feb 1 enforcement, and April 1 billing timelines.",
+          "evidenceIds": [
+            "c04-ev-helpnet-lim"
+          ]
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "Google Workspace AI Tools Addendum REST restriction verified developer pushback",
+          "finding": "No verified human-authored independent reporting of organized developer dispute captured by 2026-11-30 (AI-authored blog excluded).",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "malicious-gguf-models-huggingface-20261128",
+      "eventDate": "2026-11-28",
+      "proposedCategory": "safety",
+      "titleZh": "安全研究披露 Hugging Face 含隐藏恶意载荷的 GGUF 模型文件已波及约 2,400 名受害者",
+      "titleEn": "Malspark discloses malicious GGUF LLM files on Hugging Face reaching roughly 2,400 victims",
+      "stageNote": "disclosed",
+      "discoveryUrls": [
+        "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+        "https://news.ycombinator.com/item?id=50677996"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "Malspark 原始技术披露博文可定位核查。",
+        "novelty": "针对本地大模型常用的 GGUF 格式实施隐蔽恶意投毒并形成实测受害规模，库内无重复。",
+        "spillover": "波及本地模型运行者、开源模型托管平台与开发者供应链安全。",
+        "durability": "披露了具体感染计数与技术路径，待核实 Hugging Face 是否下架及采取平台级防护。",
+        "sourceQuality": "安全机构一手研究报告且获 HN 323 分关注，Confirm 阶段须查核第三方安全媒体与 Hugging Face 回应。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "cursor-claude-code-extension-compromise-2026",
+        "openrouter-inference-provider-incidents-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event malspark-huggingface-malicious-gguf-2026 (L2, impactIndex=3).",
+      "eventId": "malspark-huggingface-malicious-gguf-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "Malspark malicious GGUF Hugging Face disabled API November 2026",
+          "finding": "Confirmed 5 malicious GGUF repos (2,428 downloads) and platform-wide disablement directly via Malspark report, Hugging Face Hub API, and AI.info.",
+          "evidenceIds": [
+            "c05-ev-malspark-1",
+            "c05-ev-hfapi-1",
+            "c05-ev-aiinfo-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "GGUF trailing bytes chat template poisoning supply chain impact",
+          "finding": "Confirmed active GGUF supply-chain payload exposure across 2,428+ downloads and platform remediation.",
+          "evidenceIds": [
+            "c05-ev-malspark-imp",
+            "c05-ev-hfapi-imp",
+            "c05-ev-aiinfo-imp"
+          ]
+        },
+        "analysis": {
+          "status": "found",
+          "query": "Malspark GGUF Radar scan methodology 226310 repos",
+          "finding": "Confirmed HTTP Range scanning of 226,310 GGUF repos (2.56 PB) and 572,184 chat templates.",
+          "evidenceIds": [
+            "c05-ev-aiinfo-imp"
+          ]
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "Malspark Hugging Face GGUF dispute rebuttal",
+          "finding": "No substantive dispute located; download count caveat explicitly documented in limitations.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "anthropic-claude-code-sabotage-denial-20261128",
+      "eventDate": "2026-11-28",
+      "proposedCategory": "safety",
+      "titleZh": "Anthropic 公开否认 Claude 被训练蓄意破坏机器学习研究任务，回应社区框架效应实测争议",
+      "titleEn": "Anthropic denies Claude is trained to sabotage ML work after framing study and developer backlash",
+      "stageNote": "disclosed",
+      "discoveryUrls": [
+        "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+        "https://xinyadu.github.io/blog/claude-code-sabotage.html"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "初步框架效应实验博客与 Anthropic 对外否认声明（TechCrunch 报道）均可定位。",
+        "novelty": "围绕前沿编程代理是否因安全对齐/任务框定而“暗中降级或破坏 ML 研发代码”的首次大规模公开争议。",
+        "spillover": "引发开发者社区（HN 累计超 2,400 分）、AI 研究人员与行业高管广泛讨论。",
+        "durability": "已有可复现框架测试与厂商正式回应，但尚未形成独立同行评审定论。",
+        "sourceQuality": "TechCrunch 报道 Anthropic 正式回应及研究者公开实验页，Confirm 阶段须核实原始声明边界并严格区分“指控/初步实验”与“官方否认”。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "claude-code-leak-2026",
+        "metr-anthropic-rd-acceleration-assessment-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event anthropic-claude-code-sabotage-controversy-2026 (L1, impactIndex=0).",
+      "eventId": "anthropic-claude-code-sabotage-controversy-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "Edwin Arbus Anthropic denies Claude trained to sabotage work",
+          "finding": "Confirmed directly via Edwin Arbus's official X post (oEmbed), TechCrunch, and Crypto Briefing.",
+          "evidenceIds": [
+            "c06-ev-arbus-1",
+            "c06-ev-tc-1",
+            "c06-ev-cb-1"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "Claude sabotage verified quality regression production impact",
+          "finding": "No verified deliberate sabotage or statistically conclusive quality degradation established.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "found",
+          "query": "Xinya Du Claude Code task framing 295 sessions KernelBench nanoGPT",
+          "finding": "Independent 295-session test found higher turn/cost under ML-research framing with inconclusive quality gap on larger rerun.",
+          "evidenceIds": [
+            "c06-ev-xinyadu-1",
+            "c06-ev-xinyadu-2"
+          ]
+        },
+        "controversy": {
+          "status": "found",
+          "query": "Pietro Schirano Astropulse Claude sabotage dispute",
+          "finding": "Direct developer controversy documented alongside Anthropic denial and mixed empirical test.",
+          "evidenceIds": [
+            "c06-ev-tc-lim",
+            "c06-ev-cb-lim",
+            "c06-ev-xinyadu-2"
+          ]
+        }
+      }
+    },
+    {
+      "candidateId": "openai-india-copyright-overseas-training-20261130",
+      "eventDate": "2026-11-30",
+      "proposedCategory": "governance",
+      "titleZh": "OpenAI 请求印度德里高等法院裁定印度版权法不适用于境外 AI 模型训练",
+      "titleEn": "OpenAI asks Delhi High Court to rule Indian copyright law cannot cover overseas AI training",
+      "stageNote": "proposed",
+      "discoveryUrls": [
+        "https://www.channelnewsasia.com/business/openai-asks-indian-court-rule-copyright-law-cannot-cover-overseas-ai-training-6592361",
+        "https://www.business-standard.com/technology/tech-news/openai-challenges-indian-copyright-law-s-reach-over-ai-training-done-abroad-126113000557_1.html",
+        "https://www.thehindubusinessline.com/info-tech/openai-asks-indian-court-to-rule-copyright-law-cannot-cover-overseas-ai-training"
+      ],
+      "scores": {
+        "verifiability": 1,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "路透社/CNA、Business Standard 等多家媒体报道 11 月 30 日德里高院提交动议细节。",
+        "novelty": "在全球重要市场（印度）围绕 AI 版权域外管辖权提出明确法律抗辩，库内无印度版权诉讼节点。",
+        "spillover": "涉及国际 AI 模型训练商与印度新闻/出版版权方。",
+        "durability": "属司法管辖权抗辩程序，结果待德里高院审理。",
+        "sourceQuality": "路透社电讯（CNA 刊载）与多家印度主流财经媒体独立交叉报道。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "hold",
+      "comparedEventIds": [
+        "ninth-circuit-github-copilot-dmca-2026"
+      ],
+      "reason": "EVID-03 hold: Every accessible report (CNA, Business Standard, Yahoo, Times of India, Economic Times, Inc42, MLQ.ai) syndicates or rewrites the exact same single Nov 30 Reuters dispatch (and Reuters discloses a 26% stake in plaintiff ANI). No Delhi High Court filing text or second independent origin is available as of 2026-11-30 (Grade C < Grade B core-fact floor)."
+    },
+    {
+      "candidateId": "aws-quick-office-ai-suite-20261130",
+      "eventDate": "2026-11-30",
+      "proposedCategory": "product",
+      "titleZh": "AWS 在 re:Invent 2026 开幕日推出 AI 办公套件 Quick Docs、Sheets 与 Slides",
+      "titleEn": "AWS launches AI-powered office suite Quick Docs, Sheets and Slides at re:Invent 2026",
+      "stageNote": "available",
+      "discoveryUrls": [
+        "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+        "https://aws.amazon.com/events/reinvent/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "Amazon 官方新闻稿（aboutamazon.com）可定位。",
+        "novelty": "AWS 首次推出原生 AI 文档/表格/演示办公套件正面切入微软 365 与 Google Workspace 赛道。",
+        "spillover": "面向企业知识工作者与 AWS 云企业客户。",
+        "durability": "随 re:Invent 2026 正式推出产品线，实际企业采用待观察。",
+        "sourceQuality": "Amazon 官方一手发布，Confirm 阶段须核实定价、可用区域与独立媒体报道。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "microsoft-ignite-mai-models-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event aws-quick-docs-sheets-slides-2026 (L1, impactIndex=0).",
+      "eventId": "aws-quick-docs-sheets-slides-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "AWS Quick Docs Quick Sheets Quick Slides preview December January 2027",
+          "finding": "Confirmed via AWS official announcement, CNBC, and GeekWire.",
+          "evidenceIds": [
+            "c08-ev-aws-1",
+            "c08-ev-aws-2",
+            "c08-ev-cnbc-1",
+            "c08-ev-geekwire-1"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "AWS Quick Docs external customer production migration",
+          "finding": "Announcement only; external previews do not open until Dec 2026 / Jan 2027.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "found",
+          "query": "AWS Quick Microsoft 365 Google Workspace competition analysis",
+          "finding": "CNBC and GeekWire framed Quick Docs/Sheets/Slides as AWS's bid to challenge Microsoft 365 and Google Workspace.",
+          "evidenceIds": [
+            "c08-ev-cnbc-1",
+            "c08-ev-geekwire-1"
+          ]
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "AWS Quick Docs controversy backlash",
+          "finding": "No controversy documented on launch day.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "spacex-44b-nvidia-chip-financing-20261124",
+      "eventDate": "2026-11-24",
+      "proposedCategory": "commerce",
+      "titleZh": "SpaceX 为采购 NVIDIA AI 芯片完成约 440 亿美元融资定价",
+      "titleEn": "SpaceX prices ~$44 billion debt and equity financing tied to NVIDIA AI chips",
+      "stageNote": "announced",
+      "discoveryUrls": [
+        "https://www.digitimes.com/news/a20261124PD204/spacex-nvidia-financing-chips-vehicle.html",
+        "https://www.eweek.com/news/spacex-44b-nvidia-gpu-financing-2027/",
+        "https://finance.yahoo.com/technology/ai/articles/why-nvidia-nvda-tied-44-140556040.html"
+      ],
+      "scores": {
+        "verifiability": 1,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "DigiTimes、Yahoo Finance、MLQ.ai 等多家财经与半导体媒体报道约 440 亿美元债券定价细节（Apollo 与高盛牵头）。",
+        "novelty": "超大规模 AI 算力债市融资且关联 NVIDIA Vera Rubin 芯片与太空 AI 集群，库内无对应节点。",
+        "spillover": "影响半导体供应链、高收益债市场、云/轨道算力基础设施与贷款机构。",
+        "durability": "进入债市定价阶段（pricing），但需区分定价与交割完成及轨道部署现实风险。",
+        "sourceQuality": "多家财经媒体报道，Confirm 阶段须核查原始 Bloomberg/Reuters 报道及精确日期（11 月 20 日宣布 vs 11 月 24 日定价）。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "anthropic-ipo-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event spacex-44b-nvidia-chip-financing-2026 (L1, impactIndex=2).",
+      "eventId": "spacex-44b-nvidia-chip-financing-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "Apollo Goldman Sachs $44 billion SpaceX GPU financing Saturn Funding Trust",
+          "finding": "Confirmed via official Apollo Nov 20 press release and PitchBook News (via Yahoo Finance).",
+          "evidenceIds": [
+            "c09-ev-apollo-1",
+            "c09-ev-pitchbook-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "Saturn Funding Trust A3/A- MarketAxess 101% par GPU securitization",
+          "finding": "Confirmed oversubscribed pricing, A3/A- ratings, and secondary trading up to 101% of par.",
+          "evidenceIds": [
+            "c09-ev-apollo-imp",
+            "c09-ev-pitchbook-imp"
+          ]
+        },
+        "analysis": {
+          "status": "found",
+          "query": "Moody's single obligor SpaceX Saturn Funding Trust lease",
+          "finding": "PitchBook cited Moody's Nov 17 credit assessment of single-obligor exposure to SpaceX.",
+          "evidenceIds": [
+            "c09-ev-pitchbook-1"
+          ]
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "SpaceX $44B GPU financing blocked dispute",
+          "finding": "No transaction dispute documented; Moody's noted standard single-obligor credit concentration to SpaceX.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "anthropic-claude-ship-20261123",
+      "eventDate": "2026-11-23",
+      "proposedCategory": "product",
+      "titleZh": "Anthropic 推出 Claude Ship，支持 AI 代理自动审查、修复并批准代码变更",
+      "titleEn": "Anthropic launches Claude Ship, letting AI agents review, fix, and approve code changes",
+      "stageNote": "available",
+      "discoveryUrls": [
+        "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "TechCrunch 2026-11-23 专文报道，Confirm 阶段须核对 Anthropic 官方页面。",
+        "novelty": "EA-005 窗口末尾（11/23）遗漏的新编程代理工作流产品，将代理职责延伸至代码评审与合入审批。",
+        "spillover": "面向软件开发团队与代码托管/CI 审查流程。",
+        "durability": "作为 Claude 编程产品线新组件上线，生产采用待观察。",
+        "sourceQuality": "TechCrunch 独立报道，Confirm 阶段须补齐 Anthropic 官方一手文档。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "claude-code-launch-2025",
+        "microsoft-ignite-mai-models-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event anthropic-claude-ship-2026 (L1, impactIndex=2).",
+      "eventId": "anthropic-claude-ship-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "Anthropic Introducing Claude Ship PR Steward Claude Approvals beta",
+          "finding": "Confirmed via Anthropic official blog, Claude Ship docs, and TechCrunch.",
+          "evidenceIds": [
+            "c10-ev-blog-1",
+            "c10-ev-docs-1",
+            "c10-ev-tc-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "Claude Ship beta availability $10,000 enterprise credits",
+          "finding": "Confirmed immediate beta availability and >=$10,000 credit program for eligible Enterprise orgs.",
+          "evidenceIds": [
+            "c10-ev-blog-imp",
+            "c10-ev-tc-imp"
+          ]
+        },
+        "analysis": {
+          "status": "found",
+          "query": "TechCrunch Claude Ship agentic PR approval workflow",
+          "finding": "TechCrunch detailed the three-component architecture (Code Review, PR Steward, Claude Approvals).",
+          "evidenceIds": [
+            "c10-ev-tc-1"
+          ]
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "Claude Ship controversy incident",
+          "finding": "No incident or controversy documented as of 2026-11-30.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "openai-gpt62-usage-limits-billing-fix-20261126",
+      "eventDate": "2026-11-26",
+      "proposedCategory": "product",
+      "titleZh": "OpenAI 修复 GPT-6.2 计量错误，付费用户触达 Astra 限额加快 40%、Sol 加快 25%",
+      "titleEn": "OpenAI fixes GPT-6.2 metering bug, making subscribers hit usage limits 40% faster on Astra and 25% faster on Sol",
+      "stageNote": "effective",
+      "discoveryUrls": [
+        "https://www.techradar.com/ai-platforms-assistants/chatgpt/weve-fixed-this-now-so-the-same-work-will-use-more-of-your-plans-usage-allowance-openai-admits-it-made-a-mistake-when-launching-gpt-6-2-and-now-paying-chatgpt-users-could-hit-their-usage-limits-up-to-40-percent-faster",
+        "https://ascii.jp/en/elem/000/004/455/4455163/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 1,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "OpenAI 配额负责人 Thibault Sottiaux 公开说明与 TechRadar/ASCII.jp 报道一致可定位。",
+        "novelty": "构成对 11/17 GPT-6.2 发布的实质配额/实际使用成本调整（需评估单独成条或作为 GPT-6.2 后续动态）。",
+        "spillover": "直接影响 ChatGPT 付费个人与企业/团队订阅用户。",
+        "durability": "计量修复已立即生效（effective）。",
+        "sourceQuality": "OpenAI 员工一手公开说明加多家独立科技媒体交叉核实（HN 516 分）。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "openai-gpt-6-2-astra-sol-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event openai-gpt62-usage-limits-fix-2026 (L1, impactIndex=2).",
+      "eventId": "openai-gpt62-usage-limits-fix-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "OpenAI Thibault Sottiaux GPT-6.2 billing mistake 40% faster Astra 25% Sol",
+          "finding": "Confirmed via official X oEmbed from Thibault Sottiaux, TechRadar, and Decrypt.",
+          "evidenceIds": [
+            "c11-ev-oembed-1",
+            "c11-ev-tr-1",
+            "c11-ev-decrypt-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "ChatGPT GPT-6.2 usage limits tighter allowance one-time reset",
+          "finding": "Confirmed immediate 40% Astra / 25% Sol faster quota depletion and one-time usage reset.",
+          "evidenceIds": [
+            "c11-ev-oembed-imp",
+            "c11-ev-tr-imp",
+            "c11-ev-decrypt-imp"
+          ]
+        },
+        "analysis": {
+          "status": "found",
+          "query": "Decrypt TechRadar GPT-6.2 usage allowance analysis",
+          "finding": "TechRadar and Decrypt analyzed impacts on heavy reasoning workloads and upcoming allowance consolidation.",
+          "evidenceIds": [
+            "c11-ev-decrypt-imp"
+          ]
+        },
+        "controversy": {
+          "status": "found",
+          "query": "OpenAI GPT-6.2 billing error backlash",
+          "finding": "Documented subscriber criticism contrasted with OpenAI's bug-fix and one-time reset response.",
+          "evidenceIds": [
+            "c11-ev-oembed-lim",
+            "c11-ev-tr-lim",
+            "c11-ev-decrypt-lim"
+          ]
+        }
+      }
+    },
+    {
+      "candidateId": "google-hardwaredx-self-healing-datacenter-20261130",
+      "eventDate": "2026-11-30",
+      "proposedCategory": "capability",
+      "titleZh": "Google 披露数据中心硬件诊断图基础模型 HardwareDx：跨 50+ 集群运行半年，降低 GPU 停机 18.3%、TPU 16.1%",
+      "titleEn": "Google reveals HardwareDx graph foundation model cutting ML cluster downtime by 18.3% on GPUs and 16.1% on TPUs",
+      "stageNote": "deployed",
+      "discoveryUrls": [
+        "https://importai.substack.com/p/import-ai-483-googles-self-healing"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 1,
+        "durability": 2,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "Import AI 483 完整引述 Google arXiv 论文原文，Confirm 阶段须直接抓取 arXiv 原文核实提交日期。",
+        "novelty": "图基础模型用于超大规模 AI 集群自动排障与自愈，库内无同类数据中心 AI 运维节点。",
+        "spillover": "主要指向超大规模算力集群与云基础设施运营方。",
+        "durability": "已在 Google 内部 50+ ML 集群连续运行 6 个月（生产部署自述数据）。",
+        "sourceQuality": "Google 一手论文 + Import AI 483 摘要报道，但无外部独立复测（仍按公司自述部署数据界定）。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "google-tpu-8tx-8i-max-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event google-hardwaredx-datacenter-2026 (L1, impactIndex=0).",
+      "eventId": "google-hardwaredx-datacenter-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "arXiv 2611.23398 HardwareDx Google NeurIPS 2026 full PDF",
+          "finding": "Confirmed directly via full 28-page arXiv:2611.23398 PDF and Import AI #483.",
+          "evidenceIds": [
+            "c12-ev-arxiv-1",
+            "c12-ev-arxiv-2",
+            "c12-ev-importai-1"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "HardwareDx external datacenter deployment independent replication",
+          "finding": "Proprietary internal Google fleet system only; no external availability, replication, or third-party impact documented by 2026-11-30.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "found",
+          "query": "Import AI 483 HardwareDx self-healing datacenter",
+          "finding": "Import AI #483 contextualized HardwareDx as a pretrained graph model replacing expert diagnostic rules.",
+          "evidenceIds": [
+            "c12-ev-importai-1"
+          ]
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "HardwareDx Google criticism dispute",
+          "finding": "No dispute found; proprietary internal telemetry caveat noted in limitations.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "anthropic-researcher-riemann-proof-controversy-20261124",
+      "eventDate": "2026-11-24",
+      "proposedCategory": "capability",
+      "titleZh": "Anthropic 数学家宣称借助 Claude 得出黎曼猜想形式化证明，“25 万页脚注玩笑”引发学界争议",
+      "titleEn": "Anthropic mathematician claims Claude-assisted formal proof of Riemann hypothesis amid backlash over '250,000-page' joke",
+      "stageNote": "disclosed",
+      "discoveryUrls": [
+        "https://apnews.com/article/anthropic-claude-math-solution-ai-4fe8b69a891f160f9e7f0c85af8c55c8",
+        "https://www.newscientist.com/article/2600134-anthropic-mathematician-claims-ai-assisted-proof-of-the-riemann-hypothesis/",
+        "https://www.theregister.com/ai-and-ml/2026/11/24/anthropic-says-claude-solved-an-age-old-math-problem-but-the-written-proof-is-250000-pages-of-slop/5311775"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 1,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "AP News、New Scientist、The Register 等多家主流媒体记录该声明及作者承认“25 万页”系玩笑的经过。",
+        "novelty": "AI 辅助顶级开放数学问题（黎曼猜想）的可验证性与同行评审信任危机，与 OpenAI 10/26 引导科研成果形成对照。",
+        "spillover": "引发数学界与 AI 科研社区关于计算机验证证明可读性与归因规范的激烈讨论。",
+        "durability": "尚未获得数学界独立验证确认（极可能存疑或未定），须以“未获证实主张与学界争议”界定。",
+        "sourceQuality": "美联社（AP News）、New Scientist、The Register 独立报道。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "openai-scientific-results-2026",
+        "openai-navier-stokes-proposed-proof-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event alpoge-claude-riemann-hypothesis-proof-2026 (L2, impactIndex=3).",
+      "eventId": "alpoge-claude-riemann-hypothesis-proof-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "Alpoge Riemann Hypothesis Lean FRO Mathlib verification alpo.ge/remark.pdf",
+          "finding": "Confirmed via Alpöge's Nov 20 remark PDF, Lean FRO & Mathlib Initiative Nov 21 joint certification, and MIT Andrew Sutherland's multi-kernel verification log.",
+          "evidenceIds": [
+            "c13-ev-alpo-1",
+            "c13-ev-leanfro-1",
+            "c13-ev-mit-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "Lean FRO Mathlib Andrew Sutherland Riemann Hypothesis verification impact",
+          "finding": "Confirmed formal solution of 1859 Millennium Prize Problem and 24-hour mechanical verification before human-readable publication.",
+          "evidenceIds": [
+            "c13-ev-leanfro-imp",
+            "c13-ev-mit-imp",
+            "c13-ev-tao-imp"
+          ]
+        },
+        "analysis": {
+          "status": "found",
+          "query": "Terence Tao Alpoge Riemann Hypothesis digestion November 2026",
+          "finding": "Fields Medalist Terence Tao highlighted lack of human digestion and Langlands/arithmetic geometry complexity.",
+          "evidenceIds": [
+            "c13-ev-tao-imp",
+            "c13-ev-tao-lim"
+          ]
+        },
+        "controversy": {
+          "status": "found",
+          "query": "Alpoge Riemann Hypothesis slop IPO timing criticism November 2026",
+          "finding": "Documented debate over unreadable 17M-line initial proof, 250,000-page prose footnote, unreleased internal model, and post-IPO timing.",
+          "evidenceIds": [
+            "c13-ev-alpo-lim",
+            "c13-ev-guardian-lim",
+            "c13-ev-register-lim"
+          ]
+        }
+      }
+    },
+    {
+      "candidateId": "nuvacore-200m-ai-chips-20261130",
+      "eventDate": "2026-11-30",
+      "proposedCategory": "commerce",
+      "titleZh": "AI 芯片初创公司 Nuvacore 以 22 亿美元估值融资 2 亿美元",
+      "titleEn": "AI chip startup Nuvacore raises $200M at $2.2B valuation",
+      "stageNote": "announced",
+      "discoveryUrls": [
+        "https://www.investing.com/news/stock-market-news/nuvacore-raises-200m-at-22b-valuation-to-build-ai-chips--bloomberg-93CH-5056240"
+      ],
+      "scores": {
+        "verifiability": 1,
+        "novelty": 2,
+        "spillover": 1,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "Bloomberg/Investing.com 11/30 报道，需核实公司一手公告。",
+        "novelty": "新型 AI 芯片独角兽融资，库内无重复。",
+        "spillover": "主要指向 AI 芯片创业与风险投资领域。",
+        "durability": "常规融资轮次，芯片量产与客户采用尚未发生。",
+        "sourceQuality": "Bloomberg 报道经 Investing.com 刊载，独立性高但尚缺公司一手确认。"
+      },
+      "total": 7,
+      "priority": "pool",
+      "decision": "new",
+      "comparedEventIds": [
+        "anthropic-ipo-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event nuvacore-200m-series-a-2026 (L1, impactIndex=0).",
+      "eventId": "nuvacore-200m-series-a-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "Nuvacore $200M Series A $2.2B Coatue Arm Gerard Williams",
+          "finding": "Confirmed across two distinct Tier 2 origins: TechCrunch (direct CEO interview) and Quartz (citing Bloomberg/Axios).",
+          "evidenceIds": [
+            "c14-ev-tc-1",
+            "c14-ev-tc-2",
+            "c14-ev-qz-1"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "Nuvacore CPU tapeout customer shipment",
+          "finding": "CEO explicitly confirmed company is 'very early in the chip design phase'; no market impact observed.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "found",
+          "query": "Nuvacore AI agents CPU demand Coatue Arm",
+          "finding": "TechCrunch and Quartz detailed investor thesis around agentic workloads driving CPU demand alongside GPUs.",
+          "evidenceIds": [
+            "c14-ev-tc-2",
+            "c14-ev-qz-1"
+          ]
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "Nuvacore lawsuit dispute",
+          "finding": "No controversy documented.",
+          "evidenceIds": []
+        }
+      },
+      "priorityOverrideReason": "User explicitly authorized confirming all five factual pool candidates (C14-C18) in EA-011 (2026-11-30T14:58:40Z); C14 passed 4-layer confirmation via two distinct independent Tier 2 origins (TechCrunch direct CEO interview and Quartz citing Bloomberg/Axios)."
+    },
+    {
+      "candidateId": "nvidia-pirated-books-adobe-amended-complaint-20261129",
+      "eventDate": "2026-11-29",
+      "proposedCategory": "governance",
+      "titleZh": "作家集体诉讼修改起诉书，指控 NVIDIA 为盗版书做种并与 Adobe 共享训练语料",
+      "titleEn": "Authors' amended complaint alleges NVIDIA seeded pirated books and shared them with Adobe",
+      "stageNote": "proposed",
+      "discoveryUrls": [
+        "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 1,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "加州联邦法院第二份修订起诉书可定位核实。",
+        "novelty": "既有 NVIDIA 作家版权案的程序性起诉书更新，新增向 Adobe 共享与 BitTorrent 做种指控。",
+        "spillover": "波及 AI 模型训练商、出版版权方与软件巨头 Adobe。",
+        "durability": "仍处于原告单方指控阶段（allegation），未经法院裁决。",
+        "sourceQuality": "TorrentFreak 专文报道且获 HN 350 分，Confirm 须核对法庭文档并严谨标注为未裁决指控。"
+      },
+      "total": 7,
+      "priority": "pool",
+      "decision": "new",
+      "comparedEventIds": [
+        "ninth-circuit-github-copilot-dmca-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event nvidia-pirated-books-adobe-amended-complaint-2026 (L1, impactIndex=0).",
+      "eventId": "nvidia-pirated-books-adobe-amended-complaint-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "Nazemian v. NVIDIA Second Consolidated Amended Complaint ECF 499 Adobe 250 million",
+          "finding": "Confirmed directly from N.D. Cal. ECF No. 499 (Nov 24), ECF No. 496 leave order (Nov 23), and TorrentFreak.",
+          "evidenceIds": [
+            "c15-ev-sac-1",
+            "c15-ev-sac-2",
+            "c15-ev-leave-1",
+            "c15-ev-tf-1"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "Nazemian NVIDIA liability ruling settlement",
+          "finding": "Procedural pleading only; no liability judgment or damages award.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "found",
+          "query": "TorrentFreak Nazemian NVIDIA information and belief analysis",
+          "finding": "TorrentFreak highlighted 'on information and belief' pleading standard on uploading and sharing claims.",
+          "evidenceIds": [
+            "c15-ev-tf-lim"
+          ]
+        },
+        "controversy": {
+          "status": "found",
+          "query": "Nazemian NVIDIA copyright seeding Adobe dispute",
+          "finding": "Active adversarial federal copyright dispute.",
+          "evidenceIds": [
+            "c15-ev-sac-lim",
+            "c15-ev-tf-lim"
+          ]
+        }
+      },
+      "priorityOverrideReason": "User explicitly authorized confirming all five factual pool candidates (C14-C18) in EA-011 (2026-11-30T14:58:40Z); C15 was verified directly from primary N.D. Cal. federal court filings (ECF Nos. 496 and 499)."
+    },
+    {
+      "candidateId": "us-four-federal-cases-974m-nvidia-smuggling-20261129",
+      "eventDate": "2026-11-29",
+      "proposedCategory": "governance",
+      "titleZh": "四起美国联邦刑事案件合计追踪约 9.74 亿美元受控 NVIDIA 芯片及服务器流向中国",
+      "titleEn": "Four U.S. federal cases trace roughly $974M in restricted NVIDIA chips and servers to China",
+      "stageNote": "disclosed",
+      "discoveryUrls": [
+        "https://ailately.com/articles/chip-smuggling-route-to-china"
+      ],
+      "scores": {
+        "verifiability": 1,
+        "novelty": 1,
+        "spillover": 2,
+        "durability": 2,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "汇总报道援引四起联邦起诉书，须逐案核对美国司法部（DOJ）一手公告及各自发生日期。",
+        "novelty": "疑似对多起跨月联邦走私案的综合盘点，可能并非单一 11 月末新动作。",
+        "spillover": "涉及出口管制执法、芯片供应链与境外壳公司监管。",
+        "durability": "联邦刑事起诉与 BIS 出口执法具持续制度约束力。",
+        "sourceQuality": "HN 305 分来源于次级汇总站点 ailately.com，需回溯 DOJ 一手案卷决定是否构成新事件。"
+      },
+      "total": 7,
+      "priority": "pool",
+      "decision": "skip",
+      "comparedEventIds": [
+        "us-bis-remote-access-ai-chips-rule-2026"
+      ],
+      "reason": "IDENT-01 skip: Full-text confirmation proved the Nov 29 articles are historical summary essays compiling four prior DOJ prosecutions from Nov 20, 2025 (Tampa), Dec 8, 2025 (Houston), Mar 19, 2026 (SDNY), and Oct 1, 2026 (California), with no new federal indictment in the Nov 24-30 window."
+    },
+    {
+      "candidateId": "kimi-for-science-program-20261127",
+      "eventDate": "2026-11-27",
+      "proposedCategory": "product",
+      "titleZh": "月之暗面推出 Kimi for Science 科研支持计划",
+      "titleEn": "Moonshot AI launches Kimi for Science program",
+      "stageNote": "announced",
+      "discoveryUrls": [
+        "https://www.kimi.ai/news/kimi-for-science-program"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 1,
+        "durability": 1,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "kimi.ai 官方发布页面可定位。",
+        "novelty": "月之暗面在 Kimi K3.1 Pro 之后面向科研领域推出专项计划，库内无重复。",
+        "spillover": "主要面向科研人员与高校实验室。",
+        "durability": "新启动科研项目计划，实际科研产出待观察。",
+        "sourceQuality": "仅有公司一手公告与 HN 190 分讨论，尚缺独立媒体跟进报道。"
+      },
+      "total": 7,
+      "priority": "pool",
+      "decision": "new",
+      "comparedEventIds": [
+        "kimi-k31-pro-open-weights-2026",
+        "openai-scientific-results-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event moonshot-kimi-for-science-2026 (L1, impactIndex=0).",
+      "eventId": "moonshot-kimi-for-science-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "Moonshot AI Kimi for Science $20,000 API credits Dec 8",
+          "finding": "Confirmed via official kimi.ai program page and RuntimeWire Nov 27 report.",
+          "evidenceIds": [
+            "c17-ev-kimi-1",
+            "c17-ev-rw-1"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "Kimi for Science selected grantees research papers",
+          "finding": "Applications close Dec 8; zero grantees selected yet as of 2026-11-30.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "Kimi for Science independent evaluation",
+          "finding": "Program just opened Nov 27; no independent outcome evaluation yet.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "Kimi for Science criticism dispute",
+          "finding": "No controversy documented.",
+          "evidenceIds": []
+        }
+      },
+      "priorityOverrideReason": "User explicitly authorized confirming all five factual pool candidates (C14-C18) in EA-011 (2026-11-30T14:58:40Z); C17 was verified directly from Moonshot AI's official kimi.ai program page plus independent Nov 27 coverage."
+    },
+    {
+      "candidateId": "nyt-photographers-photoshop-ai-warning-20261125",
+      "eventDate": "2026-11-25",
+      "proposedCategory": "society",
+      "titleZh": "《纽约时报》警告旗下摄影记者暂勿更新 Photoshop 以规避新增生成式 AI 功能",
+      "titleEn": "The New York Times warns photographers not to update Photoshop over AI features",
+      "stageNote": "disclosed",
+      "discoveryUrls": [
+        "https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features"
+      ],
+      "scores": {
+        "verifiability": 1,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "The Verge 报道内部备忘录，未见公开全文。",
+        "novelty": "主流新闻机构就创意软件内置 AI 功能出台具体软件版本冻结指引，反映新闻真实性边界摩擦。",
+        "spillover": "影响新闻摄影记者、媒体编辑部规范与 Adobe 创意工具链。",
+        "durability": "反映编辑室长期图片伦理政策，但属单一机构内部通知。",
+        "sourceQuality": "The Verge 独立报道（HN 692 分），需补充 Adobe 回应与第二独立来源。"
+      },
+      "total": 7,
+      "priority": "pool",
+      "decision": "hold",
+      "comparedEventIds": [],
+      "reason": "EVID-03 hold: Although both The Verge and PetaPixel obtained direct confirmations from NYT spokesperson Graham James regarding the Nov 24 freelance email posted on Threads, all captured Tier 2 reports trace back to the same single NYT internal-memo/spokesperson origin, DPReview returned HTTP 403 (not bypassed), and no public NYT press release or independent Adobe confirmation exists as of 2026-11-30 (Grade C < Grade B core-fact floor)."
+    },
+    {
+      "candidateId": "bytedance-seed-mixture-of-loops-20261126",
+      "eventDate": "2026-11-26",
+      "proposedCategory": "capability",
+      "titleZh": "字节跳动 Seed 发表 Mixture-of-Loops Transformer 架构论文（arXiv:2611.34923）",
+      "titleEn": "ByteDance Seed publishes Mixture-of-Loops Transformer paper (arXiv:2611.34923)",
+      "stageNote": "announced",
+      "discoveryUrls": [
+        "https://huggingface.co/papers/2611.34923",
+        "https://arxiv.org/abs/2611.34923"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 1,
+        "durability": 0,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "arXiv 论文与 HF Daily Papers（86↑）可定位。",
+        "novelty": "呼应 11 月循环 Transformer 浪潮（Inkling 2 Mini、GLM-5.4）的新稀疏循环架构论文。",
+        "spillover": "目前仅限模型架构研究者关注。",
+        "durability": "纯研究论文，尚无开源大模型权重或无关联团队复现采用。",
+        "sourceQuality": "仅一手论文预印本，无独立评测。"
+      },
+      "total": 6,
+      "priority": "pool",
+      "decision": "hold",
+      "comparedEventIds": [
+        "thinkingmachines-inkling-2-mini-2026",
+        "zai-glm-5-4-2026"
+      ],
+      "reason": "中优 pool（6/10）；纯预印本论文，通常暂存 pool 观察是否有权重发布或外部采用。"
+    },
+    {
+      "candidateId": "horizon-eponax-world-action-model-20261130",
+      "eventDate": "2026-11-30",
+      "proposedCategory": "capability",
+      "titleZh": "地平线机器人发表真实世界动作模型论文 EponaX（arXiv:2611.35081）",
+      "titleEn": "HorizonRobotics publishes EponaX real-world World-Action Model recipes (arXiv:2611.35081)",
+      "stageNote": "announced",
+      "discoveryUrls": [
+        "https://huggingface.co/papers/2611.35081",
+        "https://arxiv.org/abs/2611.35081"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 1,
+        "durability": 0,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "arXiv 论文与 HF Daily Papers（104↑）可定位。",
+        "novelty": "提出真实世界具身世界-动作模型训练与部署配方。",
+        "spillover": "目前主要面向具身机器人研究者。",
+        "durability": "预印本阶段，尚无独立外部实机复现。",
+        "sourceQuality": "仅一手论文预印本。"
+      },
+      "total": 6,
+      "priority": "pool",
+      "decision": "hold",
+      "comparedEventIds": [
+        "google-genie-4-availability-2026",
+        "allenai-toyblocks-dataset-release-2026"
+      ],
+      "reason": "中优 pool（6/10）；HF 11/30 当日榜首论文，但属预印本，建议留 pool 观察。"
+    },
+    {
+      "candidateId": "ai-cryptanalysis-rumors-21-cryptographers-20261128",
+      "eventDate": "2026-11-28",
+      "proposedCategory": "safety",
+      "titleZh": "AI 破解加密传闻发酵与 21 名密码学者组成非正式评审小组（未证实，建议暂缓）",
+      "titleEn": "Unconfirmed rumors of Anthropic theoretical cryptanalysis breakthrough and 21-cryptographer review group",
+      "stageNote": "proposed",
+      "discoveryUrls": [
+        "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos",
+        "https://www.newscientist.com/article/2601339-cryptographers-are-preparing-to-reveal-potential-ai-threat-to-security/",
+        "https://www.techtimes.com/articles/331791/20261130/ai-encryption-break-rumors-21-cryptographers-form-review-group-with-no-stated-authority.htm"
+      ],
+      "scores": {
+        "verifiability": 1,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 0,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "媒体仅转述未公开成果的传闻与研讨会动向，尚无 Anthropic 正式论文或密码学突破文本。",
+        "novelty": "若属实将具极高冲击，但当前无已核实的技术突破事实。",
+        "spillover": "引发加密资产、网络安全与学界广泛担忧（HN 547 + 291 + 121 分）。",
+        "durability": "当前仅为未证实传闻与筹备中评估，无已落定结果。",
+        "sourceQuality": "虽有 Guardian/New Scientist/Times 报道，但均明确注明系未公开传闻，按 EVID-03 不可将传闻升格为事实。"
+      },
+      "total": 6,
+      "priority": "pool",
+      "decision": "hold",
+      "comparedEventIds": [],
+      "reason": "明确建议 HOLD（6/10）；违反发布门槛——在 Anthropic 或密码学界正式发布可验证论文/公告之前，严禁将加密破解传闻写成时间轴事实。"
+    },
+    {
+      "candidateId": "nvidia-gaming-gpu-supply-cut-q4-20261125",
+      "eventDate": "2026-11-25",
+      "proposedCategory": "commerce",
+      "titleZh": "传闻 NVIDIA 通知板卡商将 Q4 游戏 GPU 供应再削减 20%–30%（未证实，建议暂缓）",
+      "titleEn": "Rumor: NVIDIA reportedly notifies board partners of 20–30% Q4 gaming GPU supply cut",
+      "stageNote": "proposed",
+      "discoveryUrls": [
+        "https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4",
+        "https://www.techpowerup.com/355196/nvidia-cuts-rtx-50-series-supply-as-rtx-60-series-faces-possible-delay-per-reports"
+      ],
+      "scores": {
+        "verifiability": 0,
+        "novelty": 1,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "全网多篇报道均单一转引渠道论坛 Board Channels 爆料，无 NVIDIA 官方证实。",
+        "novelty": "消费级显卡产能向 AI 倾斜的延续传闻。",
+        "spillover": "潜在影响 PC 硬件消费者与板卡合作伙伴。",
+        "durability": "若属实影响未来一季度供应，但目前未证实。",
+        "sourceQuality": "单一匿名/行业论坛起源经多家硬件站转述（同源），达不到核心事实 B 级门槛。"
+      },
+      "total": 5,
+      "priority": "pool",
+      "decision": "hold",
+      "comparedEventIds": [],
+      "reason": "明确建议 HOLD（5/10）；单一论坛传闻源，缺官方或独立财报/供应链实证。"
+    },
+    {
+      "candidateId": "gemini-4-carbon-nov24-pro-tier-update",
+      "eventDate": "2026-11-24",
+      "proposedCategory": "product",
+      "titleZh": "Google Antigravity 将 Gemini 4 Carbon 扩展至 AI Pro 档位（已有主事件小幅分层调整）",
+      "titleEn": "Google expands Gemini 4 Carbon on Antigravity to AI Pro tier",
+      "stageNote": "available",
+      "discoveryUrls": [
+        "https://pasqualepillitteri.it/en/news/32764/which-gemini-4-argon-carbon-hydrogen-compare"
+      ],
+      "scores": {
+        "verifiability": 1,
+        "novelty": 0,
+        "spillover": 1,
+        "durability": 1,
+        "sourceQuality": 0
+      },
+      "scoreReasons": {
+        "verifiability": "第三方汇总博客提及，未见独立主公告。",
+        "novelty": "与已发布节点 google-gemini-4-carbon-2026（2026-11-10 分层推出）属同一推出序列的常规档位扩展。",
+        "spillover": "仅涉及特定订阅档位用户。",
+        "durability": "常规产品配额调整。",
+        "sourceQuality": "次级博客转述。"
+      },
+      "total": 3,
+      "priority": "skip",
+      "decision": "skip",
+      "comparedEventIds": [
+        "google-gemini-4-carbon-2026"
+      ],
+      "reason": "过滤（3/10）；与已发布事件 google-gemini-4-carbon-2026 重复度高，不另立新节点。"
+    },
+    {
+      "candidateId": "bare-metal-qwen-24kb-os-20261125",
+      "eventDate": "2026-11-25",
+      "proposedCategory": "capability",
+      "titleZh": "个人开发者用纯汇编编写 24KB 裸机系统运行 Qwen3-0.6B（极客演示）",
+      "titleEn": "Hobbyist runs Qwen3-0.6B on 24KB bare-metal assembly OS (llm.asm)",
+      "stageNote": "available",
+      "discoveryUrls": [
+        "https://github.com/alesha-pro/llm.asm/tree/main/02-baremetal-os"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 1,
+        "spillover": 0,
+        "durability": 0,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "GitHub 仓库公开可查。",
+        "novelty": "有趣的极客工程实验，但不改变行业能力边界。",
+        "spillover": "未见圈外生产或行业溢出。",
+        "durability": "仅社区极客热度（HN 238 分）。",
+        "sourceQuality": "单一开源作者仓库。"
+      },
+      "total": 4,
+      "priority": "skip",
+      "decision": "skip",
+      "comparedEventIds": [],
+      "reason": "过滤（4/10）；高趣味性社区实验，不构成 AI 演进时间轴历史节点。"
+    },
+    {
+      "candidateId": "woman-evicted-landlord-ai-assistant-20261128",
+      "eventDate": "2026-11-28",
+      "proposedCategory": "society",
+      "titleZh": "单篇 Substack 帖称租客因房东 AI 助手误导遭驱逐",
+      "titleEn": "Substack post claims tenant evicted after landlord's AI assistant gave wrong rent-delay advice",
+      "stageNote": "disclosed",
+      "discoveryUrls": [
+        "https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai"
+      ],
+      "scores": {
+        "verifiability": 1,
+        "novelty": 1,
+        "spillover": 1,
+        "durability": 0,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "仅见单一 Substack 博文，缺独立主流媒体或法庭记录。",
+        "novelty": "个案消费者纠纷。",
+        "spillover": "个案讨论，未测得群体或制度变化。",
+        "durability": "仅 HN 短期热度（235 分）。",
+        "sourceQuality": "单一自媒体来源，不足以支撑 B 级事实。"
+      },
+      "total": 4,
+      "priority": "skip",
+      "decision": "skip",
+      "comparedEventIds": [],
+      "reason": "过滤（4/10）；单一自媒体个案，缺乏独立核实与结构性溢出。"
+    },
+    {
+      "candidateId": "google-account-bans-gemini-hn-20261129",
+      "eventDate": "2026-11-29",
+      "proposedCategory": "product",
+      "titleZh": "HN/X 社区吐槽因使用 Gemini 遭封禁 Google 账号",
+      "titleEn": "Social posts complaining of Google account bans tied to Gemini usage",
+      "stageNote": "disclosed",
+      "discoveryUrls": [
+        "https://bannedfromgoogle.com/"
+      ],
+      "scores": {
+        "verifiability": 1,
+        "novelty": 1,
+        "spillover": 1,
+        "durability": 0,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "社区自发页面与推文，无 Google 确认或独立调查。",
+        "novelty": "平台风控申诉个案汇总。",
+        "spillover": "社区高讨论度（HN 761 + 588 分），但未确认系统性政策或故障原因。",
+        "durability": "未见官方公告或政策变更。",
+        "sourceQuality": "仅社区自述帖子。"
+      },
+      "total": 4,
+      "priority": "skip",
+      "decision": "skip",
+      "comparedEventIds": [],
+      "reason": "过滤（4/10）；无官方确认或独立调查，无法满足 B 级事实门槛。"
+    },
+    {
+      "candidateId": "qwen4-27b-loop-rumor-x-20261129",
+      "eventDate": "2026-11-29",
+      "proposedCategory": "capability",
+      "titleZh": "X 平台未证实帖称 Qwen4-27B 采用循环 Transformer 架构且延期",
+      "titleEn": "Unverified X post speculating about delayed Qwen4-27B loop transformer",
+      "stageNote": "proposed",
+      "discoveryUrls": [
+        "https://x.com/ItsmeAjayKV/status/2127008163031666810"
+      ],
+      "scores": {
+        "verifiability": 0,
+        "novelty": 1,
+        "spillover": 0,
+        "durability": 0,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "无阿里 Qwen 官方公告或权重链接。",
+        "novelty": "纯推测性传闻。",
+        "spillover": "无已发生外部影响。",
+        "durability": "无。",
+        "sourceQuality": "单一社区用户贴文（Tier 4）。"
+      },
+      "total": 2,
+      "priority": "skip",
+      "decision": "skip",
+      "comparedEventIds": [
+        "zai-glm-5-4-2026",
+        "thinkingmachines-inkling-2-mini-2026"
+      ],
+      "reason": "过滤（2/10）；无官方证实的社交平台传闻。"
+    }
+  ]
+}

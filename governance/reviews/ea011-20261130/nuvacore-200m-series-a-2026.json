@@ -1,0 +1,134 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "nuvacore-200m-series-a-2026",
+  "subjectDigest": "7be7bbddc2a452c9090da3920c763cb436ad6ad6e531280ac5607528aa17e13b",
+  "inputsDigest": "0188a3970c96ec80214dbba287c5d293f6f5850cbc577d589c98de658f44dc57",
+  "evidenceCutoff": "2026-11-30",
+  "runId": "latest-data-full-2026-11-30",
+  "candidateId": "nuvacore-200m-ai-chips-20261130",
+  "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewMethod": "independent_model",
+  "coreFactClaimIds": [
+    "c14-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-agent-cpu-silicon-ventures",
+    "action": "series-a-financing-of-nuvacore",
+    "stage": "announced",
+    "dateBasis": "Reported 2026-11-30 by TechCrunch (direct CEO interview) and Quartz (citing Bloomberg and Axios).",
+    "deduplicationReason": "First financing milestone for CPU startup Nuvacore; distinct from Positron Series C and hyperscaler GPU deals.",
+    "comparedEventIds": [
+      "positron-series-c-2026",
+      "canada-cohere-equity-commitment-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "commerce",
+    "reason": "Core action is a venture capital Series A financing round (CLASS-01: chip funding is commerce, not capability)."
+  },
+  "significance": {
+    "rationale": "Notable $2.2B+ early-stage bet on agentic-workload CPUs by veteran Apple/Nuvia architects, held at L1 with zero impact because no chip has shipped.",
+    "whyNotHigher": "L2-COMMERCE requires an executed structural market change affecting external actors; early venture financing for a pre-silicon startup does not qualify.",
+    "whyNotLower": "Verified >$200M Series A at >$2.2B valuation with Arm strategic backing confirmed across two distinct Tier 2 reporting origins merits L1.",
+    "comparisonEventIds": [
+      "positron-series-c-2026",
+      "canada-cohere-equity-commitment-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-COMMERCE",
+        "criteria": {
+          "structural_change_executed": {
+            "value": false,
+            "rationale": "Series A funding round for an 8-month-old startup still 'very early in the chip design phase' with no shipped silicon or market-structure change.",
+            "evidenceIds": [
+              "c14-ev-tc-2"
+            ]
+          },
+          "external_actors_affected": {
+            "value": 0,
+            "rationale": "No external customers or competitors have experienced shipped-product displacement.",
+            "evidenceIds": [
+              "c14-ev-tc-2"
+            ],
+            "entityIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Venture bet on agentic CPU demand; commercial silicon is years away.",
+    "evidenceIds": []
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No dispute over the financing facts.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "No official Nuvacore press release was published; confirmed via TechCrunch's direct interview with CEO Gerard Williams and Quartz summarizing Bloomberg/Axios (Investing.com returned HTTP 403).",
+    "Reporting differs slightly on closing status: TechCrunch used past tense ('has raised'), whereas Quartz/Axios described the Series A as 'wrapping up' with Arm planning a strategic investment; stage is conservatively set to 'announced' per IDENT-01.",
+    "Product remains years from market launch; performance claims are aspirational targets.",
+    "Independent read-only subagent session 6ddab421-a624-4d5f-8cad-aa1a5fd81883 issued Round 2 verdict ACCEPT after verifying all 11 Round 1 blocking fixes and 8 polishes (same-model-family distinct-session review, not a cross-model calibration experiment; does not substitute for human PUB-01 approval)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across >$200M Series A, >$2.2B valuation, Coatue/Arm/Sequoia, closing-status nuance, 8 months old, Nuvia $1.4B Qualcomm history, and early design stage."
+  },
+  "evidence": [
+    {
+      "id": "c14-ev-tc-1",
+      "sourceId": "ea011-c14-techcrunch",
+      "claimId": "c14-fact",
+      "originId": "techcrunch-2026-11-30-nuvacore-interview",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 1",
+      "quote": "Chip startup Nuvacore, co-founded by former Apple engineers, has raised more than $200 million in a Series A round, led by Coatue, that values the company above $2.2 billion.",
+      "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c14-nuvacore-tc.txt",
+      "sha256": "ababed2171530ec265d53de76064b00ca12c21a90fecd28998e7fad700e4ab8d"
+    },
+    {
+      "id": "c14-ev-tc-2",
+      "sourceId": "ea011-c14-techcrunch",
+      "claimId": "c14-fact",
+      "originId": "techcrunch-2026-11-30-nuvacore-interview",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 3",
+      "quote": "Nuvacore plans to build an energy-efficient CPU, and is currently “very early in the chip design phase,” co-founder and CEO Gerard Williams told TechCrunch.",
+      "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c14-nuvacore-tc.txt",
+      "sha256": "ababed2171530ec265d53de76064b00ca12c21a90fecd28998e7fad700e4ab8d"
+    },
+    {
+      "id": "c14-ev-qz-1",
+      "sourceId": "ea011-c14-quartz",
+      "claimId": "c14-fact",
+      "originId": "bloomberg-axios-quartz-2026-11-30-nuvacore",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 1",
+      "quote": "Nuvacore, a chip startup led by former Apple $AAPL executive Gerard Williams III, is raising more than $200 million at a valuation of $2.2 billion, according to Bloomberg and Axios.",
+      "url": "https://qz.com/nuvacore-ai-chip-startup-raising-200m-valuation-113026",
+      "artifact": "governance/evidence/ea011-20261130/sources/c14-nuvacore-qz.txt",
+      "sha256": "73d146e355a45acac3cc0e4b45a3fb4a3312ea77d9c852d75cc5b1c37fe3c4fb"
+    }
+  ],
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewerModel": "gemini-4-neon-xhigh"
+}

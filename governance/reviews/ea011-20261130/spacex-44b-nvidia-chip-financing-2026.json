@@ -1,0 +1,162 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "spacex-44b-nvidia-chip-financing-2026",
+  "subjectDigest": "4d4a92dc421da8f81390a2488f3ae6d49d1ba69e77c8628d731e19cbbd7d701e",
+  "inputsDigest": "09657bee574a205fea0a2cdb04ddea116dd024bac18a91fa4f1bb9e2ac363edd",
+  "evidenceCutoff": "2026-11-30",
+  "runId": "latest-data-full-2026-11-30",
+  "candidateId": "spacex-44b-nvidia-chip-financing-20261124",
+  "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewMethod": "independent_model",
+  "coreFactClaimIds": [
+    "c09-fact"
+  ],
+  "identity": {
+    "seriesId": "hyperscale-ai-compute-credit-financing",
+    "action": "pricing-of-44b-spacex-vera-rubin-gpu-securitization",
+    "stage": "completed",
+    "dateBasis": "Pricing announcement date 2026-11-20 per Apollo Global Management official GlobeNewswire press release.",
+    "deduplicationReason": "Distinct $44B GPU lease securitization financing for SpaceX/xAI terrestrial compute; separate from Anthropic IPO and Google-Crusoe site transfer.",
+    "comparedEventIds": [
+      "anthropic-ipo-2026",
+      "google-crusoe-wyoming-site-transfer-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "commerce",
+    "reason": "Core action is a capital-markets debt securitization financing GPU procurement (financing does not become capability per CLASS-01)."
+  },
+  "significance": {
+    "rationale": "Largest GPU securitization priced to date ($44B), held at L1 because financing size alone does not satisfy L2-COMMERCE without executed structural changes affecting external actors beyond transaction parties.",
+    "whyNotHigher": "L2-COMMERCE requires documented structural changes affecting at least two external actors outside the transaction parties; GPU deliveries and leases commence in H1 2027.",
+    "whyNotLower": "Completed $44B rated securitization verified via Apollo's official release and independent PitchBook/Moody's/MarketAxess reporting clearly merits L1 with observed capital-markets impact (+1).",
+    "comparisonEventIds": [
+      "anthropic-ipo-2026",
+      "google-crusoe-wyoming-site-transfer-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-COMMERCE",
+        "criteria": {
+          "structural_change_executed": {
+            "value": false,
+            "rationale": "Single-obligor debt securitization priced on Nov 20 whose GPU deliveries and leases commence in H1 2027; financing size alone does not constitute an executed market-structure change under SIG-02.",
+            "evidenceIds": [
+              "c09-ev-apollo-1",
+              "c09-ev-pitchbook-1"
+            ]
+          },
+          "external_actors_affected": {
+            "value": null,
+            "rationale": "Equipment delivery begins H1 2027; structural effects on at least two external industry actors outside the financing syndicate and lessee are not yet documented.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "economic_disruption",
+      "observation": "observed",
+      "evidenceIds": [
+        "c09-ev-apollo-imp",
+        "c09-ev-pitchbook-imp"
+      ],
+      "observedSince": "2026-11-20",
+      "observedUntil": "2026-11-30",
+      "baseline": "Hyperscale AI chip capex relied primarily on corporate balance sheets, equity raises, or smaller private lease structures.",
+      "outcome": "Apollo and Goldman Sachs priced an upsized ~$44B A3/A- rated GPU securitization whose $25.2B A-3 tranche traded up to 101% of par on MarketAxess.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Bond pricing and early secondary trading are completed, while hardware delivery and 5-year lease performance begin in H1 2027.",
+    "evidenceIds": [
+      "c09-ev-pitchbook-imp"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No dispute over transaction execution; credit concentration to SpaceX as single obligor is a standard Moody's risk factor rather than a factual dispute.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "GPU deliveries and lease payments do not commence until H1 2027; therefore affectedGroups is scoped to institutional/corporate businesses at pricing rather than datacenter infrastructure operators.",
+    "Evidence is graded B (not A) because PitchBook News reports Moody's ratings and MarketAxess prints via market sources rather than direct primary Moody's/MarketAxess filings; paywalled DIGITIMES stub was excluded.",
+    "Moody's flagged single-obligor credit exposure to SpaceX despite Saturn Funding Trust's bankruptcy-remote structure.",
+    "Independent read-only subagent session 6ddab421-a624-4d5f-8cad-aa1a5fd81883 issued Round 2 verdict ACCEPT after verifying all 11 Round 1 blocking fixes and 8 polishes (same-model-family distinct-session review, not a cross-model calibration experiment; does not substitute for human PUB-01 approval)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity on $44B upsized from $40B, Nov 20 pricing date, Saturn Funding Trust, A3/A- ratings, $4.4B/$25.2B/$2.6B tranches, 8.259% yield, 101% of par, and H1 2027 delivery."
+  },
+  "evidence": [
+    {
+      "id": "c09-ev-apollo-1",
+      "sourceId": "ea011-c09-apollo-pr",
+      "claimId": "c09-fact",
+      "originId": "apollo-goldman-2026-11-20-spacex-44b-pr",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Press release paragraph 1",
+      "quote": "Apollo (NYSE: APO) and Goldman Sachs (NYSE: GS) today announced the successful pricing of approximately $44 billion of senior and subordinated notes to fund the purchase of GPUs and related equipment for SpaceX (NASDAQ: SPCX).",
+      "url": "https://ir.apollo.com/news-events/press-releases/detail/662/apollo-and-goldman-sachs-announce-pricing-of-44-billion",
+      "artifact": "governance/evidence/ea011-20261130/sources/c09-apollo-pr.txt",
+      "sha256": "c1c8cfb9cfec6e7c421a341d295aaf70334c69db4dec129aa0e00532e2a11ea6"
+    },
+    {
+      "id": "c09-ev-pitchbook-1",
+      "sourceId": "ea011-c09-pitchbook-yahoo",
+      "claimId": "c09-fact",
+      "originId": "pitchbook-2026-11-25-saturn-funding-trust",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 4",
+      "quote": "Operating under issuer name Saturn Funding Trust, the company issued debt in a GPU lease securitization in Class A-2 and Class A-3 notes and Class B notes, according to a Nov. 17 Moody's report.",
+      "url": "https://finance.yahoo.com/technology/articles/spacex-prices-44b-gpu-financing-151506601.html",
+      "artifact": "governance/evidence/ea011-20261130/sources/c09-spacex-yahoo.txt",
+      "sha256": "a2de1e81175211eb143d22f8357c55447a34c07f2c9e2c55410152d97528d387"
+    },
+    {
+      "id": "c09-ev-apollo-imp",
+      "sourceId": "ea011-c09-apollo-pr",
+      "claimId": "c09-impact",
+      "originId": "apollo-goldman-2026-11-20-spacex-44b-pr",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Press release paragraph 1 sentence 2",
+      "quote": "The transaction, which was oversubscribed and upsized as a result of strong investor demand, will deliver the next generation of NVIDIA Vera Rubin chips for SpaceX’s terrestrial compute buildout and represents the largest GPU financing executed to date.",
+      "url": "https://ir.apollo.com/news-events/press-releases/detail/662/apollo-and-goldman-sachs-announce-pricing-of-44-billion",
+      "artifact": "governance/evidence/ea011-20261130/sources/c09-apollo-pr.txt",
+      "sha256": "c1c8cfb9cfec6e7c421a341d295aaf70334c69db4dec129aa0e00532e2a11ea6"
+    },
+    {
+      "id": "c09-ev-pitchbook-imp",
+      "sourceId": "ea011-c09-pitchbook-yahoo",
+      "claimId": "c09-impact",
+      "originId": "pitchbook-2026-11-25-saturn-funding-trust",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 5",
+      "quote": "Pricing included roughly $4.4 billion of 7.666% Class A-2 notes (due 2031 on a legal basis, but with a shorter weighted average life) and $25.2 billion of 8.259% Class A-3 notes (due 2033), and $2.6 billion of 8.759% Class B notes (due 2033), per market sources. Ratings were A3/A- for the A tranches at Moody's and KBRA. The largest tranche, the 8.259% A-3 issue, traded narrowly above par on Friday and as high as 101% of par, per MarketAxess.",
+      "url": "https://finance.yahoo.com/technology/articles/spacex-prices-44b-gpu-financing-151506601.html",
+      "artifact": "governance/evidence/ea011-20261130/sources/c09-spacex-yahoo.txt",
+      "sha256": "a2de1e81175211eb143d22f8357c55447a34c07f2c9e2c55410152d97528d387"
+    }
+  ],
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewerModel": "gemini-4-neon-xhigh"
+}

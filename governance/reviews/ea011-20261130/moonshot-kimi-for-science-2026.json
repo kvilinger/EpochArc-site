@@ -1,0 +1,120 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "moonshot-kimi-for-science-2026",
+  "subjectDigest": "14ceb8c110d47c65d697eeff2364fd584ca8d292f972a7703b32b452b04d8f44",
+  "inputsDigest": "11d8820558c6f928904b9c7615629ac0f70439426002aea22392ba4a1858133e",
+  "evidenceCutoff": "2026-11-30",
+  "runId": "latest-data-full-2026-11-30",
+  "candidateId": "kimi-for-science-program-20261127",
+  "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewMethod": "independent_model",
+  "coreFactClaimIds": [
+    "c17-fact"
+  ],
+  "identity": {
+    "seriesId": "frontier-lab-science-credit-programs",
+    "action": "launch-of-kimi-for-science-application-cohort",
+    "stage": "announced",
+    "dateBasis": "Application launch date November 27, 2026 corroborated by independent reporting alongside Moonshot AI's official undated program page.",
+    "deduplicationReason": "First Kimi for Science research credit program announcement; distinct from Z.ai GLM-5.4 release and OpenAI scientific results.",
+    "comparedEventIds": [
+      "zai-glm-5-4-2026",
+      "openai-scientific-results-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is an API-credit and early-access developer/researcher program for Kimi models."
+  },
+  "significance": {
+    "rationale": "Notable China-lab AI-for-science developer outreach initiative, held at L1 with zero impact because applications only opened Nov 27 and no grants have been awarded yet.",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires material access change and at least two unaffiliated organizations in production use; a selective grant application window with no awards yet does not meet either criterion.",
+    "whyNotLower": "Verified directly from Moonshot AI's official program page plus independent tech reporting merits L1 documentation.",
+    "comparisonEventIds": [
+      "zai-glm-5-4-2026",
+      "openai-scientific-results-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": false,
+            "rationale": "Selective application-based grant program offering up to $20k API credits to chosen applicants rather than a general licensing or broad access shift.",
+            "evidenceIds": [
+              "c17-ev-kimi-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "First cohort applications close December 8; no recipients selected or using credits yet as of 2026-11-30.",
+            "evidenceIds": [
+              "c17-ev-rw-1"
+            ],
+            "entityIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Application call only; cohort selections and research outputs remain pending.",
+    "evidenceIds": []
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No controversy documented.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Official kimi.ai program page does not print a publication date; launch date 2026-11-27 is corroborated via RuntimeWire's visible lead paragraph and Hacker News submission timestamp.",
+    "RuntimeWire article is truncated behind a signup wall after the opening paragraph (not bypassed); all substantive program terms are verified directly from Moonshot AI's full official kimi.ai page.",
+    "Total program budget and cohort acceptance count are undisclosed.",
+    "Independent read-only subagent session 6ddab421-a624-4d5f-8cad-aa1a5fd81883 issued Round 2 verdict ACCEPT after verifying all 11 Round 1 blocking fixes and 8 polishes (same-model-family distinct-session review, not a cross-model calibration experiment; does not substitute for human PUB-01 approval)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across Nov 27 opening, Dec 8 deadline, up to $20,000 API credits (~7B tokens), non-cash clarification, and early model access."
+  },
+  "evidence": [
+    {
+      "id": "c17-ev-kimi-1",
+      "sourceId": "ea011-c17-kimi-official",
+      "claimId": "c17-fact",
+      "originId": "moonshot-2026-11-27-kimi-for-science",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "FAQ: How many API credits can I receive?",
+      "quote": "Selected applicants will receive up to $20,000 in Kimi API credits (approx. 7B tokens), determined by research needs and review outcomes. Credits are for model usage, not cash funding.",
+      "url": "https://www.kimi.ai/news/kimi-for-science-program",
+      "artifact": "governance/evidence/ea011-20261130/sources/c17-kimi-official.txt",
+      "sha256": "25474888699e7854f6e7bec99d730fc5d2e6034f17d3b6da7b16d17479c52926"
+    },
+    {
+      "id": "c17-ev-rw-1",
+      "sourceId": "ea011-c17-runtimewire",
+      "claimId": "c17-fact",
+      "originId": "runtimewire-2026-11-27-kimi-science",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Moonshot AI, co-founded by Yang Zhilin, opened applications on November 27th for Kimi for Science, a program offering selected research teams up to $20,000 in Kimi API credits, technical support from the Kimi team, early access to new models and a route to longer-term collaboration.",
+      "url": "https://runtimewire.com/article/moonshot-offers-researchers-up-to-20-000-in-kimi-credits-for-scientific-projects",
+      "artifact": "governance/evidence/ea011-20261130/sources/c17-kimi-runtimewire.txt",
+      "sha256": "81f70b9f445c5d35dfa14eacb14f7660cc491dc9da8aacf20d9a55548066a215"
+    }
+  ],
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewerModel": "gemini-4-neon-xhigh"
+}

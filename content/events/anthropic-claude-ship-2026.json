@@ -1,0 +1,123 @@
+{
+  "id": "anthropic-claude-ship-2026",
+  "slug": "anthropic-claude-ship-2026",
+  "title": {
+    "en": "Anthropic Launches Claude Ship in Beta to Automate Pull-Request Fixes and Policy-Based Approvals",
+    "zhHans": "Anthropic 推出 Claude Ship 测试版，将 AI 编程智能体延伸至 PR 自动修复与策略审批"
+  },
+  "searchSummary": {
+    "en": "Anthropic released Claude Ship in beta on November 23, 2026, combining Code Review with two new agents—PR Steward and Claude Approvals—to fix failing CI checks/conflicts and auto-approve pull requests under team-defined policies.",
+    "zhHans": "2026 年 11 月 23 日，Anthropic 推出 Claude Ship 测试版，整合已全面可用的 Code Review 与两款新测试智能体 PR Steward 和 Claude Approvals，可自动修复 CI 失败与合并冲突，并按团队策略审批拉取请求。"
+  },
+  "summary": {
+    "en": "On November 23, 2026, Anthropic launched Claude Ship in beta for Claude Team and Enterprise organizations using GitHub repositories (excluding organizations with Zero Data Retention, HIPAA configurations, or customer-managed encryption keys), bundling its generally available Code Review capability with two new beta agents: PR Steward, which automatically addresses review comments, failing CI checks, and merge conflicts, and Claude Approvals, which evaluates pull requests against team-authored repository policies to decide what can be auto-approved versus routed to human reviewers. Anthropic also offered eligible Claude Enterprise organizations at least $10,000 in promotional Claude Ship credits claimable through January 15, 2027, while recommending that teams initially run automated approvals in observe-only mode.",
+    "zhHans": "2026 年 11 月 23 日，Anthropic 面向使用 GitHub 仓库的 Claude Team 与 Enterprise 组织推出 Claude Ship 测试版（暂不支持启用零数据留存、HIPAA 合规配置或客户自管加密密钥的组织），将已全面可用的 Code Review 与两款新测试智能体整合为一体：PR Steward 负责自动处理代码评审意见、修复失败的 CI 检查与合并冲突，Claude Approvals 则依据团队编写的仓库策略文件判断哪些拉取请求可自动批准合并、哪些必须交由人工审核。Anthropic 同时向符合条件的 Claude Enterprise 组织提供至少 10,000 美元的推广额度（须于 2027 年 1 月 15 日前领取），并建议团队初期先在只读观察模式下试用自动审批。"
+  },
+  "narrative": {
+    "en": "As coding agents dramatically increase the volume of AI-generated pull requests, human code review and post-PR iteration have become major bottlenecks in software engineering teams—Anthropic noted that Claude already writes most of the code on its own Claude Code team. Claude Ship attempts to automate the post-PR loop from review feedback and CI remediation through policy-governed merge approval, shifting human oversight from line-by-line review of routine changes toward authoring governance rules and handling high-risk exceptions. Because Claude Ship launched in beta on November 23 and independent production adoption across at least two unaffiliated external engineering organizations has not yet been documented by November 30, the release is rated L1 with an immediate directional accessibility impact (+1).",
+    "zhHans": "随着编程智能体大幅推高 AI 生成拉取请求的数量，人工代码审查与 PR 后续返工正成为软件工程团队的新瓶颈——Anthropic 称在其自家的 Claude Code 团队中，大部分代码已由 Claude 编写。Claude Ship 试图将评审反馈、CI 修复直至受策略约束的合并审批整条 PR 后段链路自动化，使人类工程师的职责从逐行审查常规变更转向制定治理规则和处理高风险例外。由于 Claude Ship 于 11 月 23 日仅以测试版上线，截至 11 月 30 日尚无至少两家无关联外部研发组织在真实生产环境中采用并获独立证实的记录，本事件评为 L1，并计入测试版直接可用带来的即时正向可达性影响（+1）。"
+  },
+  "date": "2026-11-23",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Beta availability of Claude Ship (PR Steward and Claude Approvals) for Claude Team and Enterprise GitHub repositories plus >=$10,000 in promotional credits for eligible Enterprise organizations makes policy-governed automated PR remediation and approval directly accessible to engineering teams.",
+        "zhHans": "Claude Ship 测试版（含 PR Steward 与 Claude Approvals）面向 Claude Team 与 Enterprise 的 GitHub 仓库上线并向符合条件的企业组织提供至少 10,000 美元试用额度，使受策略约束的 PR 自动修复与审批工作流向工程团队直接开放。"
+      },
+      "affectedGroups": [
+        "developers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea011-c10-anthropic-blog",
+        "ea011-c10-techcrunch"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c10-fact",
+      "text": {
+        "en": "On November 23, 2026, Anthropic launched Claude Ship in beta, pairing its GA Code Review feature with two new beta agents—PR Steward (fixing CI failures and merge conflicts) and Claude Approvals (policy-governed PR approval)—alongside at least $10,000 in promotional credits for eligible Claude Enterprise organizations.",
+        "zhHans": "2026 年 11 月 23 日，Anthropic 推出 Claude Ship 测试版，将已全面可用的 Code Review 与两款新测试智能体 PR Steward（修复 CI 失败与合并冲突）和 Claude Approvals（基于策略审批 PR）整合发布，并向符合条件的 Claude Enterprise 组织提供至少 10,000 美元推广额度。"
+      },
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea011-c10-anthropic-blog",
+        "ea011-c10-anthropic-docs",
+        "ea011-c10-techcrunch"
+      ]
+    },
+    {
+      "id": "c10-impact",
+      "text": {
+        "en": "Claude Ship extends developer access to automated post-PR fixing and policy-based merge approvals in beta, shifting routine pull-request maintenance from manual loops toward configurable agent policies.",
+        "zhHans": "Claude Ship 测试版使开发者得以直接使用自动化的 PR 后段修复与策略审批能力，将常规拉取请求维护从人工循环转向可配置的智能体策略流程。"
+      },
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea011-c10-anthropic-blog",
+        "ea011-c10-techcrunch"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea011-c10-anthropic-blog",
+      "supports": [
+        "c10-fact",
+        "c10-impact"
+      ]
+    },
+    {
+      "sourceId": "ea011-c10-anthropic-docs",
+      "supports": [
+        "c10-fact"
+      ]
+    },
+    {
+      "sourceId": "ea011-c10-techcrunch",
+      "supports": [
+        "c10-fact",
+        "c10-impact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "metr-anthropic-rd-acceleration-assessment-2026",
+    "anthropic-ipo-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-11-30",
+    "updatedAt": "2026-11-30",
+    "reviewedAt": "2026-11-30",
+    "lastSourceCheckAt": "2026-11-30",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea011-20261130/anthropic-claude-ship-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-11-30",
+        "changeType": "created",
+        "summary": "EA-011 v2.4 staging event created and independently audited by antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883"
+      }
+    ],
+    "publishedAt": "2026-11-30"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "google-workspace-ai-agents-mcp-mandate-2026",
+  "slug": "google-workspace-ai-agents-mcp-mandate-2026",
+  "title": {
+    "en": "Google Makes Workspace MCP Servers and CLI Generally Available, Mandates Migration Off Direct REST for AI Agents by February 2027",
+    "zhHans": "谷歌全面开放 Workspace MCP 服务器与 CLI，并要求 AI 智能体于 2027 年 2 月前退出直接 REST 访问"
+  },
+  "searchSummary": {
+    "en": "Google launched generally available Workspace MCP servers across eight apps plus Workspace CLI on November 24, 2026, paired with a Workspace AI Tools Addendum requiring AI agents to stop calling REST APIs directly by February 1, 2027.",
+    "zhHans": "谷歌于 2026 年 11 月 24 日全面开放覆盖八款应用的 Workspace MCP 服务器及 CLI，并同步发布《Workspace AI 工具附录》，要求 AI 智能体自 2027 年 2 月 1 日起不得再直接调用 REST API。"
+  },
+  "summary": {
+    "en": "On November 24, 2026, Google made Google-managed Model Context Protocol (MCP) servers—covering Gmail, Google Drive, Docs, Sheets, Slides, Calendar, Chat, and Tasks—and the Google Workspace CLI generally available with built-in admin governance including user confirmations for sensitive operations (such as sending emails or modifying Drive sharing permissions), DLP rules, audit logging, and standardized usage tiers. Simultaneously, Google introduced the Workspace AI Tools Addendum requiring AI agents and similar tools to access Workspace via MCP servers or the CLI rather than calling Workspace REST APIs directly, with technical enforcement beginning February 1, 2027, quota-related billing starting April 1, 2027, and a 30-day retention cap on derived Google Technical Information such as embeddings and memory indexes.",
+    "zhHans": "2026 年 11 月 24 日，谷歌宣布全面开放由官方托管的 Workspace 模型上下文协议（MCP）服务器（首批覆盖 Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat 与 Tasks 八款应用）及 Workspace CLI，并内置面向敏感操作（如发送邮件或修改云盘共享权限）的用户确认、数据防泄漏（DLP）、审计日志与标准化用量分级。与此同时，谷歌发布《Workspace AI 工具附录》，规定 AI 智能体及类似访问工具必须通过官方 MCP 服务器或 CLI 接入 Workspace，不得再直接调用 Workspace REST API，技术强制执行将于 2027 年 2 月 1 日启动、用量配额计费将于 2027 年 4 月 1 日启动，并对向量嵌入与记忆索引等衍生技术信息设定 30 天留存上限。"
+  },
+  "narrative": {
+    "en": "As third-party coding and productivity agents increasingly connect to enterprise email, documents, and calendars, SaaS vendors are replacing open-ended human REST credentials with dedicated agent gateways. Google framed its managed MCP servers and CLI as 'secure-by-default front doors' that return scoped context inside Workspace's security boundary while keeping more than 99% of active developers within the free Standard tier. At the same time, the Workspace AI Tools Addendum requires dedicated OAuth client IDs for external agents, prohibits permanent storage of raw Workspace data or model training on customer data, caps derived embeddings and memory indexes at 30 days, and sets a February 1, 2027 deadline for migrating agents off direct REST calls. Because general availability began November 24 while REST enforcement takes effect in February 2027 and external enterprise production migrations are not yet documented, the event is rated L1 with an immediate directional accessibility impact (+1).",
+    "zhHans": "随着第三方编程与办公智能体加速接入企业邮箱、文档和日历，主流 SaaS 平台正逐步用专用智能体网关替代面向人类软件设计的传统 REST 接口。谷歌将托管 MCP 服务器与 CLI 定位为“默认安全的官方入口”，强调可在 Workspace 安全边界内返回按需上下文，并称超过 99% 的活跃开发者仍可留在免费标准档位。与此同时，《Workspace AI 工具附录》要求外部智能体使用专用 OAuth 客户端标识、禁止永久存储原始 Workspace 数据或将其用于模型训练、将衍生向量嵌入与记忆索引的留存期限制在 30 天以内，并设定 2027 年 2 月 1 日为退出直接 REST 调用的技术执行期限。鉴于官方 MCP 与 CLI 已于 11 月 24 日全面开放，而 REST 强制执行需待 2027 年 2 月且尚无多家外部企业生产迁移数据，本事件评为 L1，并计入即时正向可达性影响（+1）。"
+  },
+  "date": "2026-11-24",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "General availability of eight official Google Workspace MCP servers and Workspace CLI gives developers and enterprises standardized, IT-governed agent access without bespoke REST wrappers.",
+        "zhHans": "谷歌全面开放八款官方 Workspace MCP 服务器与 CLI，为开发者和企业提供了标准化且具备 IT 治理能力的智能体接入通道，无需再自行封装底层 REST 接口。"
+      },
+      "affectedGroups": [
+        "developers",
+        "businesses"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea011-c04-gws-updates",
+        "ea011-c04-gws-blog",
+        "ea011-c04-helpnet"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c04-fact",
+      "text": {
+        "en": "On November 24, 2026, Google made Workspace MCP servers (across Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat, and Tasks) and Workspace CLI generally available with admin governance and standardized usage tiers, and announced the Workspace AI Tools Addendum requiring AI agents to use MCP or CLI instead of direct REST APIs with technical enforcement starting February 1, 2027.",
+        "zhHans": "2026 年 11 月 24 日，谷歌全面开放覆盖 Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat 与 Tasks 的 Workspace MCP 服务器及 CLI，提供管理员治理与标准化用量档位，并发布《Workspace AI 工具附录》，要求 AI 智能体改用 MCP 或 CLI 替代直接调用 REST API，2027 年 2 月 1 日起启动技术强制执行。"
+      },
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea011-c04-gws-updates",
+        "ea011-c04-gws-blog",
+        "ea011-c04-helpnet"
+      ]
+    },
+    {
+      "id": "c04-impact",
+      "text": {
+        "en": "Immediate general availability of managed MCP servers and CLI establishes an official Workspace agent integration interface with built-in DLP, user confirmations, and audit logging.",
+        "zhHans": "官方托管 MCP 服务器与 CLI 的即时全面开放，为 Workspace 建立了内置 DLP、用户确认和审计日志的正式智能体集成接口。"
+      },
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea011-c04-gws-updates",
+        "ea011-c04-gws-blog",
+        "ea011-c04-helpnet"
+      ]
+    },
+    {
+      "id": "c04-limitation",
+      "text": {
+        "en": "Technical enforcement of the REST ban does not begin until February 1, 2027 and quota-related billing begins April 1, 2027, while the Workspace AI Tools Addendum caps retention of derived Google Technical Information (such as embeddings and memory indexes) at 30 days.",
+        "zhHans": "直接 REST 调用禁令的技术强制执行要到 2027 年 2 月 1 日才启动，用量配额计费将于 2027 年 4 月 1 日开始，同时《Workspace AI 工具附录》对向量嵌入和记忆索引等衍生技术信息设定了 30 天留存上限。"
+      },
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea011-c04-gws-updates",
+        "ea011-c04-helpnet"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea011-c04-gws-updates",
+      "supports": [
+        "c04-fact",
+        "c04-impact",
+        "c04-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea011-c04-gws-blog",
+      "supports": [
+        "c04-fact",
+        "c04-impact"
+      ]
+    },
+    {
+      "sourceId": "ea011-c04-helpnet",
+      "supports": [
+        "c04-fact",
+        "c04-impact",
+        "c04-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "signal-mobile-ai-agent-restrictions-2026",
+    "united-airlines-ai-agent-restrictions-2026",
+    "google-gemini-4-neon-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-11-30",
+    "updatedAt": "2026-11-30",
+    "reviewedAt": "2026-11-30",
+    "lastSourceCheckAt": "2026-11-30",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea011-20261130/google-workspace-ai-agents-mcp-mandate-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-11-30",
+        "changeType": "created",
+        "summary": "EA-011 v2.4 staging event created and independently audited by antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883"
+      }
+    ],
+    "publishedAt": "2026-11-30"
+  }
+}

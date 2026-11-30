@@ -1,0 +1,152 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "new-york-ai-chatbot-toy-ban-2026",
+  "subjectDigest": "ec9e6599bdcdb429a3af392437f7458d8e47ef7ad67b2c12451acbaa5806f31a",
+  "inputsDigest": "64ce2e30520883734711d43d65fd96583af2e93fd94071cd610d052fc77f80b3",
+  "evidenceCutoff": "2026-11-30",
+  "runId": "latest-data-full-2026-11-30",
+  "candidateId": "ny-ai-chatbot-toy-ban-20261124",
+  "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewMethod": "independent_model",
+  "coreFactClaimIds": [
+    "c01-fact"
+  ],
+  "identity": {
+    "seriesId": "us-state-minor-ai-chatbot-legislation",
+    "action": "enactment-of-five-year-ai-chatbot-toy-ban",
+    "stage": "enacted",
+    "dateBasis": "Official New York State Assembly legislative action record shows S.9408A delivered to Governor and SIGNED CHAP.416 on 2026-11-24.",
+    "deduplicationReason": "New state statute specifically prohibiting embedded AI chatbot toys; distinct from California SB 574 and state lawsuits against OpenAI.",
+    "comparedEventIds": [
+      "california-sb574-ai-law-practice-2026",
+      "us-bis-remote-access-ai-chips-rule-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is state statutory enactment establishing a product prohibition and Attorney General enforcement regime."
+  },
+  "significance": {
+    "rationale": "Enacted binding statewide statute applying beyond named parties, but held at L1 pending independent human legal analysis required by L2-GOVERNANCE.",
+    "whyNotHigher": "L2-GOVERNANCE requires independent_legal_analysis; as of 2026-11-30 only news coverage and an AI-authored commentary site (excluded) were found, with no independent law-firm or legal-scholar analysis captured yet.",
+    "whyNotLower": "Binding enactment of a statewide AI consumer-product moratorium verified directly from the New York State Assembly legislative text clearly merits L1 inclusion.",
+    "comparisonEventIds": [
+      "california-sb574-ai-law-practice-2026",
+      "us-bis-remote-access-ai-chips-rule-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": true,
+            "rationale": "Enacted into New York General Business Law Article 48 as Chapter 416 on 2026-11-24 with statutory injunctions and civil penalties up to $15,000/day.",
+            "evidenceIds": [
+              "c01-ev-ny-1",
+              "c01-ev-ny-2"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": true,
+            "rationale": "Applies generally to all manufacturers, distributors, sellers, and commercial providers of AI chatbot toys in New York State.",
+            "evidenceIds": [
+              "c01-ev-ny-2"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "No independent law-firm or academic legal analysis of Chapter 416's statutory scope, enforcement, or federal preemption was published and captured by 2026-11-30 (an AI-generated blog post was excluded as non-qualifying).",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Statute was signed on 2026-11-24 and does not take effect until 90 days later (~2027-02-22); compliance and market effects are not yet observed.",
+    "evidenceIds": []
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No formal legal challenge or organized industry litigation has been filed as of 2026-11-30.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Governor.ny.gov and nysenate.gov returned HTTP 403 and were not bypassed; primary statutory record was verified directly via nyassembly.gov.",
+    "Enforcement starts 90 days after signing (2027-02-22), so 2026 holiday retail sales are unaffected and no market impact is scored yet.",
+    "Independent read-only subagent session 6ddab421-a624-4d5f-8cad-aa1a5fd81883 issued Round 2 verdict ACCEPT after verifying all 11 Round 1 blocking fixes and 8 polishes (same-model-family distinct-session review, not a cross-model calibration experiment; does not substitute for human PUB-01 approval)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across bill numbers (S.9408A/A.11144B, Chapter 416), Article 48 §§ 1800-1802, $15,000/day penalty, 90-day effective date, and 5-year sunset."
+  },
+  "evidence": [
+    {
+      "id": "c01-ev-ny-1",
+      "sourceId": "ea011-c01-nyassembly-s9408a",
+      "claimId": "c01-fact",
+      "originId": "ny-legislature-2026-11-24-chap416-s9408a",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "S09408 Actions table",
+      "quote": "11/24/2026\nSIGNED CHAP.416",
+      "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=S09408&term=2025&Summary=Y&Actions=Y&Text=Y",
+      "artifact": "governance/evidence/ea011-20261130/sources/c01-nyassembly-s9408-full.txt",
+      "sha256": "4f19a92dd1ad9a2845fa7008afaf1c5030950f232ac1802c6720aa80fddeee6c"
+    },
+    {
+      "id": "c01-ev-ny-2",
+      "sourceId": "ea011-c01-nyassembly-s9408a",
+      "claimId": "c01-fact",
+      "originId": "ny-legislature-2026-11-24-chap416-s9408a",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Section 1801 Prohibition & Section 1802 Enforcement",
+      "quote": "23 § 1801. Prohibition. No person, firm, corporation, association, part-\n24 nership, business entity, or agent, employee, affiliate, beneficial\nEXPLANATION--Matter in italics (underscored) is new; matter in brackets\n[ ] is old law to be omitted.\nLBD14962-07-6\nS. 9408--A 2\n1 owner, or subsidiary thereof, shall manufacture, exchange, hold for\n2 sale, distribute, or sell any chatbot toy in this state.\n3 § 1802. Enforcement. Whenever the attorney general shall believe from\n4 evidence satisfactory to them that an operator has engaged in or is\n5 about to engage in any of the acts or practices stated to be unlawful in\n6 this article, they may bring an action in the name and on behalf of the\n7 people of the state of New York to enjoin an operator from continuing\n8 such unlawful acts or practices, and may seek civil penalties of up to\n9 fifteen thousand dollars per day for each violation.",
+      "url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=S09408&term=2025&Summary=Y&Actions=Y&Text=Y",
+      "artifact": "governance/evidence/ea011-20261130/sources/c01-nyassembly-s9408-full.txt",
+      "sha256": "4f19a92dd1ad9a2845fa7008afaf1c5030950f232ac1802c6720aa80fddeee6c"
+    },
+    {
+      "id": "c01-ev-guardian-1",
+      "sourceId": "ea011-c01-guardian",
+      "claimId": "c01-fact",
+      "originId": "guardian-2026-11-25-ny-ai-toy-ban",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Attorney General & PIRG paragraphs",
+      "quote": "The New York attorney general, Letitia James, added that AI chatbots in children’s toys “are exposing young people to inappropriate content and putting their mental health at risk”.",
+      "url": "https://www.theguardian.com/us-news/2026/nov/25/new-york-bans-ai-toys",
+      "artifact": "governance/evidence/ea011-20261130/sources/c01-ny-guardian.txt",
+      "sha256": "629ca1446a4cf0e2c0d4847178d8851002595184c6175001c69b793a74b2d79d"
+    },
+    {
+      "id": "c01-ev-oneida-1",
+      "sourceId": "ea011-c01-oneida",
+      "claimId": "c01-fact",
+      "originId": "oneida-2026-11-29-ny-ai-toy-ban",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Photo caption / lead",
+      "quote": "S.9408A/A.11144B will place a five-year moratorium on the manufacturing, distribution and sale of toys in New York with embedded or integrated AI chatbots",
+      "url": "https://www.oneidadispatch.com/2026/11/29/hochul-signs-five-year-ban-on-ai-chatbot-toys/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c01-ny-oneida.txt",
+      "sha256": "d6a9007f0095d131d5596a3348b9a8611c80eb3f8311f757957995582989f09b"
+    }
+  ],
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewerModel": "gemini-4-neon-xhigh"
+}

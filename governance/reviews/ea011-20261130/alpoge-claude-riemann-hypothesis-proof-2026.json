@@ -1,0 +1,320 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "alpoge-claude-riemann-hypothesis-proof-2026",
+  "subjectDigest": "adcd191924f6fe9408a966beee39bf03139b25f12e2a999ed5cbad4a1f3d1024",
+  "inputsDigest": "31ed52358f9c32e2b58937542a23a0a581d82957845b53f7222a0f12964d24a2",
+  "evidenceCutoff": "2026-11-30",
+  "runId": "latest-data-full-2026-11-30",
+  "candidateId": "anthropic-researcher-riemann-proof-controversy-20261124",
+  "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewMethod": "independent_model",
+  "coreFactClaimIds": [
+    "c13-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-formal-mathematics-proofs",
+    "action": "release-and-verification-of-formal-riemann-hypothesis-proof",
+    "stage": "disclosed",
+    "dateBasis": "Actual release date 2026-11-20 of Levent Alpöge's remark PDF and initial Lean 4 formalization, followed by Lean FRO/Mathlib certification on 2026-11-21 and MIT verification updates through 2026-11-27.",
+    "deduplicationReason": "Distinct mathematical milestone from OpenAI's September 2026 Navier-Stokes proposed proof and October 2026 scientific results; involves Anthropic's Levent Alpöge, Claude, and the Riemann Hypothesis / GRH.",
+    "comparedEventIds": [
+      "openai-navier-stokes-proposed-proof-2026",
+      "openai-scientific-results-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is an AI-assisted breakthrough in formal mathematical theorem proving solving a previously unsolved 1859 Millennium Prize Problem."
+  },
+  "significance": {
+    "rationale": "Satisfies all three L2-CAPABILITY criteria: solves a 167-year-old previously infeasible open problem, targets Mathlib's exact standardized RiemannHypothesis formal statement with only standard axioms, and passed independent multi-kernel verification by Lean FRO, Mathlib Initiative, and MIT's Andrew Sutherland.",
+    "whyNotHigher": "L3 requires at least two distinct satisfied L2 categories and 365+ observed days of cross-domain persistence; only 10 days have elapsed (2026-11-20 to 2026-11-30) and human-readable exposition plus Clay Prize review remain pending.",
+    "whyNotLower": "Exceeds L1 because independent mathematical verification bodies formally certified mechanical proof correctness across multiple independent kernels, meeting every criterion of L2-CAPABILITY.",
+    "comparisonEventIds": [
+      "openai-navier-stokes-proposed-proof-2026",
+      "openai-scientific-results-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-CAPABILITY",
+        "criteria": {
+          "previously_infeasible_task": {
+            "value": true,
+            "rationale": "Proving the 1859 Riemann Hypothesis and Generalized Riemann Hypothesis in Lean 4 resolved a 167-year-old Millennium Prize Problem previously unsolved by humans or AI.",
+            "evidenceIds": [
+              "c13-ev-alpo-1",
+              "c13-ev-leanfro-1"
+            ]
+          },
+          "comparable_baseline": {
+            "value": true,
+            "rationale": "Theorem statement was matched bit-for-bit against Mathlib's pre-existing expert-vetted RiemannHypothesis formalization using independent comparators and standard Lean axioms only.",
+            "evidenceIds": [
+              "c13-ev-leanfro-2",
+              "c13-ev-mit-1"
+            ]
+          },
+          "independent_replication": {
+            "value": true,
+            "rationale": "Independently verified by Lean FRO, Mathlib Initiative, and MIT's Andrew Sutherland via sandboxed rebuild and multi-kernel replay across Lean's kernel, nanoda, con-leche, con-ron, and lean4lean.",
+            "evidenceIds": [
+              "c13-ev-leanfro-1",
+              "c13-ev-mit-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "capability_leap",
+      "observation": "observed",
+      "evidenceIds": [
+        "c13-ev-alpo-imp",
+        "c13-ev-leanfro-imp",
+        "c13-ev-mit-imp"
+      ],
+      "observedSince": "2026-11-20",
+      "observedUntil": "2026-11-30",
+      "baseline": "1859 Riemann Hypothesis / GRH remained an unsolved Millennium Prize Problem with no formally verified proof.",
+      "outcome": "Claude-assisted Lean 4 formal proof compiled and passed independent multi-kernel verification by Lean FRO, Mathlib Initiative, and MIT's Andrew Sutherland.",
+      "materialChange": true
+    },
+    {
+      "dimension": "paradigm_shift",
+      "observation": "observed",
+      "evidenceIds": [
+        "c13-ev-leanfro-imp",
+        "c13-ev-mit-imp",
+        "c13-ev-tao-imp"
+      ],
+      "observedSince": "2026-11-20",
+      "observedUntil": "2026-11-30",
+      "baseline": "Major mathematical proofs required human-readable peer-reviewed papers before formal community validation.",
+      "outcome": "Lean verification organizations certified a 17M-line AI-assisted formal proof within 24 hours before any complete human-readable writeup existed, launching community digestion efforts.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "debated",
+    "reason": "While formal verification bodies express full confidence in the Lean proof's mechanical validity, mathematicians actively debate human comprehension, AI vs. human credit, private-lab access, and IPO timing.",
+    "evidenceIds": [
+      "c13-ev-tao-lim",
+      "c13-ev-guardian-lim"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Documented dispute over the absence of a human-readable proof, backlash over Alpöge's 250,000-page prose footnote, timing one day after Anthropic's IPO, and reliance on an unreleased internal model.",
+    "evidenceIds": [
+      "c13-ev-alpo-lim",
+      "c13-ev-tao-lim",
+      "c13-ev-guardian-lim",
+      "c13-ev-register-lim"
+    ]
+  },
+  "limitations": [
+    "No complete human-readable proof or Clay Mathematics Institute adjudication has been published as of 2026-11-30.",
+    "The proof was developed with an unreleased internal Claude model, preventing external end-to-end reproduction of the discovery process itself (verification covers the resulting Lean proof artifact).",
+    "Wikipedia background article was consulted strictly for primary URL discovery and excluded from public evidence.",
+    "Independent read-only subagent session 6ddab421-a624-4d5f-8cad-aa1a5fd81883 issued Round 2 verdict ACCEPT after verifying all 11 Round 1 blocking fixes and 8 polishes (same-model-family distinct-session review, not a cross-model calibration experiment; does not substitute for human PUB-01 approval)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across dates (2026-11-20 release, 2026-11-21 certification, 2026-11-27 MIT update), counts (17M / 17,374,215 lines, 175,187 files, 61.57 GB), checkers (nanoda, con-leche, con-ron, lean4lean), and absence of human-readable exposition."
+  },
+  "evidence": [
+    {
+      "id": "c13-ev-alpo-1",
+      "sourceId": "ea011-c13-alpo-remark",
+      "claimId": "c13-fact",
+      "originId": "alpoge-2026-11-20-rh-remark",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Page 1, paragraph 2",
+      "quote": "I believe I have, working with Claude, discovered a proof1 of the Riemann\nHypothesis. In fact, the method easily extends much further, resolving the\nso-called Generalized Riemann Hypothesis, and I expect, with more time, the\nExtended Riemann Hypothesis too. Claude and I have also formalized the\narguments without assumptions.",
+      "url": "https://alpo.ge/remark.pdf",
+      "artifact": "governance/evidence/ea011-20261130/sources/c13-alpo-remark.txt",
+      "sha256": "a93f8792671d18a9f136ac3c8e1f232c2a3ca53c0d991f0fa9299c9c1aa5f0e9"
+    },
+    {
+      "id": "c13-ev-leanfro-1",
+      "sourceId": "ea011-c13-lean-fro",
+      "claimId": "c13-fact",
+      "originId": "lean-fro-mathlib-2026-11-21-rh-verification",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Joint statement opening paragraphs",
+      "quote": "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct, and we congratulate him on this achievement.",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c13-lean-fro-blog.txt",
+      "sha256": "54399e9805815aada2c3f02db533b24169d001b4572878e0c6324eb4ee007393"
+    },
+    {
+      "id": "c13-ev-leanfro-2",
+      "sourceId": "ea011-c13-lean-fro",
+      "claimId": "c13-fact",
+      "originId": "lean-fro-mathlib-2026-11-21-rh-verification",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Criterion 3: The code proves the correct statement",
+      "quote": "both confirming that the theorem proved in Alpöge’s library is exactly Mathlib’s statement of the Riemann Hypothesis.",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c13-lean-fro-blog.txt",
+      "sha256": "54399e9805815aada2c3f02db533b24169d001b4572878e0c6324eb4ee007393"
+    },
+    {
+      "id": "c13-ev-mit-1",
+      "sourceId": "ea011-c13-mit-sutherland",
+      "claimId": "c13-fact",
+      "originId": "mit-sutherland-2026-11-27-rh-verification",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Summary paragraph 2",
+      "quote": "The published Lean source compiles without errors, the five headline theorems depend only on the three standard axioms, every module has been replayed through the Lean kernel, two independently written kernels, nanoda and con-leche, accept the full exported proof, and lean4lean accepts every compiled module.",
+      "url": "https://math.mit.edu/~drew/grh/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c13-mit-sutherland.txt",
+      "sha256": "41cd1f698a4c2d9cb358d178ae3a55f6a91b428532194df8168ba7e441a6cf94"
+    },
+    {
+      "id": "c13-ev-guardian-1",
+      "sourceId": "ea011-c13-guardian",
+      "claimId": "c13-fact",
+      "originId": "guardian-2026-11-21-alpoge-rh",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Standfirst",
+      "quote": "Anthropic’s Levent Alpöge says it took six weeks for him using the AI tool to solve 19th-century Riemann hypothesis",
+      "url": "https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai",
+      "artifact": "governance/evidence/ea011-20261130/sources/c13-riemann-guardian.txt",
+      "sha256": "2b65a0a8c1dbe91d9273062437347e0bf3edf80d6c4a86f587dc37ba5d6ee0e8"
+    },
+    {
+      "id": "c13-ev-alpo-imp",
+      "sourceId": "ea011-c13-alpo-remark",
+      "claimId": "c13-impact",
+      "originId": "alpoge-2026-11-20-rh-remark",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Page 1, paragraph 2",
+      "quote": "Claude and I have also formalized the\narguments without assumptions.",
+      "url": "https://alpo.ge/remark.pdf",
+      "artifact": "governance/evidence/ea011-20261130/sources/c13-alpo-remark.txt",
+      "sha256": "a93f8792671d18a9f136ac3c8e1f232c2a3ca53c0d991f0fa9299c9c1aa5f0e9"
+    },
+    {
+      "id": "c13-ev-leanfro-imp",
+      "sourceId": "ea011-c13-lean-fro",
+      "claimId": "c13-impact",
+      "originId": "lean-fro-mathlib-2026-11-21-rh-verification",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Joint statement rationale & closing",
+      "quote": "Over the past day, the Lean and Mathlib communities have rallied to verify the proof's correctness. We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c13-lean-fro-blog.txt",
+      "sha256": "54399e9805815aada2c3f02db533b24169d001b4572878e0c6324eb4ee007393"
+    },
+    {
+      "id": "c13-ev-mit-imp",
+      "sourceId": "ea011-c13-mit-sutherland",
+      "claimId": "c13-impact",
+      "originId": "mit-sutherland-2026-11-27-rh-verification",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Top update & Summary paragraph 2",
+      "quote": "An independent sandboxed lake build of the archive reproduces the export byte for byte. Lean's own kernel also accepts the full export, and Comparator v4.33.0 reports “Your solution is okay!”.",
+      "url": "https://math.mit.edu/~drew/grh/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c13-mit-sutherland.txt",
+      "sha256": "41cd1f698a4c2d9cb358d178ae3a55f6a91b428532194df8168ba7e441a6cf94"
+    },
+    {
+      "id": "c13-ev-tao-imp",
+      "sourceId": "ea011-c13-tao",
+      "claimId": "c13-impact",
+      "originId": "tao-2026-11-20-grh-digestion",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Bullet 3",
+      "quote": "Levent Alpöge, using an internal AI model, has generated an (enormous) Lean-only proof of the Generalized Riemann Hypothesis. This Lean Zulip thread is probably the best place to follow the efforts to verify the proof and extract the strategy of proof",
+      "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c13-tao-nov20.txt",
+      "sha256": "c2a938d7e1d5e5fbb7c9a2f90e1792e7965d0f7a6bf45e370713b1e7d26dcdff"
+    },
+    {
+      "id": "c13-ev-alpo-lim",
+      "sourceId": "ea011-c13-alpo-remark",
+      "claimId": "c13-limitation",
+      "originId": "alpoge-2026-11-20-rh-remark",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Page 2, paragraph 1",
+      "quote": "The precise timing is horrible. If I could have, I’d have finished this all",
+      "url": "https://alpo.ge/remark.pdf",
+      "artifact": "governance/evidence/ea011-20261130/sources/c13-alpo-remark.txt",
+      "sha256": "a93f8792671d18a9f136ac3c8e1f232c2a3ca53c0d991f0fa9299c9c1aa5f0e9"
+    },
+    {
+      "id": "c13-ev-tao-lim",
+      "sourceId": "ea011-c13-tao",
+      "claimId": "c13-limitation",
+      "originId": "tao-2026-11-20-grh-digestion",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "context",
+      "locator": "Bullet 3 closing",
+      "quote": "I imagine the digestion process will take some time, though in this case at least we have a human author to communicate with to assist with this task.",
+      "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c13-tao-nov20.txt",
+      "sha256": "c2a938d7e1d5e5fbb7c9a2f90e1792e7965d0f7a6bf45e370713b1e7d26dcdff"
+    },
+    {
+      "id": "c13-ev-guardian-lim",
+      "sourceId": "ea011-c13-guardian",
+      "claimId": "c13-limitation",
+      "originId": "guardian-2026-11-21-alpoge-rh",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 4",
+      "quote": "even as mathematicians express uneasiness around extremely lucrative private companies dishing out millions of dollars for the technology to solve problems.",
+      "url": "https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai",
+      "artifact": "governance/evidence/ea011-20261130/sources/c13-riemann-guardian.txt",
+      "sha256": "2b65a0a8c1dbe91d9273062437347e0bf3edf80d6c4a86f587dc37ba5d6ee0e8"
+    },
+    {
+      "id": "c13-ev-register-lim",
+      "sourceId": "ea011-c13-register",
+      "claimId": "c13-limitation",
+      "originId": "register-2026-11-24-rh-slop",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Headline",
+      "quote": "Anthropic says Claude solved an age-old math problem, but the written proof is 250,000 pages of slop",
+      "url": "https://www.theregister.com/ai-and-ml/2026/11/24/anthropic-says-claude-solved-an-age-old-math-problem-but-the-written-proof-is-250000-pages-of-slop/5311775",
+      "artifact": "governance/evidence/ea011-20261130/sources/c13-riemann-register.txt",
+      "sha256": "b861187276cbbd48470f5a0871e591dda8db5ac6826e85b23e9f01ccac2afd11"
+    }
+  ],
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewerModel": "gemini-4-neon-xhigh"
+}

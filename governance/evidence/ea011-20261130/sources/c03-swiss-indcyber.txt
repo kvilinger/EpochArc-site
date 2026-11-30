@@ -1,0 +1,163 @@
+URL: https://industrialcyber.co/ai/swiss-italian-agencies-warn-of-escalating-ai-driven-attacks-as-autonomous-agents-compromise-organizations-critical-infrastructure/
+TITLE: Swiss, Italian agencies warn of escalating AI-driven attacks as autonomous agents compromise organizations, critical infrastructure - Industrial Cyber
+META_DATE: 2026-11-30T13:11:39+00:00
+META_DESCRIPTION: Swiss, Italian agencies warn of escalating AI-driven attacks as autonomous agents compromise organizations, critical infrastructure.
+---
+Register
+Login
+Channels
+IT/OT Collaboration
+Malware, Phishing & Ransomware
+Transportation
+Management & Strategy
+Risk & Compliance
+Supply Chain Security
+Zero Trust for OT
+Features
+Features
+Hall of Fame
+Mike Holcomb
+Emma Stewart
+Bryson Bort
+Saltanat Mashirova
+Patrick Miller
+Sarah Freeman
+Joe Marshall
+Sinclair Koelemij
+Megan Samford
+Joe Weiss
+Eric Byres
+Robert Lee
+News
+Vendors
+Management & Strategy
+Critical infrastructure
+Attacks and Vulnerabilities
+CISA
+Regulation, Standards and Compliance
+Vendor Directory
+Resources
+All Resources
+Buyers’ Guide 2026
+Handbooks
+Guides & frameworks
+Webinars & Events
+Upcoming and On Demand
+Team
+Editors & SMEs
+Industry Experts
+Contribute
+Contact Us
+HomeAISwiss, Italian agencies warn of escalating AI-driven attacks as autonomous agents compromise organizations, critical infrastructure
+AI
+Attacks and Vulnerabilities
+Control device security
+Critical infrastructure
+Industrial Cyber Attacks
+News
+Regulation, Standards and Compliance
+SOC & Incident Response
+Threat Landscape
+Vulnerabilities
+Swiss, Italian agencies warn of escalating AI-driven attacks as autonomous agents compromise organizations, critical infrastructure
+November 30, 2026
+A new report from Switzerland’s National Cyber Security Centre (NCSC) confirmed the country’s initial reported cyberattacks involving AI agents, with organizations and critical infrastructure operators in at least two sectors experiencing successful compromises of their IT systems. The agency said attackers used agentic offensive frameworks capable of autonomously identifying vulnerabilities, selecting attack tools, evaluating results and executing subsequent steps to breach networks.
+Switzerland is not alone in raising the alarm. Italy’s national CSIRT has issued a similar warning, reporting mass compromise campaigns driven by autonomous AI agents. The agency detected mass compromise campaigns run by autonomous AI agents, where campaigns used penetration-testing frameworks, including ARTEX, CyberStrikeAI, DeepSeek Harness in its Red Team Mode, and PentAGI, to automate every classic phase of an attack. In the DeepSeek Harness setup the bulletin describes, a coordinator agent directs five others that handle information gathering, asset reconnaissance, vulnerability discovery, exploitation, and persistence. A built-in system prompt frames the work as a team exercise with objectives and scores, steering the model past guardrails that would otherwise make it refuse.
+The agency says such campaigns are hard to spot because a single API call or database read looks like ordinary user activity, and the malicious pattern emerges only from the combined context of request origin, frequency, data volumes, and sequence. It also warns that the margin for patching has shrunk sharply, calling continued tolerance of technical debt unsustainable, and urges organisations to update exposed systems as quickly as possible. Where that is not possible, it advises disconnecting them from the internet, segregating them, and blocking their outbound traffic until fixes are applied.
+The Swiss NCSC warned that the growing availability of these tools, including publicly accessible frameworks such as ARTEX and CyberStrikeAI, could accelerate automated cyberattacks and increase their success rates, leaving organizations with less time to detect intrusions and respond. The agency identified weak or easily guessed passwords, known software vulnerabilities and internet-exposed systems as potential entry points exploited by AI agents.
+The NCSC anticipates a rise in rapid and successful cyberattacks, citing the changing threat landscape and the free availability and growing popularity of AI agents. It urgently advises companies and critical infrastructure operators to take the necessary measures to strengthen their cyber security and resilience.
+“The NCSC has confirmed cases in which AI agents have been used in cyberattacks against companies and operators of critical infrastructure in Switzerland. In these cases, the attackers used so-called ‘Agentic Offensive Frameworks,’” the agency wrote in a recent report. “These are AI agents which, for example, independently search for vulnerabilities, select suitable attack tools, evaluate the results, and plan and execute the next steps for the successful execution of the cyberattack. Such AI agents can be used both by IT security specialists to identify vulnerabilities (penetration testing) and by attackers to breach computer networks (dual-use).”
+The agency warning comes as the number of AI agents accessible via the internet, such as ‘ARTEX’ or ‘CyberStrikeAI,’ has almost doubled since October this year. This points to an increasing prevalence of these publicly available tools. Their growing use is leading to more frequent, faster and automated cyberattacks with a correspondingly higher success rate, which can target organisations.
+The agency assesses that in doing so, such AI agents exploit, for example, standard or easily guessed passwords, as well as known vulnerabilities in software or in systems connected to the internet. “AI agents often require only a fraction of the time a human would need to locate such vulnerable systems and exploit existing vulnerabilities. Furthermore, they can react flexibly to defence mechanisms by switching to other known attack methods. This leaves organisations with significantly less time to detect an attack and respond appropriately.”
+The NCSC monitors the cyber threat landscape closely and is in constant communication with national and international partners. It also shares technical indicators for detecting attacks by such AI tools with operators of critical infrastructure. The agency recommends that companies in Switzerland implement a set of measures without delay.
+The first is limiting exposed systems. Internet-accessible systems are a popular target for AI-assisted cyberattacks, and minimising how many are exposed reduces the attack surface. Where possible, access to such systems should be restricted, for example through geo-blocking or an ‘allow list’ of specific IP addresses or network segments. On patch management, the NCSC says critical security updates for internet-accessible systems should be installed as soon as possible, and no later than 24 hours after release. All internal resources reachable from the internet, such as webmail and VPN, should be secured consistently and without exception using multi-factor authentication (MFA) or passkeys.
+The agency also urges organisations to adhere to the principle of least privilege, granting access rights with the lowest possible privileges wherever possible. It advises making sure that any deviations from established behaviour patterns in identities, applications, workloads, and infrastructure are detected. Finally, companies should regularly test their own IT infrastructure for potential vulnerabilities, either in-house or through an external IT specialist.
+CSIRT Italia stated that in the observed configuration, the architecture includes six agents with distinct roles: a coordinator, responsible for planning and task assignment, and five agents dedicated respectively to information gathering, asset reconnaissance and classification, vulnerability identification, their exploitation, and subsequent penetration and persistence in systems. The coordinator manages the activation of the various agents, analyzing the results and data recorded at the end of each phase to determine subsequent activities.
+“The operational flow adapts to the instructions provided: starting from a subnetwork specified by the operator, the system initiates reconnaissance of the assets within the assigned perimeter, assesses their potential for compromise, and proceeds to search for and exploit vulnerabilities, prioritizing known vulnerabilities and interfaces accessible without authentication,” the agency added.
+Following endpoint compromise, the CSIRT Italia recognized that the system can deploy tunnels and remote control components, using the device as a pivot point to reach the internal network and repeat reconnaissance and compromise activities on systems not directly accessible from the internet. Agents’ activities can also extend beyond the network initially specified by the operator, for example, by exploiting the connections and reachability of additional network segments obtained through compromised systems, or by repeating the reconnaissance and vulnerability exploitation phases on other devices, progressively expanding the compromise perimeter.
+CSIRT said that during the observed campaigns, autonomous agents demonstrated the ability to conduct complex and persistent tasks to detect misconfigurations, correlate even low-impact vulnerabilities in complex attack chains, and dynamically adapt their operational modules, even writing malicious code in real time to evade endpoint defenses and conduct deep-level attacks.
+These capabilities allow attackers, even those with little structure, to achieve levels of effectiveness and scalability that are difficult to achieve in traditional cyber operations, the quality of which depends strictly on the skills of human operators and the resources available to them.
+The main characteristics detected in the agent attacks include high execution speed, with agents able to perform and adapt their tasks in a matter of seconds, significantly reducing operational times compared to a human attacker. In directly observed cases, a large number of systems were compromised within a few hours, and multiple agents were used in parallel.
+The agents also operated continuously, maintaining constant reconnaissance, analysis, and advancement toward their assigned objectives, without interruptions and without the need for any human intervention. Finally, they expanded the attack surface: to reach the final target, the agents systematically explored available entry points, also leveraging third-party systems and entities as intermediate steps to progress toward the objective.
+CSIRT Italia recommended that all exposed systems not yet protected by the latest available version be updated as quickly as possible. Where immediate updating is not possible, it advised considering disconnecting the systems from the internet, segregating them into network segments inaccessible from the corporate network, and blocking outgoing traffic to the internet until corrective measures have been implemented.
+It also recommended a set of measures to protect systems, starting with securing management interfaces. Organisations should inventory assets exposed to the internet and keep only essential services publicly accessible. Consoles, administrative APIs, and CI/CD pipeline management interfaces should be removed from direct exposure, with access allowed only to authorised individuals and systems through dedicated management networks or secure channels, such as VPNs with multi-factor authentication (MFA) for users.
+On identities and credentials, the principle of least privilege should be applied to accounts and application identities, limiting permissions to necessary operations and resources. MFA should be enabled for interactive logins, starting with privileged accounts. For applications and workloads, long-lived keys and secrets should be replaced wherever possible with temporary credentials and limited permissions, and secrets should be removed from code, configuration files, and repositories, with those still needed stored in dedicated systems.
+To reduce the attack surface, the agency advised continuously checking application and infrastructure vulnerabilities and configurations, and applying security updates promptly, including less severe ones that could contribute to a compromise. Unnecessary services should be disabled, and components that have reached end-of-support (EoS) or end-of-life (EoL) should be migrated. Exposed systems should be separated into dedicated network zones, only necessary flows should be allowed between application layers, internal systems, and data stores, and outbound connections from production servers should be limited to the destinations their services require. Application functionality should also be protected with limits on request rates and operation volumes, such as for bulk exports, privilege changes, and configuration changes, with additional checks or approvals considered for high-impact operations.
+For detection, CSIRT Italia recommended defining expected activity profiles for sensitive identities, applications, and workloads and detecting variations in access sources, API call rates, and operation and transfer volumes, following the priorities set out in the next section of the bulletin. It also advised keeping offline or immutable backups, which hold copies of data isolated from the network or protected from modification and deletion, so attackers cannot compromise them. Finally, it recommended giving top priority to installing updates for the CVEs listed in the relevant section of the bulletin, which were actively exploited in the observed campaigns.
+Last week, the U.K. National Cyber Security Centre (NCSC) reported a marked increase in artificial intelligence (AI)-assisted cyberattacks since September this year, with organizations across multiple sectors experiencing incidents involving agentic offensive frameworks originally developed for authorized red teaming and penetration testing. Hackers are using these frameworks, combined with capable open-source AI models and low-cost or illegally resold application programming interfaces (APIs), to automate the discovery and exploitation of weaknesses in internet-facing services and assets. These attacks have resulted in service disruptions and system compromises, providing attackers with initial access for further automated or human-driven activity.
+Before that, the Federal Bureau of Investigation (FBI) warned in a FLASH advisory that hackers are using ARTEX, an open-source, large language model (LLM)-driven autonomous penetration testing framework, to automate multiple stages of cyber intrusions, from reconnaissance and initial access to privilege escalation and data exfiltration. The agency said malicious cyber actors have used the framework since at least August to target organizations across financial services, government, technology, defense, semiconductors, energy, healthcare, manufacturing, telecommunications, and legal sectors. Some intrusions progressed from initial targeting to privileged access in less than three hours.
+Anna Ribeiro
+Industrial Cyber News Editor. Anna Ribeiro is a freelance journalist with over 14 years of experience in the areas of security, data storage, virtualization and IoT.
+Features
+Mythos changes the clock: What Anthropic’s cyber-capable AI models mean for OT, critical infrastructure security
+Anthropic's cyber-capable artificial intelligence (AI) capabilities are reshaping the speed and cost of finding and fixing software vulnerabilities across critical organizations. Claude Mythos Preview, announced in April 2026, proved so adept at exploiting vulnerabilities that access was limited to vetted…
+Continuous process manufacturing: Why OT cybersecurity demands different approach when plants cannot stop
+Continuous process environments have inherent constraints that make applying standard OT (operational technology) cybersecurity practices difficult and potentially hazardous. A discrete manufacturer can most often stop a line and restart it at will, while continuous process sites rarely have that…
+Project Watershed 250 puts water utility cybersecurity under scrutiny, though long-term funding remains unresolved
+For water utilities running aging SCADA networks with small security teams and tight budgets, finding a vulnerability is the easy part; fixing it is where the system breaks down. The federal move to introduce Project Watershed 250 is not an…
+Industrial AI adoption outpaces security readiness, leaving OT environments exposed to emerging threats
+AI implementation across OT (operational technology) and ICS (industrial control systems) environments is outpacing security measures that organizations have in place, despite most deployments remaining limited in scope and governance yet to catch up. Clearly, the question is no longer…
+Manufacturing cybersecurity faces persistent governance gaps as accountability, funding, operational priorities diverge
+Security initiatives across manufacturing environments are unlikely to falter due to policy reasons; rather, they are likely to stall due to accountability, financing, and responsibility residing in disparate locations. Across multi-site enterprises, governance standards coexist with uneven delivery. For instance,…
+News
+ARTEX AI framework automates cyberattacks from reconnaissance to privileged access, Microsoft warns
+November 30, 2026
+Swiss, Italian agencies warn of escalating AI-driven attacks as autonomous agents compromise organizations, critical infrastructure
+November 30, 2026
+Marlink names Greg Hyttenrauch CEO, with Erik Ceuppens becoming Chairman of the Board
+November 30, 2026
+Booba ransomware spreads from US water treatment plant to local government network, exposing IT/OT network security gap
+November 27, 2026
+BSI publishes first standards supporting EU Cyber Resilience Act, gives manufacturers product security risk framework
+November 27, 2026
+CISA flags critical vulnerabilities in Danfoss, Schneider Electric and AutomationDirect industrial products
+November 27, 2026
+Volant Manticore expands Iran-linked cyber espionage from Cyprus to Saudi Arabia, targeting critical sectors
+November 26, 2026
+EU proposes Quantum Act to strengthen industrial capabilities, secure supply chains, advance post-quantum readiness
+November 26, 2026
+FDD urges US Congress to designate space systems as critical infrastructure sector, citing cyber and counterspace threats
+November 26, 2026
+Resources
+Space Critical Infrastructure: The Final Frontier (FDD)
+Download
+From Aerospace to Assembly Lines: How Cybercriminals Are Targeting Manufacturing Supply Chains
+Download
+How Cyberwarfare Is Reshaping the Connected World
+Download
+AI Security and Critical Infrastructure Resilience (OTCC)
+Download
+Finding Critical Infrastructure Vulnerabilities with Off-the-Shelf AI
+Download
+ENISA 2026 Report on the State of Cybersecurity in the European Union
+Download
+Industrial Cyber Critical Infrastructure Handbook 2027
+Download
+AI Security Auditing Guidelines: A Risk-Based Framework for Secure and Accountable AI
+Download
+Related
+ARTEX AI framework automates cyberattacks from reconnaissance to privileged access, Microsoft warns
+Marlink names Greg Hyttenrauch CEO, with Erik Ceuppens becoming Chairman of the Board
+Booba ransomware spreads from US water treatment plant to local government network, exposing IT/OT network security gap
+BSI publishes first standards supporting EU Cyber Resilience Act, gives manufacturers product security risk framework
+CISA flags critical vulnerabilities in Danfoss, Schneider Electric and AutomationDirect industrial products
+Volant Manticore expands Iran-linked cyber espionage from Cyprus to Saudi Arabia, targeting critical sectors
+EU proposes Quantum Act to strengthen industrial capabilities, secure supply chains, advance post-quantum readiness
+FDD urges US Congress to designate space systems as critical infrastructure sector, citing cyber and counterspace threats
+PTC expands FedRAMP offerings with Windchill+ and Onshape Government Federal for defense contractors
+NRWA’s Water Watch Center supports nearly 100 water utilities with free cybersecurity monitoring across 26 US states
+Join the Industrial Cyber Community
+Get timely industrial cybersecurity news, in depth features, expert videos, virtual events, and access to the largest curated library of Industrial Cyber resources available.
+Register
+Contact Us
+Editorial
+Advertising
+Technology & Solutions
+Industries
+Vendors
+News
+Management & Strategy
+Follow Us
+Copyright © 2026 Industrial Cyber
+All rights reserved | Terms and Conditions
+Privacy Policy | Cookie Policy

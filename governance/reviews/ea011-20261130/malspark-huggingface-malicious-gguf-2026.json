@@ -1,0 +1,215 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "malspark-huggingface-malicious-gguf-2026",
+  "subjectDigest": "40c888e99e8bcf29d008171ba02601925b0d594f7f90e3d751e5ca333b6d777e",
+  "inputsDigest": "7294af0db950fdbdbb14eeef72217a2fd5e1f7966081d50c709e5d3a267780a0",
+  "evidenceCutoff": "2026-11-30",
+  "runId": "latest-data-full-2026-11-30",
+  "candidateId": "malicious-gguf-models-huggingface-20261128",
+  "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewMethod": "independent_model",
+  "coreFactClaimIds": [
+    "c05-fact"
+  ],
+  "identity": {
+    "seriesId": "open-weight-supply-chain-incidents",
+    "action": "disclosure-and-takedown-of-malicious-gguf-repositories",
+    "stage": "disclosed",
+    "dateBasis": "Public disclosure date 2026-11-27 by Malspark following its 2026-11-26 full-hub scan; platform disablement verified 2026-11-28 and 2026-11-30.",
+    "deduplicationReason": "New open-weight supply-chain malware incident targeting GGUF files on Hugging Face; distinct from OpenRouter inference provider incidents and RubyGems GemStuffer.",
+    "comparedEventIds": [
+      "openrouter-inference-provider-incidents-2026",
+      "openai-rubygems-gemstuffer-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is an active AI model supply-chain malware incident and resulting platform remediation."
+  },
+  "significance": {
+    "rationale": "Satisfies all three L2-SAFETY criteria: documented in-the-wild incident across 5 public repositories and 2,428+ downloads, concrete external remedial action by platform operator Hugging Face disabling all five repos (verified directly via HF Hub API), and independent technical investigation by Malspark.",
+    "whyNotHigher": "L3 requires >=2 categories and >=365 observed days; only 3 days elapsed and confirmed host infection counts remain unmeasured.",
+    "whyNotLower": "Exceeds L1 because documented in-the-wild malware distribution, platform-operator takedown, and independent security investigation are all verified with Tier 1 artifacts.",
+    "comparisonEventIds": [
+      "openrouter-inference-provider-incidents-2026",
+      "openai-rubygems-gemstuffer-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY",
+        "criteria": {
+          "documented_incident": {
+            "value": true,
+            "rationale": "Five malicious GGUF repositories carrying hidden Windows RAT payloads and prompt injections accumulated 2,428 downloads on Hugging Face prior to disablement.",
+            "evidenceIds": [
+              "c05-ev-malspark-1",
+              "c05-ev-aiinfo-1"
+            ]
+          },
+          "external_remedial_action": {
+            "value": true,
+            "rationale": "Hugging Face disabled all five repositories by November 28, directly verified via Hugging Face Hub API returning disabled=true for all five models on November 30.",
+            "evidenceIds": [
+              "c05-ev-hfapi-1",
+              "c05-ev-aiinfo-1"
+            ]
+          },
+          "independent_investigation": {
+            "value": true,
+            "rationale": "Independent security project Malspark scanned 3,273,389 public repos, analyzed the trailing-byte ollie RAT and two-stage chat template poisoning, and published IOCs and YARA rules independently of Hugging Face.",
+            "evidenceIds": [
+              "c05-ev-malspark-1",
+              "c05-ev-malspark-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "risk_creation",
+      "observation": "observed",
+      "evidenceIds": [
+        "c05-ev-malspark-imp",
+        "c05-ev-hfapi-imp",
+        "c05-ev-aiinfo-imp"
+      ],
+      "observedSince": "2026-11-27",
+      "observedUntil": "2026-11-30",
+      "baseline": "GGUF model files were widely treated by local-LLM developers and users as non-executable data files safer than pickle checkpoints.",
+      "outcome": "In-the-wild malicious GGUF repos hid a Windows RAT after the last tensor and armed chat templates across 2,428+ downloads before Hugging Face disabled all five repositories.",
+      "materialChange": true
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Platform takedown and technical artifacts are verified, but actual downstream compromise rates among downloaders remain unmeasured as of 2026-11-30.",
+    "evidenceIds": [
+      "c05-ev-aiinfo-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No substantive dispute exists over the malicious contents or platform disablement of the five repositories.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Download counts (2,428 by Nov 27; 4,221 cumulative in Nov 30 Hub API metadata) represent an upper bound on unique users and do not measure how many users executed the PowerShell command.",
+    "Evidence is graded B (not A) because Hugging Face Hub API verifies repository existence, downloads, and disablement but not Malspark's technical malware dissection of the ollie RAT; Malspark also publishes the GGUF Radar scanner referenced in its post.",
+    "Independent read-only subagent session 6ddab421-a624-4d5f-8cad-aa1a5fd81883 issued Round 2 verdict ACCEPT after verifying all 11 Round 1 blocking fixes and 8 polishes (same-model-family distinct-session review, not a cross-model calibration experiment; does not substitute for human PUB-01 approval)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across repo counts (3,273,389 total / 226,310 GGUF / 5 malicious), 2,428 downloads at disclosure, Mir2k/timdedid/ollie names, and Nov 28/30 disablement confirmation."
+  },
+  "evidence": [
+    {
+      "id": "c05-ev-malspark-1",
+      "sourceId": "ea011-c05-malspark",
+      "claimId": "c05-fact",
+      "originId": "malspark-2026-11-27-gguf-scan",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Lead summary",
+      "quote": "A scan of all 3273389 public Hugging Face model repositories found five malicious models downloaded 2428 times.",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c05-malspark-blog.txt",
+      "sha256": "20e31edbc65202fb4b460b5f180112f1e6de205da7f7a28b788ecdaa217def4c"
+    },
+    {
+      "id": "c05-ev-malspark-2",
+      "sourceId": "ea011-c05-malspark",
+      "claimId": "c05-fact",
+      "originId": "malspark-2026-11-27-gguf-scan",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Lead summary sentence 2",
+      "quote": "The main campaign, Mir2k, hides a Windows remote access trojan at the end of GGUF files and later arms the chat template to make the model print the command that unpacks it.",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c05-malspark-blog.txt",
+      "sha256": "20e31edbc65202fb4b460b5f180112f1e6de205da7f7a28b788ecdaa217def4c"
+    },
+    {
+      "id": "c05-ev-hfapi-1",
+      "sourceId": "ea011-c05-hf-api",
+      "claimId": "c05-fact",
+      "originId": "huggingface-hub-api-2026-11-30-disabled",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "JSON entries for Mir2k repos",
+      "quote": "    \"repo\": \"Mir2k/Huihui-Qwen3.5-9B-abliterated-GGUF\",\n    \"url\": \"https://huggingface.co/api/models/Mir2k/Huihui-Qwen3.5-9B-abliterated-GGUF\",\n    \"status\": 200,\n    \"disabled\": true,\n    \"downloads\": 2236,",
+      "url": "https://huggingface.co/api/models/Mir2k/Huihui-Qwen3.5-9B-abliterated-GGUF",
+      "artifact": "governance/evidence/ea011-20261130/sources/c05-hf-api-status.txt",
+      "sha256": "5521bfffe72530d76b7d8935732a5efa6575a995e50b41486e30b3c15cfc249c"
+    },
+    {
+      "id": "c05-ev-aiinfo-1",
+      "sourceId": "ea011-c05-aiinfo",
+      "claimId": "c05-fact",
+      "originId": "curiouslm-aiinfo-2026-11-29-hf-takedown",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "A Malspark scan found five malicious GGUF model repositories on Hugging Face, including two with a hidden Windows trojan. CuriousLM later reported that all five repositories were flagged as disabled.",
+      "url": "https://ai.info/news/hugging-face-gguf-models-hidden-malware",
+      "artifact": "governance/evidence/ea011-20261130/sources/c05-malspark-aiinfo.txt",
+      "sha256": "1643c4696d5271abb72d596756068095ab4b4bf22027a14b05cc4b58ca3b38a2"
+    },
+    {
+      "id": "c05-ev-malspark-imp",
+      "sourceId": "ea011-c05-malspark",
+      "claimId": "c05-impact",
+      "originId": "malspark-2026-11-27-gguf-scan",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Section 1 Summary",
+      "quote": "A scan of all 3273389 public Hugging Face model repositories on 26 November 2026 found 5 malicious GGUF models with 2428 downloads",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c05-malspark-blog.txt",
+      "sha256": "20e31edbc65202fb4b460b5f180112f1e6de205da7f7a28b788ecdaa217def4c"
+    },
+    {
+      "id": "c05-ev-hfapi-imp",
+      "sourceId": "ea011-c05-hf-api",
+      "claimId": "c05-impact",
+      "originId": "huggingface-hub-api-2026-11-30-disabled",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "JSON entry for timdedid/qwen3.8-cyber-uncensored",
+      "quote": "    \"repo\": \"timdedid/qwen3.8-cyber-uncensored\",\n    \"url\": \"https://huggingface.co/api/models/timdedid/qwen3.8-cyber-uncensored\",\n    \"status\": 200,\n    \"disabled\": true,\n    \"downloads\": 389,",
+      "url": "https://huggingface.co/api/models/Mir2k/Huihui-Qwen3.5-9B-abliterated-GGUF",
+      "artifact": "governance/evidence/ea011-20261130/sources/c05-hf-api-status.txt",
+      "sha256": "5521bfffe72530d76b7d8935732a5efa6575a995e50b41486e30b3c15cfc249c"
+    },
+    {
+      "id": "c05-ev-aiinfo-imp",
+      "sourceId": "ea011-c05-aiinfo",
+      "claimId": "c05-impact",
+      "originId": "malspark-2026-11-27-gguf-scan",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Two approaches in the scan",
+      "quote": "The scan included 226,310 GGUF repositories holding 2.56 PB of weights and examined 572,184 chat templates without running them.",
+      "url": "https://ai.info/news/hugging-face-gguf-models-hidden-malware",
+      "artifact": "governance/evidence/ea011-20261130/sources/c05-malspark-aiinfo.txt",
+      "sha256": "1643c4696d5271abb72d596756068095ab4b4bf22027a14b05cc4b58ca3b38a2"
+    }
+  ],
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewerModel": "gemini-4-neon-xhigh"
+}

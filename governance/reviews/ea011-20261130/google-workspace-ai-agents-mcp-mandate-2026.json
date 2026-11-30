@@ -1,0 +1,216 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-workspace-ai-agents-mcp-mandate-2026",
+  "subjectDigest": "ca80011da0ead92eac6177fd25eaec71d3e9c181f64d9a3cbaa166f47ab28e4a",
+  "inputsDigest": "fffabe7c54ea3c68bde045d78ce3bdc9cd29e20a3b0326b6f9b4e8e1244bba38",
+  "evidenceCutoff": "2026-11-30",
+  "runId": "latest-data-full-2026-11-30",
+  "candidateId": "google-workspace-ai-agents-mcp-mandate-20261124",
+  "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewMethod": "independent_model",
+  "coreFactClaimIds": [
+    "c04-fact"
+  ],
+  "identity": {
+    "seriesId": "platform-ai-agent-access-gateways",
+    "action": "ga-launch-of-workspace-mcp-cli-and-rest-deprecation-mandate",
+    "stage": "available",
+    "dateBasis": "Google Workspace Updates release date 2026-11-24 making Workspace MCP servers and CLI generally available and announcing the Feb 1, 2027 enforcement schedule.",
+    "deduplicationReason": "Distinct Google Workspace agent gateway launch and MCP/CLI mandate; separate from Signal and United Airlines third-party agent restrictions.",
+    "comparedEventIds": [
+      "signal-mobile-ai-agent-restrictions-2026",
+      "united-airlines-ai-agent-restrictions-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is general availability of productized developer/enterprise Workspace MCP servers, CLI, usage tiers, and API access rules."
+  },
+  "significance": {
+    "rationale": "Significant enterprise SaaS standardization around MCP with a mandatory migration deadline, held at L1 because external multi-organization production adoption is not yet documented.",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires at least two unaffiliated organizations documented in real production use; GA began 2026-11-24 and mandatory REST enforcement starts 2027-02-01.",
+    "whyNotLower": "Direct GA launch by a major enterprise productivity platform paired with a formal protocol mandate merits L1 with immediate observed accessibility impact (+1).",
+    "comparisonEventIds": [
+      "signal-mobile-ai-agent-restrictions-2026",
+      "united-airlines-ai-agent-restrictions-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Launches managed MCP servers/CLI for eight Workspace apps while mandating agent migration off direct REST APIs starting 2027-02-01.",
+            "evidenceIds": [
+              "c04-ev-updates-1",
+              "c04-ev-blog-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "No two unaffiliated external production deployments of the Workspace MCP servers or CLI were independently documented within six days of GA.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c04-ev-updates-imp",
+        "c04-ev-blog-imp",
+        "c04-ev-helpnet-imp"
+      ],
+      "observedSince": "2026-11-24",
+      "observedUntil": "2026-11-30",
+      "baseline": "AI agents integrating with Google Workspace relied on bespoke direct REST connectors lacking standardized Workspace-level agent governance.",
+      "outcome": "Eight Google-managed Workspace MCP servers and Workspace CLI became generally available with standardized tiers, DLP, and audit logging.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Managed MCP servers and CLI reached GA on 2026-11-24 while mandatory REST enforcement begins 2027-02-01 and quota billing starts 2027-04-01; external enterprise migration impact is still emerging.",
+    "evidenceIds": []
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No verified human-authored independent reporting of organized developer backlash was captured as of 2026-11-30 (an AI-agent-written blog claiming Gmail MCP cannot send email was excluded after independent review caught both AI authorship and contradiction against Google's official docs/Help Net Security).",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Technical throttling/enforcement of direct REST API calls does not begin until February 1, 2027 and quota-related billing begins April 1, 2027, so future enforcement disruption is not yet scored.",
+    "External production adoption rates remain unmeasured as of 2026-11-30; an AI-agent-authored blog post about Gmail MCP send limits was explicitly excluded after audit.",
+    "Independent read-only subagent session 6ddab421-a624-4d5f-8cad-aa1a5fd81883 issued Round 2 verdict ACCEPT after verifying all 11 Round 1 blocking fixes and 8 polishes (same-model-family distinct-session review, not a cross-model calibration experiment; does not substitute for human PUB-01 approval)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity on 8 Workspace apps, Nov 24 GA date, Feb 1, 2027 enforcement date, April 1, 2027 billing date, >99% Standard tier claim, and 30-day Google Technical Information retention cap."
+  },
+  "evidence": [
+    {
+      "id": "c04-ev-updates-1",
+      "sourceId": "ea011-c04-gws-updates",
+      "claimId": "c04-fact",
+      "originId": "google-workspace-2026-11-24-mcp-cli",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "MCP or CLI requirement section",
+      "quote": "AI agents or similar access tools must use Workspace MCP servers or the Workspace CLI to access Workspace data, rather than calling Workspace REST APIs directly. Technical enforcement begins on February 1, 2027.",
+      "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+      "artifact": "governance/evidence/ea011-20261130/sources/c04-gws-updates.txt",
+      "sha256": "9610bb595fa5425ad7eacd5ed7a6199086fb94e00fa9e5091275340b3d864b6d"
+    },
+    {
+      "id": "c04-ev-blog-1",
+      "sourceId": "ea011-c04-gws-blog",
+      "claimId": "c04-fact",
+      "originId": "google-workspace-2026-11-24-mcp-cli",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Now generally available section",
+      "quote": "To modernize how agents interact with your data in Workspace, we’re making the Workspace Model Context Protocol (MCP) servers and CLI generally available.",
+      "url": "https://workspace.google.com/blog/product-announcements/built-for-trust-and-control-new-ai-agent-protections-and-developer-tools-in-google-workspace",
+      "artifact": "governance/evidence/ea011-20261130/sources/c04-gws-blog.txt",
+      "sha256": "f7f3d4766dbe50bf89d12065c14d3762d8fe9845501c74dcc680d94b2c9236ee"
+    },
+    {
+      "id": "c04-ev-helpnet-1",
+      "sourceId": "ea011-c04-helpnet",
+      "claimId": "c04-fact",
+      "originId": "helpnet-2026-11-26-google-mcp-mandate",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Headline",
+      "quote": "Google mandates MCP or CLI access for Workspace AI agents starting February 2027",
+      "url": "https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c04-gws-helpnet.txt",
+      "sha256": "ba54bbbe1f148305ae81ca341c586227509e03ca53604cc646a2baba92c7df44"
+    },
+    {
+      "id": "c04-ev-updates-imp",
+      "sourceId": "ea011-c04-gws-updates",
+      "claimId": "c04-impact",
+      "originId": "google-workspace-2026-11-24-mcp-cli",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Usage tier note",
+      "quote": "Over 99% of active developers currently operate within the Standard tier and will continue to access these APIs at no additional cost.",
+      "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+      "artifact": "governance/evidence/ea011-20261130/sources/c04-gws-updates.txt",
+      "sha256": "9610bb595fa5425ad7eacd5ed7a6199086fb94e00fa9e5091275340b3d864b6d"
+    },
+    {
+      "id": "c04-ev-blog-imp",
+      "sourceId": "ea011-c04-gws-blog",
+      "claimId": "c04-impact",
+      "originId": "google-workspace-2026-11-24-mcp-cli",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Governance paragraph",
+      "quote": "For Workspace customers, agent governance is built in from day one: user confirmations, data loss prevention (DLP) rules, access controls, and audit logging help IT and security teams monitor and manage agent actions.",
+      "url": "https://workspace.google.com/blog/product-announcements/built-for-trust-and-control-new-ai-agent-protections-and-developer-tools-in-google-workspace",
+      "artifact": "governance/evidence/ea011-20261130/sources/c04-gws-blog.txt",
+      "sha256": "f7f3d4766dbe50bf89d12065c14d3762d8fe9845501c74dcc680d94b2c9236ee"
+    },
+    {
+      "id": "c04-ev-helpnet-imp",
+      "sourceId": "ea011-c04-helpnet",
+      "claimId": "c04-impact",
+      "originId": "helpnet-2026-11-26-google-mcp-mandate",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Human approval paragraph",
+      "quote": "Workspace MCP servers and the CLI enforce user confirmation for sensitive operations, such as sending emails, modifying Drive sharing permissions, or performing bulk edits.",
+      "url": "https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c04-gws-helpnet.txt",
+      "sha256": "ba54bbbe1f148305ae81ca341c586227509e03ca53604cc646a2baba92c7df44"
+    },
+    {
+      "id": "c04-ev-updates-lim",
+      "sourceId": "ea011-c04-gws-updates",
+      "claimId": "c04-limitation",
+      "originId": "google-workspace-2026-11-24-mcp-cli",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Data-retention limits",
+      "quote": "Our new Workspace AI Tools Addendum prohibits using AI agents and other access tools for certain activities that could raise security risks",
+      "url": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+      "artifact": "governance/evidence/ea011-20261130/sources/c04-gws-updates.txt",
+      "sha256": "9610bb595fa5425ad7eacd5ed7a6199086fb94e00fa9e5091275340b3d864b6d"
+    },
+    {
+      "id": "c04-ev-helpnet-lim",
+      "sourceId": "ea011-c04-helpnet",
+      "claimId": "c04-limitation",
+      "originId": "helpnet-2026-11-26-google-mcp-mandate",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "New restrictions on enterprise data handling",
+      "quote": "The addendum also establishes a 30-day retention limit for Google Technical Information, which includes vector embeddings, memory indexes, user profiles, and organizational graphs but excludes user data.",
+      "url": "https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c04-gws-helpnet.txt",
+      "sha256": "ba54bbbe1f148305ae81ca341c586227509e03ca53604cc646a2baba92c7df44"
+    }
+  ],
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewerModel": "gemini-4-neon-xhigh"
+}

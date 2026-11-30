@@ -1,0 +1,274 @@
+{
+  "batchId": "ea011-20261130",
+  "taskId": "EA-011",
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "runId": "latest-data-full-2026-11-30",
+  "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833",
+  "baselineCommit": "902e7bdc88d8d60ac97da907d53d525df2239574",
+  "evidenceCutoff": "2026-11-30",
+  "requestArtifact": "EA011_EXACT_APPROVAL_REQUEST.json",
+  "requestArtifactSha256": "addc7fbf5ed59ff1d14754ab75ce6cc3a441d603c0b8bad93f8d9ac54b0cd9b4",
+  "approvalMethod": "single_pass_unified_exact_human_reply",
+  "conversationId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "userReplyText": "批准",
+  "confirmedAtUTC": "2026-11-30T23:40:03Z",
+  "approvedAt": "2026-11-30",
+  "actorType": "human",
+  "actor": "EpochArc user (antigravity session eb6ae22d direct reply 2026-11-30T23:40:03Z)",
+  "independentReview": {
+    "reviewerSessionId": "6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+    "reviewerModel": "gemini-4-neon-xhigh",
+    "reviewMethod": "independent_model",
+    "sameModelFamilyDistinctSession": true,
+    "verdict": "ACCEPT",
+    "round1BlockingIssuesResolved": 11,
+    "round1PolishesResolved": 8,
+    "remainingBlockingIssues": 0
+  },
+  "scope": "Unified exact human approval for 15 EA-011 events (2 L2 + 13 L1), 45 appended ea011-* sources (769 canonical sources untouched), and publication/push/live-verification.",
+  "excludedFromConfirmPool": [
+    {
+      "candidateId": "openai-india-copyright-overseas-training-20261130",
+      "decision": "hold",
+      "reason": "EVID-03 hold: single Reuters dispatch syndicated across all outlets (Reuters discloses 26% stake in plaintiff ANI); no court PDF or second independent origin as of 2026-11-30 (Grade C < Grade B floor)."
+    },
+    {
+      "candidateId": "us-four-federal-cases-974m-nvidia-smuggling-20261129",
+      "decision": "skip",
+      "reason": "IDENT-01 skip: Nov 29 roundup compiling four historical DOJ cases (Nov 2025 - Oct 1, 2026); no new Nov 24-30 action."
+    },
+    {
+      "candidateId": "nyt-photographers-photoshop-ai-warning-20261125",
+      "decision": "hold",
+      "reason": "EVID-03 hold: The Verge and PetaPixel both received direct NYT spokesperson confirmations of the Nov 24 email, but all captured Tier 2 reports trace to the same single NYT internal-memo/spokesperson origin (DPReview HTTP 403, no public NYT release or Adobe confirmation -> Grade C < Grade B floor)."
+    }
+  ],
+  "subjects": [
+    {
+      "kind": "event",
+      "subjectId": "alpoge-claude-riemann-hypothesis-proof-2026",
+      "date": "2026-11-20",
+      "categories": [
+        "capability"
+      ],
+      "significance": 2,
+      "impactIndex": 3,
+      "subjectDigest": "adcd191924f6fe9408a966beee39bf03139b25f12e2a999ed5cbad4a1f3d1024",
+      "reviewDigest": "25c035581ff33676e43424d6c0fef72ce4ed21672eacfa9bfa6685182abbb509",
+      "inputsDigest": "31ed52358f9c32e2b58937542a23a0a581d82957845b53f7222a0f12964d24a2",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "malspark-huggingface-malicious-gguf-2026",
+      "date": "2026-11-27",
+      "categories": [
+        "safety"
+      ],
+      "significance": 2,
+      "impactIndex": 3,
+      "subjectDigest": "40c888e99e8bcf29d008171ba02601925b0d594f7f90e3d751e5ca333b6d777e",
+      "reviewDigest": "43a752e15851bbc65dc7e6bd1e3d3cfc13ba7482c584b325862c7b7e952f917b",
+      "inputsDigest": "7294af0db950fdbdbb14eeef72217a2fd5e1f7966081d50c709e5d3a267780a0",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "new-york-ai-chatbot-toy-ban-2026",
+      "date": "2026-11-24",
+      "categories": [
+        "governance"
+      ],
+      "significance": 1,
+      "impactIndex": 0,
+      "subjectDigest": "ec9e6599bdcdb429a3af392437f7458d8e47ef7ad67b2c12451acbaa5806f31a",
+      "reviewDigest": "8b6b42df48bedf4c6b35aa9bd59ae79426bca0da008e9e6a2350dbe8e8e0f7df",
+      "inputsDigest": "64ce2e30520883734711d43d65fd96583af2e93fd94071cd610d052fc77f80b3",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "character-ai-bankruptcy-chat-auction-ags-2026",
+      "date": "2026-11-24",
+      "categories": [
+        "governance"
+      ],
+      "significance": 1,
+      "impactIndex": 0,
+      "subjectDigest": "e71f1191217761b4c67d89be78a04365d03bdaa5e6d55ba9eea17d5ce96c0dbe",
+      "reviewDigest": "d81b5557838b17d897c77bd5d9123f5da58d9fb302d1f1b9b236ceba5f9e2336",
+      "inputsDigest": "3eca8623ad3d3d78cb2a3fcc5dae9aa654d32761de607ce764c69d85d9be1487",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "switzerland-italy-ai-agent-cyberattacks-2026",
+      "date": "2026-11-26",
+      "categories": [
+        "safety"
+      ],
+      "significance": 1,
+      "impactIndex": 3,
+      "subjectDigest": "e5c78d80815e65e4ef352751f92307a85a7206a6af834122cc8e066c10b3d6e6",
+      "reviewDigest": "7098ba5d9991ecab4f7ea37d6de8d3acefda73abc792a40167519879cd93f375",
+      "inputsDigest": "b8c9f822735ad1c8cb8bccdeda791bc6e41ae49bb4a7da07836b2f8bf82cac97",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "google-workspace-ai-agents-mcp-mandate-2026",
+      "date": "2026-11-24",
+      "categories": [
+        "product"
+      ],
+      "significance": 1,
+      "impactIndex": 2,
+      "subjectDigest": "ca80011da0ead92eac6177fd25eaec71d3e9c181f64d9a3cbaa166f47ab28e4a",
+      "reviewDigest": "a47331bfba3d52011afef2b427a5b80e41841e31bdace6cd8ad8c45f6502a9d0",
+      "inputsDigest": "fffabe7c54ea3c68bde045d78ce3bdc9cd29e20a3b0326b6f9b4e8e1244bba38",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "anthropic-claude-code-sabotage-controversy-2026",
+      "date": "2026-11-28",
+      "categories": [
+        "safety"
+      ],
+      "significance": 1,
+      "impactIndex": 0,
+      "subjectDigest": "1b9add299d87039052f79f75d381d41473b2ec760de846544d83c0c1f710153d",
+      "reviewDigest": "34fdfc9a8bd5071b92fd1dca20f1fe2945d5e61409a24e567a659b4ffb01615a",
+      "inputsDigest": "e2d84e19ab35fd925de8eb0dd1b84bdffc0089db4256c306a3987a1b9168df22",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "aws-quick-docs-sheets-slides-2026",
+      "date": "2026-11-30",
+      "categories": [
+        "product"
+      ],
+      "significance": 1,
+      "impactIndex": 0,
+      "subjectDigest": "b034921e410805363240c47394ddea13ab4a37040d261c00562820431efd6307",
+      "reviewDigest": "42ba93dfe6e927719a974d5598d1c0a5806baa86207eea0c8eb964c48d01c10d",
+      "inputsDigest": "31b31db0024ac6fbef494938094e50c5bbaba770713646115ef62a333bebf256",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "spacex-44b-nvidia-chip-financing-2026",
+      "date": "2026-11-20",
+      "categories": [
+        "commerce"
+      ],
+      "significance": 1,
+      "impactIndex": 2,
+      "subjectDigest": "4d4a92dc421da8f81390a2488f3ae6d49d1ba69e77c8628d731e19cbbd7d701e",
+      "reviewDigest": "9ef6047ec0f13903a3ab14b6d4d1ceb111a6ef14466ebe2d2173de83ab8f0714",
+      "inputsDigest": "09657bee574a205fea0a2cdb04ddea116dd024bac18a91fa4f1bb9e2ac363edd",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "anthropic-claude-ship-2026",
+      "date": "2026-11-23",
+      "categories": [
+        "product"
+      ],
+      "significance": 1,
+      "impactIndex": 2,
+      "subjectDigest": "eeb7010b2ec0772b7621500b43e8d849f9a0932e86fdeacb61402918d1d871e8",
+      "reviewDigest": "88f51aa4c4b852670c62f99b722301da9859c6ec6a192313c6af88d57b415416",
+      "inputsDigest": "10f07d5e9e407f491fd2d9e10f626dd419881eeeba8c3bd55bd8fa8083ba8416",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "openai-gpt62-usage-limits-fix-2026",
+      "date": "2026-11-26",
+      "categories": [
+        "product"
+      ],
+      "significance": 1,
+      "impactIndex": 2,
+      "subjectDigest": "e77ae1de3c7022fe00979cce968529d6ad706945fe2fd1ede51eb529629e91ae",
+      "reviewDigest": "47f275ac4d97f93285864b11d5f3b4cc1ef532a4987f4e365aad9bed4a535561",
+      "inputsDigest": "9e31a2cddd962cb1525f027cd3b31846d3bc3345f4712684a83b5dd23c14bfb6",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "google-hardwaredx-datacenter-2026",
+      "date": "2026-11-17",
+      "categories": [
+        "capability"
+      ],
+      "significance": 1,
+      "impactIndex": 0,
+      "subjectDigest": "676afbc26d63f6fe76f8baec0f0883855c11598c947b4f3ee6f4a51a861919c4",
+      "reviewDigest": "db7a75945e1d499742c2164c4277bf658b5ed1cc6260924b47f1d1935bde566b",
+      "inputsDigest": "3c75daa768f3cf27ac2ff3678f7ab7c9536d47617b43e772cd41c3566bf80399",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "nuvacore-200m-series-a-2026",
+      "date": "2026-11-30",
+      "categories": [
+        "commerce"
+      ],
+      "significance": 1,
+      "impactIndex": 0,
+      "subjectDigest": "7be7bbddc2a452c9090da3920c763cb436ad6ad6e531280ac5607528aa17e13b",
+      "reviewDigest": "4baf8202f166f87a558c9849ca8c2f677526f29fdaa5ce50c7a6f11b46565606",
+      "inputsDigest": "0188a3970c96ec80214dbba287c5d293f6f5850cbc577d589c98de658f44dc57",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "nvidia-pirated-books-adobe-amended-complaint-2026",
+      "date": "2026-11-24",
+      "categories": [
+        "governance"
+      ],
+      "significance": 1,
+      "impactIndex": 0,
+      "subjectDigest": "952fd82f2ae808f9832e35938d094e1cc873c9d136f5fc59bf0c2433c1826e9a",
+      "reviewDigest": "7ba4a2da0f05eee5f0f795bce92004dc58fa87d3d0280d8eac9768cdfe20089d",
+      "inputsDigest": "82e81523767ff4350c05033903f8fff0f9476f5eeab83ccf0e41e46a32bf7a03",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    },
+    {
+      "kind": "event",
+      "subjectId": "moonshot-kimi-for-science-2026",
+      "date": "2026-11-27",
+      "categories": [
+        "product"
+      ],
+      "significance": 1,
+      "impactIndex": 0,
+      "subjectDigest": "14ceb8c110d47c65d697eeff2364fd584ca8d292f972a7703b32b452b04d8f44",
+      "reviewDigest": "4c85edd9deb586f873465c7e96a5b0bce7cdac3efdcaa6af67eacd5566bcfdb4",
+      "inputsDigest": "11d8820558c6f928904b9c7615629ac0f70439426002aea22392ba4a1858133e",
+      "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+      "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833"
+    }
+  ]
+}

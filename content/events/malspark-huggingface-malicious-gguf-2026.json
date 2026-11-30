@@ -1,0 +1,127 @@
+{
+  "id": "malspark-huggingface-malicious-gguf-2026",
+  "slug": "malspark-huggingface-malicious-gguf-2026",
+  "title": {
+    "en": "Malspark Uncovers Five Malicious GGUF Model Repositories on Hugging Face; Platform Disables All Five",
+    "zhHans": "安全研究机构 Malspark 披露 Hugging Face 五个恶意 GGUF 模型仓库，平台已全部禁用"
+  },
+  "searchSummary": {
+    "en": "A scan of all 3.27 million public Hugging Face repositories by Malspark uncovered five malicious GGUF model repos with 2,428 downloads hiding a Windows RAT and agent prompt injections; Hugging Face disabled all five repositories.",
+    "zhHans": "安全研究团队 Malspark 扫描 Hugging Face 全部 327 万个公开模型仓库后，披露五个累计下载 2,428 次的恶意 GGUF 仓库，暗藏 Windows 远控木马及智能体提示注入；Hugging Face 已禁用全部五个仓库。"
+  },
+  "summary": {
+    "en": "On November 27, 2026, independent security research group Malspark disclosed that a November 26 scan of all 3,273,389 public Hugging Face model repositories (covering 226,310 GGUF repositories and 2.56 PB of weights) uncovered five malicious GGUF repositories across two accounts (Mir2k and timdedid) totaling 2,428 downloads as of disclosure. Two Mir2k models appended a Windows remote access trojan ('ollie') after the final tensor—where GGUF loaders ignore trailing bytes—and later armed the embedded chat template to instruct models to print a PowerShell unpacking command, while three timdedid repositories hid coding-agent prompt injections. Hugging Face disabled all five repositories by November 28, directly confirmed via Hugging Face Hub API responses showing disabled=true on November 30.",
+    "zhHans": "2026 年 11 月 27 日，独立安全研究团队 Malspark 披露，其于 11 月 26 日扫描 Hugging Face 全部 3,273,389 个公开模型仓库（涵盖 226,310 个 GGUF 仓库、约 2.56 PB 权重）后，发现分属 Mir2k 与 timdedid 两个账号的五个恶意 GGUF 模型仓库，截至披露时累计下载 2,428 次。其中 Mir2k 的两个模型将名为 ollie 的 Windows 远控木马追加在最后一个张量字节之后（正常加载器不会读取该区域），随后再更新对话模板诱导模型输出 PowerShell 解包执行命令；timdedid 的三个仓库则隐藏了劫持编程智能体的提示注入。Hugging Face 于 11 月 28 日前禁用了全部五个仓库，11 月 30 日直接查询 Hugging Face Hub API 亦确认五者均处于 disabled=true 状态。"
+  },
+  "narrative": {
+    "en": "Local large-language-model users have widely treated GGUF as a safer data-only alternative to Python pickle checkpoints because standard inference loaders do not execute embedded code on load. Malspark's investigation demonstrated an active in-the-wild supply-chain technique bypassing that assumption through two stages: planting an executable payload in unparsed trailing bytes after the last tensor while shipping a benign chat template, then updating the repository's chat template days later so local runtimes silently prepend instructions urging users or autonomous coding agents to run a PowerShell extraction command. Alongside publishing indicators of compromise and YARA rules, Malspark released an open-source scanner (GGUF Radar) to detect and cleanly rebuild tampered files. Independent verification via CuriousLM and live Hugging Face Hub API checks confirmed all five repositories were disabled by the platform, though download counters represent an upper bound on unique affected users and actual infection counts remain unmeasured because execution required a user or agent to run the injected command.",
+    "zhHans": "本地大模型用户长期将 GGUF 格式视为比 Python pickle 更安全的纯数据权重容器，因为常规推理加载器在载入模型时不会执行代码。Malspark 的调查揭示了在野供应链攻击如何分阶段突破这一假设：攻击者先将可执行木马隐藏在最后一个张量之后的未解析尾部字节中并保持正常对话模板，数日后再替换仓库内的对话模板，使本地运行时隐蔽注入指令，诱导用户或自主编程智能体执行 PowerShell 命令以提取并运行木马。除公布入侵指标与 YARA 规则外，Malspark 还开源了 GGUF Radar 工具用于检测和清洗被篡改模型。CuriousLM 复核及 Hugging Face Hub API 实时状态查询均证实平台已禁用全部五个仓库；同时需注意，下载次数仅代表受影响用户规模的上限，且恶意载荷仍需用户或智能体执行命令方能触发，实际感染人数尚未量化。"
+  },
+  "date": "2026-11-27",
+  "datePrecision": "day",
+  "categories": [
+    "safety"
+  ],
+  "status": "published",
+  "significance": 2,
+  "impactIndex": 3,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "risk_creation",
+      "severity": -2,
+      "direction": "negative",
+      "description": {
+        "en": "In-the-wild malicious GGUF repositories on Hugging Face combined trailing-byte Windows RAT payloads with remotely armed chat-template prompt injections across 2,428+ downloads before platform disablement, challenging assumptions that GGUF files are inherently safe to load.",
+        "zhHans": "Hugging Face 上出现的在野恶意 GGUF 仓库结合尾部隐藏 Windows 远控木马与延迟激活的对话模板提示注入，在平台禁用前累计产生 2,428 次以上下载，动摇了 GGUF 模型文件天然安全的普遍假设。"
+      },
+      "affectedGroups": [
+        "developers",
+        "consumers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea011-c05-malspark",
+        "ea011-c05-hf-api",
+        "ea011-c05-aiinfo"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c05-fact",
+      "text": {
+        "en": "On November 27, 2026, Malspark disclosed five malicious GGUF repositories on Hugging Face (two Mir2k repos hiding the Windows RAT 'ollie' with armed chat templates and three timdedid repos injecting coding-agent commands) totaling 2,428 downloads across a scan of 3,273,389 public repos; Hugging Face disabled all five repositories by November 28, verified via Hugging Face Hub API.",
+        "zhHans": "2026 年 11 月 27 日，Malspark 披露在对 3,273,389 个 Hugging Face 公开仓库扫描后发现五个恶意 GGUF 仓库（Mir2k 两个仓库隐藏 Windows 远控木马 ollie 及武装对话模板，timdedid 三个仓库植入编程智能体命令注入），累计下载 2,428 次；Hugging Face 已于 11 月 28 日前全部禁用，并经 Hub API 核实。"
+      },
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea011-c05-malspark",
+        "ea011-c05-hf-api",
+        "ea011-c05-aiinfo"
+      ]
+    },
+    {
+      "id": "c05-impact",
+      "text": {
+        "en": "Active exploitation of GGUF trailing bytes and delayed chat-template poisoning exposed local-LLM developers and end users to supply-chain malware delivery and prompted platform-level repository disablement plus open-source GGUF scanning tooling.",
+        "zhHans": "利用 GGUF 尾部字节与延迟对话模板投毒的在野攻击使本地大模型开发者与普通用户面临供应链木马风险，并促成平台级仓库禁用与开源 GGUF 检测工具发布。"
+      },
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea011-c05-malspark",
+        "ea011-c05-hf-api",
+        "ea011-c05-aiinfo"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea011-c05-malspark",
+      "supports": [
+        "c05-fact",
+        "c05-impact"
+      ]
+    },
+    {
+      "sourceId": "ea011-c05-hf-api",
+      "supports": [
+        "c05-fact",
+        "c05-impact"
+      ]
+    },
+    {
+      "sourceId": "ea011-c05-aiinfo",
+      "supports": [
+        "c05-fact",
+        "c05-impact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "openrouter-inference-provider-incidents-2026",
+    "nvidia-hugging-face-acquisition-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-11-30",
+    "updatedAt": "2026-11-30",
+    "reviewedAt": "2026-11-30",
+    "lastSourceCheckAt": "2026-11-30",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea011-20261130/malspark-huggingface-malicious-gguf-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-11-30",
+        "changeType": "created",
+        "summary": "EA-011 v2.4 staging event created and independently audited by antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883"
+      }
+    ],
+    "publishedAt": "2026-11-30"
+  }
+}

@@ -1,6 +1,6 @@
 # 当前工作清单与接手状态
 
-最后核对：**2026-11-27 UTC**。维护者：当前协调 Agent；任务 owner 另记。
+最后核对：**2026-11-30 UTC**。维护者：当前协调 Agent；任务 owner 另记。
 
 这是当前待办的唯一索引，不是编辑规则、自动调度器或发布授权。规则见 [EDITORIAL-STANDARD](EDITORIAL-STANDARD.md)，执行见 [WORKFLOW](WORKFLOW.md)，认领规则见 [根目录 AGENTS.md](../../AGENTS.md)。旧批次中的 status/progress/README 只是当时快照；冲突时核对 Git、实际批准及发布报告，不能按文件名猜测。
 
@@ -36,6 +36,31 @@
 ## 当前任务卡
 
 状态与认领字段定义见文末。优先顺序不是执行授权。
+
+### EA-011：新一轮增量发现与内容生产（2026-11-24 至 2026-11-30 UTC，已精确批准并合并提交，待公网核验）
+
+- status：`in_progress`
+- 最新授权：2026-11-30T23:40:03Z（本地 2026-12-01T07:40:03+08:00）用户明确回复「批准」，批准 `EA011_EXACT_APPROVAL_REQUEST.json`（SHA-256: `addc7fbf5ed59ff1d14754ab75ce6cc3a441d603c0b8bad93f8d9ac54b0cd9b4`）对应的全部 15 条事件、45 条新来源及白名单提交/推送/线上核验
+- owner / claimedAtUTC：antigravity-eb6ae22d / 2026-11-30T14:41:08Z（2026-11-30T23:42:00Z 获精确批准并写入正式库）
+- baseCommit / workspace：发布父提交 `902e7bdc88d8d60ac97da907d53d525df2239574` / `/Users/gang/pi-cwd-20260526/epocharc-workspace/active/2026-11-26-to-2026-11-30-discover/`
+- 已完成阶段与产物：
+  - **正式内容与治理记录**：写入 15 条 `status: "published"`（`publishedAt: "2026-11-30"`）新事件（含 2 条 L2：`alpoge-claude-riemann-hypothesis-proof-2026` [`L2-CAPABILITY`, idx 3]、`malspark-huggingface-malicious-gguf-2026` [`L2-SAFETY`, idx 3]，与 13 条 L1 [`5` 条非零影响 + `8` 条零影响]），尾部追加 45 条 `ea011-*` 来源（存量 769 条零改动，合计 814 条），写入 `governance/runs/latest-data-full-2026-11-30.json`（`runDigest`: `be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833`）、15 份 `governance/reviews/ea011-20261130/*.json`、88 份 `governance/evidence/ea011-20261130/` 冻结证据、真实人工批准上下文 `governance/evidence/2026-11-30/human/ea011-15-exact-approval-context.json`（SHA-256: `dff64d1daafce603` 见文件）及 15 份 `governance/approvals/*.json`。另按 `EVID-03`/`IDENT-01` 如实留置/跳过 3 项（`C07` hold、`C16` skip、`C18` hold）。
+  - **独立复核与正式库验收**：只读子会话 `antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883`（同模型家族独立只读会话，非跨模型校准实验）二轮复核签发 **`ACCEPT`**；正式仓库执行 `npm run test:editorial`（75/75）、`npm run test:impact-ui`（6/6）、`python3 -B scripts/validate_all.py`（0 错误，266 事件 / 814 来源 / 4 方向 / 6 主线，6 历史警告）、`report_impact_batch.py`（`flags: []`）、`npm run build`（280 EN + 280 zhHans 页 / 560 sitemap URL）及 `npm run test:seo`（10/10）全部通过。
+- blocker：等待推送后公网 `https://epoch-arc.com/` 数据 SHA-256 与双语详情页上线核验
+- nextAction：按 137 路径白名单提交并推送 `origin/main`，随后完成公网数据、30 个双语新事件详情页与 `/governance/*` 404 隔离核验并结案 `done`
+
+### EA-010：6 条专题叙事（Arcs）与 4 条可能方向（Directions）v2.4 更新
+
+- status：`done`
+- owner / claimedAtUTC：antigravity-eb6ae22d / 2026-11-27T15:44:30Z
+- baseCommit / workspace：发布父提交 `27edfb10ffdeb7904f3a1c36d5e3042a7afd2357` / `/Users/gang/pi-cwd-20260526/epocharc-workspace/active/2026-11-27-arcs-directions-update/`
+- 已完成、精确批准、推送并公网核验（勿重复发布）：
+  - 范围与证据：将全部 6 条 `content/arcs/*.json`（保留初始 `publishedAt`，未审 4 条全量迁入 v2.4 并增补第 5 章，已审 2 条增补第 5/6 章）与全部 4 条 `data/forecasts.json`（保留 `publishedAt: "2026-06-25"`，维持 `active`/`monitor_only`）更新至 `2026-11-26` 事件基线；尾部新增 37 条 `ad261127-*` 冻结来源（存量 732 条零修改；190/190 逐字引文匹配，0 孤儿来源；2014 The Guardian HTTP 403 如实记录改采 BBC News 2014）。
+  - 独立复核与人工批准：只读子会话 `antigravity-subagent:e052d72a-4409-43f6-bb18-d8fe7bb15568`（`independent_model`，同模型家族非跨模型实验）两轮对抗性复核最终签发全量 **`ACCEPT`**；用户于 `2026-11-28T00:45:30Z`（step 624）回复「批准」确认统一清单 `EA010_EXACT_APPROVAL_REQUEST_10.json`（SHA-256: `8c2e4c9d2312fa99e485ddb30ccf6666d78962ebb69a88e64e864bd0916dd964`），人工批准上下文记录在 `governance/evidence/2026-11-28/human/ea010-10-exact-approval-context.json`（SHA-256: `a1fc932e8f71415daf44d635e3f5ff6c683bdbd914337cd89dd0768996bd1366`），10 份精确批准文件写入 `governance/approvals/`。
+  - 验收与推送：`npm run test:editorial`（75/75）、`npm run test:impact-ui`（6/6）、`validate_all.py`（0 错误，251 事件/769 来源/4 方向/6 主线）、`npm run build` 与 `npm run test:seo`（10/10）全部通过；74 路径白名单提交推送至 `origin/main`：**`902e7bdc88d8d60ac97da907d53d525df2239574`**。
+  - 公网核验（`2026-11-28T00:52:15Z`，严格 HTTPS TLS，报告 `production-verification.json`）：`data/forecasts.json`、`data/arcs.json`、`data/sources.json`、`data/events.json`、`data/events_summary.json`、`sitemap.xml`、`rss.xml` 共 7 份文件 SHA-256 与构建产物 100% 字节级一致；24/24 个中英文双语专题与方向页（含 4 索引页 + 12 专题详情页 + 8 方向详情页）均返回 HTTP 200 且新章节/新信号内容匹配；`/governance/policy.json` 与 `/governance/runs/targeted-arcs-directions-20261127.json` 返回 HTTP 404 未暴露治理材料。
+- blocker：无
+- nextAction：无（本批次已结案上线；勿重复发布）
 
 ### EA-007：20 条零分问题排查与修复（当前优先）
 

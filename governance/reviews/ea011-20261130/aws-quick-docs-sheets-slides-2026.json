@@ -1,0 +1,144 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "aws-quick-docs-sheets-slides-2026",
+  "subjectDigest": "b034921e410805363240c47394ddea13ab4a37040d261c00562820431efd6307",
+  "inputsDigest": "31b31db0024ac6fbef494938094e50c5bbaba770713646115ef62a333bebf256",
+  "evidenceCutoff": "2026-11-30",
+  "runId": "latest-data-full-2026-11-30",
+  "candidateId": "aws-quick-office-ai-suite-20261130",
+  "runDigest": "be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewMethod": "independent_model",
+  "coreFactClaimIds": [
+    "c08-fact"
+  ],
+  "identity": {
+    "seriesId": "aws-quick-enterprise-productivity",
+    "action": "announcement-of-quick-docs-sheets-slides",
+    "stage": "announced",
+    "dateBasis": "Official AWS announcement published 2026-11-30.",
+    "deduplicationReason": "First announcement of AWS AI-native office applications (Quick Docs, Sheets, Slides); distinct from Microsoft Ignite MAI models.",
+    "comparedEventIds": [
+      "microsoft-ignite-mai-models-2026",
+      "google-gemini-4-neon-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is announcement of new enterprise AI-native productivity tools inside AWS Quick."
+  },
+  "significance": {
+    "rationale": "Notable entry by AWS into AI-native office suites challenging Microsoft 365 and Google Workspace, held at L1 with zero impact because external customer previews do not begin until Dec 2026 / Jan 2027.",
+    "whyNotHigher": "L2-PRODUCT requires at least two unaffiliated organizations using the new workflow in production; Quick Docs/Sheets/Slides are pre-preview announcements.",
+    "whyNotLower": "Major hyperscaler announcement entering the core productivity suite category verified via official release and CNBC/GeekWire meets L1 criteria.",
+    "comparisonEventIds": [
+      "microsoft-ignite-mai-models-2026",
+      "google-gemini-4-neon-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT",
+        "criteria": {
+          "new_workflow": {
+            "value": true,
+            "rationale": "Proposes agent-embedded document, spreadsheet, and slide authoring tied live to enterprise data sources inside AWS Quick.",
+            "evidenceIds": [
+              "c08-ev-aws-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "External previews start December 2026 (Docs) and January 2027 (Sheets/Slides); internal Amazon employee use does not constitute unaffiliated production adoption.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Announcement day (2026-11-30) precedes customer preview availability; no external adoption or market displacement observed.",
+    "evidenceIds": []
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No substantive controversy documented around the product announcement.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Internal usage figure (>150,000 Amazon employees/month for underlying Quick Docs tech) is company-internal and self-reported, not external production adoption.",
+    "Customer previews for Docs, Sheets, and Slides start Dec 2026 and Jan 2027; no observed external impact is scored yet.",
+    "Independent read-only subagent session 6ddab421-a624-4d5f-8cad-aa1a5fd81883 issued Round 2 verdict ACCEPT after verifying all 11 Round 1 blocking fixes and 8 polishes (same-model-family distinct-session review, not a cross-model calibration experiment; does not substitute for human PUB-01 approval)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across Dec 2026 / Jan 2027 preview dates, 150,000 internal Amazon employees, seven industries, and HP AI PC collaboration."
+  },
+  "evidence": [
+    {
+      "id": "c08-ev-aws-1",
+      "sourceId": "ea011-c08-aws-official",
+      "claimId": "c08-fact",
+      "originId": "aws-reinvent-2026-11-30-quick-suite",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "AI-native docs, sheets, and slides section",
+      "quote": "Quick Docs will be available in preview for customers starting in December. The technology behind Quick Docs is already used by more than 150,000 Amazon employees each month. Quick Sheets and Quick Slides will be available in preview in January 2027.",
+      "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+      "artifact": "governance/evidence/ea011-20261130/sources/c08-aws-official.txt",
+      "sha256": "3ed3b93ca36b966c6733bf42c70558cea05378bb7c84c33f0d771d40243da4ed"
+    },
+    {
+      "id": "c08-ev-aws-2",
+      "sourceId": "ea011-c08-aws-official",
+      "claimId": "c08-fact",
+      "originId": "aws-reinvent-2026-11-30-quick-suite",
+      "accessedAt": "2026-11-30",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Key takeaways bullet 2",
+      "quote": "New industry catalog gives Quick specialized agents, plugins, connectors, and skills for seven industries, to handle domain-specific work from the start.",
+      "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+      "artifact": "governance/evidence/ea011-20261130/sources/c08-aws-official.txt",
+      "sha256": "3ed3b93ca36b966c6733bf42c70558cea05378bb7c84c33f0d771d40243da4ed"
+    },
+    {
+      "id": "c08-ev-cnbc-1",
+      "sourceId": "ea011-c08-cnbc",
+      "claimId": "c08-fact",
+      "originId": "cnbc-2026-11-30-aws-quick",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Amazon Web Services' new Quick Docs, Quick Sheets and Quick Slides represent alternatives to Microsoft's dominant Word, Excel and PowerPoint.",
+      "url": "https://www.cnbc.com/2026/11/30/aws-quick-docs-sheets-slides-microsoft.html",
+      "artifact": "governance/evidence/ea011-20261130/sources/c08-aws-cnbc.txt",
+      "sha256": "9d4665f2d8547a8c40ea87e50bb1af98912ed857fa11ae058c77cef5d7e1a229"
+    },
+    {
+      "id": "c08-ev-geekwire-1",
+      "sourceId": "ea011-c08-geekwire",
+      "claimId": "c08-fact",
+      "originId": "geekwire-2026-11-30-aws-quick",
+      "accessedAt": "2026-11-30",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Availability line",
+      "quote": "Availability: Quick Docs will be available in preview starting in December, and Quick Sheets and Quick Slides in January 2027, according to the company.",
+      "url": "https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/",
+      "artifact": "governance/evidence/ea011-20261130/sources/c08-aws-geekwire.txt",
+      "sha256": "4a8b319412bdc5dfbcc3b64308f60f33d3a6089b5a50667961c9cc664c3172f2"
+    }
+  ],
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+  "reviewerModel": "gemini-4-neon-xhigh"
+}

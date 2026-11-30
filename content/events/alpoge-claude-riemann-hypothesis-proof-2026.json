@@ -1,0 +1,184 @@
+{
+  "id": "alpoge-claude-riemann-hypothesis-proof-2026",
+  "slug": "alpoge-claude-riemann-hypothesis-proof-2026",
+  "title": {
+    "en": "Anthropic Mathematician Levent Alpöge and Claude Produce Lean-Verified Formal Proof of the Riemann Hypothesis",
+    "zhHans": "Anthropic 数学家 Levent Alpöge 借助 Claude 产出经 Lean 独立验证的黎曼猜想形式化证明"
+  },
+  "searchSummary": {
+    "en": "Anthropic number theorist Levent Alpöge released a 17-million-line Lean 4 formalization proving the Riemann Hypothesis and Generalized Riemann Hypothesis with an internal Claude model; Lean FRO, Mathlib Initiative, and MIT independently certified the proof's formal validity.",
+    "zhHans": "Anthropic 数论学家 Levent Alpöge 借助内部版 Claude 发布约 1,700 万行 Lean 4 代码，形式化证明了黎曼猜想与广义黎曼猜想；Lean FRO、Mathlib Initiative 与 MIT 学者已独立确认该形式化证明有效。"
+  },
+  "summary": {
+    "en": "On November 20, 2026, Anthropic mathematician Levent Alpöge published a personal remark and a 17-million-line Lean 4 codebase proving both the classical Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet L-functions, developed over roughly six weeks using an unreleased internal version of Claude. Within 24 hours, on November 21, the Lean Focused Research Organization (Lean FRO) and the Mathlib Initiative jointly certified full confidence that both the Mathlib statement and the formal proof are correct, corroborated by MIT mathematician Andrew Sutherland's sandboxed rebuild and multi-kernel verification across Lean's kernel, nanoda, con-leche, con-ron, and lean4lean. No complete human-readable mathematical exposition yet exists, and mathematicians including Terence Tao noted that human digestion of the argument will take substantial time.",
+    "zhHans": "2026 年 11 月 20 日，Anthropic 数学家 Levent Alpöge 发布个人说明及约 1,700 万行 Lean 4 形式化代码库，宣布借助一款未公开的内部版 Claude 在约六周内完成了经典黎曼猜想及狄利克雷 L 函数广义黎曼猜想的形式化证明。次日（11 月 21 日），Lean 聚焦研究组织（Lean FRO）与 Mathlib 计划发表联合声明，确认该证明对应 Mathlib 中经专家审定的黎曼猜想陈述且形式化证明正确；麻省理工学院数学家 Andrew Sutherland 亦通过离线沙盒重建及 Lean 内核、nanoda、con-leche、con-ron、lean4lean 等多款独立检验器完成复核。截至 11 月 30 日，尚无完整的可供人类阅读的论文版本，陶哲轩等数学家指出学界消化该证明思路仍需相当长时间。"
+  },
+  "narrative": {
+    "en": "First formulated by Bernhard Riemann in 1859 and designated one of the Clay Mathematics Institute's Millennium Prize Problems, the Riemann Hypothesis has resisted proof for 167 years. In his November 20 remark, Alpöge described guiding an internal Claude model through analogies from function-field proofs (such as Stepanov's method) to automorphic constructions involving chained theta lifts over the integers, noting that Claude 'far outpaced' him near the finish line. Because the initial release contained 175,187 Lean files and 17,374,215 lines (15,531,759 lines of code) with no prose writeup, verification hinged on formal proof-checking infrastructure: volunteers reproduced the 61.57 GB proof export byte-for-byte, verified that the five headline theorems rely solely on Lean's three standard axioms (propext, Classical.choice, Quot.sound), confirmed exact statement equivalence against Mathlib's RiemannHypothesis definition via independent comparators, and replayed the export across independently implemented proof checkers including formally verified kernels (con-leche and con-ron) and Rust-based nanoda. The event immediately sparked intense debate across mathematics: Terence Tao highlighted the proof's lack of human digestion, critics faulted the opacity of an unreadable machine-checked library and Alpöge's jocular footnote referencing a 250,000-page prose dump, and observers questioned both the timing—one day after Anthropic's November 19 Nasdaq IPO—and the concentration of frontier mathematical AI inside private labs.",
+    "zhHans": "黎曼猜想由 Bernhard Riemann 于 1859 年提出，是克雷数学研究所千禧年大奖难题之一，167 年来始终悬而未决。Alpöge 在 11 月 20 日的说明中表示，自己在研究过程中将函数域（如 Stepanov 方法）中的思路引导迁移至整数情形下的自守形式与链式 theta 提升构造，并称 Claude 在冲刺阶段“远远超过了自己”。由于首发版本包含 175,187 个 Lean 文件、共 17,374,215 行（其中代码 15,531,759 行）且未附带人类可读的论文正文，学界验证首先依托形式化证明基础设施展开：社区志愿者在离线沙盒中逐字节复现了约 61.57 GB 的导出证明文件，确认五条核心定理仅依赖 Lean 的三条标准公理（propext、Classical.choice、Quot.sound），通过两套独立比对工具验证所证命题与 Mathlib 官方 RiemannHypothesis 定义完全一致，并在 Lean 官方内核、基于 Rust 的 nanoda 以及具备形式化可靠性证明的 con-leche 和 con-ron 等多款独立检验器中全部通过。与此同时，此事引发了数学界激烈争议：陶哲轩指出这一庞大的纯 Lean 证明距人类数学家充分消化尚需时日；批评者质疑无法直接阅读的机器证明以及 Alpöge 脚注中调侃“25 万页粗劣草稿”的争议表述；外界也对公布时机紧邻 Anthropic 11 月 19 日纳斯达克上市以及前沿数学 AI 集中于私营实验室表示关切。"
+  },
+  "date": "2026-11-20",
+  "datePrecision": "day",
+  "categories": [
+    "capability"
+  ],
+  "status": "published",
+  "significance": 2,
+  "impactIndex": 3,
+  "consensusLevel": "debated",
+  "controversy": true,
+  "impacts": [
+    {
+      "dimension": "capability_leap",
+      "severity": 2,
+      "direction": "positive",
+      "description": {
+        "en": "AI-assisted mathematical reasoning produced a machine-checked Lean 4 formal proof of the 1859 Riemann Hypothesis and Generalized Riemann Hypothesis that passed independent multi-kernel verification.",
+        "zhHans": "AI 辅助数学推理产出了 1859 年黎曼猜想与广义黎曼猜想的 Lean 4 形式化证明，并通过了多款独立内核的机械验证。"
+      },
+      "affectedGroups": [
+        "researchers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "A",
+      "sourceIds": [
+        "ea011-c13-alpo-remark",
+        "ea011-c13-lean-fro",
+        "ea011-c13-mit-sutherland"
+      ]
+    },
+    {
+      "dimension": "paradigm_shift",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Formal verification communities certified a 17-million-line AI-assisted proof within 24 hours prior to any complete human-readable exposition, prompting immediate refactoring and collaborative mathematical digestion efforts.",
+        "zhHans": "形式化验证社区在尚无完整人类可读论文之前，便在 24 小时内完成了对 1,700 万行 AI 辅助证明的机械认证，推动数学界立即启动代码精简与协同消化工作。"
+      },
+      "affectedGroups": [
+        "researchers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "A",
+      "sourceIds": [
+        "ea011-c13-lean-fro",
+        "ea011-c13-mit-sutherland",
+        "ea011-c13-tao"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c13-fact",
+      "text": {
+        "en": "On November 20, 2026, Anthropic mathematician Levent Alpöge released a 17-million-line Lean 4 formal proof of the Riemann Hypothesis and Generalized Riemann Hypothesis developed over about six weeks with an internal Claude model, and by November 21–27 Lean FRO, Mathlib Initiative, and MIT mathematician Andrew Sutherland independently certified the statement match, standard-axiom reliance, sandboxed build reproducibility, and multi-kernel proof validity.",
+        "zhHans": "2026 年 11 月 20 日，Anthropic 数学家 Levent Alpöge 发布了与内部版 Claude 历时约六周合作完成的约 1,700 万行 Lean 4 黎曼猜想与广义黎曼猜想形式化证明；11 月 21 日至 27 日，Lean FRO、Mathlib Initiative 及 MIT 数学家 Andrew Sutherland 独立确认其命题定义一致、仅使用标准公理、沙盒构建可逐字节复现，并通过多款独立检验器核验。"
+      },
+      "claimType": "fact",
+      "evidenceGrade": "A",
+      "sourceIds": [
+        "ea011-c13-alpo-remark",
+        "ea011-c13-lean-fro",
+        "ea011-c13-mit-sutherland",
+        "ea011-c13-guardian"
+      ]
+    },
+    {
+      "id": "c13-impact",
+      "text": {
+        "en": "Independent mechanical certification across Lean's kernel, nanoda, con-leche, con-ron, and lean4lean confirmed that an AI-assisted human-model collaboration solved a 167-year-old open Millennium Prize problem formally, triggering immediate community verification and digestion workflows before human-readable publication.",
+        "zhHans": "Lean 官方内核及 nanoda、con-leche、con-ron、lean4lean 等多套独立检验器的认证表明，人机协同已完成对悬置 167 年的千禧年难题的形式化证明，并在人类可读论文问世前引发社区即时核验与消化协作。"
+      },
+      "claimType": "impact",
+      "evidenceGrade": "A",
+      "sourceIds": [
+        "ea011-c13-alpo-remark",
+        "ea011-c13-lean-fro",
+        "ea011-c13-mit-sutherland",
+        "ea011-c13-tao"
+      ]
+    },
+    {
+      "id": "c13-limitation",
+      "text": {
+        "en": "No complete human-readable proof or peer-reviewed Clay Prize adjudication exists as of November 30, 2026; Alpöge used an unreleased internal Claude model, acknowledged the timing one day after Anthropic's Nasdaq IPO was 'horrible,' and mathematicians including Terence Tao noted that human digestion of the sprawling Lean-only proof will take time amid unease over private AI labs and backlash over a 250,000-page prose footnote.",
+        "zhHans": "截至 2026 年 11 月 30 日，尚无完整的人类可读证明或克雷数学研究所同行评议裁定；该证明使用了未公开的内部版 Claude，Alpöge 亦坦言发布时间紧邻 Anthropic 纳斯达克上市“时机糟糕”，陶哲轩等学者强调消化庞大纯 Lean 证明仍需时间，学界同时对私营 AI 实验室主导及“25 万页粗劣文本”脚注表达关切。"
+      },
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea011-c13-alpo-remark",
+        "ea011-c13-tao",
+        "ea011-c13-guardian",
+        "ea011-c13-register"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea011-c13-alpo-remark",
+      "supports": [
+        "c13-fact",
+        "c13-impact",
+        "c13-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea011-c13-lean-fro",
+      "supports": [
+        "c13-fact",
+        "c13-impact"
+      ]
+    },
+    {
+      "sourceId": "ea011-c13-mit-sutherland",
+      "supports": [
+        "c13-fact",
+        "c13-impact"
+      ]
+    },
+    {
+      "sourceId": "ea011-c13-tao",
+      "supports": [
+        "c13-impact",
+        "c13-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea011-c13-guardian",
+      "supports": [
+        "c13-fact",
+        "c13-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea011-c13-register",
+      "supports": [
+        "c13-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "anthropic-ipo-2026",
+    "openai-navier-stokes-proposed-proof-2026",
+    "openai-scientific-results-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-11-30",
+    "updatedAt": "2026-11-30",
+    "reviewedAt": "2026-11-30",
+    "lastSourceCheckAt": "2026-11-30",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea011-20261130/alpoge-claude-riemann-hypothesis-proof-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-11-30",
+        "changeType": "created",
+        "summary": "EA-011 v2.4 staging event created and independently audited by antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883"
+      }
+    ],
+    "publishedAt": "2026-11-30"
+  }
+}
