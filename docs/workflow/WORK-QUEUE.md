@@ -1,6 +1,6 @@
 # 当前工作清单与接手状态
 
-最后核对：**2026-11-30 UTC**。维护者：当前协调 Agent；任务 owner 另记。
+最后核对：**2026-12-01 UTC**。维护者：当前协调 Agent；任务 owner 另记。
 
 这是当前待办的唯一索引，不是编辑规则、自动调度器或发布授权。规则见 [EDITORIAL-STANDARD](EDITORIAL-STANDARD.md)，执行见 [WORKFLOW](WORKFLOW.md)，认领规则见 [根目录 AGENTS.md](../../AGENTS.md)。旧批次中的 status/progress/README 只是当时快照；冲突时核对 Git、实际批准及发布报告，不能按文件名猜测。
 
@@ -37,17 +37,19 @@
 
 状态与认领字段定义见文末。优先顺序不是执行授权。
 
-### EA-011：新一轮增量发现与内容生产（2026-11-24 至 2026-11-30 UTC，已精确批准并合并提交，待公网核验）
+### EA-011：新一轮增量发现与内容生产（2026-11-24 至 2026-11-30 UTC）
 
-- status：`in_progress`
+- status：`done`
 - 最新授权：2026-11-30T23:40:03Z（本地 2026-12-01T07:40:03+08:00）用户明确回复「批准」，批准 `EA011_EXACT_APPROVAL_REQUEST.json`（SHA-256: `addc7fbf5ed59ff1d14754ab75ce6cc3a441d603c0b8bad93f8d9ac54b0cd9b4`）对应的全部 15 条事件、45 条新来源及白名单提交/推送/线上核验
-- owner / claimedAtUTC：antigravity-eb6ae22d / 2026-11-30T14:41:08Z（2026-11-30T23:42:00Z 获精确批准并写入正式库）
+- owner / claimedAtUTC：antigravity-eb6ae22d / 2026-11-30T14:41:08Z
 - baseCommit / workspace：发布父提交 `902e7bdc88d8d60ac97da907d53d525df2239574` / `/Users/gang/pi-cwd-20260526/epocharc-workspace/active/2026-11-26-to-2026-11-30-discover/`
-- 已完成阶段与产物：
-  - **正式内容与治理记录**：写入 15 条 `status: "published"`（`publishedAt: "2026-11-30"`）新事件（含 2 条 L2：`alpoge-claude-riemann-hypothesis-proof-2026` [`L2-CAPABILITY`, idx 3]、`malspark-huggingface-malicious-gguf-2026` [`L2-SAFETY`, idx 3]，与 13 条 L1 [`5` 条非零影响 + `8` 条零影响]），尾部追加 45 条 `ea011-*` 来源（存量 769 条零改动，合计 814 条），写入 `governance/runs/latest-data-full-2026-11-30.json`（`runDigest`: `be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833`）、15 份 `governance/reviews/ea011-20261130/*.json`、88 份 `governance/evidence/ea011-20261130/` 冻结证据、真实人工批准上下文 `governance/evidence/2026-11-30/human/ea011-15-exact-approval-context.json`（SHA-256: `dff64d1daafce603` 见文件）及 15 份 `governance/approvals/*.json`。另按 `EVID-03`/`IDENT-01` 如实留置/跳过 3 项（`C07` hold、`C16` skip、`C18` hold）。
+- 已完成、精确批准、推送并公网核验（勿重复发布）：
+  - **正式内容与治理记录**：写入 15 条 `status: "published"`（`publishedAt: "2026-11-30"`）新事件（含 2 条 L2：`alpoge-claude-riemann-hypothesis-proof-2026` [`L2-CAPABILITY`, idx 3]、`malspark-huggingface-malicious-gguf-2026` [`L2-SAFETY`, idx 3]，与 13 条 L1 [`5` 条非零影响 + `8` 条零影响]），尾部追加 45 条 `ea011-*` 来源（存量 769 条零改动，合计 814 条），写入 `governance/runs/latest-data-full-2026-11-30.json`（`runDigest`: `be059f1ae730f13606d6616fb2fe95a505ad0698192b84a8ce4fd186ead3a833`）、15 份 `governance/reviews/ea011-20261130/*.json`、88 份 `governance/evidence/ea011-20261130/` 冻结证据、真实人工批准上下文 `governance/evidence/2026-11-30/human/ea011-15-exact-approval-context.json`（SHA-256: `dff64d1daafce60356f40ab8f82d0b34e91326d2380f95bb99c503e1aeaa8ac2`）及 15 份 `governance/approvals/*.json`。另按 `EVID-03`/`IDENT-01` 如实留置/跳过 3 项（`C07` hold、`C16` skip、`C18` hold）。
   - **独立复核与正式库验收**：只读子会话 `antigravity-subagent:6ddab421-a624-4d5f-8cad-aa1a5fd81883`（同模型家族独立只读会话，非跨模型校准实验）二轮复核签发 **`ACCEPT`**；正式仓库执行 `npm run test:editorial`（75/75）、`npm run test:impact-ui`（6/6）、`python3 -B scripts/validate_all.py`（0 错误，266 事件 / 814 来源 / 4 方向 / 6 主线，6 历史警告）、`report_impact_batch.py`（`flags: []`）、`npm run build`（280 EN + 280 zhHans 页 / 560 sitemap URL）及 `npm run test:seo`（10/10）全部通过。
-- blocker：等待推送后公网 `https://epoch-arc.com/` 数据 SHA-256 与双语详情页上线核验
-- nextAction：按 137 路径白名单提交并推送 `origin/main`，随后完成公网数据、30 个双语新事件详情页与 `/governance/*` 404 隔离核验并结案 `done`
+  - **白名单提交与推送**：137 路径白名单提交（`2026-11-30T23:42:13Z`）并推送至 `origin/main`：**`e29f15db22b91cdbfda8b2206b7906cd2d9a7be1`**。
+  - **公网核验（`2026-12-01T02:37:52Z`，严格 HTTPS TLS，报告 `production-verification.json`、`release-report.json`）**：`data/events.json`（266 条）、`data/events_summary.json`（266 条）、`data/sources.json`（814 条）、`rss.xml`（266 条）4 份核心文件 SHA-256 与构建产物 100% 字节级一致；`sitemap.xml`（560 URL，含全部 30 个新增双语路由，唯一差异仅为 Cloudflare Pages UTC `2026-11-30` 与本地 UTC+8 `2026-12-01` 在 8 个静态索引页上的 `<lastmod>` 日期，其余 0 差异）；32/32 双语页面（2 个首页 + 30 个新事件中英文详情页）均返回 HTTP 200 且标题与 canonical 匹配；4/4 `/governance/*` 探测返回 HTTP 404，治理材料未公开暴露。
+- blocker：无
+- nextAction：无（本批次已结案上线；勿重复发布；下一次增量发现请从 `2026-11-30` 起算）
 
 ### EA-010：6 条专题叙事（Arcs）与 4 条可能方向（Directions）v2.4 更新
 
@@ -195,6 +197,8 @@
 | 统一 20 条，AMD 暂缓 | done | 提交 `bf0b2ca47d67df44d13bf645e32913fb49bb95b2`；`U/release_report_20261120_ALL21.json` 记载 20 条公开数据及 40 双语路由核验 |
 | EA-005 增量 13 条（2026-11-17..26） | done | 提交 `925d2322da6d077cab0bae112e8eacd231621cd1`；`W/active/2026-11-17-to-2026-11-26-discover/release-20261127/release-report.json` 与 `production-verification.json` 记载 251 条公开数据与 26 新增双语页核验 |
 | EA-008 前端 P0 止血与工作树/生成物收敛 | done | 本机 `main` 已对齐远端并完成生成物去跟踪、首页筛选修复、空影响展示、HTML 瘦身与公网核验 |
+| EA-010 6 条专题叙事与 4 条方向 v2.4 更新 | done | 提交 `902e7bdc88d8d60ac97da907d53d525df2239574`；`W/active/2026-11-27-arcs-directions-update/production-verification.json` 记载 7 份数据 SHA-256 与 24 双语页核验 |
+| EA-011 增量 15 条（2026-11-24..30） | done | 提交 `e29f15db22b91cdbfda8b2206b7906cd2d9a7be1`；`W/active/2026-11-26-to-2026-11-30-discover/release-report.json` 与 `production-verification.json` 记载 266 条公开数据、814 来源与 32 双语页核验 |
 
 这些是已有发布记录，不是本次重新请求公开站点的结果；之后若怀疑漂移，另做明确的线上核验。
 
