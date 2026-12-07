@@ -1,0 +1,124 @@
+{
+  "id": "alibaba-qwen4-35b-a3b-open-weight-2026",
+  "slug": "alibaba-qwen4-35b-a3b-open-weight-2026",
+  "title": {
+    "en": "Alibaba Qwen Releases First Qwen4 Open-Weight Model Qwen4-35B-A3B (3B Active, 1M Context, Apache 2.0)",
+    "zhHans": "阿里 Qwen 团队以 Apache 2.0 开源 Qwen4 世代首个模型 Qwen4-35B-A3B（3B 激活、原生百万上下文）"
+  },
+  "searchSummary": {
+    "en": "Alibaba's Qwen team released Qwen4-35B-A3B on Hugging Face under Apache 2.0—a multimodal 35B/3B-active MoE with hybrid linear-sparse attention, native 1M context, and NVFP4 KV cache supported Day-0 by vLLM.",
+    "zhHans": "阿里 Qwen 团队于 12 月 4 日以 Apache 2.0 开源 Qwen4 世代首个权重模型 Qwen4-35B-A3B（35B 总参 / 3B 激活的多模态 MoE，支持原生 100 万上下文与 NVFP4 KV 缓存），vLLM 同日上线官方部署配方。"
+  },
+  "summary": {
+    "en": "On December 4, 2026, Alibaba's Qwen team released Qwen4-35B-A3B on Hugging Face and ModelScope under the Apache 2.0 license, marking the first open-weight release of the Qwen4 generation. Built as an image-text-to-text Mixture-of-Experts model with 35 billion total parameters and 3 billion active parameters (plus 20B N-gram embeddings and 2B Multi-Token Prediction module per vLLM's serving recipe), Qwen4-35B-A3B combines hybrid linear and sparse attention with a native 1,000,000-token context window and native NVFP4 KV cache (~3.6x smaller than BF16) runnable on a single GPU.",
+    "zhHans": "2026 年 12 月 4 日，阿里巴巴 Qwen 团队在 Hugging Face 与 ModelScope 以 Apache 2.0 协议开源 Qwen4-35B-A3B，成为 Qwen4 世代首个开源权重模型。该模型为原生图文多模态混合专家（MoE）架构，总参数 350 亿、单词元激活 30 亿（据 vLLM 官方配方，另含 200 亿 N-gram 嵌入与 20 亿多词元预测模块），融合线性注意力与稀疏注意力以支持原生 1,000,000 词元上下文，并采用较 BF16 缩减约 3.6 倍的原生 NVFP4 KV 缓存，支持单张 GPU 本地部署。"
+  },
+  "narrative": {
+    "en": "Independent ecosystem support arrived immediately: vLLM published an official serving recipe confirming single-GPU FP8/NVFP4 serving compatibility alongside Transformers and SGLang support. Japanese tech outlet Impress PC Watch noted that, according to Qwen's reported benchmarks, Qwen4-35B-A3B surpasses the prior dense Qwen3.8-27B on several evaluations while trailing or matching Qwen3.8-Flash-Next on others in a locally runnable footprint. Because the release is just days old, independent third-party benchmark replication and production deployments across unaffiliated organizations have yet to be documented.",
+    "zhHans": "第三方推理生态同步跟进：vLLM 当日发布官方部署配方，独立验证了该模型在单 GPU 上启用 FP8 与 NVFP4 KV 缓存的服务兼容性（亦兼容 Transformers 与 SGLang）。日本科技媒体 Impress PC Watch 引述 Qwen 公布的评测称，Qwen4-35B-A3B 在可本地运行的体量内于多项基准超越前代稠密模型 Qwen3.8-27B，并在部分项目接近或互有胜负于 Qwen3.8-Flash-Next。由于模型刚发布数日，独立第三方基准复测及多家无关联机构的生产部署仍有待后续验证。"
+  },
+  "date": "2026-12-04",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Apache 2.0 release of Qwen4-35B-A3B with 3B active parameters, native 1M context, and Day-0 vLLM single-GPU NVFP4 serving support immediately lowers local hardware barriers for developers and researchers deploying multimodal long-context models.",
+        "zhHans": "Qwen4-35B-A3B 以 Apache 2.0 开源并自带 3B 激活参数、原生百万上下文及 vLLM 首日单卡 NVFP4 推理支持，直接降低了开发者与研究者本地部署多模态长上下文模型的硬件门槛。"
+      },
+      "affectedGroups": [
+        "developers",
+        "researchers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c13-qwen4-hf",
+        "ea012-c13-vllm"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c13-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c13-qwen4-hf",
+        "ea012-c13-vllm",
+        "ea012-c13-impress"
+      ],
+      "text": {
+        "en": "On December 4, 2026, Alibaba's Qwen team released Qwen4-35B-A3B under Apache 2.0 on Hugging Face—a 35B/3B-active multimodal MoE with hybrid linear-sparse attention, native 1M-token context, and NVFP4 KV cache supported by vLLM on a single GPU.",
+        "zhHans": "2026 年 12 月 4 日，阿里 Qwen 团队在 Hugging Face 以 Apache 2.0 开源 Qwen4-35B-A3B（35B/3B 激活多模态 MoE、线性+稀疏混合注意力、原生 100 万上下文及 NVFP4 KV 缓存），获 vLLM 单 GPU 配方支持。"
+      }
+    },
+    {
+      "id": "c13-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c13-qwen4-hf",
+        "ea012-c13-vllm"
+      ],
+      "text": {
+        "en": "Public Apache 2.0 weights and immediate vLLM single-GPU NVFP4 serving compatibility expand local developer and researcher access to 1M-context multimodal MoE models.",
+        "zhHans": "Apache 2.0 权重公开与 vLLM 单卡 NVFP4 首日兼容，直接扩大了开发者与研究者本地运行百万上下文多模态 MoE 模型的可及性。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea012-c13-qwen4-hf",
+      "supports": [
+        "c13-fact",
+        "c13-impact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c13-vllm",
+      "supports": [
+        "c13-fact",
+        "c13-impact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c13-impress",
+      "supports": [
+        "c13-fact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "minimax-m4-multimodal-moe-launch-2026",
+    "amazon-ergo-open-weight-trainium3sr-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "reviewedAt": "2026-12-07",
+    "lastSourceCheckAt": "2026-12-07",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea012-20261207/alibaba-qwen4-35b-a3b-open-weight-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-07",
+        "changeType": "created",
+        "summary": "EA-012 v2.4 staging event created and independently audited by antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f"
+      }
+    ],
+    "publishedAt": "2026-12-07"
+  }
+}

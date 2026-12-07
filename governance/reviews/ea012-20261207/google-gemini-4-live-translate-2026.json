@@ -1,0 +1,174 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-gemini-4-live-translate-2026",
+  "subjectDigest": "12e9cc2f63a180541d2644225decbc5666d1ad11d67d9073492f8f766da3fd1b",
+  "inputsDigest": "4816cdcccf5045f91216d069a80bd58625de0beae3b8dddeae35ec217b4392f2",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "google-gemini-4-live-translate-20261202",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c14-fact"
+  ],
+  "identity": {
+    "seriesId": "gemini-4-product-rollouts",
+    "action": "launch-of-gemini-4-live-and-live-translate",
+    "stage": "available",
+    "dateBasis": "2026-12-02 Google official announcement and 9to5Google report.",
+    "deduplicationReason": "Distinct real-time audio/translation product line from Nov 18 Gemini 4 Neon text/multimodal launch.",
+    "comparedEventIds": [
+      "google-gemini-4-neon-2026",
+      "google-genie-4-availability-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is commercial product and developer API launch for real-time audio and speech translation."
+  },
+  "significance": {
+    "rationale": "Rated L1: significant real-time audio latency and translation upgrade rolling out across Google's developer and consumer ecosystem, but verified active user scale (>=1M) or >=2 unaffiliated production orgs are not yet independently documented.",
+    "whyNotHigher": "L2-PRODUCT-SCALE and L2-PRODUCT-ACCESS require verified >=1M active users or >=2 unaffiliated production organizations.",
+    "whyNotLower": "L1 captures an immediate multi-surface developer and consumer rollout with 3x latency reduction.",
+    "comparisonEventIds": [
+      "google-gemini-4-neon-2026",
+      "google-genie-4-availability-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Cuts real-time voice latency over 3x to 0.39s and opens proactive video and 2,000+ voices in AI Studio.",
+            "evidenceIds": [
+              "c14-ev-google-1",
+              "c14-ev-9to5-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "Only early pilot testing (Aira) mentioned; >=2 unaffiliated production orgs not verified.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c14-ev-google-2",
+        "c14-ev-9to5-2"
+      ],
+      "observedSince": "2026-12-02",
+      "observedUntil": "2026-12-07",
+      "baseline": "Gemini 3.8 Live had >1s initial audio latency and 65.1% Tau Voice v2 without proactive video APIs.",
+      "outcome": "Gemini 4 Live and Live Translate rolled out to AI Studio, Gemini Live API, and Google consumer products with 0.39s latency and 70+ language speech translation.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Rollout surfaces and benchmark figures are verified across Google, 9to5Google, and gihyo.jp.",
+    "evidenceIds": [
+      "c14-ev-9to5-1",
+      "c14-ev-gihyo-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Latency (0.39s) and Tau Voice v2 (79.6%, citing Artificial Analysis comparison) figures are vendor-published; real-world consumer rollout spans several weeks on Search Live."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for google-gemini-4-live-translate-2026."
+  },
+  "evidence": [
+    {
+      "id": "c14-ev-google-1",
+      "sourceId": "ea012-c14-google-blog",
+      "claimId": "c14-fact",
+      "originId": "google-2026-12-02-gemini-4-live",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Summary bullets",
+      "quote": "Gemini 4 Live cuts audio latency by over 3x and offers adjustable thinking levels for complex tasks.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c14-google-gemini4live.txt",
+      "sha256": "02dbf55d32078672529405bb97c81ba2b6851ceba00cd55bf8c940d3c4f7f1f8"
+    },
+    {
+      "id": "c14-ev-google-2",
+      "sourceId": "ea012-c14-google-blog",
+      "claimId": "c14-impact",
+      "originId": "google-2026-12-02-gemini-4-live",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Summary bullets",
+      "quote": "These models are rolling out to the Gemini app, Search, Google Translate, Google Meet, and intelligent eyewear.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c14-google-gemini4live.txt",
+      "sha256": "02dbf55d32078672529405bb97c81ba2b6851ceba00cd55bf8c940d3c4f7f1f8"
+    },
+    {
+      "id": "c14-ev-9to5-1",
+      "sourceId": "ea012-c14-9to5google",
+      "claimId": "c14-fact",
+      "originId": "9to5google-2026-12-02-gemini-4-live",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "Compared to 3.8 Live from September, Gemini 4 Live “cuts time to first audio by over 3x.” Initial latency goes from over a second to 0.39 seconds.",
+      "url": "https://9to5google.com/2026/12/02/gemini-4-live/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c14-9to5google.txt",
+      "sha256": "c081ae8a014bba186cfa678d165c9fba6220a54c16013f63226588fbda6402e4"
+    },
+    {
+      "id": "c14-ev-9to5-2",
+      "sourceId": "ea012-c14-9to5google",
+      "claimId": "c14-impact",
+      "originId": "9to5google-2026-12-02-gemini-4-live",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 5",
+      "quote": "Other new features include real-time visual responses, custom voice replication, and “proactive video for developers,” where the model analyzes a live feed and speaks up “when the scene changes.”",
+      "url": "https://9to5google.com/2026/12/02/gemini-4-live/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c14-9to5google.txt",
+      "sha256": "c081ae8a014bba186cfa678d165c9fba6220a54c16013f63226588fbda6402e4"
+    },
+    {
+      "id": "c14-ev-gihyo-1",
+      "sourceId": "ea012-c14-gihyo",
+      "claimId": "c14-fact",
+      "originId": "gihyo-2026-12-03-gemini-4-live",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 3",
+      "quote": "音声対話で指示通りに外部ツールを操作しタスクを完了する能力を評価する指標 「Tau Voice v2」 のスコアは、Gemini 3. 8 Liveの65. 1％から79. 6％に向上した。",
+      "url": "https://gihyo.jp/article/2026/12/gemini-4-live-gemini-4-live-translate",
+      "artifact": "governance/evidence/ea012-20261207/sources/c14-gihyo.txt",
+      "sha256": "9704a3483b9121c679ec18cc5f62714c363eab26ca355b8e0a92f647c7d8a6d0"
+    }
+  ]
+}

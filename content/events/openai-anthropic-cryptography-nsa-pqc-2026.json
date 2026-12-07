@@ -1,0 +1,140 @@
+{
+  "id": "openai-anthropic-cryptography-nsa-pqc-2026",
+  "slug": "openai-anthropic-cryptography-nsa-pqc-2026",
+  "title": {
+    "en": "Unreleased Anthropic and OpenAI Models Independently Uncover Classical Cryptography Weaknesses, Triggering Urgent NSA PQC Advisory and Industry Acceleration",
+    "zhHans": "Anthropic 与 OpenAI 未发布模型独立发现经典加密弱点，触发 NSA 紧急后量子迁移警告及全行业加速切换"
+  },
+  "searchSummary": {
+    "en": "Unreleased Anthropic and OpenAI models independently uncovered mathematical weaknesses in classical internet cryptography, prompting a Dec 2 NSA PQC advisory, a 9-company coalition statement, Cloudflare's acceleration to 2027, and Chrome/Edge/Windows P-256 CA distrust plans.",
+    "zhHans": "Anthropic 与 OpenAI 未发布模型各自发现经典互联网加密的底层数学弱点，引发 12 月 2 日 NSA 紧急后量子密码（PQC）迁移警告、9 家科技巨头联合声明、Cloudflare 提前至 2027 年完成迁移，以及 Chrome/Edge/Windows 拟于 2027 年初撤销 P-256 根/CA 证书信任。"
+  },
+  "summary": {
+    "en": "On December 2, 2026, the U.S. National Security Agency issued an urgent advisory urging immediate acceleration toward NIST post-quantum cryptography (PQC) standards, backed the same day by a nine-company joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle. On December 5, Anthropic and OpenAI jointly confirmed that researchers testing unreleased models at both labs independently uncovered underlying mathematical weaknesses in some classical cryptography protecting internet traffic—explicitly unrelated to Anthropic's November 30 lattice papers and not affecting NIST PQC standards. Unaffiliated infrastructure operators took immediate remedial steps: on December 3, Cloudflare accelerated its full post-quantum network migration target by two years from 2029 to 2027 citing AI-accelerated research and the Dec 2 NSA/CISA/ONCD statement, while SecurityWeek reported Google and Microsoft plans to change Chrome and Edge default trust policies against ECDSA P-256 CA keys by March 2027 and remove P-256 Windows Trusted Root Program roots in February 2027.",
+    "zhHans": "2026 年 12 月 2 日，美国国家安全局（NSA）发布紧急通告，敦促各方立即加速向美国国家标准与技术研究院（NIST）后量子密码（PQC）标准迁移；同日，亚马逊、Anthropic、苹果、Cloudflare、谷歌、Meta、微软、OpenAI 与甲骨文九家公司发表联合声明表示支持。12 月 5 日，Anthropic 与 OpenAI 联合确认，双方研究人员在测试未发布模型期间，各自独立发现了部分保护互联网通信的经典密码底层数学弱点，并明确指出该发现与 Anthropic 11 月 30 日公布的格密码论文无关，亦不影响 NIST 后量子标准。多家独立基础设施厂商迅速采取补救行动：12 月 3 日，Cloudflare 援引 AI 加速研究与 12 月 2 日 NSA/CISA/ONCD 联合声明，将全网后量子迁移目标由 2029 年提前两年至 2027 年；据 SecurityWeek 报道，谷歌与微软亦计划于 2027 年 3 月前调整 Chrome 与 Edge 对 ECDSA P-256 证书颁发机构（CA）密钥的默认信任策略，微软还将于 2027 年 2 月撤销 Windows 受信根计划中的 P-256 根证书信任。"
+  },
+  "narrative": {
+    "en": "Both labs stated that the weaknesses reside in long-standing mathematical foundations rather than software implementation bugs, do not pose an immediate widespread threat to the public, and prompted both companies to move their own PQC system migrations forward to the first half of 2027 (with critical systems finishing earlier) while tightening safeguards and withholding attack methods and discovery timelines. Cryptography engineer Filippo Valsorda noted in a personal blog post on December 2 that reading between the lines of the NSA, ONCD, and CISA guidance pointed to elevated concern over 256-bit elliptic curves (such as P-256 and Curve25519) while leaving ML-KEM and ML-DSA intact; SecurityWeek similarly reported browser and industry movement away from P-256 while noting that outside experts including Bruce Schneier and Mozilla lacked the technical details. Because non-disclosure of the exact mathematical methods prevents independent investigation of the underlying cryptanalytic bounds, external verification remains incomplete even as coordinated government advisories and immediate operator migrations mark a concrete shift toward AI-accelerated cryptographic remediation.",
+    "zhHans": "两家实验室表示，相关弱点源自长期存在的数学基础而非软件实现漏洞，目前不构成面向公众的即时广泛威胁，但双方均已将自有系统的 PQC 迁移计划大幅提前至 2027 年上半年（关键系统更早完成），同时收紧模型安全防护并暂不公开具体攻击方法与发现时间线。密码学工程师 Filippo Valsorda 于 12 月 2 日在个人博客中结合 NSA、ONCD 与 CISA 声明解读称，通告暗示 256 位椭圆曲线（如 P-256 与 Curve25519）面临更高风险，而 ML-KEM 与 ML-DSA 仍维持安全；SecurityWeek 亦报道浏览器与行业正加速撤离 P-256，同时指出 Bruce Schneier 与 Mozilla 等外部专家均未掌握具体技术细节。尽管未公开的数学细节导致外界无法独立调查底层密码分析边界，但政府紧急警告与多家独立网络基础设施厂商的即时工程迁移，已标志着后量子密码部署转向由 AI 算法发现驱动的现实整改。"
+  },
+  "date": "2026-12-02",
+  "datePrecision": "day",
+  "categories": [
+    "safety"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 3,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "risk_creation",
+      "severity": -2,
+      "direction": "negative",
+      "description": {
+        "en": "AI-discovered mathematical weaknesses in widely used classical internet cryptography triggered urgent NSA PQC migration guidance and forced concrete remediation across unaffiliated infrastructure operators, including Cloudflare pulling its full PQC rollout forward from 2029 to 2027 and Google/Microsoft scheduling Feb–Mar 2027 ECDSA P-256 CA and root distrust in Chrome, Edge, and Windows.",
+        "zhHans": "未发布前沿 AI 模型发现现行经典互联网加密的底层数学弱点，触发 NSA 紧急发布后量子密码迁移指导，并促使多家独立基础设施运营方启动实质性整改，包括 Cloudflare 将全网后量子迁移由 2029 年提前至 2027 年，以及谷歌与微软计划于 2027 年 2 至 3 月在 Chrome、Edge 与 Windows 中撤销 ECDSA P-256 CA 与根证书信任。"
+      },
+      "affectedGroups": [
+        "infrastructure_operators",
+        "businesses",
+        "developers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c01-anthropic-joint",
+        "ea012-c01-cloudflare",
+        "ea012-c01-securityweek"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c01-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c01-anthropic-joint",
+        "ea012-c01-openai-joint",
+        "ea012-c01-filippo",
+        "ea012-c01-securityweek"
+      ],
+      "text": {
+        "en": "On December 2, 2026, the NSA urged immediate acceleration to NIST PQC standards backed by a nine-company statement; on December 5, Anthropic and OpenAI confirmed unreleased models at both labs independently uncovered mathematical weaknesses in classical internet cryptography unrelated to NIST PQC or Anthropic's lattice papers.",
+        "zhHans": "2026 年 12 月 2 日，NSA 呼吁立即加速向 NIST 后量子密码标准迁移并获九家科技巨头联合声明支持；12 月 5 日，Anthropic 与 OpenAI 确认双方未发布模型各自独立发现经典互联网加密的数学弱点，与 NIST PQC 及 Anthropic 格密码论文无关。"
+      }
+    },
+    {
+      "id": "c01-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c01-anthropic-joint",
+        "ea012-c01-cloudflare",
+        "ea012-c01-securityweek"
+      ],
+      "text": {
+        "en": "The cryptographic disclosures prompted Anthropic and OpenAI to pull internal PQC migrations to H1 2027, Cloudflare to accelerate full post-quantum deployment from 2029 to 2027, and Google and Microsoft to plan Feb–Mar 2027 ECDSA P-256 CA/root distrust in Chrome, Edge, and Windows.",
+        "zhHans": "此次加密弱点披露促使 Anthropic 与 OpenAI 将内部 PQC 迁移提前至 2027 年上半年，Cloudflare 将全网后量子迁移由 2029 年提前至 2027 年，谷歌与微软亦计划于 2027 年 2 至 3 月在 Chrome、Edge 与 Windows 中取消 ECDSA P-256 CA 与根证书信任。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea012-c01-anthropic-joint",
+      "supports": [
+        "c01-fact",
+        "c01-impact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c01-openai-joint",
+      "supports": [
+        "c01-fact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c01-filippo",
+      "supports": [
+        "c01-fact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c01-securityweek",
+      "supports": [
+        "c01-fact",
+        "c01-impact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c01-cloudflare",
+      "supports": [
+        "c01-impact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "malspark-huggingface-malicious-gguf-2026",
+    "switzerland-italy-ai-agent-cyberattacks-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "reviewedAt": "2026-12-07",
+    "lastSourceCheckAt": "2026-12-07",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea012-20261207/openai-anthropic-cryptography-nsa-pqc-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-07",
+        "changeType": "created",
+        "summary": "EA-012 v2.4 staging event created and independently audited by antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f"
+      }
+    ],
+    "publishedAt": "2026-12-07"
+  }
+}

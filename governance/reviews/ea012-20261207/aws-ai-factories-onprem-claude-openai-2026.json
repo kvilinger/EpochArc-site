@@ -1,0 +1,203 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "aws-ai-factories-onprem-claude-openai-2026",
+  "subjectDigest": "58ef1fb18cd259892ffe5db8dd22bcd0f343d8d8cb3afcf10e11de6ac118472a",
+  "inputsDigest": "41aded5f8a758e90bc1326e08a18228b865b125d03c0649fdaba01f75719f154",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "aws-ai-factories-onprem-claude-openai-20261202",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c10-fact"
+  ],
+  "identity": {
+    "seriesId": "aws-reinvent-2026-enterprise-deployment",
+    "action": "on-premises-availability-of-claude-and-openai-on-aws-ai-factories",
+    "stage": "available",
+    "dateBasis": "2026-12-02 AWS What's New launch date for AWS AI Factories frontier models (following Dec 1 OpenAI-AWS Bedrock announcement).",
+    "deduplicationReason": "Distinct from Dec 1 Amazon Ergo open-weight model/Trainium3SR hardware release and Nov 30 AWS Quick launch.",
+    "comparedEventIds": [
+      "google-workspace-ai-agents-mcp-mandate-2026",
+      "google-gemini-4-neon-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is commercial cloud/on-premises AI product deployment expansion."
+  },
+  "significance": {
+    "rationale": "Rated L1: first-ever on-premises availability of proprietary Claude and OpenAI frontier models inside customer data centers, but >=2 unaffiliated customer production deployments have not been independently verified.",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires >=2 unaffiliated production organizations independently verified running the offering; customer names cited by AWS/OpenAI are vendor announcements.",
+    "whyNotLower": "L1 reflects a material architectural access change for regulated enterprises and governments.",
+    "comparisonEventIds": [
+      "google-workspace-ai-agents-mcp-mandate-2026",
+      "google-gemini-4-neon-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Makes Claude and OpenAI frontier models available for inference inside customers' own on-premises data centers via AWS AI Factories.",
+            "evidenceIds": [
+              "c10-ev-aws-1",
+              "c10-ev-gigazine-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "No >=2 independent customer confirmations of live production on-premises deployments yet.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c10-ev-aws-2",
+        "c10-ev-openai-2",
+        "c10-ev-gigazine-2"
+      ],
+      "observedSince": "2026-12-02",
+      "observedUntil": "2026-12-07",
+      "baseline": "Anthropic Claude and OpenAI frontier models could not be inferred inside customers' own physical data centers.",
+      "outcome": "AWS AI Factories made Claude and OpenAI models available on-premises through Amazon Bedrock with Nitro zero-operator-access isolation.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Product availability and security architecture are corroborated across AWS, OpenAI, and GIGAZINE; enterprise deployment scale remains early.",
+    "evidenceIds": [
+      "c10-ev-gigazine-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Model availability in AWS AI Factories varies by geography per AWS, and Techzine EU returned HTTP 403 (excluded without bypass).",
+    "Customer references (Akbank, Forlex, Petrobras, JPMorgan Chase) are vendor-reported and not independently verified."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for aws-ai-factories-onprem-claude-openai-2026."
+  },
+  "evidence": [
+    {
+      "id": "c10-ev-aws-1",
+      "sourceId": "ea012-c10-aws-factories",
+      "claimId": "c10-fact",
+      "originId": "aws-2026-12-02-ai-factories",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraph",
+      "quote": "AWS AI Factories now offer Claude models from Anthropic and models from OpenAI through Amazon Bedrock, with inference running in customers’ own data centers.",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c10-aws-factories.txt",
+      "sha256": "2dfc3c48a0e2caaab908ab5dab30c1780e9b21000857c3db150792bb53c1b0e3"
+    },
+    {
+      "id": "c10-ev-aws-2",
+      "sourceId": "ea012-c10-aws-factories",
+      "claimId": "c10-impact",
+      "originId": "aws-2026-12-02-ai-factories",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 2",
+      "quote": "The AWS Nitro System provides zero operator access for AWS Trainium and NVIDIA GPUs, enforcing restrictions designed to prevent anyone, including AWS operators and model providers, from accessing sensitive customer data.",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c10-aws-factories.txt",
+      "sha256": "2dfc3c48a0e2caaab908ab5dab30c1780e9b21000857c3db150792bb53c1b0e3"
+    },
+    {
+      "id": "c10-ev-aboutamazon-1",
+      "sourceId": "ea012-c10-aboutamazon-claude",
+      "claimId": "c10-fact",
+      "originId": "aws-2026-12-02-ai-factories",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Customer examples paragraph",
+      "quote": "Akbank, Forlex, and Petrobras are among the organizations looking to bring Claude on-premises with AWS AI Factories.",
+      "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+      "artifact": "governance/evidence/ea012-20261207/sources/c10-aboutamazon-claude-onprem.txt",
+      "sha256": "9f0db887c082258ab8088a83fa7edd3ee68b5987f2430bcd31f284dadd3c585c"
+    },
+    {
+      "id": "c10-ev-openai-1",
+      "sourceId": "ea012-c10-openai-aws",
+      "claimId": "c10-fact",
+      "originId": "openai-2026-12-01-aws-reinvent",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 5",
+      "quote": "To help teams get started with Daybreak ⁠ , we’re offering up to $25 million in OpenAI-funded AWS credits to eligible AWS customers in essential services industries.",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c10-openai-aws.txt",
+      "sha256": "bc5d93f9f6cbc3bb753fc066536c7e716e7ef7da0fc21c001d044e98bc3789cd"
+    },
+    {
+      "id": "c10-ev-openai-2",
+      "sourceId": "ea012-c10-openai-aws",
+      "claimId": "c10-impact",
+      "originId": "openai-2026-12-01-aws-reinvent",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 3",
+      "quote": "Eligible AWS customers can now access GPT‑6 Cyber through Daybreak Red and GPT‑6 Sol and GPT‑6 Luna through Daybreak Blue to find exploitable flaws in their applications and test their defenses.",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c10-openai-aws.txt",
+      "sha256": "bc5d93f9f6cbc3bb753fc066536c7e716e7ef7da0fc21c001d044e98bc3789cd"
+    },
+    {
+      "id": "c10-ev-gigazine-1",
+      "sourceId": "ea012-c10-gigazine",
+      "claimId": "c10-fact",
+      "originId": "gigazine-2026-12-03-aws-ai-factories",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Amazon Web Services(AWS)が2026年12月2日、AnthropicとOpenAIのAIモデルを顧客自身のデータセンター内で実行できるようになったと発表しました。",
+      "url": "https://gigazine.net/news/20261203-anthropic-openai-aws-ai-factories/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c10-gigazine.txt",
+      "sha256": "86b133679a40623b3c01b5f3a23943e2d246109701ecf8d7f2d3db2226aef245"
+    },
+    {
+      "id": "c10-ev-gigazine-2",
+      "sourceId": "ea012-c10-gigazine",
+      "claimId": "c10-impact",
+      "originId": "gigazine-2026-12-03-aws-ai-factories",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph sentence 2",
+      "quote": "厳しい法規制やセキュリティ要件を抱える企業や政府機関でも、機密情報を外部に送信することなく最先端のAIモデルを活用できます。",
+      "url": "https://gigazine.net/news/20261203-anthropic-openai-aws-ai-factories/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c10-gigazine.txt",
+      "sha256": "86b133679a40623b3c01b5f3a23943e2d246109701ecf8d7f2d3db2226aef245"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+TITLE: AWSがAnthropicやOpenAIのAIモデルをオンプレミスで提供開始、自社のデータセンター内で最先端AIを実行可能に - GIGAZINE
+
+AWSがAnthropicやOpenAIのAIモデルをオンプレミスで提供開始、自社のデータセンター内で最先端AIを実行可能に - GIGAZINE
+▼サーバー運営を助ける支援をお願いします
+▲サーバー運営を助ける支援をお願いします
+毎月
+825円(税込)
+900円 (うち手数料33円)
+毎月
+1回
+親愛なる読者の皆さまへ。ご存じの通り価格高騰などの悪影響でサーバー運営がとても苦しい状態です。回線や台数を整理し見直せる部分は全て見直しましたが、やはりまだ危険水域です。このままだと1ページを10分割ぐらいして無理矢理PVを増やさざるを得なくなってしまいます。そこで、GIGAZINEの物理的なサーバーたちを、たった1円でも良いので親愛なる読者の皆さまに支援してもらえればとっても助かります！今すぐ寄付は上のボタンから！
+・ これまでGIGAZINEを支援してくれたメンバーのリスト
+GIGAZINEにログイン
+メンバー登録はココをクリック
+ユーザー名
+パスワード - パスワードの再発行
+ログインしたままにする
+2026年12月03日 12時31分
+ネットサービス
+AWSがAnthropicやOpenAIのAIモデルをオンプレミスで提供開始、自社のデータセンター内で最先端AIを実行可能に
+Amazon Web Services(AWS)が2026年12月2日、AnthropicとOpenAIのAIモデルを顧客自身のデータセンター内で実行できるようになったと発表しました。AWSがAI向けの専用インフラを構築・運用するサービス「AWS AI Factories」を通じて提供されるもので、厳しい法規制やセキュリティ要件を抱える企業や政府機関でも、機密情報を外部に送信することなく最先端のAIモデルを活用できます。
+AWS and Anthropic bring Claude on-premises via AI Factories
+https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents
+Run Claude on premises via AWS AI Factories | Claude by Anthropic
+https://claude.com/ja/resources/articles/run-claude-on-premises-via-AWS-AI-factories
+OpenAI on Amazon Bedrock: What’s new at AWS re:Invent - Blog | OpenAI Academy
+https://academy.openai.com/public/clubs/openai-on-aws/blogs/openai-on-amazon-bedrock-whats-new-at-aws-reinvent
+高性能なAIモデルを自社のデータセンターで運用するには、AIアクセラレーターやネットワーク機器、ストレージなどの設備に加え、システムの構築・運用に関する専門知識が必要です。一方、金融機関や政府機関などでは法規制やセキュリティ上の理由から、特定のデータを自社のデータセンター外に持ち出せない場合があります。
+AWSが2025年12月に発表したAWS AI Factoriesは、顧客のデータセンター内にAI向けの専用インフラを構築するサービスです。顧客が設置スペースや電力を用意し、AWSが独自のAIアクセラレーター・ Trainium やNVIDIA製GPU、高速ネットワーク、ストレージなどを導入・運用します。AWSのクラウドサービスと同等のセキュリティ基準や運用基準が適用され、AIの利用規模に応じて設備を拡張することも可能です。
+今回の発表により、AWS AI Factoriesでは生成AI向けのマネージドサービス「Amazon Bedrock」を通じてAnthropicとOpenAIのAIモデルを利用できるようになります。クラウド版のAmazon Bedrockと同じAPIを利用できるため、開発者は使い慣れたツールでオンプレミス環境向けのAIアプリケーションを構築できます。
+以下はAnthropicが公開したオンプレミス版Claudeのシステム構成図です。顧客のデータセンター内でClaudeの推論処理や安全性に関する自動チェックが行われ、入力されたプロンプトや生成された回答、保持されるデータはデータセンター内にとどまります。一方、システムの管理やソフトウェアの更新は外部のAWSリージョンを介して行われます。
+AIモデルに入力されたプロンプトや生成された回答は顧客のデータセンター内で処理されます。AWSのセキュリティ技術「AWS Nitro System」によってAWSの運用担当者やAIモデルの提供元による機密データへのアクセスも制限されており、顧客のデータがAIモデルの学習に使用されることもありません。
+Anthropicは、Claude Opus、Claude Sonnet、Claude HaikuをAWS AI Factoriesで提供するほか、地域によってはClaude Fableも利用可能としています。今後登場する新たなAIモデルについても、AWSリージョンでの提供開始に合わせて利用可能になる予定です。コーディング支援ツール「Claude Code」やデスクワーク向けAIエージェント「Claude Cowork」についても、自社のデータセンター内で推論処理を実行するよう設定できます。
+OpenAIも2026年12月1日にAWSとの提携拡大を発表しており、AWS AI Factoriesを通じたAIモデルのオンプレミス提供を明らかにしています。OpenAIは厳格なセキュリティ要件や法規制、データ主権に関する要件を抱える政府機関や企業でも、自社のデータセンター内で高性能なAIモデルを活用できるようになると説明しています。
+Customers can now run our models inside their own data centers with AWS AI Factories through Amazon Bedrock. @AWScloud builds and operates the dedicated infrastructure. Inference stays within the customer's security perimeter, and teams can use the same Amazon Bedrock APIs they… https://t.co/5TM6vMvmKU
+— OpenAI (@OpenAI) December 2, 2026
+また、AWSとAnthropicはAIエージェントの開発・運用を支援する「Claude Managed Agents for Amazon Bedrock」のパブリックプレビュー版も公開しました。開発者がAIエージェントの役割を定義すると、Claudeが計画の立案やコードの記述・実行、外部ツールの呼び出しを行い、複数の工程を含む長時間のタスクを遂行します。OpenAIについても、同様のマネージドAIエージェントサービスがAmazon Bedrockでパブリックプレビューとして提供されています。
+AWS AI Factoriesを通じたAnthropicとOpenAIのAIモデルの提供は既に始まっていますが、利用可能なAIモデルは地域によって異なります。記事作成時点では日本国内での提供状況や具体的な導入費用は明らかにされていません。
+お気に入りに設定
+記事タイトルとURLをコピー
+・関連記事
+爆速でAIモデルを動かす専用システム「Trainium3SR」をAmazonが発表、AIモデル「Ergo」で毎秒最大2200トークンの処理能力を実現 - GIGAZINE
+Amazonが1兆1000億パラメーターのオープンウェイトAIモデル「Ergo」を発表、毎秒2200トークンの高速生成も可能 - GIGAZINE
+AWSがAIエージェントの不正を自動で阻止する「AWS Greenlight」のプレビュー版をリリース - GIGAZINE
+AmazonがMicrosoftやGoogleに対抗すべくAIエージェントと共同編集できるオフィスアプリを「AWS Quick」に追加 - GIGAZINE
+AmazonがAIスタートアップ「Decart」の主要事業を約1兆2000億円で買収へ、AIチップの性能を引き出す技術と研究者を獲得 - GIGAZINE
+・関連コンテンツ
+OpenAIのAIモデルとCodexがAWSで利用可能に、企業が既存環境を活用しやすくなる
+Amazonが3nmの新AIチップ「Trainium3」を発表、「Trainium2」より4倍高速＆コスト最大50％削減＆さらに「Trainium4」も予告
+Amazonがストレージデバイスを接続してAWSクラウドにデータをより速く安全にアップロードできる物理施設「AWS Data Transfer Terminal」を発表
+Codexと同じハーネスを使ってAIエージェントを作れる「Agents API」が登場
+AmazonがAWSのAI用アクセラレーター＆チップ開発を進めるために最大40億ドルをOpenAIのライバル「Anthropic」に投資
+Amazon S3よりパフォーマンスが10倍向上しリクエストコストを50％抑えられる低レイテンシーストレージクラス「Amazon S3 Express One Zone」が発表される
+ローカルAIエージェントアプリ「Bionic」がSkillsに対応しCodexやClaude Codeの使い勝手に近づく
+GoogleとOpenAIが提携、Google Cloudで「GPT-6 Astra」などOpenAIのAIモデルを提供へ
+<< 次の記事
+Googleが音声会話AI「Gemini 4 Live」とリアルタイム通訳AI「Gemini 4 Live Translate」をリリース、GeminiアプリやGoogle翻訳で使える
+前の記事 >>
+Twitchのダン・クランシーCEOが退任表明、Twitchには引き続き関わりストリーマーとして配信継続
+2026年12月03日 12時31分00秒 in AI ,   ネットサービス , Posted by log1i_yk
+You can read the machine translated English article AWS has begun offering Anthropic and Ope… .
+最新ニュース40件
+記事検索
+カテゴリ
+有料メンバー
+無料メンバー
+教育
+AI
+動画
+メモ
+ハードウェア
+ソフトウェア
+ネットサービス
+サイエンス
+スマホ
+レビュー
+試食
+ゲーム
+取材
+ヘッドライン
+アニメ
+乗り物
+セキュリティ
+映画
+食
+生き物
+デザイン
+マンガ
+創作
+ウェブアプリ
+ピックアップ
+インタビュー
+お知らせ
+コラム
+広告
+過去の記事
+{
+window.location = '/news/' + getElementById('calendar-datepicker').value.replace(/-/g, '/');
+})();">過去記事を見る
+人気記事ランキング
+直近24時間（1時間ごとに更新。5分ごとは こちら ）
+自宅のPCでAIに「Slay the Spire」を1380万回プレイさせたところ最高難度で勝率90％に到達
+1台のRTX 3060Tiだけで作った言語モデル「Lyra-326M」が登場、開発者は14歳
+AnthropicとOpenAIが未公開のAIモデルで「既存の暗号技術の弱点」を発見したと共同声明、耐量子暗号への移行を2027年前半に前倒し
+ハッカーが大量のYouTube動画を利用してRobloxをテーマにしたマルウェアを拡散
+Synaptics社はオープンソースのDisplayLinkドライバを阻止するために法的脅迫を用いている
+YouTubeの煽りすぎのタイトルとサムネイル画像を自動的に置き換えるブラウザ拡張機能「DeArrow」
+カスタマーサポートで人間の担当者に原則15分以内につなぐことを求める法律がカリフォルニア州で2027年から施行へ
+Pornhubが『GTA6』発売1時間後にアメリカからのアクセスが激減したことを明らかに
+ビットコインの価格が4万ドル台まで下落、「恐怖指数」はFTX破綻直後の水準まで上昇
+WebP画像は黒塗りで隠した文字の情報が画像全体に残ってしまう可能性がある
+ネタのタレコミ
+その他のお問い合わせ
+広告掲載について
+GIGAZINEについて
+採用情報
+お邪魔して申し訳ないです。読者のための記事を掲載し続けるため、どうかサーバー代として300円をご寄付いただけないでしょうか。
+×
+いいえ、後で時間があれば
+はい、寄付します
+←
+喜んでメールでリマインドさせていただきます。
+引き続き記事をお読みください。
+メールアドレス
+送信

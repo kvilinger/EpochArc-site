@@ -1,0 +1,117 @@
+{
+  "id": "google-medgemma-2-open-health-models-2026",
+  "slug": "google-medgemma-2-open-health-models-2026",
+  "title": {
+    "en": "Google Releases Open-Weight MedGemma 2 (26B MoE and Offline Edge E4B) With Native Medical Tool Calling",
+    "zhHans": "谷歌发布开源医疗模型 MedGemma 2（26B MoE 与端侧离线 E4B），新增原生医疗工具调用能力"
+  },
+  "searchSummary": {
+    "en": "Google Research made MedGemma 2 generally available on Dec 3 in 26B MoE (4B active) and offline-capable E4B sizes built on Gemma 4, adding native tool calling for authorized EHR retrieval and clinical guideline calculations.",
+    "zhHans": "谷歌研究院于 12 月 3 日公开发布基于 Gemma 4 的开源医疗模型 MedGemma 2，提供 26B MoE（4B 激活）与可手机离线运行的 E4B 双版本，原生支持电子病历查询与临床指南计算等工具调用。"
+  },
+  "summary": {
+    "en": "On December 3, 2026, Google Research and Google DeepMind announced the general availability of MedGemma 2, an open multimodal model family built on Gemma 4 for health AI developers under the Health AI Developer Foundations program. Offered in two sizes—a server-grade 26-billion-parameter Mixture-of-Experts model activating 4B parameters per token (26B MoE) and a compact Effective 4-billion-parameter model (E4B) capable of running completely offline on smartphones and tablets—MedGemma 2 moves beyond MedGemma 1 and 1.5's static Q&A by introducing native medical tool calling and grounding to retrieve authorized patient records and run guideline-based clinical calculations.",
+    "zhHans": "2026 年 12 月 3 日，谷歌研究院与 Google DeepMind 宣布全面开放面向医疗健康 AI 开发者的开源多模态模型家族 MedGemma 2（基于 Gemma 4 架构）。新系列提供两个规格：面向服务器与私有云的 260 亿参数混合专家模型（单词元激活 40 亿参数，26B MoE）以及可在智能手机与平板端完全离线运行的轻量版 E4B 模型。相较以静态问答为主的 MedGemma 1 与 1.5，MedGemma 2 引入了原生医疗工具调用与溯源能力，支持开发者构建可调取经授权电子病历并依据临床指南执行计算的应用。"
+  },
+  "narrative": {
+    "en": "Google noted that the first-generation MedGemma family launched in 2025 accumulated over 10 million downloads across 60,000+ unique users, 1,000+ derivative models, and 2,000+ publications; those adoption figures belong strictly to MedGemma 1/1.5 rather than the newly released MedGemma 2. By shipping both a 4B-active server MoE and an offline edge E4B variant with tool-calling primitives, MedGemma 2 directly broadens open clinical-tooling access for privacy-constrained health developers, while independent clinical validation and hospital production deployments of MedGemma 2 remain ahead.",
+    "zhHans": "谷歌在公告中回顾称，2025 年推出的初代 MedGemma 系列累计下载量已突破 1,000 万次，覆盖逾 6 万名独立用户、1,000 余个衍生模型及 2,000 余篇出版物（需注意上述采用数据均属 MedGemma 1/1.5 既有生态，并非刚发布的 MedGemma 2 数据）。MedGemma 2 通过同时提供 4B 激活服务器 MoE 与可离线运行的端侧 E4B 型号并引入原生工具调用，直接拓宽了受患者隐私法规约束的医疗开发者的开源工具可及性，但其自身的独立临床评测与医院生产部署仍有待后续验证。"
+  },
+  "date": "2026-12-03",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "General availability of open-weight MedGemma 2 in 26B MoE and offline-capable E4B sizes immediately expands privacy-preserving medical tool-calling model access for health AI developers and clinical researchers.",
+        "zhHans": "MedGemma 2 以 26B MoE 与可离线运行的端侧 E4B 双版本全面开放，直接拓宽了医疗 AI 开发者与临床研究者获取隐私友好型医疗工具调用开源模型的渠道。"
+      },
+      "affectedGroups": [
+        "developers",
+        "researchers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c15-research-google",
+        "ea012-c15-gigazine"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c15-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c15-research-google",
+        "ea012-c15-gigazine"
+      ],
+      "text": {
+        "en": "On December 3, 2026, Google made open-weight MedGemma 2 generally available on Gemma 4 in 26B MoE (4B active) and offline-capable E4B sizes, adding native medical tool calling and clinical guideline grounding.",
+        "zhHans": "2026 年 12 月 3 日，谷歌全面开放基于 Gemma 4 的开源医疗模型 MedGemma 2（含 4B 激活的 26B MoE 与支持端侧离线的 E4B 版本），新增原生医疗工具调用与临床指南溯源能力。"
+      }
+    },
+    {
+      "id": "c15-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c15-research-google",
+        "ea012-c15-gigazine"
+      ],
+      "text": {
+        "en": "Releasing server-grade MoE and offline smartphone-capable open weights with native EHR and calculation tool calling immediately expands local health-AI development options.",
+        "zhHans": "同时提供服务器级 MoE 与可离线运行于手机端的开源权重及原生病历/计算工具调用，直接扩大了本地医疗 AI 应用的开发选择。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea012-c15-research-google",
+      "supports": [
+        "c15-fact",
+        "c15-impact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c15-gigazine",
+      "supports": [
+        "c15-fact",
+        "c15-impact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "deepmind-cellgemma-open-cell-model-2026",
+    "apple-health-ai-usage-study-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "reviewedAt": "2026-12-07",
+    "lastSourceCheckAt": "2026-12-07",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea012-20261207/google-medgemma-2-open-health-models-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-07",
+        "changeType": "created",
+        "summary": "EA-012 v2.4 staging event created and independently audited by antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f"
+      }
+    ],
+    "publishedAt": "2026-12-07"
+  }
+}

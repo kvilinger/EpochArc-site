@@ -1,0 +1,169 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "anthropic-claude-lattice-quantum-algorithm-2026",
+  "subjectDigest": "5981eac30934f81cdcd629eac026961467034650f44adaeed82ffdb9e147cde9",
+  "inputsDigest": "492fdf254270caaf4762cafac104fccc5ad53f274c36e37d9f93b05c71f225c6",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "anthropic-claude-lattice-quantum-algorithm-20261130",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c02-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-discovered-mathematics-and-cryptanalysis",
+    "action": "publication-of-ai-discovered-lattice-quantum-algorithm-papers",
+    "stage": "disclosed",
+    "dateBasis": "2026-11-30 public release of anthropics/formal-math/lattices and CIRG initial assessment.",
+    "deduplicationReason": "Distinct from C01 classical internet cryptography disclosures (explicitly stated unrelated) and from Alpöge/Claude Riemann Hypothesis proof.",
+    "comparedEventIds": [
+      "alpoge-claude-riemann-hypothesis-proof-2026",
+      "openai-scientific-results-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is publication of theoretical mathematical/cryptanalytic algorithms discovered and formalized by an internal AI model."
+  },
+  "significance": {
+    "rationale": "Rated L1: while Anthropic published Lean 4 formalizations and CIRG issued a same-day initial assessment, full independent cryptographer peer review and replication of the 283-page formalization/definitions are still pending, and CIRG confirms zero near-term operational impact on NIST PQC standards.",
+    "whyNotHigher": "L2-CAPABILITY requires verified independent replication; CIRG provided an initial high-level threat assessment rather than full mathematical/formalization audit.",
+    "whyNotLower": "L1 is appropriate for a major public AI-discovered theoretical cryptanalysis release with Lean 4 artifacts and independent CIRG review.",
+    "comparisonEventIds": [
+      "alpoge-claude-riemann-hypothesis-proof-2026",
+      "openai-scientific-results-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-CAPABILITY",
+        "criteria": {
+          "previously_infeasible_task": {
+            "value": true,
+            "rationale": "Internal Claude model discovered a quasi-polynomial quantum algorithm for structured module-lattice problems and formalized 132 main statements in Lean 4.",
+            "evidenceIds": [
+              "c02-ev-anthropic-1",
+              "c02-ev-cirg-1"
+            ]
+          },
+          "comparable_baseline": {
+            "value": true,
+            "rationale": "CIRG compares the asymptotic quasi-polynomial scaling against best previously known exponential/sub-exponential attacks on structured lattices.",
+            "evidenceIds": [
+              "c02-ev-cirg-2"
+            ]
+          },
+          "independent_replication": {
+            "value": null,
+            "rationale": "CIRG issued an initial assessment on Nov 30, but full independent mathematical verification and Comparator/definition audit by the cryptography community remain ongoing.",
+            "evidenceIds": [
+              "c02-ev-cirg-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Both Anthropic and independent reviewers at CIRG agree the result is purely asymptotic with no practical threat to deployed NIST PQC standards.",
+    "evidenceIds": [
+      "c02-ev-cirg-2"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No substantive dispute recorded; Scott Aaronson's blog returned HTTP 403 and was not fetched.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Scott Aaronson's blog post returned HTTP 403 and was excluded without bypass; corroborated via Anthropic's repository README, CIRG's independent statement, and Quantum Computing Report.",
+    "All five impact dimensions audited as zero observed real-world impact as of 2026-12-07 because CIRG explicitly confirms the attack is 'galactic' and poses no practical threat to deployed cryptosystems."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for anthropic-claude-lattice-quantum-algorithm-2026."
+  },
+  "evidence": [
+    {
+      "id": "c02-ev-anthropic-1",
+      "sourceId": "ea012-c02-anthropic-lattices",
+      "claimId": "c02-fact",
+      "originId": "anthropic-2026-11-30-lattices-repo",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "README intro",
+      "quote": "The results were discovered by an internal research Claude model. The formalization was written by AI models.",
+      "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+      "artifact": "governance/evidence/ea012-20261207/sources/c02-anthropic-lattices-readme.txt",
+      "sha256": "646a341e253ee4ec388eaa2ea25fc81d8c5284d1838b74d12b96c40da096f4bf"
+    },
+    {
+      "id": "c02-ev-cirg-1",
+      "sourceId": "ea012-c02-cirg",
+      "claimId": "c02-fact",
+      "originId": "cirg-2026-11-30-anthropic-lattices",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 3",
+      "quote": "Anthropic’s most prominent claim is a quantum, quasi-polynomial-time algorithm for attacking certain module-lattice problems, including some versions of Ring- and Module-LWE.",
+      "url": "https://cirg.org/statements/1/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c02-cirg.txt",
+      "sha256": "8b5a479dc293373a6cf8079242b920deb925fc2765ebc4e9baf6e66b7f60eeba"
+    },
+    {
+      "id": "c02-ev-cirg-2",
+      "sourceId": "ea012-c02-cirg",
+      "claimId": "c02-fact",
+      "originId": "cirg-2026-11-30-anthropic-lattices",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "NIST structured-lattice PQC standards section",
+      "quote": "At present, when applied to NIST’s structured-lattice standards (currently ML-KEM and ML-DSA), Anthropic’s attack algorithm requires vastly more computation than the best previously known attacks.",
+      "url": "https://cirg.org/statements/1/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c02-cirg.txt",
+      "sha256": "8b5a479dc293373a6cf8079242b920deb925fc2765ebc4e9baf6e66b7f60eeba"
+    },
+    {
+      "id": "c02-ev-qcr-1",
+      "sourceId": "ea012-c02-qcr",
+      "claimId": "c02-fact",
+      "originId": "qcr-2026-11-30-anthropic-lattices",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Artificial intelligence developer Anthropic has published four theoretical research papers and a machine-checked Lean 4 formalization detailing an AI-discovered quantum algorithm targeting structured lattice problems underlying major post-quantum cryptography (PQC) standards.",
+      "url": "https://quantumcomputingreport.com/anthropic-publishes-ai-discovered-quasi-polynomial-quantum-algorithm-for-structured-lattices/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c02-qcr.txt",
+      "sha256": "524cd365c6ee35bd3ddb851729b8a991a78ec7d226db2101ad8badcf9aa8df45"
+    },
+    {
+      "id": "c02-ev-dec5-clarification",
+      "sourceId": "ea012-c01-anthropic-joint",
+      "claimId": "c02-fact",
+      "originId": "anthropic-openai-2026-12-05-crypto-joint",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 3",
+      "quote": "These weaknesses are also unrelated to Anthropic’s recent papers on lattice cryptography .",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "artifact": "governance/evidence/ea012-20261207/sources/c01-anthropic-joint.txt",
+      "sha256": "acc92764b1910baf46b3a95711a13f045990a80b85c21c001c0629f56b5e81e4"
+    }
+  ]
+}

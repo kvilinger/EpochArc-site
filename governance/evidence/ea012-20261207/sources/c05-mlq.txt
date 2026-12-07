@@ -1,0 +1,111 @@
+TITLE: Anthropic's Alpöge had results similar to OpenAI's 4D Poincaré disproof | MLQ.ai
+
+Anthropic's Alpöge had results similar to OpenAI's 4D Poincaré disproof | MLQ.ai
+Skip to content
+MLQ
+Home News Analysis Companies Models Investors Filings Infrastructure Academy Following
+API
+Subscribe Sign in
+MLQ
+Home News Analysis Companies Models Investors Filings Infrastructure Academy Following API Search companies
+Back to News
+AI
+ANTHROPIC
+OPENAI
+TECH
+Anthropic's Alpöge had results similar to OpenAI's 4D Poincaré disproof
+Updated Dec 6, 10:12 AM EST ·
+Dec 5, 2026
+·
+3:15 AM
+·
+By MLQ.ai Newsroom · Edited by Peter Foy
+·
+6 min read
+Key points
+Paul Wedrich, co-author of the skein lasagna modules the lead paper uses, told Nature: "We've just started to look at the details" [9] .
+Stanford's Ciprian Manolescu said he is "excited," partly because the proof has new ideas and partly because it builds on his work [9] .
+Anthropic's Levent Alpöge "obtained similar results on the Poincaré conjecture, but opted not to post them online," Nature reported [9] .
+The lead paper, 177 pages and signed only "OpenAI," builds homotopy four-spheres that it says are homeomorphic but not diffeomorphic to the standard sphere [2] .
+OpenAI's pull request says Lean and Comparator were not run while it was prepared; the Lean target covers only the negation of the conjecture [3] [5] .
+The first named topologists have weighed in on OpenAI's claim that an unreleased model disproved the smooth four-dimensional Poincaré conjecture, and both say checking has only just begun. "We've just started to look at the details," Paul Wedrich of the University of Hamburg told Nature on Dec. 5, while Stanford's Ciprian Manolescu said he is "excited" by the work [9] . Nature also reported that Anthropic mathematician Levent Alpöge obtained similar results but chose not to post them [9] .
+Six manuscripts dated Dec. 4 were added to OpenAI's public math repository early on Saturday, Dec. 5, UTC, under the heading "Exotic four-spheres and the smooth Poincaré conjecture" [1] [5] . The conjecture says that every smooth four-dimensional space that is homotopy equivalent to the four-sphere is also smoothly the same as the standard four-sphere. "We disprove the smooth four-dimensional Poincaré conjecture," the lead paper begins [2] . The manuscripts have not been peer reviewed, and the repository says some of its unformalized results "could have issues" [6] .
+First reactions from topologists
+The first named mathematicians to comment did so in Nature on Dec. 5, both saying the work is only beginning to be checked. "We've just started to look at the details," Paul Wedrich, a mathematician at the University of Hamburg, told Nature. "My understanding is that there are two proposed proofs," he added [9] . Wedrich is one of the authors of the skein lasagna modules that the lead paper's Khovanov homology argument runs through [2] [9] .
+Ciprian Manolescu of Stanford University told Nature he is "excited," in part because the proof involves some new ideas and in part because it builds on his own work [9] . The lead paper says it answers a question Manolescu posed, whether these modules can detect exotic smooth structures on closed four-manifolds [2] .
+Nature reported Wedrich's understanding that one of the constructions appeared to have been verified by translating it into Lean [9] . OpenAI's own pull request says "Lean and Comparator were not run as part of preparing this PR," and GitHub showed no automated check runs on the merged commit as of 14:15 UTC on Dec. 5 [5] . Neither mathematician has said the proof is correct, and the papers have not been peer reviewed [6] [9] .
+Nature also reported that Levent Alpöge, a mathematician at OpenAI's competitor Anthropic, also based in San Francisco, "obtained similar results on the Poincaré conjecture, but opted not to post them online" [9] . Neither Alpöge nor Anthropic has published those results, so they cannot yet be compared with OpenAI's manuscripts. Alpöge has posted two earlier AI-assisted claims this autumn: a claimed proof of the Riemann hypothesis made with Claude , whose Lean version the Lean and Mathlib communities certified , and, with NYU's Tristan Buckmaster, a claimed Navier-Stokes blow-up proof .
+Before the Nature report, the main public discussion was on Hacker News, where an anonymous commenter wrote that colleagues in differential geometry had expected the conjecture to fail [8] .
+As of 15:10 UTC on Sunday, Dec. 6, OpenAI's repository showed no new commits since the Dec. 5 merge, and GitHub still listed no automated check runs on that commit [5] .
+What the papers claim
+The lead paper, "Exotic four-spheres detected by Khovanov homology," runs 177 pages. It builds a family of what it calls knot-bar spheres from pairs of knots and says each is homeomorphic to the four-sphere but not diffeomorphic to it. In other words, it has the right shape as a topological object but a different smooth structure [2] .
+The tool is Khovanov homology, an invariant from knot theory, applied through the skein lasagna modules of Morrison, Walker and Wedrich. The paper says parallel copies of a single torus inside its spheres stay linearly independent in that module, which cannot happen on the standard sphere [2] . It also says the result answers a question posed by Ciprian Manolescu, whether these modules can detect exotic smooth structures on closed four-manifolds, and gives a negative answer to Kirby's Problem 4.18 on handle decompositions [2] .
+A second route uses nonabelian monopoles, from gauge theory. Companion papers claim infinitely many distinct exotic four-spheres, compute the exact Yamabe invariant of one of them as -8√2π, and show that the set of smooth homotopy four-spheres under connected sum is not finitely generated. A sixth paper claims a smoothly knotted two-sphere in the standard four-sphere, disproving the smooth unknotting conjecture for two-knots [7] .
+The lead paper places the work after earlier attempts. Akbulut and Gompf showed that families of candidate Cappell-Shaneson spheres were standard, and Manolescu and Piccirillo found five knots whose sliceness would yield an exotic four-sphere; Nakamura later proved none of the five is smoothly slice [2] .
+What the Lean proof covers
+OpenAI also posted a Lean formalization. Its target statement, adapted from the Formal Conjectures project and Junyan Xu's Mathlib formalization, is a single theorem, smooth_dimension_four_false: the smooth Poincaré conjecture fails in dimension four [4] .
+The scope note says the formal proof "differs from the arguments in the accompanying papers." It uses torus fillings and a nonabelian monopole count, and does not compute the Yamabe invariant [3] . The pull request says the Yamabe value, the infinitude results and the other claims fall outside the Lean target, and that "Lean and Comparator were not run as part of preparing this PR" [5] . A passing check would confirm that the stated theorem follows in Lean; mathematicians would still need to agree that the statement says what topologists mean.
+How OpenAI produced the work
+The repository now holds 736 manuscripts in 376 families. OpenAI says most were produced by the same unreleased model using about three hours of ChatGPT Pro thinking compute each, from about 4,000 problems posed, and that about 42% of top-line results have Lean formalizations [6] . OpenAI withdrew three manuscripts from an earlier release, and its polynomial Hirsch preprint from Nov. 24 is still under review. MLQ.ai's scorecard of November's AI math claims tracks which have been independently checked.
+On Friday, an OpenAI researcher said the company has not proved P = BQP , after a rumor spread online.
+Disclosure: MLQ.ai's newsroom uses AI tools, including Anthropic's Claude, to help produce its coverage.
+Companies mentioned
+Anthropic
+Private
+OpenAI
+Private
+Compare live US mortgage, CD, savings, CPI & 2026 tax benchmarks updated daily
+Open MLQ.ai Money →
+Further sources
+[1]
+OpenAI math repository: release history, Dec. 4, 2026 (family 381)
+↗
+[2]
+OpenAI: Exotic four-spheres detected by Khovanov homology (preprint, Dec. 4, 20…
+↗
+[3]
+OpenAI math repository: Lean formalization scope for family 381
+↗
+[4]
+OpenAI math repository: Comparator challenge SmoothPoincare.lean
+↗
+[5]
+GitHub pull request #7, openai/math: Add six manuscripts on exotic four-spheres
+↗
+[6]
+OpenAI math repository: README (how the results were produced)
+↗
++3 more
+This article was produced by MLQ.ai's AI newsroom and checked against primary sources such as company filings, official releases and court documents. Reports from a single outlet are attributed. Editor: Peter Foy . How we work · Spotted an error? Tell us .
+More like this
+NYT analysis finds 29 of 85 big Southeast Asia data centers have China ties
+NVDA · Dec 7
+Higgsfield reportedly nears a $15B valuation as its Series B tops $1.5B
+NASDAQ:NVDA · Dec 7
+WPP Media sees AI search ads more than doubling to $22.9 billion in 2027
+WPP · Dec 7
+DatologyAI raises $100 million at a $1 billion valuation as ARR tops $30 million
+TRI · Dec 7
+Karpathy had Claude turn US data into a Civilization-style map in 7 hours
+Dec 7
+MLQ Newsletter
+At the intersection of AI, tech, and markets.
+The stories that matter, in one email. Free, unsubscribe anytime.
+Subscribe
+You're subscribed!
+Share
+𝕏
+f
+in
+✉
+MLQ Pro
+Every report. All the data.
+Full research and analysis, 10+ years of financials, 13F ownership and AI infrastructure data, with filing alerts on the companies you follow.
+See MLQ Pro →
+MLQ
+News, research and data on frontier tech: AI, infrastructure and the companies behind them.
+Product News Analysis Companies Models Investors Infrastructure Filings API Pricing
+Company About Contact Support
+Legal Terms Privacy Disclaimer
+© 2026 MLQ.ai. Not investment advice. Data from SEC EDGAR and company filings.
+Home News Analysis Companies Following

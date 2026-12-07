@@ -1,0 +1,188 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "amazon-ergo-open-weight-trainium3sr-2026",
+  "subjectDigest": "96e04d8e6a2c3b688c038ede146463940547f0788a3c3d0fab216ba11561aee0",
+  "inputsDigest": "0b1abaedfe0753eefac408b7efd7bb797d0814f06661cf108b457fc9541db011",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "amazon-ergo-open-weight-trainium3sr-20261201",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c09-fact"
+  ],
+  "identity": {
+    "seriesId": "aws-reinvent-2026-models-and-silicon",
+    "action": "launch-of-amazon-ergo-open-weight-and-trainium3sr",
+    "stage": "available",
+    "dateBasis": "2026-12-01 official Amazon announcements at AWS re:Invent.",
+    "deduplicationReason": "Distinct from Nov 30 AWS Quick office suite and Dec 2 AWS AI Factories on-premises Claude/OpenAI launch.",
+    "comparedEventIds": [
+      "thinkingmachines-inkling-2-mini-2026",
+      "microsoft-ignite-mai-models-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is commercial product and open-weight model/hardware release at AWS re:Invent."
+  },
+  "significance": {
+    "rationale": "Rated L1: significant first open-weight frontier model and SRAM inference hardware launch from Amazon, but >=2 unaffiliated production organizations have not yet been independently verified deploying it in production.",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires >=2 unaffiliated production organizations verified using the product.",
+    "whyNotLower": "L1 fits immediate public availability of a 1.1T open-weight model and custom SRAM inference hardware from a top hyperscaler.",
+    "comparisonEventIds": [
+      "thinkingmachines-inkling-2-mini-2026",
+      "microsoft-ignite-mai-models-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Amazon released its first internally developed 1.1T open-weight model alongside 2,200 tok/s Trainium3SR inference.",
+            "evidenceIds": [
+              "c09-ev-ergo-1",
+              "c09-ev-tr3sr-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "Newly launched Dec 1; >=2 unaffiliated production deployments are not yet verified.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c09-ev-ergo-2",
+        "c09-ev-tc-1"
+      ],
+      "observedSince": "2026-12-01",
+      "observedUntil": "2026-12-07",
+      "baseline": "Amazon's prior frontier models (Nova family) were proprietary cloud-only offerings without downloadable open weights.",
+      "outcome": "Amazon made Ergo (1.1T parameters) downloadable as open weights and generally available on Amazon Bedrock.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Model availability, parameter count, and Trainium3SR architecture are verified across Amazon, TechCrunch, and Data Center Knowledge; third-party self-hosting benchmarks are still emerging.",
+    "evidenceIds": [
+      "c09-ev-tc-1",
+      "c09-ev-dck-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute; TechCrunch notes real-world non-AWS self-hosting ease remains to be verified.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Ergo coding benchmarks (74.2 DeepSWE) and 2,200 tok/s Turbo throughput are vendor-reported (with AutomationBench-AA cited from an independent public leaderboard); Trainium3SR Turbo mode is in preview."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for amazon-ergo-open-weight-trainium3sr-2026."
+  },
+  "evidence": [
+    {
+      "id": "c09-ev-ergo-1",
+      "sourceId": "ea012-c09-aboutamazon-ergo",
+      "claimId": "c09-fact",
+      "originId": "amazon-2026-12-01-ergo",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 2",
+      "quote": "We’re also excited to be releasing Ergo as a fully open-weights model.",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "artifact": "governance/evidence/ea012-20261207/sources/c09-aboutamazon-ergo.txt",
+      "sha256": "fd048102887a07b2afd05f8b67399315a9b4b42bd33fd632eb8cf287167b0432"
+    },
+    {
+      "id": "c09-ev-ergo-2",
+      "sourceId": "ea012-c09-aboutamazon-ergo",
+      "claimId": "c09-impact",
+      "originId": "amazon-2026-12-01-ergo",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 2 self-host sentence",
+      "quote": "Customers have told us that open-weights put them in control of their AI, whether they want to run a model on their own hardware or customize it with their own data.",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "artifact": "governance/evidence/ea012-20261207/sources/c09-aboutamazon-ergo.txt",
+      "sha256": "fd048102887a07b2afd05f8b67399315a9b4b42bd33fd632eb8cf287167b0432"
+    },
+    {
+      "id": "c09-ev-tr3sr-1",
+      "sourceId": "ea012-c09-aboutamazon-tr3sr",
+      "claimId": "c09-fact",
+      "originId": "amazon-2026-12-01-trainium3sr",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Key takeaways",
+      "quote": "On Trainium3 and Trainium3SR, Amazon’s new Ergo model generates up to 2,200 output tokens per second, nearly 5x Ergo’s already industry-leading standard speed.",
+      "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+      "artifact": "governance/evidence/ea012-20261207/sources/c09-aboutamazon-tr3sr.txt",
+      "sha256": "da01c2e4fceea4796bd46169f71d1c7ee8be9a08bf588cde458c675d5ef3c94c"
+    },
+    {
+      "id": "c09-ev-tc-1",
+      "sourceId": "ea012-c09-techcrunch",
+      "claimId": "c09-impact",
+      "originId": "techcrunch-2026-12-01-amazon-ergo",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "As an open-weight model, Ergo can be downloaded and run on an enterprise’s own infrastructure or served via SGLang and vLLM, the most popular tools for running open-weight models, the company said.",
+      "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c09-techcrunch-ergo.txt",
+      "sha256": "eee4b75b40656c6ae3a1970d08475cdd2a320f3060c61e6cbdbca00d2d4538fb"
+    },
+    {
+      "id": "c09-ev-tc-2",
+      "sourceId": "ea012-c09-techcrunch",
+      "claimId": "c09-fact",
+      "originId": "techcrunch-2026-12-01-amazon-ergo",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Amazon on Tuesday announced Ergo, its first internally developed open-weight AI model. Ergo is a 1.1 trillion-parameter model specifically designed for long-horizon tasks, making it particularly suited for use with AI agents.",
+      "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c09-techcrunch-ergo.txt",
+      "sha256": "eee4b75b40656c6ae3a1970d08475cdd2a320f3060c61e6cbdbca00d2d4538fb"
+    },
+    {
+      "id": "c09-ev-dck-1",
+      "sourceId": "ea012-c09-dck",
+      "claimId": "c09-fact",
+      "originId": "dck-2026-12-01-trainium3sr",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "Amazon Web Services on Tuesday filled a gap in its chip portfolio by announcing Trainium3SR, a new SRAM-based AI processor designed to accelerate AI inference.",
+      "url": "https://www.datacenterknowledge.com/data-center-chips/aws-fills-ai-chip-gap-with-trainium3sr",
+      "artifact": "governance/evidence/ea012-20261207/sources/c09-dck-tr3sr.txt",
+      "sha256": "9c19f25824765cf9630d67d786cadea8c55cdabed6a488d1ff542815152b0a05"
+    }
+  ]
+}

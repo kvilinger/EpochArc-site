@@ -1,0 +1,138 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "openai-superintelligence-control-principles-2026",
+  "subjectDigest": "6376324a6d0ada3b7ded938feedf51616c86ff57c6881ca2a54a3863ed6dfbf6",
+  "inputsDigest": "4b98644f4e3f6306cb89fbf79eff8fada6ec6b64fff041057a6218422d9e9c8b",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "openai-superintelligence-control-principles-20261130",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c04-fact"
+  ],
+  "identity": {
+    "seriesId": "frontier-ai-safety-pacing-commitments",
+    "action": "proposal-of-shared-superintelligence-control-principles",
+    "stage": "proposed",
+    "dateBasis": "2026-11-30 official OpenAI publication.",
+    "deduplicationReason": "Distinct from Anthropic's Nov 30 essay and prior White House superintelligence order.",
+    "comparedEventIds": [
+      "white-house-super-intelligence-order-accord-2026",
+      "paris-call-ai-safety-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is a public governance/policy standards proposal for frontier AI capability limits."
+  },
+  "significance": {
+    "rationale": "Rated L1: non-binding corporate governance proposal with no binding legal effect or verified multi-organization adoption yet.",
+    "whyNotHigher": "L2-GOVERNANCE requires a binding or precedential action plus independent legal analysis; this is a voluntary policy proposal.",
+    "whyNotLower": "L1 accurately captures a high-profile superintelligence standards proposal and retrospective training-pause disclosure from OpenAI's leadership.",
+    "comparisonEventIds": [
+      "white-house-super-intelligence-order-accord-2026",
+      "paris-call-ai-safety-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "Voluntary company proposal with no binding regulatory or contractual mechanism.",
+            "evidenceIds": [
+              "c04-ev-openai-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": false,
+            "rationale": "Proposes standards for other labs without binding them.",
+            "evidenceIds": [
+              "c04-ev-openai-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "No independent legal analysis applicable to a non-binding proposal.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Proposal terms are directly verified in OpenAI's post and corroborated by The Next Web; industry adoption remains speculative.",
+    "evidenceIds": [
+      "c04-ev-tnw-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute over the contents of the proposal.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "OpenAI's disclosure of a September 2026 internal training pause is self-reported and not independently audited.",
+    "All five impact dimensions audited as zero observed impact because the principles are non-binding proposals as of 2026-12-07."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for openai-superintelligence-control-principles-2026."
+  },
+  "evidence": [
+    {
+      "id": "c04-ev-openai-1",
+      "sourceId": "ea012-c04-openai-control",
+      "claimId": "c04-fact",
+      "originId": "openai-2026-11-30-superintelligence-control",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Principles section",
+      "quote": "First, there should be evolving limits on how smart superintelligence becomes relative to people.",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c04-openai-control.txt",
+      "sha256": "00526648750302976daf706fc5f5ed8cee9563af88948c5ad2687b2258b347b6"
+    },
+    {
+      "id": "c04-ev-openai-2",
+      "sourceId": "ea012-c04-openai-control",
+      "claimId": "c04-fact",
+      "originId": "openai-2026-11-30-superintelligence-control",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "September pause disclosure",
+      "quote": "For example, in September, we paused training and evaluation of our most capable models to undertake safety and security work, at a real competitive cost to OpenAI.",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c04-openai-control.txt",
+      "sha256": "00526648750302976daf706fc5f5ed8cee9563af88948c5ad2687b2258b347b6"
+    },
+    {
+      "id": "c04-ev-tnw-1",
+      "sourceId": "ea012-c04-tnw",
+      "claimId": "c04-fact",
+      "originId": "tnw-2026-12-07-altman-shared-limits",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "A week earlier, he and Greg Brockman proposed limits on how much smarter than people AI can become.",
+      "url": "https://thenextweb.com/news/sam-altman-eve-of-singularity-shared-ai-limits",
+      "artifact": "governance/evidence/ea012-20261207/sources/c04-tnw.txt",
+      "sha256": "918b5d087305068d6ef08a4e694795898222968b32b04919cf5376053e8537ff"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+TITLE: OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256 - SecurityWeek
+
+OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256 - SecurityWeek
+SECURITYWEEK NETWORK:
+Cybersecurity News
+Webcasts
+Virtual Events
+Podcast
+ICS:
+ICS Cybersecurity Conference
+Malware & Threats
+Cyberwarfare
+Cybercrime
+Data Breaches
+Fraud & Identity Theft
+Nation-State
+Ransomware
+Vulnerabilities
+Security Operations
+Threat Intelligence
+Incident Response
+Tracking & Law Enforcement
+Security Architecture
+Application Security
+Cloud Security
+Endpoint Security
+Identity & Access
+IoT Security
+Mobile & Wireless
+Network Security
+Risk Management
+Cyber Insurance
+Data Protection
+Privacy & Compliance
+Supply Chain Security
+CISO Strategy
+Cyber Insurance
+CISO Conversations
+CISO Forum
+ICS/OT
+Industrial Cybersecurity
+ICS Cybersecurity Conference
+Funding/M&A
+Cybersecurity Funding
+M&A Tracker
+Securing AI
+Cybersecurity News
+Webcasts
+Virtual Events
+Podcast
+ICS Cybersecurity Conference
+Connect with us
+Hi, what are you looking for?
+SecurityWeek
+Malware & Threats
+Cyberwarfare
+Cybercrime
+Data Breaches
+Fraud & Identity Theft
+Nation-State
+Ransomware
+Vulnerabilities
+Security Operations
+Threat Intelligence
+Incident Response
+Tracking & Law Enforcement
+Security Architecture
+Application Security
+Cloud Security
+Endpoint Security
+Identity & Access
+IoT Security
+Mobile & Wireless
+Network Security
+Risk Management
+Cyber Insurance
+Data Protection
+Privacy & Compliance
+Supply Chain Security
+CISO Strategy
+Cyber Insurance
+CISO Conversations
+CISO Forum
+ICS/OT
+Industrial Cybersecurity
+ICS Cybersecurity Conference
+Funding/M&A
+Cybersecurity Funding
+M&A Tracker
+Securing AI
+Artificial Intelligence
+OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256
+Anthropic and OpenAI say AI models uncovered flaws in the math behind existing cryptography as browser makers prepare to drop P-256.
+By
+Eduard Kovacs
+|
+December 7, 2026 (4:35 AM ET)
+Flipboard
+Reddit
+Whatsapp
+Whatsapp
+Email
+Anthropic and OpenAI on Saturday confirmed that they had independently discovered mathematical weaknesses in existing cryptography. The news came just as several major tech companies announced plans to move away from the widely used P-256 elliptic curve and accelerate migration to post-quantum cryptography (PQC).
+OpenAI and Anthropic made their discoveries in recent months using AI models that were not available to the public. The AI giants noted that the weaknesses they found affect the mathematical foundations of cryptosystems rather than being implementation flaws.
+The findings were privately disclosed to the US government and referenced by the NSA last week, when it urged organizations to accelerate their transition to PQC.
+Anthropic and OpenAI stressed that their discoveries don’t affect NIST’s post-quantum standards and they pose no immediate threat to the public. The findings are unrelated to the lattice cryptography research Anthropic disclosed recently.
+Both companies said they have moved their PQC migration deadlines to the first half of 2027, with critical systems expected to transition even sooner.
+While OpenAI and Anthropic have not identified the affected algorithms, recent industry announcements point to growing concerns about P-256, which is widely used to secure web communications and generate digital signatures.
+Advertisement. Scroll to continue reading.
+Major organizations moving away from P-256
+Security and cryptography expert Bruce Schneier said a reliable source had told him that P-256 had been “broken,” though he was unaware of the details. However, a mathematical breakthrough that significantly weakens a cryptosystem does not necessarily make real-world attacks feasible.
+Mozilla said that while it doesn’t have the details, it learned that significant progress has been made in the cryptanalysis of a widely used public-key cryptosystem.
+“While we do not want to speculate on the exact form of the threat, Mozilla’s cryptography engineering team assumes at least one widely deployed asymmetric cryptosystem could now be within reach of well-resourced state actors. Such a capability would present an ‘immediate but narrow threat’ to high-value targets,” Mozilla said .
+The Firefox developer said some of the browser’s components still use weaker algorithms such as P-256, Curve25519, and RSA-2048. Mozilla is considering whether to transition to stronger classical algorithms such as P-384 and RSA-4096, or focus on migrating to PQC.
+Google and Microsoft said they are planning to change default trust policies in Chrome and Edge by March 2027. Websites relying on certificate chains with ECDSA P-256 certificate authority (CA) keys will get warnings in the browsers.
+In addition, Microsoft plans to remove trust in P-256 root certificates covered by its Trusted Root Program for Windows in February 2027.
+Google estimates that eight CA operators are affected by its decision. As of December 2, roughly a quarter of unexpired TLS certificates trusted by Chrome relied on affected CAs, but more than 99% of those certificates were due to expire before the March deadline.
+Research by cybersecurity firm Bitsight on 100 million certificates issued in April and May showed that 43% contained P-256 subscriber keys, which illustrates the algorithm’s popularity.
+Certificate authority Let’s Encrypt is encouraging the adoption of larger cryptographic keys, and Cloudflare has moved its deadline for completing its post-quantum transition from 2029 to the end of 2027. The company says post-quantum encryption is already used for 73% of browser-generated connections to its network.
+NIST is reassessing the security of existing quantum-vulnerable encryption standards and plans to accelerate their phaseout. The agency remains confident in the security of its post-quantum standards.
+Possible restrictions on AI-assisted crypto research
+Reuters has learned from unnamed sources that the NSA is weighing restrictions on AI-assisted cryptography research, including mandatory security clearances for sensitive work. The agency is also considering a requirement that it be given early access to significant cryptographic discoveries.
+According to Reuters, Google, OpenAI and Anthropic have already suspended AI-powered cryptography research at the NSA’s request.
+In addition, The Information [paywalled] reported last week that OpenAI’s chief research officer had instructed employees to avoid using AI to solve mathematical problems that could undermine cryptography. Access to sensitive research in this field would reportedly be limited to employees who need it.
+OpenAI and Anthropic said on Saturday that they had restricted access to their findings. They are also introducing additional protections to prevent internal and commercial AI models from helping develop new attacks against broadly used cryptosystems.
+Related: Enterprises Struggle to Prepare for AI and Quantum Threats
+Related: Quantum and Cybersecurity – Everything You Wanted to Know
+Written By
+Eduard Kovacs
+Eduard Kovacs (@EduardKovacs) is senior managing editor at SecurityWeek. He worked as a high school IT teacher before starting a career in journalism in 2011. Eduard holds a bachelor’s degree in industrial informatics and a master’s degree in computer techniques applied in electrical engineering.
+Daily Briefing Newsletter
+Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert
+insights.
+More from Eduard Kovacs
+Industry Reactions to AI-Driven Encryption Warnings: Feedback Friday
+UK Advances Targeted Ransomware Payment Ban
+F5 Bets $700 Million on AI Agent Security With Zenity Deal
+Foxconn Confirms Server Hack Amid $15 Million Extortion Attempt
+Governments, Tech Giants Urge Faster Transition to Post-Quantum Cryptography
+Accenture Responds to INC Ransomware Group’s Data Theft Claims
+Proliance Surgeons, Omni Insurance Data Breaches Each Affect Over 1 Million
+UK’s Hardest AI Hacking Test Doesn’t Survive Its First Round
+Latest News
+Method Security Hits $1.4 Billion Valuation With $140 Million Series B
+DOJ Outlines How Prosecutors Will Assess Corporate AI Safeguards
+US Power Giant NRG Reveals Customer Data Theft
+Mixpanel Resets Credentials in Response to Cyberattack
+CISA Adds Exploited Azure API Management Vulnerability to KEV
+Critical PingIDM Vulnerabilities Exploited in Attacks
+Microsoft Warns of Exploited Exchange Zero-Day
+British Spy Chief Warns of AI’s ‘Catastrophic Risks’ and Cyber Disruption Ahead
+Trending
+Microsoft Warns of Exploited Exchange Zero-Day
+In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities
+SAP Confirms Cyberattack, Source Code Reportedly Compromised
+British Spy Chief Warns of AI’s ‘Catastrophic Risks’ and Cyber Disruption Ahead
+OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256
+DoorDash User Information Compromised in AI-Assisted Attack
+GitHub History Exposes Two Years of Chinese Espionage Orders
+Telegram, WhatsApp Urge Users to Immediately Update Older iPhones
+Daily Briefing Newsletter
+Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts.
+Virtual Event: Cyber AI & Automation Summit
+December 8 & 9, 2026
+SecurityWeek’s Cyber AI & Automation Summit pushes the boundaries of security discussions by exploring the implications and applications of predictive AI, machine learning, and automation in modern cybersecurity programs.
+Register
+Webinar: The Agentic SDLC Security Playbook
+December 3, 2026
+Join to learn the four levels of architecting security into the agentic SDLC – from securing the code your developers' agents write to running a coordinated system of security agents you've built yourself.
+Register
+People on the Move
+Availity has appointed Tim Tompkins as CISO.
+Andy Langsam has joined CyberFOX as CEO.
+Intel 471 has promoted Michael DeBolt to CEO.
+More People On The Move
+Expert Insights
+Ground Truth: CISO Matt Martin on Building a Real Security Program Without an Enterprise Budget
+Matthew Martin is Chief Information Security and Privacy Officer at Western Carolina University.
+(Sravish Sridhar)
+The Governance Gap in Open-Weight AI and What to Do About It
+Lower costs, data privacy, and greater control are driving open-weight AI adoption, but many organizations are not addressing the risks that come with it.
+(Etay Maor)
+Is AI Making Us Worse at Cybersecurity?
+Overreliance on AI could erode the creativity, clear communication, and critical thinking security teams need when there’s no playbook.
+(Joshua Goldfarb)
+The Agent Smith Dilemma: Governing Agentic Identities
+Every autonomous AI agent deployed across your enterprise today is a new proxy identity operating inside your perimeter.
+(Danelle Au)
+Passkeys Are Better Than Passwords. But They Are Not Enough.
+As organizations eliminate passwords, attackers will adapt. Instead of attacking the authenticator directly, they will look for opportunities around it.
+(Torsten George)
+Flipboard
+Reddit
+Whatsapp
+Whatsapp
+Email
+Popular Topics
+Cybersecurity News
+Industrial Cybersecurity
+Security Community
+Virtual Cybersecurity Events
+Webcast Library
+CISO Forum
+AI Risk Summit
+ICS Cybersecurity Conference
+Cybersecurity Newsletters
+Stay Intouch
+Cyber Weapon Discussion Group
+RSS Feed
+Security Intelligence Group
+Follow SecurityWeek on LinkedIn
+About SecurityWeek
+Advertising
+Event Sponsorships
+Writing Opportunities
+Feedback/Contact Us
+Privacy Policy
+News Tips
+Got a confidential news tip? We want to hear from you.
+Submit Tip
+Advertising
+Reach a large audience of enterprise cybersecurity professionals
+Contact Us
+Daily Briefing Newsletter
+Subscribe to the SecurityWeek Daily Briefing and get the latest content delivered to your inbox.
+Privacy Policy
+Copyright © 2026 SecurityWeek ®, a Wired Business Media Publication. All Rights Reserved.
+Daily Briefing Newsletter
+Subscribe to the SecurityWeek Email Briefing to stay informed on the latest cybersecurity
+news, threats, and expert insights. Unsubscribe at any time.
+Close

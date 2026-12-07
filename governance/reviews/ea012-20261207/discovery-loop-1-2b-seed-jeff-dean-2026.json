@@ -1,0 +1,117 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "discovery-loop-1-2b-seed-jeff-dean-2026",
+  "subjectDigest": "1326457daae3a7340eface944818db5b30a7e9c4bcf5d808813fa18b72043d9d",
+  "inputsDigest": "0e9b456dfc943098b5deb012af62f95962427fe802b1a02971dd4e7ddc3d33d2",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "discovery-loop-1-2b-seed-jeff-dean-20261202",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c20-fact"
+  ],
+  "identity": {
+    "seriesId": "frontier-ai-startup-financings",
+    "action": "completion-of-discovery-loop-1-2b-seed-round",
+    "stage": "completed",
+    "dateBasis": "2026-12-02 official Discovery Loop announcement and TechCrunch article.",
+    "deduplicationReason": "New $1.2B seed round by Discovery Loop; distinct from Nuvacore $200M+ Series A and Anthropic IPO.",
+    "comparedEventIds": [
+      "nuvacore-200m-series-a-2026",
+      "anthropic-ipo-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "commerce",
+    "reason": "Core action is completion of a major venture capital seed financing round."
+  },
+  "significance": {
+    "rationale": "Rated L1: historic $1.2B seed financing for a 43-person startup, but under v2.4 policy large funding alone is not a structural industry reorganization (L2-COMMERCE requires structural_change_executed and >=2 external actors affected).",
+    "whyNotHigher": "L2-COMMERCE requires executed structural reorganization affecting >=2 external actors; financing without released products or M&A does not qualify.",
+    "whyNotLower": "L1 captures an unusually large $1.2B seed round by four former Google/DeepMind research leaders.",
+    "comparisonEventIds": [
+      "nuvacore-200m-series-a-2026",
+      "anthropic-ipo-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-COMMERCE",
+        "criteria": {
+          "structural_change_executed": {
+            "value": false,
+            "rationale": "Capital raise completed, but no structural market reorganization or shipped external product yet.",
+            "evidenceIds": [
+              "c20-ev-dl-1"
+            ]
+          },
+          "external_actors_affected": {
+            "value": null,
+            "rationale": "No >=2 external actors forced to adapt by this seed round.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Seed round amount, co-founders, and investor roster are verified across Discovery Loop and TechCrunch.",
+    "evidenceIds": [
+      "c20-ev-tc-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Valuation was not disclosed in Discovery Loop's post or TechCrunch; TechFundingNews returned HTTP 403 and was excluded without bypass.",
+    "Zero observed external impact recorded as of 2026-12-07 consistent with EpochArc's financing calibration (e.g., nuvacore-200m-series-a-2026)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for discovery-loop-1-2b-seed-jeff-dean-2026."
+  },
+  "evidence": [
+    {
+      "id": "c20-ev-dl-1",
+      "sourceId": "ea012-c20-discoveryloop",
+      "claimId": "c20-fact",
+      "originId": "discoveryloop-2026-12-02-seed",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 2",
+      "quote": "We closed our oversubscribed seed round to raise $1.2 billion, led by Radical Ventures and Khosla Ventures, joined by Lightspeed, Kleiner Perkins, Doerr Capital and Alphabet.",
+      "url": "https://www.discoveryloop.com/blog/our-seed-round/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c20-discoveryloop.txt",
+      "sha256": "771c0176972a82a27ba98855065fbdbcb6f3026322fffd8cfcabf465aebfab2e"
+    },
+    {
+      "id": "c20-ev-tc-1",
+      "sourceId": "ea012-c20-techcrunch",
+      "claimId": "c20-fact",
+      "originId": "techcrunch-2026-12-02-discovery-loop",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "On Wednesday, Dean announced that his startup, Discovery Loop, has now raised a jaw-dropping $1.2 billion seed round for his company.",
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c20-techcrunch.txt",
+      "sha256": "d1b7e1d17e07ad53ee4422afaf56e0cecf78bc9b63fb78b882d708688036c0bf"
+    }
+  ]
+}

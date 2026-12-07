@@ -1,0 +1,131 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "minimax-m4-multimodal-moe-launch-2026",
+  "subjectDigest": "386b976987711ebd94308c53be62e130409d43b9e9a46e5231ab568e8ab4d1f7",
+  "inputsDigest": "668643d032130b7f2426e90a26d72e5f6d31e849ff727108b19c67dca16f7177",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "minimax-m4-multimodal-moe-launch-20261203",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c12-fact"
+  ],
+  "identity": {
+    "seriesId": "chinese-frontier-moe-models",
+    "action": "launch-of-minimax-m4-multimodal-moe",
+    "stage": "announced",
+    "dateBasis": "2026-12-03 launch date confirmed by Caixin Global and MiniMax GitHub repository.",
+    "deduplicationReason": "New MiniMax M4 flagship launch; distinct from Z.ai GLM-5.4 and Alibaba Qwen4-35B-A3B.",
+    "comparedEventIds": [
+      "zai-glm-5-4-2026",
+      "thinkingmachines-inkling-2-mini-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is commercial model launch and technical architecture announcement."
+  },
+  "significance": {
+    "rationale": "Rated L1: major 2.74T multimodal MoE launch engineered for non-Nvidia domestic accelerators, but open weights are not yet released and no >=2 unaffiliated production organizations are verified.",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires verified material access change across >=2 unaffiliated production orgs; open weights remain pending.",
+    "whyNotLower": "L1 captures a milestone >2T-parameter multimodal MoE release with hardware-aware SSD KV offloading.",
+    "comparisonEventIds": [
+      "zai-glm-5-4-2026",
+      "thinkingmachines-inkling-2-mini-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": null,
+            "rationale": "Open weights are not yet published ('We will release the weights soon'), and frozen public sources do not verify live public API terms.",
+            "evidenceIds": [
+              "c12-ev-gh-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "No >=2 unaffiliated production deployments independently verified by 2026-12-07.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Model specs and Dec 3 launch are verified via MiniMax GitHub and Caixin Global; throughput claims vs. GB300 are vendor-reported and open weights are not yet downloadable.",
+    "evidenceIds": [
+      "c12-ev-caixin-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Caixin Global article is paywalled after the first two paragraphs (only publicly visible lead paragraphs used; paywall not bypassed).",
+    "Open weights are not yet publicly downloadable as of 2026-12-07 ('We will release the weights soon'), and Ascend 950DT vs. GB300 throughput claims are vendor-reported; zero observed external impact recorded consistent with zai-glm-5-4-2026."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for minimax-m4-multimodal-moe-launch-2026."
+  },
+  "evidence": [
+    {
+      "id": "c12-ev-gh-1",
+      "sourceId": "ea012-c12-minimax-github",
+      "claimId": "c12-fact",
+      "originId": "minimax-2026-12-03-m4",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Release Status and Intro",
+      "quote": "We will release the weights soon.",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "artifact": "governance/evidence/ea012-20261207/sources/c12-minimax-readme.txt",
+      "sha256": "4f585f4988a98ea4ba02e1a607e7609fe9672880e559e170e73d81b63b2b58cc"
+    },
+    {
+      "id": "c12-ev-gh-2",
+      "sourceId": "ea012-c12-minimax-github",
+      "claimId": "c12-fact",
+      "originId": "minimax-2026-12-03-m4",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Introduction",
+      "quote": "We present MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model with\n2.74T total parameters, 66B active parameters per token, and a 1M-token context window.",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "artifact": "governance/evidence/ea012-20261207/sources/c12-minimax-readme.txt",
+      "sha256": "4f585f4988a98ea4ba02e1a607e7609fe9672880e559e170e73d81b63b2b58cc"
+    },
+    {
+      "id": "c12-ev-caixin-1",
+      "sourceId": "ea012-c12-caixin",
+      "claimId": "c12-fact",
+      "originId": "caixin-2026-12-07-minimax-m4",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "MiniMax released M4 on Dec. 3, becoming the third Chinese company to launch a model trained with more than 2 trillion parameters.",
+      "url": "https://www.caixinglobal.com/2026-12-07/minimax-designs-new-ai-model-around-chinas-computing-constraints-102488621.html",
+      "artifact": "governance/evidence/ea012-20261207/sources/c12-caixin.txt",
+      "sha256": "7863abb58d7ef0039824143abffdf8765f8626b4cadb29e8f5a387e348ee4e03"
+    }
+  ]
+}

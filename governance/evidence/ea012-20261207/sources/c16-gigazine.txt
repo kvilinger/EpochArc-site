@@ -1,0 +1,79 @@
+TITLE: The EU's AI development project 'OpenEuroLLM' has announced its first open model, 'Prelude 9B'. - GIGAZINE
+
+The EU's AI development project 'OpenEuroLLM' has announced its first open model, 'Prelude 9B'. - GIGAZINE
+Dec 04, 2026 14:53:00
+The EU's AI development project 'OpenEuroLLM' has announced its first open model, 'Prelude 9B'.
+OpenEuroLLM is a European
+public-private partnership project launched in 2025 with support from the EU's Digital Europe plan to develop a fully open-source suite of foundational large-scale language models (LLMs) that support all official languages and socially and economically important languages. OpenEuroLLM has now announced its first open model, Prelude 9B .
+Prelude 9B: the first open model from OpenEuroLLM 🎶 | OpenEuroLLM
+https://openeurollm.eu/blog/prelude-announcement
+Prelude 9B is a model that faithfully follows the Qwen3 architecture, is a dedicated 36-layer dense decoder model, does not share weights between the input embedding and output layers, and employs RoPE and WSD, one of the learning rate optimization techniques.
+The model was trained using Leonardo , a supercomputer at CINECA , a supercomputing center in Italy run by a consortium of universities and research institutions, processing data from approximately 10 trillion tokens. These 10 trillion tokens include datasets for 35 languages, primarily English, as well as basic code and mathematical datasets. More specifically, 80% of the tokens are related to English, mathematics, and code, with the remaining 20% being tokens related to other languages.
+This release includes the Prelude base model, checkpoints before and after annealing , checkpoints during training, training data, training settings and code, Weights & Biases (W&B) training logs, and evaluation results. All are released under the Apache License 2.0 . A pre-tuned model will be released in the future.
+The model is available on Hugging Face.
+openeurolm/prelude-base · Hugging Face
+https://huggingface.co/openeurollm/prelude-base
+The code is publicly available on GitHub.
+GitHub - OpenEuroLLM/oellm-autoexp: Merge of megatron-train, autoexperiment and oellm_pretrain. · GitHub
+https://github.com/OpenEuroLLM/oellm-autoexp/
+Learning logs are publicly available on W&B.
+Abhash’s workspace | baby_9b_dense – Weights & Biases
+https://forge.coreweave.com/wandb/openeurollm-project/baby_9b_dense?nw=nwuserabhash
+The total amount of data used for pre-training was 9,786,924,145,585 tokens, with 11 different source datasets and 35 languages trained. The languages trained, in descending order of the number of pre-trained tokens, are English, Spanish, French, Italian, Portuguese, German, Greek, Turkish, Dutch, Bulgarian, Catalan, Polish, Swedish, Slovenian, Romanian, Finnish, Czech, Hungarian, Lithuanian, Latvian, Croatian, Bosnian, Slovak, Serbian, Norwegian, Danish, Ukrainian, Icelandic, Estonian, Basque, Albanian, Galician, Macedonian, Maltese, and Irish.
+Prelude release analysis | OpenEuroLLM
+https://openeurollm.eu/prelude/data/collection
+In multilingual benchmarks such as Belebele, Global MMLU, INCLUDE, MultiBLiMP, and xHellaSwag, Prelude consistently ranks among the top open models evaluated.
+Even in English benchmarks with duplicate training data removed, Prelude demonstrated performance roughly equivalent to open models of similar size.
+Benchmark results for German, Norwegian, and Finnish have also been published.
+Prelude does not have instruction tuning, alignment, or safety filtering. Furthermore, it is a model that predicts the next token and does not have the ability to reject requests or engage in conversation. Therefore, deploying Prelude as a chatbot requires additional fine-tuning and safety measures.
+Set as Preferred Source
+Copy Title and URL
+Related Posts:
+Switzerland's unique, fully open-source LLM 'Apertus' is released, emphasizing learning, transparency, and digital sovereignty with 15 trillion tokens across over 1,000 languages
+Alibaba announces 'Qwen3', an inference model with higher performance than GPT-4o and o1, with the flagship model 'Qwen3-235B-A22B' having 235 billion parameters and 22 billion active parameters
+A large-scale language model 'Mistral 7B' that can be used and verified with a truly open source license has appeared, making it possible to develop AI with performance exceeding 'Llama 2 13B' and 'Llama 1 34B'
+A review of the large-scale European language model 'EuroLLM' that supports 24 official EU languages and 11 other languages including Japanese, which is currently available as open source
+OpenAI has released 'OpenAI Privacy Filter' as open source, which masks personal information such as names, email addresses, and phone numbers in documents to prevent their leakage.
+NVIDIA announces 'Nemotron 3 Super,' a 120 billion parameter hybrid MoE open weight AI model that supports Japanese.
+NVIDIA announces the Nemotron 3 series, a compact, high-performance open AI model
+EagleX, an AI model that surpasses Llama-2 in processing English and other languages, is now available as open source
+<< Next
+Tokedex, an open-source AI routing system, has emerged that automatically selects the optimal model by comparing AI performance and usage fees.
+Prev >>
+A Commerce Department investigator has blew the whistle on how Commerce Secretary Ratnick and others obstructed an investigation into the illegal export of NVIDIA semiconductors to China.
+Dec 04, 2026 14:53:00 in AI , Posted by logu_ii
+Latest news 40
+Archives
+Categories
+Free Member
+Education
+AI
+Video
+Note
+Hardware
+Software
+Web Service
+Science
+Smartphone
+Review
+Tasting
+Game
+Coverage
+Headline
+Anime
+Vehicle
+Security
+Movie
+Food
+Creature
+Design
+Manga
+Creation
+Web Application
+Pick Up
+Interview
+Notice
+Column
+Search
+Contacts
+About GIGAZINE

@@ -1,0 +1,131 @@
+{
+  "id": "amazon-ergo-open-weight-trainium3sr-2026",
+  "slug": "amazon-ergo-open-weight-trainium3sr-2026",
+  "title": {
+    "en": "Amazon Launches First Open-Weight Frontier Model Ergo (1.1T MoE) and SRAM Inference System Trainium3SR at AWS re:Invent",
+    "zhHans": "亚马逊在 AWS re:Invent 发布首个开源权重前沿模型 Ergo（1.1T MoE）及 SRAM 推理系统 Trainium3SR"
+  },
+  "searchSummary": {
+    "en": "At AWS re:Invent on Dec 1, Amazon released Ergo—its first internally developed 1.1T open-weight agentic model—on Hugging Face and Bedrock alongside Trainium3SR, an SRAM companion chip reaching up to 2,200 output tokens/sec in preview.",
+    "zhHans": "12 月 1 日 AWS re:Invent 上，亚马逊发布首个自研 1.1 万亿参数开源权重智能体模型 Ergo（登陆 Hugging Face 与 Bedrock），并推出配对 SRAM 芯片的 Trainium3SR 推理系统，预览模式下输出速率最高达每秒 2,200 词元。"
+  },
+  "summary": {
+    "en": "On December 1, 2026, at AWS re:Invent in Las Vegas, Amazon Frontier Model Research released Amazon Ergo, the company's first internally developed open-weight frontier model—a 1.1-trillion-parameter agentic and software-engineering model available for download (compatible with vLLM and SGLang) and hosted on Amazon Bedrock. Simultaneously, AWS unveiled Trainium3SR, a specialized inference system pairing Trainium3 with a new SRAM-based companion chip that pushes Ergo generation speeds from over 400 output tokens per second on standard Trainium3 to up to 2,200 output tokens per second in Turbo mode, alongside disclosing that its custom-silicon business surpassed a $25 billion annual revenue run rate in Q2 2026.",
+    "zhHans": "2026 年 12 月 1 日，亚马逊前沿模型研究团队（FMR）在拉斯维加斯 AWS re:Invent 大会上发布公司首个自研开源权重前沿模型 Amazon Ergo——面向软件工程与长程智能体任务的 1.1 万亿参数模型，支持本地下载（兼容 vLLM 与 SGLang）并在 Amazon Bedrock 托管运行。同日，AWS 推出 Trainium3SR 专用推理系统，将 Trainium3 与新型 SRAM 伴随芯片配对，使 Ergo 的生成速度从标准 Trainium3 的每秒 400+ 词元提升至 Turbo 模式下最高每秒 2,200 词元；亚马逊同时披露其自研芯片业务年化收入运行率已于 2026 年第二季度突破 250 亿美元。"
+  },
+  "narrative": {
+    "en": "Amazon reported that Ergo ranked first among U.S. open-weight models across seven reported coding benchmarks, including 74.2 pass@1 on DeepSWE and 70.0 on the independent AutomationBench-AA leaderboard. As TechCrunch and Data Center Knowledge noted, pairing Trainium3 (handling compute-heavy prefill) with an SRAM-based decode chip closes a key inference-latency gap in AWS's custom silicon lineup against GPU and SRAM-specialist rivals, though TechCrunch cautioned that Ergo's headline 2,200 tokens/sec throughput depends tightly on Amazon's proprietary hardware and self-hosting ease on third-party GPUs remains to be tested in production.",
+    "zhHans": "亚马逊公布的数据显示，Ergo 在其报告的七项编程基准中位列美国开源权重模型第一，包括 DeepSWE pass@1 达 74.2 分、独立榜单 AutomationBench-AA 达 70.0 分。正如 TechCrunch 与 Data Center Knowledge 指出，以 Trainium3 处理计算密集型预填充（prefill）、以 SRAM 伴随芯片处理带宽密集型解码（decode）的双芯片分工，补齐了 AWS 自研芯片在超高速推理上的关键短板；但 TechCrunch 也提醒，Ergo 最高 2,200 词元/秒的亮眼速度高度依赖亚马逊自研硬件，其在第三方 GPU 上自托管的实际易用性尚待生产验证。"
+  },
+  "date": "2026-12-01",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Releasing Amazon Ergo as a downloadable 1.1T open-weight model alongside Amazon Bedrock hosting immediately expands high-speed U.S. open-weight coding and agentic model options for developers and enterprises.",
+        "zhHans": "亚马逊以可下载开源权重形式发布 1.1 万亿参数模型 Ergo 并同步上线 Amazon Bedrock，直接拓宽了开发者与企业获取高速美国开源权重编程与智能体模型的选择。"
+      },
+      "affectedGroups": [
+        "developers",
+        "businesses"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c09-aboutamazon-ergo",
+        "ea012-c09-techcrunch"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c09-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c09-aboutamazon-ergo",
+        "ea012-c09-aboutamazon-tr3sr",
+        "ea012-c09-techcrunch",
+        "ea012-c09-dck"
+      ],
+      "text": {
+        "en": "On December 1, 2026, Amazon released Ergo, its first internally developed 1.1T open-weight model (400+ output tok/s on Trainium3 in Bedrock), and unveiled Trainium3SR pairing Trainium3 with an SRAM-based chip delivering up to 2,200 output tok/s for Ergo.",
+        "zhHans": "2026 年 12 月 1 日，亚马逊发布首个自研 1.1 万亿参数开源权重模型 Ergo（在 Bedrock Trainium3 上超 400 词元/秒），并推出 Trainium3 与 SRAM 芯片配对的 Trainium3SR 系统，使 Ergo 最高输出达每秒 2,200 词元。"
+      }
+    },
+    {
+      "id": "c09-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c09-aboutamazon-ergo",
+        "ea012-c09-techcrunch"
+      ],
+      "text": {
+        "en": "Making Ergo available both as downloadable open weights (for self-hosting via vLLM/SGLang) and on Amazon Bedrock immediately expands enterprise and developer access to frontier-class open-weight agentic models.",
+        "zhHans": "Ergo 同时开放权重下载（支持 vLLM/SGLang 自托管）与 Amazon Bedrock 托管，直接扩大了企业与开发者获取前沿级开源权重智能体模型的渠道。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea012-c09-aboutamazon-ergo",
+      "supports": [
+        "c09-fact",
+        "c09-impact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c09-aboutamazon-tr3sr",
+      "supports": [
+        "c09-fact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c09-techcrunch",
+      "supports": [
+        "c09-fact",
+        "c09-impact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c09-dck",
+      "supports": [
+        "c09-fact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "aws-ai-factories-onprem-claude-openai-2026",
+    "aws-quick-docs-sheets-slides-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "reviewedAt": "2026-12-07",
+    "lastSourceCheckAt": "2026-12-07",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea012-20261207/amazon-ergo-open-weight-trainium3sr-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-07",
+        "changeType": "created",
+        "summary": "EA-012 v2.4 staging event created and independently audited by antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f"
+      }
+    ],
+    "publishedAt": "2026-12-07"
+  }
+}

@@ -1,0 +1,1633 @@
+{
+  "policyVersion": "2.4",
+  "runId": "latest-data-full-2026-12-07",
+  "kind": "full",
+  "windowStart": "2026-11-30",
+  "windowEnd": "2026-12-07",
+  "evidenceCutoff": "2026-12-07",
+  "timezone": "UTC",
+  "baselineCommit": "4e09dc20e4a744e15c047060677aea5575a4692c",
+  "operator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "promptVersion": "20261207-ea012-full-discover-screen-v1",
+  "stageCompleted": "Discover + Screen + Confirm + Edit + Independent Review Round 1 Fixes (prepared for Round 2 verification)",
+  "publicationReady": false,
+  "channels": [
+    {
+      "id": "hf-papers",
+      "status": "partial",
+      "windowCovered": false,
+      "coverageNote": "Snapshot + 8 dated daily_papers requests covering 2026-11-30 through 2026-12-07 UTC (165 unique papers). Marked partial per DISC-02 because daily_papers is a ranked snapshot and 2026-12-07 is partial-day UTC.",
+      "reason": "Ranked daily feed does not exhaust all arXiv submissions and Dec 7 capture is partial-day UTC.",
+      "retryResult": "9/9 HTTP 200.",
+      "attempts": [
+        {
+          "query": "https://huggingface.co/api/daily_papers?limit=25 + date=2026-11-30..2026-12-07",
+          "executedAt": "2026-12-07T13:12:08Z",
+          "resultCount": 165,
+          "artifact": "governance/evidence/ea012-20261207/discovery/hf-papers.json",
+          "sha256": "4f287594192919d5dfe352c05af7f4b8aa6ccac021e8bfa220ec14a2417e44b5"
+        }
+      ]
+    },
+    {
+      "id": "hacker-news",
+      "status": "partial",
+      "windowCovered": false,
+      "coverageNote": "Firebase top-30 snapshot plus Algolia HN date-window search (created_at_i > 2026-11-30T00:00Z, points > 100): 310 stories total, 140 AI-filtered. Marked partial because point threshold >100 omits low-score posts and Dec 7 is partial-day UTC.",
+      "reason": "Points > 100 filter and partial-day Dec 7 cutoff preclude exhaustive HN recall.",
+      "retryResult": "Initial OR-query returned 0; retried with unfiltered points>100 pagination across 5 pages -> 310 stories HTTP 200.",
+      "attempts": [
+        {
+          "query": "Firebase top30 + Algolia HN tags=story created_at_i>1796083200 points>100",
+          "executedAt": "2026-12-07T13:13:45Z",
+          "resultCount": 310,
+          "artifact": "governance/evidence/ea012-20261207/discovery/hacker-news.json",
+          "sha256": "56b25cfcfb303761c4afb21b4d1f627ce4b30b975faef6f0ebc191dd071ef67b"
+        }
+      ]
+    },
+    {
+      "id": "reddit-search",
+      "status": "partial",
+      "windowCovered": false,
+      "coverageNote": "Scoped web search across r/LocalLLaMA, r/MachineLearning, and r/singularity for December 2026 releases; search-engine indexing does not guarantee exhaustive subreddit traversal.",
+      "reason": "Search-engine index coverage limitation recorded without bypass.",
+      "retryResult": "Completed via search_web.",
+      "attempts": [
+        {
+          "query": "site:reddit.com/r/LocalLLaMA OR site:reddit.com/r/MachineLearning OR site:reddit.com/r/singularity December 2026 AI release",
+          "executedAt": "2026-12-07T13:10:25Z",
+          "resultCount": 11,
+          "artifact": "governance/evidence/ea012-20261207/discovery/DISCOVERY_SCREEN_REPORT.md",
+          "sha256": "5d08e09d3704cdb7042c33056e0e73d78a126f140697f8df0dba60c33ccd5566"
+        }
+      ]
+    },
+    {
+      "id": "x-search",
+      "status": "partial",
+      "windowCovered": false,
+      "coverageNote": "Scoped web search targeting OpenAI, AnthropicAI, GoogleDeepMind, DeepSeek_AI, and xAI December 2026 announcements; no engagement inferred from titles.",
+      "reason": "Search-engine index coverage limitation recorded without bypass.",
+      "retryResult": "Completed via search_web.",
+      "attempts": [
+        {
+          "query": "site:x.com OpenAI OR AnthropicAI OR GoogleDeepMind OR DeepSeek_AI OR xAI December 2026 announce OR launch OR release",
+          "executedAt": "2026-12-07T13:10:29Z",
+          "resultCount": 5,
+          "artifact": "governance/evidence/ea012-20261207/discovery/DISCOVERY_SCREEN_REPORT.md",
+          "sha256": "5d08e09d3704cdb7042c33056e0e73d78a126f140697f8df0dba60c33ccd5566"
+        }
+      ]
+    },
+    {
+      "id": "import-ai",
+      "status": "complete",
+      "windowCovered": true,
+      "coverageNote": "Fetched latest 5 untruncated issues via Gmail IMAP (check_mail.py import-ai --limit 5 --max-chars 0); covers Import AI 483 (Mon 30 Nov 2026 13:31Z) cleanly.",
+      "reason": "Full issue bodies retrieved without truncation.",
+      "retryResult": "Exit 0 on first try.",
+      "attempts": [
+        {
+          "query": "python3 scripts/check_mail.py import-ai --limit 5 --max-chars 0",
+          "executedAt": "2026-12-07T13:09:45Z",
+          "resultCount": 5,
+          "artifact": "governance/evidence/ea012-20261207/discovery/import-ai.txt",
+          "sha256": "c4a7e2fc403b73c4a50d71ceb5541b80d8a5290f058cc7b38db3e45df3691097"
+        }
+      ]
+    },
+    {
+      "id": "the-batch",
+      "status": "complete",
+      "windowCovered": true,
+      "coverageNote": "Fetched latest 5 untruncated issues via Gmail IMAP (check_mail.py the-batch --limit 5 --max-chars 0); covers Thu 3 Dec 2026 issue cleanly.",
+      "reason": "Full issue bodies retrieved without truncation.",
+      "retryResult": "Exit 0 on first try.",
+      "attempts": [
+        {
+          "query": "python3 scripts/check_mail.py the-batch --limit 5 --max-chars 0",
+          "executedAt": "2026-12-07T13:09:45Z",
+          "resultCount": 5,
+          "artifact": "governance/evidence/ea012-20261207/discovery/the-batch.txt",
+          "sha256": "3ca8a106fa2e1aefd630495c6afdab6651203e493793de4188c25a27f6b0e751"
+        }
+      ]
+    }
+  ],
+  "categoryCoverage": [
+    {
+      "category": "capability",
+      "status": "partial",
+      "finding": "Checked via 6 core channels + category sweep; retained 5 events (C02, C05, C07, C08, C11) and held C06 (HTTP 403 / anonymous authorship)."
+    },
+    {
+      "category": "product",
+      "status": "partial",
+      "finding": "Checked via 6 core channels + category sweep; retained 7 events (C09, C10, C12, C13, C14, C15, C16)."
+    },
+    {
+      "category": "commerce",
+      "status": "partial",
+      "finding": "Checked via 6 core channels + category sweep; retained 2 events (C20, C21)."
+    },
+    {
+      "category": "governance",
+      "status": "partial",
+      "finding": "Checked via 6 core channels + category sweep; retained 4 events (C04, C17 [L2], C18, C19)."
+    },
+    {
+      "category": "safety",
+      "status": "partial",
+      "finding": "Checked via 6 core channels + category sweep; retained 2 events (C01 [L1], C03)."
+    },
+    {
+      "category": "society",
+      "status": "partial",
+      "finding": "Checked via 6 core channels + dedicated labor/education/healthcare/copyright sweep; 0 standalone confirm-priority society events retained (HBS consumer AI study & Goldman Sachs labor note logged in watch pool)."
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "openai-anthropic-cryptography-nsa-pqc-20261202",
+      "eventDate": "2026-12-02",
+      "proposedCategory": "safety",
+      "titleZh": "Anthropic 与 OpenAI 未发布模型独立发现经典加密弱点，触发 NSA 紧急后量子迁移警告及全行业加速切换",
+      "titleEn": "Unreleased Anthropic and OpenAI Models Independently Uncover Classical Cryptography Weaknesses, Triggering Urgent NSA PQC Advisory and Industry Acceleration",
+      "stageNote": "disclosed",
+      "discoveryUrls": [
+        "https://www.anthropic.com/news/joint-statement-cryptography",
+        "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+        "https://blog.cloudflare.com/project-quantum-leap/",
+        "https://words.filippo.io/nsa-advisory/",
+        "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "涉及开发者、企业、研究者、基础设施运营商或公众受众。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "malspark-huggingface-malicious-gguf-2026",
+        "openrouter-inference-provider-incidents-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event openai-anthropic-cryptography-nsa-pqc-2026 (L1).",
+      "eventId": "openai-anthropic-cryptography-nsa-pqc-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "openai-anthropic-cryptography-nsa-pqc-2026 primary official release and independent corroboration",
+          "finding": "On December 2, 2026, the U.S. National Security Agency issued an urgent advisory urging immediate acceleration toward NIST post-quantum cryptography (PQC) standards, backed the same day by a nine-company joint statement ",
+          "evidenceIds": [
+            "c01-ev-anthropic-1",
+            "c01-ev-openai-1",
+            "c01-ev-filippo-1",
+            "c01-ev-securityweek-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "openai-anthropic-cryptography-nsa-pqc-2026 5D observed real-world impact audit",
+          "finding": "AI-discovered mathematical weaknesses in widely used classical internet cryptography triggered urgent NSA PQC migration guidance and forced concrete remediation across unaffiliated infrastructure operators, including Clo",
+          "evidenceIds": [
+            "c01-ev-anthropic-2",
+            "c01-ev-cloudflare-1",
+            "c01-ev-securityweek-2",
+            "c01-ev-securityweek-3"
+          ]
+        },
+        "analysis": {
+          "status": "found",
+          "query": "openai-anthropic-cryptography-nsa-pqc-2026 independent technical or legal analysis",
+          "finding": "Independent technical/legal analysis verified in frozen sources.",
+          "evidenceIds": [
+            "c01-ev-cloudflare-1"
+          ]
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "openai-anthropic-cryptography-nsa-pqc-2026 dispute challenge counter-evidence",
+          "finding": "No dispute over the existence of the disclosures or PQC migration acceleration, though exact technical details remain non-public.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "anthropic-claude-lattice-quantum-algorithm-20261130",
+      "eventDate": "2026-11-30",
+      "proposedCategory": "capability",
+      "titleZh": "Anthropic 发布内部 Claude 发现的四篇格密码理论论文与 Lean 4 形式化证明，CIRG 初评确认无现实后量子威胁",
+      "titleEn": "Anthropic Releases Four AI-Discovered Lattice Cryptography Papers With Lean 4 Proofs; CIRG Confirms No Practical PQC Threat",
+      "stageNote": "disclosed",
+      "discoveryUrls": [
+        "https://github.com/anthropics/formal-math/tree/main/lattices",
+        "https://cirg.org/statements/1/",
+        "https://quantumcomputingreport.com/anthropic-publishes-ai-discovered-quasi-polynomial-quantum-algorithm-for-structured-lattices/",
+        "https://www.anthropic.com/news/joint-statement-cryptography"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 1,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "属理论披露、内部排期、未评审预印本、融资或前瞻合作，外部影响尚待观察。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "alpoge-claude-riemann-hypothesis-proof-2026",
+        "openai-scientific-results-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event anthropic-claude-lattice-quantum-algorithm-2026 (L1).",
+      "eventId": "anthropic-claude-lattice-quantum-algorithm-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "anthropic-claude-lattice-quantum-algorithm-2026 primary official release and independent corroboration",
+          "finding": "On November 30, 2026, Anthropic published four theoretical research papers and a companion Lean 4 formalization in its `anthropics/formal-math` repository, stating that the results were discovered by an internal research",
+          "evidenceIds": [
+            "c02-ev-anthropic-1",
+            "c02-ev-cirg-1",
+            "c02-ev-cirg-2",
+            "c02-ev-qcr-1",
+            "c02-ev-dec5-clarification"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "anthropic-claude-lattice-quantum-algorithm-2026 5D observed real-world impact audit",
+          "finding": "CIRG confirmed the quasi-polynomial quantum algorithm has galactic constants with no improvement on classical attacks and no practical threat to deployed NIST ML-KEM/ML-DSA standards.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "found",
+          "query": "anthropic-claude-lattice-quantum-algorithm-2026 independent technical or legal analysis",
+          "finding": "Independent technical/legal analysis verified in frozen sources.",
+          "evidenceIds": [
+            "c02-ev-cirg-2"
+          ]
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "anthropic-claude-lattice-quantum-algorithm-2026 dispute challenge counter-evidence",
+          "finding": "No substantive dispute recorded; Scott Aaronson's blog returned HTTP 403 and was not fetched.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "anthropic-pace-frontier-pretraining-delay-20261130",
+      "eventDate": "2026-11-30",
+      "proposedCategory": "safety",
+      "titleZh": "Anthropic 将下一代前沿模型预训练推迟至少六周，并抽调逾百名核心技术人员转入安全与对齐团队",
+      "titleEn": "Anthropic Delays Next Frontier Model Pretraining by at Least Six Weeks and Reassigns Over 100 Technical Staff to Safety",
+      "stageNote": "announced",
+      "discoveryUrls": [
+        "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+        "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 1,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "属理论披露、内部排期、未评审预印本、融资或前瞻合作，外部影响尚待观察。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "openai-apollo-embedded-evals-2026",
+        "paris-call-ai-safety-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event anthropic-pace-frontier-pretraining-delay-2026 (L1).",
+      "eventId": "anthropic-pace-frontier-pretraining-delay-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "anthropic-pace-frontier-pretraining-delay-2026 primary official release and independent corroboration",
+          "finding": "On November 30, 2026, Anthropic CEO Dario Amodei published 'We Must Pace the Frontier, Part 2,' disclosing that Anthropic voluntarily delayed pretraining of its next frontier model by at least six weeks—from November 202",
+          "evidenceIds": [
+            "c03-ev-dario-1",
+            "c03-ev-dario-2",
+            "c03-ev-tc-1"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "anthropic-pace-frontier-pretraining-delay-2026 5D observed real-world impact audit",
+          "finding": "Six-week pretraining delay and 100+ staff reassignment are internal voluntary organizational adjustments; no external customer disruption or multi-lab adoption observed by 2026-12-07.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "anthropic-pace-frontier-pretraining-delay-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "anthropic-pace-frontier-pretraining-delay-2026 dispute challenge counter-evidence",
+          "finding": "No factual dispute over the announcement itself; effectiveness of voluntary pacing vs. legislation remains debated.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "openai-superintelligence-control-principles-20261130",
+      "eventDate": "2026-11-30",
+      "proposedCategory": "governance",
+      "titleZh": "OpenAI 提出超智能共享能力上限与安全证明门禁原则，并披露 9 月曾暂停前沿模型训练",
+      "titleEn": "OpenAI Proposes Shared Superintelligence Capability Caps and Discloses September 2026 Frontier Training Pause",
+      "stageNote": "proposed",
+      "discoveryUrls": [
+        "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+        "https://thenextweb.com/news/sam-altman-eve-of-singularity-shared-ai-limits"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 1,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "属理论披露、内部排期、未评审预印本、融资或前瞻合作，外部影响尚待观察。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "white-house-super-intelligence-order-accord-2026",
+        "paris-call-ai-safety-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event openai-superintelligence-control-principles-2026 (L1).",
+      "eventId": "openai-superintelligence-control-principles-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "openai-superintelligence-control-principles-2026 primary official release and independent corroboration",
+          "finding": "On November 30, 2026, OpenAI CEO Sam Altman, President Greg Brockman, and OpenAI published 'People must remain in control of the future,' proposing two shared industry governance principles for superintelligence: evolvin",
+          "evidenceIds": [
+            "c04-ev-openai-1",
+            "c04-ev-openai-2",
+            "c04-ev-tnw-1"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "openai-superintelligence-control-principles-2026 5D observed real-world impact audit",
+          "finding": "Non-binding proposed superintelligence principles and retrospective September internal pause disclosure produced no enforceable rule or external adoption as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "openai-superintelligence-control-principles-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "openai-superintelligence-control-principles-2026 dispute challenge counter-evidence",
+          "finding": "No factual dispute over the contents of the proposal.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "openai-smooth-4d-poincare-disproof-preprints-20261204",
+      "eventDate": "2026-12-04",
+      "proposedCategory": "capability",
+      "titleZh": "OpenAI 发布未同行评审预印本，宣称内部模型证伪四维光滑庞加莱猜想，数学界刚启动核查",
+      "titleEn": "OpenAI Posts Unreviewed Preprints Claiming Internal Model Disproved Smooth 4D Poincaré Conjecture",
+      "stageNote": "disclosed",
+      "discoveryUrls": [
+        "https://github.com/openai/math",
+        "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+        "https://thenextweb.com/news/openai-smooth-4d-poincare-conjecture-disproof",
+        "https://mlq.ai/news/openai-posts-a-claimed-disproof-of-the-smooth-4d-poincare-conjecture/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 1,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "属理论披露、内部排期、未评审预印本、融资或前瞻合作，外部影响尚待观察。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "alpoge-claude-riemann-hypothesis-proof-2026",
+        "openai-scientific-results-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event openai-smooth-4d-poincare-disproof-preprints-2026 (L1).",
+      "eventId": "openai-smooth-4d-poincare-disproof-preprints-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "openai-smooth-4d-poincare-disproof-preprints-2026 primary official release and independent corroboration",
+          "finding": "On December 4–5, 2026, OpenAI added six manuscripts and a partial Lean 4 formalization (family 381, expanding its `openai/math` catalogue to 736 manuscripts across 376 families) claiming that an unnamed internal model di",
+          "evidenceIds": [
+            "c05-ev-repo-1",
+            "c05-ev-4d-1",
+            "c05-ev-tnw-1",
+            "c05-ev-mlq-1",
+            "c05-ev-mlq-2"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "openai-smooth-4d-poincare-disproof-preprints-2026 5D observed real-world impact audit",
+          "finding": "Unreviewed December 4 preprints with unrun Lean/Comparator checks remain under initial mathematical scrutiny with no confirmed mathematical consensus or downstream impact.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "openai-smooth-4d-poincare-disproof-preprints-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "openai-smooth-4d-poincare-disproof-preprints-2026 dispute challenge counter-evidence",
+          "finding": "No formal refutation has been published yet; community audit is at its initial stage.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "deepmind-formal-papers-paperlib-lean4-20261204",
+      "eventDate": "2026-12-04",
+      "proposedCategory": "capability",
+      "titleZh": "Google DeepMind 开源 Formal Papers 与 PaperLib，公开约 2.8 万篇由 AI 形式化的 Lean 4 数学与计算机论文",
+      "titleEn": "Google DeepMind Open-Sources Formal Papers and PaperLib, Putting ~28,000 AI-Formalized Lean 4 Papers on GitHub",
+      "stageNote": "available",
+      "discoveryUrls": [
+        "https://github.com/google-deepmind/formal-papers",
+        "https://github.com/google-deepmind/formal-papers/commits/main.atom",
+        "https://www.panewslab.com/ja/articles/01a24df7-b48a-727b-bce3-85aeb597f6c6"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "涉及开发者、企业、研究者、基础设施运营商或公众受众。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "thinkingmachines-inkling-2-mini-2026",
+        "alpoge-claude-riemann-hypothesis-proof-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event deepmind-formal-papers-paperlib-lean4-2026 (L1).",
+      "eventId": "deepmind-formal-papers-paperlib-lean4-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "deepmind-formal-papers-paperlib-lean4-2026 primary official release and independent corroboration",
+          "finding": "On December 4, 2026 (first public Copybara import commit on GitHub), Google DeepMind open-sourced Formal Papers and PaperLib (`google-deepmind/formal-papers`), a collection of machine-checked Lean 4 formalizations of mat",
+          "evidenceIds": [
+            "c07-ev-gh-1",
+            "c07-ev-gh-date",
+            "c07-ev-panews-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "deepmind-formal-papers-paperlib-lean4-2026 5D observed real-world impact audit",
+          "finding": "Public GitHub release of Formal Papers and PaperLib immediately expands open access to reusable Lean 4 formalizations and traceable megatheorem libraries for mathematics and formal-verification researchers.",
+          "evidenceIds": [
+            "c07-ev-gh-2",
+            "c07-ev-panews-2"
+          ]
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "deepmind-formal-papers-paperlib-lean4-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "deepmind-formal-papers-paperlib-lean4-2026 dispute challenge counter-evidence",
+          "finding": "No dispute over release facts; DeepMind itself foregrounds expected translation errors.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "deepmind-cellgemma-open-cell-model-20261201",
+      "eventDate": "2026-12-01",
+      "proposedCategory": "capability",
+      "titleZh": "Google DeepMind 开源基于 Gemma 4 E4B 的细胞响应模型 CellGemma，用于预测细胞药物干预响应",
+      "titleEn": "Google DeepMind Releases Open-Weight CellGemma Model on Gemma 4 E4B for Cellular Drug-Response Prediction",
+      "stageNote": "available",
+      "discoveryUrls": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+        "https://gigazine.net/gsc_news/en/20261202-google-deepmind-cellgemma/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "涉及开发者、企业、研究者、基础设施运营商或公众受众。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "google-synthid-bio-2026",
+        "thinkingmachines-inkling-2-mini-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event deepmind-cellgemma-open-cell-model-2026 (L1).",
+      "eventId": "deepmind-cellgemma-open-cell-model-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "deepmind-cellgemma-open-cell-model-2026 primary official release and independent corroboration",
+          "finding": "On December 1, 2026, Google DeepMind released CellGemma, an open-weight biological foundation model available on Hugging Face built on the Gemma 4 E4B architecture (one-sixth the size of Google's 27B predecessor). Traine",
+          "evidenceIds": [
+            "c08-ev-blog-1",
+            "c08-ev-gigazine-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "deepmind-cellgemma-open-cell-model-2026 5D observed real-world impact audit",
+          "finding": "Open-weight release of CellGemma on Hugging Face at one-sixth the size of Google's prior 27B cell model immediately expands accessible cellular-perturbation modeling for academic and biomedical researchers.",
+          "evidenceIds": [
+            "c08-ev-blog-2",
+            "c08-ev-gigazine-2"
+          ]
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "deepmind-cellgemma-open-cell-model-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "deepmind-cellgemma-open-cell-model-2026 dispute challenge counter-evidence",
+          "finding": "No substantive dispute recorded as of 2026-12-07.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "amazon-ergo-open-weight-trainium3sr-20261201",
+      "eventDate": "2026-12-01",
+      "proposedCategory": "product",
+      "titleZh": "亚马逊在 AWS re:Invent 发布首个开源权重前沿模型 Ergo（1.1T MoE）及 SRAM 推理系统 Trainium3SR",
+      "titleEn": "Amazon Launches First Open-Weight Frontier Model Ergo (1.1T MoE) and SRAM Inference System Trainium3SR at AWS re:Invent",
+      "stageNote": "available",
+      "discoveryUrls": [
+        "https://www.aboutamazon.com/amazon-ergo",
+        "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+        "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+        "https://www.datacenterknowledge.com/data-center-chips/aws-fills-ai-chip-gap-with-trainium3sr"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "涉及开发者、企业、研究者、基础设施运营商或公众受众。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "thinkingmachines-inkling-2-mini-2026",
+        "microsoft-ignite-mai-models-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event amazon-ergo-open-weight-trainium3sr-2026 (L1).",
+      "eventId": "amazon-ergo-open-weight-trainium3sr-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "amazon-ergo-open-weight-trainium3sr-2026 primary official release and independent corroboration",
+          "finding": "On December 1, 2026, at AWS re:Invent in Las Vegas, Amazon Frontier Model Research released Amazon Ergo, the company's first internally developed open-weight frontier model—a 1.1-trillion-parameter agentic and software-e",
+          "evidenceIds": [
+            "c09-ev-ergo-1",
+            "c09-ev-tr3sr-1",
+            "c09-ev-tc-2",
+            "c09-ev-dck-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "amazon-ergo-open-weight-trainium3sr-2026 5D observed real-world impact audit",
+          "finding": "Releasing Amazon Ergo as a downloadable 1.1T open-weight model alongside Amazon Bedrock hosting immediately expands high-speed U.S. open-weight coding and agentic model options for developers and enterprises.",
+          "evidenceIds": [
+            "c09-ev-ergo-2",
+            "c09-ev-tc-1"
+          ]
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "amazon-ergo-open-weight-trainium3sr-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "amazon-ergo-open-weight-trainium3sr-2026 dispute challenge counter-evidence",
+          "finding": "No factual dispute; TechCrunch notes real-world non-AWS self-hosting ease remains to be verified.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "aws-ai-factories-onprem-claude-openai-20261202",
+      "eventDate": "2026-12-02",
+      "proposedCategory": "product",
+      "titleZh": "AWS AI Factories 正式支持在客户自有数据中心本地运行 Anthropic Claude 与 OpenAI 模型",
+      "titleEn": "AWS AI Factories Bring Anthropic Claude and OpenAI Models On-Premises Inside Customer Data Centers",
+      "stageNote": "available",
+      "discoveryUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels/",
+        "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+        "https://openai.com/index/openai-aws-reinvent-2026/",
+        "https://gigazine.net/news/20261203-anthropic-openai-aws-ai-factories/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "涉及开发者、企业、研究者、基础设施运营商或公众受众。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "google-workspace-ai-agents-mcp-mandate-2026",
+        "google-gemini-4-neon-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event aws-ai-factories-onprem-claude-openai-2026 (L1).",
+      "eventId": "aws-ai-factories-onprem-claude-openai-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "aws-ai-factories-onprem-claude-openai-2026 primary official release and independent corroboration",
+          "finding": "On December 2, 2026, Amazon Web Services announced that AWS AI Factories now offer Anthropic's Claude models and OpenAI models via Amazon Bedrock with inference running directly inside customers' own on-premises data cen",
+          "evidenceIds": [
+            "c10-ev-aws-1",
+            "c10-ev-aboutamazon-1",
+            "c10-ev-openai-1",
+            "c10-ev-gigazine-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "aws-ai-factories-onprem-claude-openai-2026 5D observed real-world impact audit",
+          "finding": "Enabling on-premises inference for Anthropic Claude and OpenAI models inside customer data centers via AWS AI Factories immediately expands frontier AI access to regulated enterprises and public institutions with strict ",
+          "evidenceIds": [
+            "c10-ev-aws-2",
+            "c10-ev-openai-2",
+            "c10-ev-gigazine-2"
+          ]
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "aws-ai-factories-onprem-claude-openai-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "aws-ai-factories-onprem-claude-openai-2026 dispute challenge counter-evidence",
+          "finding": "No factual dispute recorded.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "deepseek-deepinfer-huawei-ascend-open-source-20261201",
+      "eventDate": "2026-12-01",
+      "proposedCategory": "capability",
+      "titleZh": "DeepSeek 以 Apache 2.0 开源生产级推理框架 DeepInfer，支持华为昇腾 Ascend 950DT 运行 V4.1 Flash",
+      "titleEn": "DeepSeek Open-Sources DeepInfer Inference Framework Under Apache 2.0 to Run V4.1 Flash on Huawei Ascend 950DT",
+      "stageNote": "available",
+      "discoveryUrls": [
+        "https://github.com/deepseek-ai/DeepInfer",
+        "https://www.huaweicentral.com/deepseek-allowing-developers-to-run-its-ai-models-on-huawei-ascend-chips/",
+        "https://eu.36kr.com/en/p/4101677184402697"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "涉及开发者、企业、研究者、基础设施运营商或公众受众。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "openai-cisco-shirudo-2026",
+        "thinkingmachines-inkling-2-mini-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event deepseek-deepinfer-huawei-ascend-open-source-2026 (L1).",
+      "eventId": "deepseek-deepinfer-huawei-ascend-open-source-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "deepseek-deepinfer-huawei-ascend-open-source-2026 primary official release and independent corroboration",
+          "finding": "On December 1, 2026, DeepSeek open-sourced DeepInfer (`deepseek-ai/DeepInfer`) on GitHub under the Apache 2.0 license, releasing the offline inference engine and core runtime components used to power its large-scale prod",
+          "evidenceIds": [
+            "c11-ev-gh-1",
+            "c11-ev-hc-2",
+            "c11-ev-36kr-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "deepseek-deepinfer-huawei-ascend-open-source-2026 5D observed real-world impact audit",
+          "finding": "Open-sourcing DeepInfer under Apache 2.0 immediately expands developer access to production-tested MoE inference kernels and Huawei Ascend 950DT deployment tooling outside the NVIDIA CUDA stack.",
+          "evidenceIds": [
+            "c11-ev-gh-2",
+            "c11-ev-hc-1"
+          ]
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "deepseek-deepinfer-huawei-ascend-open-source-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "deepseek-deepinfer-huawei-ascend-open-source-2026 dispute challenge counter-evidence",
+          "finding": "No factual dispute; 36Kr notes single-card hardware performance still trails top Nvidia GPUs.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "minimax-m4-multimodal-moe-launch-20261203",
+      "eventDate": "2026-12-03",
+      "proposedCategory": "product",
+      "titleZh": "MiniMax 发布 2.74 万亿参数原生多模态 MoE 旗舰模型 MiniMax-M4，开放权重尚待后续发布",
+      "titleEn": "MiniMax Unveils 2.74-Trillion-Parameter Multimodal MoE Model MiniMax-M4, With Open Weights Pending",
+      "stageNote": "announced",
+      "discoveryUrls": [
+        "https://github.com/MiniMax-AI/MiniMax-M4",
+        "https://www.caixinglobal.com/2026-12-07/minimax-designs-new-ai-model-around-chinas-computing-constraints-102488621.html"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 1,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "属理论披露、内部排期、未评审预印本、融资或前瞻合作，外部影响尚待观察。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "zai-glm-5-4-2026",
+        "thinkingmachines-inkling-2-mini-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event minimax-m4-multimodal-moe-launch-2026 (L1).",
+      "eventId": "minimax-m4-multimodal-moe-launch-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "minimax-m4-multimodal-moe-launch-2026 primary official release and independent corroboration",
+          "finding": "On December 3, 2026, Chinese AI firm MiniMax Group unveiled MiniMax-M4, a natively multimodal Mixture-of-Experts model with 2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token co",
+          "evidenceIds": [
+            "c12-ev-gh-1",
+            "c12-ev-gh-2",
+            "c12-ev-caixin-1"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "minimax-m4-multimodal-moe-launch-2026 5D observed real-world impact audit",
+          "finding": "Open weights are not yet downloadable ('We will release the weights soon' in GitHub README), and frozen sources (GitHub README plus paywalled Caixin Global lead) do not verify live public API terms or concrete external access change as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "minimax-m4-multimodal-moe-launch-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "minimax-m4-multimodal-moe-launch-2026 dispute challenge counter-evidence",
+          "finding": "No factual dispute recorded.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "alibaba-qwen4-35b-a3b-open-weight-20261204",
+      "eventDate": "2026-12-04",
+      "proposedCategory": "product",
+      "titleZh": "阿里 Qwen 团队以 Apache 2.0 开源 Qwen4 世代首个模型 Qwen4-35B-A3B（3B 激活、原生百万上下文）",
+      "titleEn": "Alibaba Qwen Releases First Qwen4 Open-Weight Model Qwen4-35B-A3B (3B Active, 1M Context, Apache 2.0)",
+      "stageNote": "available",
+      "discoveryUrls": [
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B",
+        "https://pc.watch.impress.co.jp/docs/news/2161928.html"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "涉及开发者、企业、研究者、基础设施运营商或公众受众。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "thinkingmachines-inkling-2-mini-2026",
+        "google-gemini-4-neon-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event alibaba-qwen4-35b-a3b-open-weight-2026 (L1).",
+      "eventId": "alibaba-qwen4-35b-a3b-open-weight-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "alibaba-qwen4-35b-a3b-open-weight-2026 primary official release and independent corroboration",
+          "finding": "On December 4, 2026, Alibaba's Qwen team released Qwen4-35B-A3B on Hugging Face and ModelScope under the Apache 2.0 license, marking the first open-weight release of the Qwen4 generation. Built as an image-text-to-text M",
+          "evidenceIds": [
+            "c13-ev-hf-1",
+            "c13-ev-vllm-2",
+            "c13-ev-impress-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "alibaba-qwen4-35b-a3b-open-weight-2026 5D observed real-world impact audit",
+          "finding": "Apache 2.0 release of Qwen4-35B-A3B with 3B active parameters, native 1M context, and Day-0 vLLM single-GPU NVFP4 serving support immediately lowers local hardware barriers for developers and researchers deploying multim",
+          "evidenceIds": [
+            "c13-ev-hf-2",
+            "c13-ev-vllm-1"
+          ]
+        },
+        "analysis": {
+          "status": "found",
+          "query": "alibaba-qwen4-35b-a3b-open-weight-2026 independent technical or legal analysis",
+          "finding": "Independent technical/legal analysis verified in frozen sources.",
+          "evidenceIds": [
+            "c13-ev-vllm-1"
+          ]
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "alibaba-qwen4-35b-a3b-open-weight-2026 dispute challenge counter-evidence",
+          "finding": "No factual dispute recorded.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "google-gemini-4-live-translate-20261202",
+      "eventDate": "2026-12-02",
+      "proposedCategory": "product",
+      "titleZh": "谷歌发布实时语音与翻译模型 Gemini 4 Live 及 Live Translate，首音延迟降至 0.39 秒并支持主动视频感知",
+      "titleEn": "Google Launches Gemini 4 Live and Gemini 4 Live Translate With 0.39-Second Audio Latency and Proactive Video",
+      "stageNote": "available",
+      "discoveryUrls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "https://9to5google.com/2026/12/02/gemini-4-live/",
+        "https://gihyo.jp/article/2026/12/gemini-4-live-gemini-4-live-translate"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "涉及开发者、企业、研究者、基础设施运营商或公众受众。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "google-gemini-4-neon-2026",
+        "google-genie-4-availability-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event google-gemini-4-live-translate-2026 (L1).",
+      "eventId": "google-gemini-4-live-translate-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "google-gemini-4-live-translate-2026 primary official release and independent corroboration",
+          "finding": "On December 2, 2026, Google launched Gemini 4 Live and Gemini 4 Live Translate across Google AI Studio, the Gemini Live API, the Gemini app, Google Translate, and Google Meet, with Search Live rolling out globally over t",
+          "evidenceIds": [
+            "c14-ev-google-1",
+            "c14-ev-9to5-1",
+            "c14-ev-gihyo-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "google-gemini-4-live-translate-2026 5D observed real-world impact audit",
+          "finding": "Releasing Gemini 4 Live and Live Translate in Google AI Studio, the Gemini Live API, and consumer Google apps immediately expands low-latency (0.39s) voice-agent, proactive-video, and 70+-language real-time speech transl",
+          "evidenceIds": [
+            "c14-ev-google-2",
+            "c14-ev-9to5-2"
+          ]
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "google-gemini-4-live-translate-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "google-gemini-4-live-translate-2026 dispute challenge counter-evidence",
+          "finding": "No factual dispute recorded.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "google-medgemma-2-open-health-models-20261203",
+      "eventDate": "2026-12-03",
+      "proposedCategory": "product",
+      "titleZh": "谷歌发布开源医疗模型 MedGemma 2（26B MoE 与端侧离线 E4B），新增原生医疗工具调用能力",
+      "titleEn": "Google Releases Open-Weight MedGemma 2 (26B MoE and Offline Edge E4B) With Native Medical Tool Calling",
+      "stageNote": "available",
+      "discoveryUrls": [
+        "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+        "https://gigazine.net/gsc_news/en/20261204-google-deepmind-medgemma-2/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "涉及开发者、企业、研究者、基础设施运营商或公众受众。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "apple-health-ai-usage-study-2026",
+        "thinkingmachines-inkling-2-mini-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event google-medgemma-2-open-health-models-2026 (L1).",
+      "eventId": "google-medgemma-2-open-health-models-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "google-medgemma-2-open-health-models-2026 primary official release and independent corroboration",
+          "finding": "On December 3, 2026, Google Research and Google DeepMind announced the general availability of MedGemma 2, an open multimodal model family built on Gemma 4 for health AI developers under the Health AI Developer Foundatio",
+          "evidenceIds": [
+            "c15-ev-google-1",
+            "c15-ev-gigazine-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "google-medgemma-2-open-health-models-2026 5D observed real-world impact audit",
+          "finding": "General availability of open-weight MedGemma 2 in 26B MoE and offline-capable E4B sizes immediately expands privacy-preserving medical tool-calling model access for health AI developers and clinical researchers.",
+          "evidenceIds": [
+            "c15-ev-google-2",
+            "c15-ev-gigazine-2"
+          ]
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "google-medgemma-2-open-health-models-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "google-medgemma-2-open-health-models-2026 dispute challenge counter-evidence",
+          "finding": "No factual dispute recorded.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "openeurollm-prelude-9b-open-model-20261202",
+      "eventDate": "2026-12-02",
+      "proposedCategory": "product",
+      "titleZh": "欧盟支持的 OpenEuroLLM 联盟以 Apache 2.0 开源首个全透明欧洲基础模型 Prelude 9B",
+      "titleEn": "EU-Backed OpenEuroLLM Releases Fully Open 9B Base Model Prelude 9B Under Apache 2.0",
+      "stageNote": "available",
+      "discoveryUrls": [
+        "https://openeurollm.eu/blog/prelude-announcement",
+        "https://openeurollm.eu/blog",
+        "https://gigazine.net/gsc_news/en/20261204-openeurollm-prelude-9b/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "涉及开发者、企业、研究者、基础设施运营商或公众受众。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "thinkingmachines-inkling-2-mini-2026",
+        "google-gemini-4-neon-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event openeurollm-prelude-9b-open-model-2026 (L1).",
+      "eventId": "openeurollm-prelude-9b-open-model-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "openeurollm-prelude-9b-open-model-2026 primary official release and independent corroboration",
+          "finding": "On December 2, 2026, the OpenEuroLLM public-private consortium—funded by the EU's Digital Europe Programme (grant agreement No. 101195233)—released Prelude 9B on Hugging Face and GitHub as its first official dense text-o",
+          "evidenceIds": [
+            "c16-ev-oellm-1",
+            "c16-ev-blog-date",
+            "c16-ev-blog-funding",
+            "c16-ev-gigazine-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "openeurollm-prelude-9b-open-model-2026 5D observed real-world impact audit",
+          "finding": "End-to-end Apache 2.0 release of Prelude 9B's weights, pre-annealing training data, intermediate checkpoints, and W&B logs immediately expands fully reproducible European multilingual base-model resources for researchers",
+          "evidenceIds": [
+            "c16-ev-oellm-2",
+            "c16-ev-gigazine-2"
+          ]
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "openeurollm-prelude-9b-open-model-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "openeurollm-prelude-9b-open-model-2026 dispute challenge counter-evidence",
+          "finding": "No factual dispute recorded.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "eu-ai-act-nudification-ban-watermark-effective-20261202",
+      "eventDate": "2026-12-02",
+      "proposedCategory": "governance",
+      "titleZh": "欧盟《人工智能法案》禁止非自愿“脱衣”与 CSAM 生成工具及存量生成式 AI 水印义务正式生效",
+      "titleEn": "EU AI Act Prohibitions on AI Nudification and CSAM Tools Plus Legacy Watermarking Mandate Take Legal Effect",
+      "stageNote": "effective",
+      "discoveryUrls": [
+        "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate",
+        "https://digital-strategy.ec.europa.eu/en/factpages/quick-facts-transparency-rules-ai-systems",
+        "https://www.legal500.com/intelligence/ireland/technology/ai-act-prohibitions-and-marking-deadline",
+        "https://www.legal500.com/intelligence/european-union/strategy/ai-act-transparency-obligations-from-rules-to-practical-implementation/",
+        "https://www.aa.com.tr/en/europe/eu-begins-enforcing-ban-on-ai-generated-non-consensual-sexual-images/3761580"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 2,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "涉及开发者、企业、研究者、基础设施运营商或公众受众。",
+        "durability": "具持续监管、安全或生态影响。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 10,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "us-bis-remote-access-ai-chips-rule-2026",
+        "new-york-ai-chatbot-toy-ban-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event eu-ai-act-nudification-ban-watermark-effective-2026 (L2).",
+      "eventId": "eu-ai-act-nudification-ban-watermark-effective-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "eu-ai-act-nudification-ban-watermark-effective-2026 primary official release and independent corroboration",
+          "finding": "On December 2, 2026, two new binding prohibitions under Article 5 of the EU Artificial Intelligence Act—introduced via the AI Omnibus (Regulation (EU) 2026/1744)—took legal effect across all 27 EU member states: banning ",
+          "evidenceIds": [
+            "c17-ev-ec-1",
+            "c17-ev-ec-art50",
+            "c17-ev-wf-1",
+            "c17-ev-l500-1",
+            "c17-ev-aa-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "eu-ai-act-nudification-ban-watermark-effective-2026 5D observed real-world impact audit",
+          "finding": "Binding EU-wide enforcement of AI Act Articles 5(1)(ba) and 5(bb) and the Article 50(2) legacy watermarking deadline legally outlaws non-consensual sexual deepfake ('nudifier') and CSAM AI tools across 27 member states, ",
+          "evidenceIds": [
+            "c17-ev-ec-2",
+            "c17-ev-ec-art50-imp",
+            "c17-ev-wf-2",
+            "c17-ev-l500-2",
+            "c17-ev-aa-2"
+          ]
+        },
+        "analysis": {
+          "status": "found",
+          "query": "eu-ai-act-nudification-ban-watermark-effective-2026 independent technical or legal analysis",
+          "finding": "Independent technical/legal analysis verified in frozen sources.",
+          "evidenceIds": [
+            "c17-ev-wf-1",
+            "c17-ev-wf-2",
+            "c17-ev-l500-1",
+            "c17-ev-l500-2"
+          ]
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "eu-ai-act-nudification-ban-watermark-effective-2026 dispute challenge counter-evidence",
+          "finding": "No dispute over the effective date; Commission's draft interpretive guidelines remain open for public consultation through January 8, 2027.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "nvidia-10q-delay-internal-control-weaknesses-20261204",
+      "eventDate": "2026-12-04",
+      "proposedCategory": "governance",
+      "titleZh": "黄仁勋接受国会质询后，英伟达因财务内控重大缺陷宣布推迟提交季度 10-Q 财报",
+      "titleEn": "NVIDIA Delays Quarterly 10-Q Filing Over Internal Control Material Weaknesses Following Congressional Hearings on Huang",
+      "stageNote": "disclosed",
+      "discoveryUrls": [
+        "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+        "https://www.morningstar.com/news/marketwatch/20261204488/nvidias-stock-falls-further-as-10-q-filing-is-delayed-due-to-material-weaknesses-in-its-protocols",
+        "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "涉及开发者、企业、研究者、基础设施运营商或公众受众。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "nvidia-jensen-huang-reinstatement-2026",
+        "nvidia-ceo-transition-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event nvidia-10q-delay-internal-control-weaknesses-2026 (L1).",
+      "eventId": "nvidia-10q-delay-internal-control-weaknesses-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "nvidia-10q-delay-internal-control-weaknesses-2026 primary official release and independent corroboration",
+          "finding": "On December 4, 2026, NVIDIA Corporation filed Form 12b-25 (NT 10-Q) with the U.S. SEC delaying its quarterly Form 10-Q for the period ended October 25, 2026, disclosing material weaknesses in internal control over financ",
+          "evidenceIds": [
+            "c18-ev-sec-1",
+            "c18-ev-mw-2",
+            "c18-ev-npr-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "nvidia-10q-delay-internal-control-weaknesses-2026 5D observed real-world impact audit",
+          "finding": "NVIDIA's SEC Form 12b-25 late-filing notice, disclosure of ICFR material weaknesses, and Audit Committee non-reliance determination on prior ICFR and PwC control reports heightened investor governance scrutiny and weighe",
+          "evidenceIds": [
+            "c18-ev-sec-2",
+            "c18-ev-mw-1"
+          ]
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "nvidia-10q-delay-internal-control-weaknesses-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "found",
+          "query": "nvidia-10q-delay-internal-control-weaknesses-2026 dispute challenge counter-evidence",
+          "finding": "Active dispute between U.S. lawmakers accusing Jensen Huang of 'willful blindness' on export/national-security risks and Huang asserting NVIDIA complied with U.S. export laws.",
+          "evidenceIds": [
+            "c18-ev-npr-1"
+          ]
+        }
+      }
+    },
+    {
+      "candidateId": "china-nrta-ai-microdrama-crackdown-20261201",
+      "eventDate": "2026-12-01",
+      "proposedCategory": "governance",
+      "titleZh": "中国国家广电总局部署微短剧八项严管举措，年内已下线违规微短剧 19.5 万部次并清理 4.2 万部次“盗脸偷声”内容",
+      "titleEn": "China's NRTA Escalates Microdrama Crackdown With Eight Directives After 195,000 Takedown Instances and 42,000 Face/Voice-Theft Removals",
+      "stageNote": "deployed",
+      "discoveryUrls": [
+        "https://www.nrta.gov.cn/art/2026/11/6/art_114_74410.html",
+        "https://finance.sina.com.cn/jjxw/2026-12-02/doc-inkasyrp2667874.shtml",
+        "https://www.zaobao.com.sg/en/news/china/afternoon-briefing-will-curbs-domineering-ceos-and-second-lives-reshape-chinas-microdramas"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "涉及开发者、企业、研究者、基础设施运营商或公众受众。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 9,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "us-bis-remote-access-ai-chips-rule-2026",
+        "new-york-ai-chatbot-toy-ban-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event china-nrta-ai-microdrama-crackdown-2026 (L1).",
+      "eventId": "china-nrta-ai-microdrama-crackdown-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "china-nrta-ai-microdrama-crackdown-2026 primary official release and independent corroboration",
+          "finding": "On December 1, 2026, China's National Radio and Television Administration (NRTA) convened a national enforcement meeting advancing its November–December campaign against vulgar, homogenized, and AI-abusive microdramas (o",
+          "evidenceIds": [
+            "c19-ev-nrta-1",
+            "c19-ev-pd-2",
+            "c19-ev-zaobao-1"
+          ]
+        },
+        "impact": {
+          "status": "found",
+          "query": "china-nrta-ai-microdrama-crackdown-2026 5D observed real-world impact audit",
+          "finding": "NRTA's enforcement campaign logged 195,000 microdrama takedown instances, 280,000 homogenized-title cleanups, and 42,000 face/voice-theft removals while directing major Chinese platforms to phase out 'watch-for-cash' inc",
+          "evidenceIds": [
+            "c19-ev-nrta-2",
+            "c19-ev-pd-1",
+            "c19-ev-zaobao-2"
+          ]
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "china-nrta-ai-microdrama-crackdown-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "china-nrta-ai-microdrama-crackdown-2026 dispute challenge counter-evidence",
+          "finding": "No factual dispute over the regulatory measures; Zaobao notes viewer pushback on Weibo over genre restrictions.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "discovery-loop-1-2b-seed-jeff-dean-20261202",
+      "eventDate": "2026-12-02",
+      "proposedCategory": "commerce",
+      "titleZh": "前谷歌首席科学家 Jeff Dean 联合创立的科研 AI 初创公司 Discovery Loop 完成 12 亿美元种子轮融资",
+      "titleEn": "Former Google Chief Scientist Jeff Dean's AI Science Startup Discovery Loop Closes $1.2B Seed Round",
+      "stageNote": "completed",
+      "discoveryUrls": [
+        "https://www.discoveryloop.com/blog/our-seed-round/",
+        "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 1,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "属理论披露、内部排期、未评审预印本、融资或前瞻合作，外部影响尚待观察。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "nuvacore-200m-series-a-2026",
+        "anthropic-ipo-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event discovery-loop-1-2b-seed-jeff-dean-2026 (L1).",
+      "eventId": "discovery-loop-1-2b-seed-jeff-dean-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "discovery-loop-1-2b-seed-jeff-dean-2026 primary official release and independent corroboration",
+          "finding": "On December 2, 2026, Discovery Loop—a Public Benefit Corporation co-founded in August 2026 by former Google chief scientist Jeff Dean alongside former Google and DeepMind leaders Sanjay Ghemawat, Quoc Le, and Oriol Vinya",
+          "evidenceIds": [
+            "c20-ev-dl-1",
+            "c20-ev-tc-1"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "discovery-loop-1-2b-seed-jeff-dean-2026 5D observed real-world impact audit",
+          "finding": "Completed $1.2B seed financing for a 43-person startup has no shipped external product, scientific output, or verified market disruption yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "discovery-loop-1-2b-seed-jeff-dean-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "discovery-loop-1-2b-seed-jeff-dean-2026 dispute challenge counter-evidence",
+          "finding": "No factual dispute recorded.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "nvidia-spacex-kyber-galaxy-space-computing-20261201",
+      "eventDate": "2026-12-01",
+      "proposedCategory": "commerce",
+      "titleZh": "英伟达与 SpaceX 宣布太空计算合作，推出基于 Vera Rubin NVL72 的 Kyber Galaxy 轨道 AI 基础设施架构",
+      "titleEn": "NVIDIA and SpaceX Announce Vera Rubin NVL72 Space Computing Partnership and Kyber Galaxy Orbital AI Infrastructure",
+      "stageNote": "announced",
+      "discoveryUrls": [
+        "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex",
+        "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 2,
+        "spillover": 1,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "一手官方公告/仓库/监管文件与独立第三方报道均已完整抓取并留痕。",
+        "novelty": "2026-11-30 至 2026-12-07 窗口期内新增事实动作，与库内 266 条既有事件无重复。",
+        "spillover": "属理论披露、内部排期、未评审预印本、融资或前瞻合作，外部影响尚待观察。",
+        "durability": "阶段明确，后续采用或验证结果仍需持续跟踪。",
+        "sourceQuality": "具备一手主源叠加至少一个独立来源交叉印证。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "new",
+      "comparedEventIds": [
+        "spacex-44b-nvidia-chip-financing-2026",
+        "google-suncatcher-orbital-tpu-demo-2026"
+      ],
+      "reason": "Passed 4-layer Confirm and v2.4 EDIT-01 triage as new event nvidia-spacex-kyber-galaxy-space-computing-2026 (L1).",
+      "eventId": "nvidia-spacex-kyber-galaxy-space-computing-2026",
+      "confirmation": {
+        "fact": {
+          "status": "found",
+          "query": "nvidia-spacex-kyber-galaxy-space-computing-2026 primary official release and independent corroboration",
+          "finding": "On December 1, 2026, at GTC Washington, D.C., NVIDIA announced NVIDIA Space Computing—a full-stack accelerated computing platform featuring NVIDIA Kyber Galaxy AI infrastructure for orbital data centers, designed in part",
+          "evidenceIds": [
+            "c21-ev-nv-1",
+            "c21-ev-nv-2",
+            "c21-ev-np-1"
+          ]
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "nvidia-spacex-kyber-galaxy-space-computing-2026 5D observed real-world impact audit",
+          "finding": "Kyber Galaxy orbital data-center platform was announced Dec 1 as a reference architecture with no orbital launch or operating cluster deployed by 2026-12-07.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "nvidia-spacex-kyber-galaxy-space-computing-2026 independent technical or legal analysis",
+          "finding": "No independent peer-reviewed or legal analysis available yet as of 2026-12-07.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "nvidia-spacex-kyber-galaxy-space-computing-2026 dispute challenge counter-evidence",
+          "finding": "No factual dispute over the partnership announcement itself; practical feasibility of space data centers remains debated.",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "ias-anonymous-lean-resolution-singularities-20261206",
+      "eventDate": "2026-12-06",
+      "proposedCategory": "capability",
+      "titleZh": "IAS/普林斯顿学者托管匿名 450 万行 Lean 4 奇点消解代码（留置待核）",
+      "titleEn": "IAS/Princeton mathematicians host anonymous 4.5M-line Lean 4 resolution-of-singularities codebase (HOLD)",
+      "stageNote": "disclosed",
+      "discoveryUrls": [
+        "https://www.math.ias.edu/~bhatt/resolutions/index.html",
+        "https://mlq.ai/news/ias-mathematicians-post-anonymous-45m-line-lean-4-singularities-proof/"
+      ],
+      "scores": {
+        "verifiability": 1,
+        "novelty": 2,
+        "spillover": 2,
+        "durability": 2,
+        "sourceQuality": 1
+      },
+      "scoreReasons": {
+        "verifiability": "主托管页 math.ias.edu/~bhatt/resolutions/index.html 返回 HTTP 403，且提交作者匿名。",
+        "novelty": "若属实涉及代数几何 60 余年未解难题，但 AI 是否参与核心证明尚无实证。",
+        "spillover": "形式化数学社区高度关注。",
+        "durability": "需等待数学界审计定义与定理陈述。",
+        "sourceQuality": "一手主页面 403 不可抓取，仅 MLQ.ai 二手报道可用。"
+      },
+      "total": 8,
+      "priority": "confirm",
+      "decision": "hold",
+      "comparedEventIds": [
+        "alpoge-claude-riemann-hypothesis-proof-2026",
+        "openai-smooth-4d-poincare-disproof-preprints-2026"
+      ],
+      "reason": "EVID-03 hold & AI scope boundary: primary IAS page returned HTTP 403 (recorded without bypass) and author is anonymous with no verified evidence that AI produced the Lean 4 proof itself (only accompanying overview PDFs were LLM-generated).",
+      "confirmation": {
+        "fact": {
+          "status": "blocked",
+          "query": "https://www.math.ias.edu/~bhatt/resolutions/index.html",
+          "finding": "Primary IAS hosting page returned HTTP 403; MLQ.ai secondary report states author is anonymous and only overview PDFs are confirmed LLM-generated.",
+          "evidenceIds": []
+        },
+        "impact": {
+          "status": "not_found",
+          "query": "resolution of singularities Lean 4 audit",
+          "finding": "Unverified anonymous codebase; no confirmed AI authorship or mathematical verification.",
+          "evidenceIds": []
+        },
+        "analysis": {
+          "status": "not_found",
+          "query": "Bhatt Kollar Lean 4 resolution singularities audit",
+          "finding": "Hosts explicitly stated they only superficially reviewed PDFs and made no mathematical contribution.",
+          "evidenceIds": []
+        },
+        "controversy": {
+          "status": "not_found",
+          "query": "Bhatt Kollar Lean 4 flaw",
+          "finding": "Audit just started; primary page inaccessible (HTTP 403).",
+          "evidenceIds": []
+        }
+      }
+    },
+    {
+      "candidateId": "sf-superior-court-ai-freeze-lawsuit-20261112",
+      "eventDate": "2026-11-12",
+      "proposedCategory": "governance",
+      "titleZh": "民间团体在旧金山高院起诉五大 AI 公司请求冻结前沿模型（窗口外跳过）",
+      "titleEn": "Advocacy coalition sues five frontier AI labs in SF Superior Court seeking freeze (out-of-window skip)",
+      "stageNote": "proposed",
+      "discoveryUrls": [
+        "https://www.cbsnews.com/"
+      ],
+      "scores": {
+        "verifiability": 2,
+        "novelty": 0,
+        "spillover": 1,
+        "durability": 1,
+        "sourceQuality": 2
+      },
+      "scoreReasons": {
+        "verifiability": "诉讼日期为 2026-11-12，超出本批次 2026-11-30..2026-12-07 窗口。",
+        "novelty": "窗口外历史诉讼。",
+        "spillover": "尚无裁决。",
+        "durability": "属起诉阶段。",
+        "sourceQuality": "二手检索定位到确切起诉日 2026-11-12。"
+      },
+      "total": 6,
+      "priority": "pool",
+      "decision": "skip",
+      "comparedEventIds": [
+        "california-ag-openai-suit-2026",
+        "eight-state-openai-safety-lawsuits-2026"
+      ],
+      "reason": "IDENT-01 out-of-window skip: filed 2026-11-12, outside EA-012 window (2026-11-30..2026-12-07 UTC)."
+    }
+  ]
+}

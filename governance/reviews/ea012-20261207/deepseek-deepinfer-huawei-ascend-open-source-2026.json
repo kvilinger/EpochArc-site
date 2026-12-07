@@ -1,0 +1,175 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "deepseek-deepinfer-huawei-ascend-open-source-2026",
+  "subjectDigest": "4674400905506c9f075c85170ca6b341a699a144bea68e518bf4014e1f815bdd",
+  "inputsDigest": "75dd03f6826e080ca8f31aaa5e449daa854359dfc12a10d934e9a6d5949c3b4a",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "deepseek-deepinfer-huawei-ascend-open-source-20261201",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c11-fact"
+  ],
+  "identity": {
+    "seriesId": "non-cuda-open-inference-stacks",
+    "action": "open-source-release-of-deepinfer-for-ascend",
+    "stage": "available",
+    "dateBasis": "2026-12-01 GitHub release corroborated by Huawei Central (Dec 2) and 36Kr (Dec 7).",
+    "deduplicationReason": "Distinct open inference engine release by DeepSeek; no prior canonical entry.",
+    "comparedEventIds": [
+      "openai-cisco-shirudo-2026",
+      "thinkingmachines-inkling-2-mini-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is open-sourcing a systems/inference engineering framework enabling large MoE execution on non-CUDA hardware."
+  },
+  "significance": {
+    "rationale": "Rated L1: concrete open-source systems release expanding Ascend developer tooling, but >=2 independent follow-on production implementations have not yet been documented.",
+    "whyNotHigher": "L2-METHOD requires >=2 independent follow-on works; newly released Dec 1.",
+    "whyNotLower": "L1 fits a production-grade Apache 2.0 inference stack opening Ascend 950DT optimization primitives.",
+    "comparisonEventIds": [
+      "openai-cisco-shirudo-2026",
+      "thinkingmachines-inkling-2-mini-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-METHOD",
+        "criteria": {
+          "new_method_or_framework": {
+            "value": true,
+            "rationale": "Open-sources production DeepInfer stack (FlashMLA/DeepGEMM/DeepEP/TileLang + EPLB + batch-invariant inference) for Ascend.",
+            "evidenceIds": [
+              "c11-ev-gh-1",
+              "c11-ev-hc-1"
+            ]
+          },
+          "independent_follow_on_works": {
+            "value": null,
+            "rationale": "No >=2 independent follow-on implementations documented by 2026-12-07.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c11-ev-gh-2",
+        "c11-ev-hc-1"
+      ],
+      "observedSince": "2026-12-01",
+      "observedUntil": "2026-12-07",
+      "baseline": "DeepSeek's internal Huawei Ascend production inference stack for V4.1-Flash was proprietary and unavailable to external developers.",
+      "outcome": "DeepSeek published DeepInfer under Apache 2.0 on GitHub, enabling external developers to run V4.1-Flash offline inference on Huawei Ascend 950DT hardware.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Code availability and Ascend 950DT targeting are directly verified; real-world third-party production adoption is not yet measured.",
+    "evidenceIds": [
+      "c11-ev-hc-1",
+      "c11-ev-36kr-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute; 36Kr notes single-card hardware performance still trails top Nvidia GPUs.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "TechNode returned HTTP 403 and was excluded without bypass; corroborated via DeepSeek's GitHub README, Huawei Central, and 36Kr Europe (which republished GeekPark's original Chinese article in English).",
+    "Initial open-source drop provides offline inference runtime rather than a full distributed online serving control plane."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for deepseek-deepinfer-huawei-ascend-open-source-2026."
+  },
+  "evidence": [
+    {
+      "id": "c11-ev-gh-1",
+      "sourceId": "ea012-c11-deepinfer-github",
+      "claimId": "c11-fact",
+      "originId": "deepseek-2026-12-01-deepinfer",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "README opening",
+      "quote": "DeepInfer is the high-performance inference framework that powers DeepSeek's large-scale production services. This open-source release provides offline inference with the core features needed for serving at scale.",
+      "url": "https://github.com/deepseek-ai/DeepInfer",
+      "artifact": "governance/evidence/ea012-20261207/sources/c11-deepinfer-readme.txt",
+      "sha256": "3108aa9f990376a6b75d6635851c8ee9c0b24756b4873c58de12daaba57b368a"
+    },
+    {
+      "id": "c11-ev-gh-2",
+      "sourceId": "ea012-c11-deepinfer-github",
+      "claimId": "c11-impact",
+      "originId": "deepseek-2026-12-01-deepinfer",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "README opening sentence 2",
+      "quote": "This open-source release provides offline inference with the core features needed for serving at scale.",
+      "url": "https://github.com/deepseek-ai/DeepInfer",
+      "artifact": "governance/evidence/ea012-20261207/sources/c11-deepinfer-readme.txt",
+      "sha256": "3108aa9f990376a6b75d6635851c8ee9c0b24756b4873c58de12daaba57b368a"
+    },
+    {
+      "id": "c11-ev-hc-1",
+      "sourceId": "ea012-c11-huaweicentral",
+      "claimId": "c11-impact",
+      "originId": "huaweicentral-2026-12-02-deepinfer",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "DeepSeek has open-sourced its latest V4.1 Flash AI LLM ‘s production-grade inference code, allowing Chinese developers to run its large-language models on Huawei Ascend chips.",
+      "url": "https://www.huaweicentral.com/deepseek-allowing-developers-to-run-its-ai-models-on-huawei-ascend-chips/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c11-huaweicentral.txt",
+      "sha256": "8c5204f08614722e66c5989a21e1b0461f654210337c58a73c0eb2fcedd47fd5"
+    },
+    {
+      "id": "c11-ev-hc-2",
+      "sourceId": "ea012-c11-huaweicentral",
+      "claimId": "c11-fact",
+      "originId": "huaweicentral-2026-12-02-deepinfer",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 3",
+      "quote": "The company has disclosed DeepInfer inference code (Apache 2.0) alongside optimizations across computing kernels, communications, memory management, and task scheduling.",
+      "url": "https://www.huaweicentral.com/deepseek-allowing-developers-to-run-its-ai-models-on-huawei-ascend-chips/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c11-huaweicentral.txt",
+      "sha256": "8c5204f08614722e66c5989a21e1b0461f654210337c58a73c0eb2fcedd47fd5"
+    },
+    {
+      "id": "c11-ev-36kr-1",
+      "sourceId": "ea012-c11-36kr",
+      "claimId": "c11-fact",
+      "originId": "36kr-2026-12-07-china-models",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "DeepInfer paragraph",
+      "quote": "On the evening of December 1, DeepSeek, which has always been low-key, directly open-sourced their production-level reasoning framework code DeepInfer running on the Huawei Ascend platform.",
+      "url": "https://eu.36kr.com/en/p/4101677184402697",
+      "artifact": "governance/evidence/ea012-20261207/sources/c11-36kr1.txt",
+      "sha256": "0101b3f10794742e29a84cb6018cbd96b3f96cc133168394952a9b094f11477e"
+    }
+  ]
+}

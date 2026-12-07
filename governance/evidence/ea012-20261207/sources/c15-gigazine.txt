@@ -1,0 +1,90 @@
+TITLE: Google has released 'MedGemma 2,' a medical-focused AI that can access electronic medical records and perform medical calculations, and can operate offline on smartphones. - GIGAZINE
+
+Google has released 'MedGemma 2,' a medical-focused AI that can access electronic medical records and perform medical calculations, and can operate offline on smartphones. - GIGAZINE
+Dec 04, 2026 12:55:00
+Google has released 'MedGemma 2,' a medical-focused AI that can access electronic medical records and perform medical calculations, and can operate offline on smartphones.
+On December 3, 2026, Google released ' MedGemma 2, ' an open model specifically designed for the medical field. In addition to answering medical questions and analyzing medical images, MedGemma 2 supports complex processing using external tools, such as retrieving patient information from electronic medical records and performing calculations based on clinical guidelines. A lightweight model that operates completely offline on smartphones and tablets is also available.
+Introducing MedGemma 2: our most advanced open model for healthcare
+https://blog.google/innovation-and-ai/technology/health/medgemma-2/
+Introducing MedGemma 2: Our most capable open model for health AI developers
+https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/
+MedGemma 2 is our most advanced multimodal open model for health AI developers.
+Built on Gemma 4, it helps teams create apps with clinical oversight that allow providers to pull from authorized patient records and cite care guidelines they can verify. pic.twitter.com/5nbYbdNwzB
+— Google DeepMind (@GoogleDeepMind) December 3, 2026
+In 2025, Google released 'MedGemma' as a foundational model for developing AI applications for the medical field. The goal is to allow developers to customize AI models to suit the different clinical guidelines, languages used, hardware constraints, and patient privacy regulations of each healthcare institution.
+Google unveils 'MedGemma 1.5 4B,' a medical-specific AI model compatible with CT and MRI data, and 'MedASR,' a transcription model - GIGAZINE
+Traditional MedGemma-based initiatives are already underway around the world. In Tanzania, Jacaranda Health, an organization dedicated to maternal and child health, has adapted MedGemma to the local language and is using it in a service where pregnant women can report symptoms via SMS and receive approved advice from nurses. In India, the All Indian Institute of Medical Sciences (AIIMS) is developing and evaluating applications to support the prioritization of outpatient care and the screening of skin diseases.
+In 18 months, MedGemma has passed 10M+ downloads, 1,000+ community models, and 2,000+ publications, with research in @NatureMedicine .
+Building on that momentum, MedGemma 2 is now available: our most advanced open model for healthcare built on @GoogleGemma 4.
+Getting quality… pic.twitter.com/C17Domwkrn
+— News from Google (@NewsFromGoogle) December 3, 2026
+The newly released MedGemma 2 is based on Google's open model ' Gemma 4 ' and learns a broader range of medical knowledge than its predecessor. Its most notable feature is the built-in ability to call external tools, allowing it to go beyond simple question-and-answer sessions and recognize when necessary information is missing, call the appropriate tools, and proceed with inference based on the information obtained.
+To understand a patient's condition, healthcare professionals need to consult multiple sources of information, including electronic medical records, medical imaging management systems, drug interaction databases, medical papers, and clinical guidelines. MedGemma 2 can be used as the foundation for healthcare AI agents that process information across these sources.
+For example, MedGemma 2 supports FHIR, a standard for electronically exchanging medical information, and SQL, a database manipulation language, allowing you to build applications that retrieve and analyze patient medical history, test results, and other data from electronic medical records for which you have access permissions.
+Furthermore, it is possible to generate Python code to execute calculation formulas specified in clinical practice guidelines. For example, when calculating 'creatinine clearance,' which is used to evaluate kidney function, MedGemma 2 can extract the necessary values from patient information, generate Python code, and obtain the calculation results by executing the code in an execution environment isolated from external sources.
+Furthermore, it is possible to develop applications that search medical literature databases such as PubMed and medical practice guidelines specific to healthcare institutions, and provide answers based on the retrieved literature. These applications also include a function to show the relevant sections of the literature that formed the basis of the answers, allowing healthcare professionals to verify whether the AI's answers are consistent with the content of the source material.
+MedGemma 2 comes in two versions: 'MedGemma 2 26B MoE' with 26 billion parameters, and 'MedGemma 2 E4B' with approximately 4 billion effective parameters.
+MedGemma 2 26B MoE employs a Mixture of Experts (MoE) architecture that utilizes multiple expert networks, using only about 4 billion parameters per token. The memory required for 16-bit precision inference is approximately 58GB, and it is intended for use on on-premise servers in healthcare institutions or on private clouds.
+On the other hand, the MedGemma 2 E4B is a model designed to run on smartphones, tablets, and laptops. While 16-bit precision inference requires approximately 18GB of memory, the mixed-precision version, which combines 4-bit and 8-bit inference, can be reduced to about 4-5GB. Therefore, it can run on smartphones such as Google's Pixel 11 Pro and Samsung's Galaxy S26, and medical AI applications can be used without an internet connection.
+In benchmark tests conducted by Google, MedGemma 2 outperformed the base model Gemma 4 in its ability to utilize external tools in the medical field. The performance improvement was particularly significant in MedGemma 2 E4B, with the F1 score increasing by more than 2.5 times in 'AgentEHR,' which evaluates the ability to retrieve information from electronic medical records, and the accuracy rate improving by a relative 56% in 'MedCalc-Bench,' which evaluates medical calculation capabilities.
+Google positions MedGemma 2 not as a medical device for direct diagnosis or treatment, but as a foundational model for building medical applications. Developers must adapt the model to their specific medical settings under the supervision of healthcare professionals and verify its safety and effectiveness.
+Google and Alphabet CEO Sundar Pichai also mentioned MedGemma 2 on his X account, describing it as the most advanced open model for healthcare developed by Google. He stated that MedGemma 2 goes beyond simple question-and-answer sessions, helping healthcare professionals develop practical applications that allow them to access patient records, calculate clinical assessment scores, and resolve medical questions based on clinical guidelines.
+MedGemma 2 is our most advanced open model for healthcare, built on Gemma 4.
+It moves beyond Q&A to help developers build real-world applications that can help militia pull from authorized medical records, evaluate clinical scores, and answer medical questions with grounding… pic.twitter.com/LNokIl97lj
+— Sundar Pichai (@sundarpichai) December 3, 2026
+MedGemma 2 is available on Hugging Face and supports environments such as Ollama, llama.cpp, MLX, and Unsloth. It can also be deployed via the Google Cloud Gemini platform.
+google/medgemma-2-26B-A4B-it · Hugging Face
+https://huggingface.co/google/medgemma-2-26B-A4B-it
+google/medgemma-2-E4B-it · Hugging Face
+https://huggingface.co/google/medgemma-2-E4B-it
+Set as Preferred Source
+Copy Title and URL
+Related Posts:
+Google releases medical-specific AI model 'MedGemma 1.5 4B' compatible with CT images and MRI data, and transcription model 'MedASR'
+Google launches compact embedding model 'EmbeddingGemma,' using just 200MB of memory
+Google's free AI model 'Gemma' has reached 1 billion downloads.
+Google releases translation-specialized AI model 'TranslateGemma,' now supports Japanese
+Microsoft Research develops AI ``BioGPT'' specialized in the biomedical field, capable of answering questions with accuracy comparable to human experts
+It is possible to discriminate skin cancer from images without relying on human beings
+'Reticulum Network Stack' is an encryption-complete system that builds a unique network using any wireless device, including packet radio and WiFi.
+AI medical tools such as Google's 'AMIE' are demonstrating performance equal to or better than human doctors in diagnosis and treatment decisions.
+<< Next
+NVIDIA's legal counsel testified that 'Alice Huang sought a job at NVIDIA.'
+Prev >>
+High-performance locally running AI 'Qwen4-35B-A3B' has been released, offering performance equivalent to Qwen3.8-Flash-Next.
+Dec 04, 2026 12:55:00 in AI ,   Science , Posted by log1i_yk
+Latest news 40
+Archives
+Categories
+Free Member
+Education
+AI
+Video
+Note
+Hardware
+Software
+Web Service
+Science
+Smartphone
+Review
+Tasting
+Game
+Coverage
+Headline
+Anime
+Vehicle
+Security
+Movie
+Food
+Creature
+Design
+Manga
+Creation
+Web Application
+Pick Up
+Interview
+Notice
+Column
+Search
+Contacts
+About GIGAZINE

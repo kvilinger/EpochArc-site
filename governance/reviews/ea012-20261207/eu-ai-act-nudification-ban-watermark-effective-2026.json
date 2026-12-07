@@ -1,0 +1,273 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "eu-ai-act-nudification-ban-watermark-effective-2026",
+  "subjectDigest": "60276e4ea91ec49c5e05d2c5141e80a462c3f928b63b461752585a9928278297",
+  "inputsDigest": "31a9503abcd6c8e3a674dfc09fbe4222c96d4350d124a82e2f4d513beacf19c4",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "eu-ai-act-nudification-ban-watermark-effective-20261202",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c17-fact"
+  ],
+  "identity": {
+    "seriesId": "eu-ai-act-enforcement-milestones",
+    "action": "effective-date-of-eu-ai-act-nudifier-csam-ban-and-art50-deadline",
+    "stage": "effective",
+    "dateBasis": "2026-12-02 legal application date confirmed by European Commission official consultation and transparency pages, William Fry LLP, Loyens & Loeff, and Anadolu Agency.",
+    "deduplicationReason": "Distinct statutory enforcement milestone (Dec 2, 2026 AI Omnibus prohibitions & Art. 50 legacy deadline) not present in canonical events.",
+    "comparedEventIds": [
+      "us-bis-remote-access-ai-chips-rule-2026",
+      "new-york-ai-chatbot-toy-ban-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is binding bloc-wide statutory prohibitions and compliance deadlines taking legal effect under the EU AI Act."
+  },
+  "significance": {
+    "rationale": "Satisfies all three L2-GOVERNANCE criteria across both bundled provisions without cross-subsidization: primary European Commission pages directly confirm both Articles 5(1)(ba)/5(bb) and the Article 50(2) December 2026 grace-period expiration; both apply across all 27 EU member states beyond named parties; and independent law firm William Fry LLP directly analyzes both Articles 5(1)(ba)/5(bb) and Article 50(2)/111(4) alongside Loyens & Loeff's Article 50 analysis.",
+    "whyNotHigher": "L3 requires >=2 categories and >=365 observed days; provisions just took effect on Dec 2, 2026.",
+    "whyNotLower": "Exceeds L1 because binding EU-wide law took formal legal effect with verified official documentation and independent law-firm legal analysis covering every covered provision.",
+    "comparisonEventIds": [
+      "us-bis-remote-access-ai-chips-rule-2026",
+      "new-york-ai-chatbot-toy-ban-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": true,
+            "rationale": "Primary European Commission official notices directly confirm EU AI Act Articles 5(1)(ba) & 5(bb) apply from 2 December 2026 and the Article 50(2) legacy marking grace period expires in December 2026 (2 December 2026 under Regulation (EU) 2026/1744).",
+            "evidenceIds": [
+              "c17-ev-ec-1",
+              "c17-ev-ec-art50",
+              "c17-ev-wf-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": true,
+            "rationale": "Applies across all 27 EU member states to all providers and deployers of covered AI and generative AI systems on the EU market.",
+            "evidenceIds": [
+              "c17-ev-wf-1",
+              "c17-ev-aa-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": true,
+            "rationale": "Independent law firm William Fry LLP (Dec 3, 2026) explicitly analyzes both Articles 5(1)(ba)/5(bb) (including Article 5(1a) provider safeguard test and €35M/7% fines) and Article 50(2)/111(4) (€15M/3% fines), corroborated on Article 50 by Loyens & Loeff (Dec 4, 2026).",
+            "evidenceIds": [
+              "c17-ev-wf-1",
+              "c17-ev-wf-2",
+              "c17-ev-l500-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "risk_creation",
+      "observation": "observed",
+      "evidenceIds": [
+        "c17-ev-ec-2",
+        "c17-ev-wf-2",
+        "c17-ev-aa-2"
+      ],
+      "observedSince": "2026-12-02",
+      "observedUntil": "2026-12-07",
+      "baseline": "Before Dec 2, 2026, AI Act Article 5 did not explicitly prohibit non-consensual intimate/nudification and CSAM-generating AI tools under Articles 5(1)(ba) and 5(bb).",
+      "outcome": "Binding bloc-wide legal prohibitions on non-consensual sexual imagery and CSAM AI systems took effect across all 27 EU member states on Dec 2, 2026.",
+      "materialChange": true
+    },
+    {
+      "dimension": "economic_disruption",
+      "observation": "observed",
+      "evidenceIds": [
+        "c17-ev-ec-art50-imp",
+        "c17-ev-wf-2",
+        "c17-ev-l500-2"
+      ],
+      "observedSince": "2026-12-02",
+      "observedUntil": "2026-12-07",
+      "baseline": "Generative AI systems placed on the EU market prior to Aug 2, 2026 operated under a four-month transitional grace period exempting them from Article 50(2) marking deadlines.",
+      "outcome": "The transitional grace period expired on Dec 2, 2026, legally obligating legacy generative AI providers in the EU to implement Article 50(2) synthetic-content marking alongside Article 5 prohibitions.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Official European Commission pages (consultation notice and Article 50 transparency factpage), independent law-firm analyses (William Fry LLP and Loyens & Loeff), and Anadolu Agency reporting fully align on the Dec 2, 2026 effective date and statutory scope.",
+    "evidenceIds": [
+      "c17-ev-wf-1",
+      "c17-ev-l500-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No dispute over the effective date; Commission's draft interpretive guidelines remain open for public consultation through January 8, 2027.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "The European Commission's interpretive guidelines addendum for Articles 5(1)(ba) and 5(bb) remains in draft consultation until January 8, 2027, and first formal enforcement fines have not yet been issued.",
+    "Direct EUR-Lex fetch returned empty/TLS EOF and European Parliament press page returned HTTP 202 empty body (excluded without bypass); statutory confirmation relies on two primary European Commission pages plus independent legal analyses from William Fry LLP and Loyens & Loeff."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for eu-ai-act-nudification-ban-watermark-effective-2026."
+  },
+  "evidence": [
+    {
+      "id": "c17-ev-ec-1",
+      "sourceId": "ea012-c17-ec-consultation",
+      "claimId": "c17-fact",
+      "originId": "ec-2026-12-02-ai-act-prohibitions",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Prohibitions list",
+      "quote": "These new prohibitions apply from 2 December 2026 .",
+      "url": "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate",
+      "artifact": "governance/evidence/ea012-20261207/sources/c17-europa1.txt",
+      "sha256": "f696901167a60118768d8604567f38d9d93a705c289f1a67c97ebe2da58b655b"
+    },
+    {
+      "id": "c17-ev-ec-2",
+      "sourceId": "ea012-c17-ec-consultation",
+      "claimId": "c17-impact",
+      "originId": "ec-2026-12-02-ai-act-prohibitions",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Prohibitions list",
+      "quote": "AI systems that generate or manipulate non-consensual intimate or sexually explicit material depicting identifiable natural persons (Article 5(1)(ba) of the AI Act)",
+      "url": "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate",
+      "artifact": "governance/evidence/ea012-20261207/sources/c17-europa1.txt",
+      "sha256": "f696901167a60118768d8604567f38d9d93a705c289f1a67c97ebe2da58b655b"
+    },
+    {
+      "id": "c17-ev-ec-art50",
+      "sourceId": "ea012-c17-ec-quickfacts",
+      "claimId": "c17-fact",
+      "originId": "ec-2026-12-02-ai-act-transparency",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Timeline note",
+      "quote": "Grace period for marking obligation until December 2026 for generative AI systems placed on the market before 2 August 2026 (Article 50(2) AI Act, amended by AI Omnibus).",
+      "url": "https://digital-strategy.ec.europa.eu/en/factpages/quick-facts-transparency-rules-ai-systems",
+      "artifact": "governance/evidence/ea012-20261207/sources/c17-ec-quickfacts-transparency.txt",
+      "sha256": "c2e9507acf3c2292700d5f9e7a8fe765d69b74f312ca9c718d4cbec133c89f6c"
+    },
+    {
+      "id": "c17-ev-ec-art50-imp",
+      "sourceId": "ea012-c17-ec-quickfacts",
+      "claimId": "c17-impact",
+      "originId": "ec-2026-12-02-ai-act-transparency",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Timeline note",
+      "quote": "Grace period for marking obligation until December 2026 for generative AI systems placed on the market before 2 August 2026 (Article 50(2) AI Act, amended by AI Omnibus).",
+      "url": "https://digital-strategy.ec.europa.eu/en/factpages/quick-facts-transparency-rules-ai-systems",
+      "artifact": "governance/evidence/ea012-20261207/sources/c17-ec-quickfacts-transparency.txt",
+      "sha256": "c2e9507acf3c2292700d5f9e7a8fe765d69b74f312ca9c718d4cbec133c89f6c"
+    },
+    {
+      "id": "c17-ev-wf-1",
+      "sourceId": "ea012-c17-williamfry",
+      "claimId": "c17-fact",
+      "originId": "william-fry-2026-12-03-ai-act-dec2",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Opening paragraphs",
+      "quote": "From 2 December 2026, two provisions introduced by the Digital Omnibus on AI apply under the EU Artificial Intelligence Act ( AI Act ).",
+      "url": "https://www.legal500.com/intelligence/ireland/technology/ai-act-prohibitions-and-marking-deadline",
+      "artifact": "governance/evidence/ea012-20261207/sources/c17-legal500-ireland.txt",
+      "sha256": "6e3f8278360827384e36a4e861f53ee3afd26f841aad4ed11beda6643eb73935"
+    },
+    {
+      "id": "c17-ev-wf-2",
+      "sourceId": "ea012-c17-williamfry",
+      "claimId": "c17-impact",
+      "originId": "william-fry-2026-12-03-ai-act-dec2",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Penalties and supervision",
+      "quote": "Infringements of the prohibitions in Article 5 are subject to administrative fines of up to €35 million or 7% of total worldwide annual turnover, whichever is higher, and infringements of Article 50 to fines of up to €15 million or 3%.",
+      "url": "https://www.legal500.com/intelligence/ireland/technology/ai-act-prohibitions-and-marking-deadline",
+      "artifact": "governance/evidence/ea012-20261207/sources/c17-legal500-ireland.txt",
+      "sha256": "6e3f8278360827384e36a4e861f53ee3afd26f841aad4ed11beda6643eb73935"
+    },
+    {
+      "id": "c17-ev-l500-1",
+      "sourceId": "ea012-c17-legal500",
+      "claimId": "c17-fact",
+      "originId": "loyens-loeff-2026-12-04-ai-act-art50",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Opening paragraph",
+      "quote": "As of 2 December 2026, an important transitional period under the EU Artificial Intelligence Act (AI Act) comes to an end. Providers of generative AI systems already placed on the market before 2 August 2026 will need to comply with the AI Act’s requirements for marking AI-generated or manipulated content.",
+      "url": "https://www.legal500.com/intelligence/european-union/strategy/ai-act-transparency-obligations-from-rules-to-practical-implementation/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c17-legal500.txt",
+      "sha256": "5e558fcd84fae3ca0a3a7a7759348de6db50c3e243e2b0e0ed874e47dd378e09"
+    },
+    {
+      "id": "c17-ev-l500-2",
+      "sourceId": "ea012-c17-legal500",
+      "claimId": "c17-impact",
+      "originId": "loyens-loeff-2026-12-04-ai-act-art50",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Article 50 section",
+      "quote": "Most Article 50 obligations have applied since 2 August 2026. Following amendments to the AI Act ( EU AI Act: key amendments adopted under the Digital Omnibus package ), providers of generative AI systems placed on the market before that date were granted an additional transitional period to comply with the watermarking obligations. That period ends on 2 December 2026.",
+      "url": "https://www.legal500.com/intelligence/european-union/strategy/ai-act-transparency-obligations-from-rules-to-practical-implementation/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c17-legal500.txt",
+      "sha256": "5e558fcd84fae3ca0a3a7a7759348de6db50c3e243e2b0e0ed874e47dd378e09"
+    },
+    {
+      "id": "c17-ev-aa-1",
+      "sourceId": "ea012-c17-aa",
+      "claimId": "c17-fact",
+      "originId": "aa-2026-12-02-eu-nudifier-ban",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "The European Union began enforcing a bloc-wide ban on artificial intelligence systems that generate or manipulate realistic sexual images of identifiable people without their consent, introducing new legal safeguards against the growing misuse of generative AI technology.",
+      "url": "https://www.aa.com.tr/en/europe/eu-begins-enforcing-ban-on-ai-generated-non-consensual-sexual-images/3761580",
+      "artifact": "governance/evidence/ea012-20261207/sources/c17-aa.txt",
+      "sha256": "1ac817c1302ac7139d76888f73d928a462f502fae7fa4bff93d48d9e4abb4bb3"
+    },
+    {
+      "id": "c17-ev-aa-2",
+      "sourceId": "ea012-c17-aa",
+      "claimId": "c17-impact",
+      "originId": "aa-2026-12-02-eu-nudifier-ban",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 3",
+      "quote": "The new rules also explicitly prohibit AI systems that generate or manipulate child sexual abuse material, marking a further expansion of the EU's efforts to address the risks posed by increasingly sophisticated generative AI technologies.",
+      "url": "https://www.aa.com.tr/en/europe/eu-begins-enforcing-ban-on-ai-generated-non-consensual-sexual-images/3761580",
+      "artifact": "governance/evidence/ea012-20261207/sources/c17-aa.txt",
+      "sha256": "1ac817c1302ac7139d76888f73d928a462f502fae7fa4bff93d48d9e4abb4bb3"
+    }
+  ]
+}

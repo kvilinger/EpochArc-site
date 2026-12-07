@@ -1,0 +1,134 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "anthropic-pace-frontier-pretraining-delay-2026",
+  "subjectDigest": "4029bc61ba7c1c5fc39085bdb683732948ca7b3d500e55aface3e014e6efeb2b",
+  "inputsDigest": "7604d88065e988634f3ff7db474f69c0c654e4ae7e2ce4c898b565db49c4bdde",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "anthropic-pace-frontier-pretraining-delay-20261130",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c03-fact"
+  ],
+  "identity": {
+    "seriesId": "frontier-ai-safety-pacing-commitments",
+    "action": "voluntary-pretraining-delay-and-safety-staff-reassignment",
+    "stage": "announced",
+    "dateBasis": "2026-11-30 publication of Dario Amodei essay and TechCrunch coverage.",
+    "deduplicationReason": "Distinct from Anthropic's Nov 20 IPO and Nov 28 Claude Code sabotage controversy.",
+    "comparedEventIds": [
+      "openai-apollo-embedded-evals-2026",
+      "paris-call-ai-safety-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is a voluntary internal AI safety/security operational change (pretraining delay, staff reallocation, and internal risk gating)."
+  },
+  "significance": {
+    "rationale": "Rated L1: unilateral, explicitly experimental internal action by a single company without adoption across >=2 unaffiliated production organizations required for L2-SAFETY-PRACTICE.",
+    "whyNotHigher": "L2-SAFETY-PRACTICE requires adoption by >=2 unaffiliated production organizations; Amodei explicitly calls these voluntary experiments.",
+    "whyNotLower": "L1 fits a concrete six-week frontier training delay and 100+ staff reallocation by a top frontier lab.",
+    "comparisonEventIds": [
+      "openai-apollo-embedded-evals-2026",
+      "paris-call-ai-safety-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY-PRACTICE",
+        "criteria": {
+          "new_safety_practice": {
+            "value": true,
+            "rationale": "Introduces proactive pretraining delay and RSO-gated internal training/deployment risk assessments.",
+            "evidenceIds": [
+              "c03-ev-dario-1",
+              "c03-ev-dario-2"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "Single-company voluntary action (though Amodei footnotes that OpenAI began internal risk assessments over the summer, the six-week delay and waiting-period practice are not independently verified across >=2 orgs).",
+            "evidenceIds": [
+              "c03-ev-dario-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Primary essay and TechCrunch confirm the announced delay and staff reassignment; external competitive or safety effects cannot yet be measured.",
+    "evidenceIds": [
+      "c03-ev-tc-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute over the announcement itself; effectiveness of voluntary pacing vs. legislation remains debated.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Staff counts (100+) and internal pretraining schedule rely on Anthropic's own disclosure; Business Standard returned HTTP 403 and was excluded without bypass.",
+    "Zero external observed impact recorded as of 2026-12-07 because the delay and staffing shift are internal organizational adjustments with no documented disruption to external customers."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for anthropic-pace-frontier-pretraining-delay-2026."
+  },
+  "evidence": [
+    {
+      "id": "c03-ev-dario-1",
+      "sourceId": "ea012-c03-dario-pace2",
+      "claimId": "c03-fact",
+      "originId": "dario-amodei-2026-11-30-pace-part-2",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Voluntary Actions section",
+      "quote": "To be clear, most of these steps are experiments or individual actions rather than permanent commitments; we are iterating rapidly to see how effective they are in practice, and to figure out how best to formalize them.",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "artifact": "governance/evidence/ea012-20261207/sources/c03-dario-pace2.txt",
+      "sha256": "90d74b16e379f0e294fb536814a162f78f65b7ca75bc84a10cc5d200a2739304"
+    },
+    {
+      "id": "c03-ev-dario-2",
+      "sourceId": "ea012-c03-dario-pace2",
+      "claimId": "c03-fact",
+      "originId": "dario-amodei-2026-11-30-pace-part-2",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Pacing the Frontier subsection",
+      "quote": "We therefore delayed the pretraining of our next model by at least six weeks, from November to January, primarily in order to give us time to improve the security guarding its model weights and the quality of its alignment.",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "artifact": "governance/evidence/ea012-20261207/sources/c03-dario-pace2.txt",
+      "sha256": "90d74b16e379f0e294fb536814a162f78f65b7ca75bc84a10cc5d200a2739304"
+    },
+    {
+      "id": "c03-ev-tc-1",
+      "sourceId": "ea012-c03-techcrunch",
+      "claimId": "c03-fact",
+      "originId": "techcrunch-2026-11-30-anthropic-delay",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "Part of that includes moving more than 100 technical employees working on reinforcement learning (RL), pretraining, and inference — the teams dedicated to pushing the frontier — to projects focused on alignment, security, monitoring, and safeguards.",
+      "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c03-techcrunch.txt",
+      "sha256": "f9b0b28d87bdb81e16e771984bb3a77e09735790046dae7cf27fff175d66fc68"
+    }
+  ]
+}

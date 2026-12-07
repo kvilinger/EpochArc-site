@@ -1,0 +1,212 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "nvidia-10q-delay-internal-control-weaknesses-2026",
+  "subjectDigest": "ae0ee9b53a0dc48c3fb2e4fa6372b0703096df435b9b515aef61bfa41c57f7fb",
+  "inputsDigest": "f0f5047efe93ec9fc1082d3764b0e642c731e176d107ea567fe04a45196f7aa8",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "nvidia-10q-delay-internal-control-weaknesses-20261204",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c18-fact"
+  ],
+  "identity": {
+    "seriesId": "nvidia-2026-governance-and-export-probes",
+    "action": "sec-10q-late-filing-and-icfr-material-weakness-disclosure",
+    "stage": "disclosed",
+    "dateBasis": "2026-12-04 SEC Form 12b-25 filing date (following Dec 1 Congressional hearings).",
+    "deduplicationReason": "New SEC regulatory filing and ICFR material-weakness disclosure distinct from Nov 12 CEO transition and Nov 23 board reinstatement.",
+    "comparedEventIds": [
+      "nvidia-jensen-huang-reinstatement-2026",
+      "nvidia-ceo-transition-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is an official SEC corporate-governance and internal-control regulatory disclosure following Congressional oversight hearings."
+  },
+  "significance": {
+    "rationale": "Rated L1: major SEC regulatory disclosure and corporate-governance shock at the leading AI semiconductor supplier, but scoped specifically to NVIDIA (does not establish a general rule applying beyond named parties as required for L2-GOVERNANCE).",
+    "whyNotHigher": "L2-GOVERNANCE requires applies_beyond_named_parties=true; this SEC filing and board probe apply specifically to NVIDIA.",
+    "whyNotLower": "L1 captures an official SEC NT 10-Q filing withdrawing reliance on PwC's ICFR report following Congressional scrutiny.",
+    "comparisonEventIds": [
+      "nvidia-jensen-huang-reinstatement-2026",
+      "nvidia-ceo-transition-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": true,
+            "rationale": "Formal SEC Form 12b-25 disclosure and Audit Committee non-reliance determination on ICFR and PwC control opinion.",
+            "evidenceIds": [
+              "c18-ev-sec-1",
+              "c18-ev-mw-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": false,
+            "rationale": "Applies strictly to NVIDIA Corporation rather than industry-wide parties.",
+            "evidenceIds": [
+              "c18-ev-sec-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "No independent legal precedent analysis applicable to a single-issuer SEC filing.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "economic_disruption",
+      "observation": "observed",
+      "evidenceIds": [
+        "c18-ev-sec-2",
+        "c18-ev-mw-1"
+      ],
+      "observedSince": "2026-12-04",
+      "observedUntil": "2026-12-07",
+      "baseline": "NVIDIA previously maintained effective ICFR conclusions and PwC internal-control opinions and timely Form 10-Q filings.",
+      "outcome": "NVIDIA delayed its Q3 FY27 10-Q, withdrew reliance on prior ICFR and PwC control reports, and saw its stock fall further amid heightened accounting scrutiny.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "debated",
+    "reason": "SEC filing terms, ICFR material weaknesses, and Congressional hearing statements are directly verified across SEC EDGAR, MarketWatch, and NPR.",
+    "evidenceIds": [
+      "c18-ev-sec-1",
+      "c18-ev-mw-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Active dispute between U.S. lawmakers accusing Jensen Huang of 'willful blindness' on export/national-security risks and Huang asserting NVIDIA complied with U.S. export laws.",
+    "evidenceIds": [
+      "c18-ev-npr-1"
+    ]
+  },
+  "limitations": [
+    "WSJ (HTTP 401), Guardian (HTTP 403), Nasdaq (HTTP 403), and PBS (HTTP 202 empty) were unavailable and excluded without bypass; directly verified via NVIDIA's official SEC Form 12b-25 on EDGAR plus MarketWatch/Morningstar and NPR.",
+    "NVIDIA states its historical consolidated financial statements were not misstated as of the Dec 4 filing; final Q3 FY27 10-Q outcome remains pending the 5-day extension."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for nvidia-10q-delay-internal-control-weaknesses-2026."
+  },
+  "evidence": [
+    {
+      "id": "c18-ev-sec-1",
+      "sourceId": "ea012-c18-sec-nt10q",
+      "claimId": "c18-fact",
+      "originId": "nvidia-sec-2026-12-04-nt10q",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Part III Narrative",
+      "quote": "NVIDIA Corporation, or NVIDIA, is unable to file its Quarterly Report on Form 10-Q for the quarterly period ended October 25, 2026, by the prescribed due date without unreasonable effort or expense because of the circumstances described below.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+      "artifact": "governance/evidence/ea012-20261207/sources/c18-sec-nt-10-q-2026-12-04.txt",
+      "sha256": "9fca268f9aa7d2458241be26ac8ca498eab14c11faab8cf8a81d23e84af26952"
+    },
+    {
+      "id": "c18-ev-sec-2",
+      "sourceId": "ea012-c18-sec-nt10q",
+      "claimId": "c18-impact",
+      "originId": "nvidia-sec-2026-12-04-nt10q",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Part III Material Weaknesses",
+      "quote": "• NVIDIA did not design and maintain an effective control environment as senior management failed to set an appropriate tone at the top.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+      "artifact": "governance/evidence/ea012-20261207/sources/c18-sec-nt-10-q-2026-12-04.txt",
+      "sha256": "9fca268f9aa7d2458241be26ac8ca498eab14c11faab8cf8a81d23e84af26952"
+    },
+    {
+      "id": "c18-ev-sec-3",
+      "sourceId": "ea012-c18-sec-nt10q",
+      "claimId": "c18-limit",
+      "originId": "nvidia-sec-2026-12-04-nt10q",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Part III Historical Statements",
+      "quote": "These material weaknesses did not result in a misstatement of NVIDIA’s previously issued historical consolidated financial statements.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+      "artifact": "governance/evidence/ea012-20261207/sources/c18-sec-nt-10-q-2026-12-04.txt",
+      "sha256": "9fca268f9aa7d2458241be26ac8ca498eab14c11faab8cf8a81d23e84af26952"
+    },
+    {
+      "id": "c18-ev-mw-1",
+      "sourceId": "ea012-c18-morningstar",
+      "claimId": "c18-impact",
+      "originId": "marketwatch-2026-12-04-nvidia-10q",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 4",
+      "quote": "In its filing, Nvidia (NVDA) said that the audit committee of its board determined on Thursday that investors could no longer rely upon management's conclusions about the company's internal control over its financial reporting, or ICFR, as listed in its last annual report.",
+      "url": "https://www.morningstar.com/news/marketwatch/20261204488/nvidias-stock-falls-further-as-10-q-filing-is-delayed-due-to-material-weaknesses-in-its-protocols",
+      "artifact": "governance/evidence/ea012-20261207/sources/c18-morningstar.txt",
+      "sha256": "937ee0927f03684e95956d8a4ecfe42502e7080cc11ffe1f92a6cbf6c31a21ba"
+    },
+    {
+      "id": "c18-ev-mw-2",
+      "sourceId": "ea012-c18-morningstar",
+      "claimId": "c18-fact",
+      "originId": "marketwatch-2026-12-04-nvidia-10q",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 1",
+      "quote": "Nvidia confirmed on Friday that it would delay its quarterly filing, citing a series of \"material weaknesses\" following recent events involving CEO Jensen Huang.",
+      "url": "https://www.morningstar.com/news/marketwatch/20261204488/nvidias-stock-falls-further-as-10-q-filing-is-delayed-due-to-material-weaknesses-in-its-protocols",
+      "artifact": "governance/evidence/ea012-20261207/sources/c18-morningstar.txt",
+      "sha256": "937ee0927f03684e95956d8a4ecfe42502e7080cc11ffe1f92a6cbf6c31a21ba"
+    },
+    {
+      "id": "c18-ev-npr-1",
+      "sourceId": "ea012-c18-npr",
+      "claimId": "c18-fact",
+      "originId": "npr-2026-12-01-huang-congress",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Mast quote",
+      "quote": "\"There is a willful blindness to the crossroads of national security and his chips very specifically, which he has the purview over,\" said Republican Brian Mast of Florida, who chairs the House Foreign Affairs Committee.",
+      "url": "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings",
+      "artifact": "governance/evidence/ea012-20261207/sources/c18-npr-huang.txt",
+      "sha256": "a840648bbfce00ad158dead7b7658bd5983ef7f1a3ce8aeeb678fb6db5dd065c"
+    },
+    {
+      "id": "c18-ev-npr-2",
+      "sourceId": "ea012-c18-npr",
+      "claimId": "c18-limit",
+      "originId": "npr-2026-12-01-huang-congress",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Nvidia CEO Jensen Huang told members of Congress on Tuesday he doesn't believe his relationship with a Chinese business executive compromised U.S. national security and that the chipmaker he leads complies with American export laws.",
+      "url": "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings",
+      "artifact": "governance/evidence/ea012-20261207/sources/c18-npr-huang.txt",
+      "sha256": "a840648bbfce00ad158dead7b7658bd5983ef7f1a3ce8aeeb678fb6db5dd065c"
+    }
+  ]
+}

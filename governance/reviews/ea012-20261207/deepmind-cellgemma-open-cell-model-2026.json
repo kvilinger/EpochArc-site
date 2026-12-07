@@ -1,0 +1,166 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "deepmind-cellgemma-open-cell-model-2026",
+  "subjectDigest": "f22b3aa3cd1addfe0e757401761d62f50cd55bdb1ba5f73e18fc77e6abf759f9",
+  "inputsDigest": "15532c5adddf84773fb00a90c4ef099a4c91583c66ec7e99247741439183f341",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "deepmind-cellgemma-open-cell-model-20261201",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c08-fact"
+  ],
+  "identity": {
+    "seriesId": "open-biological-foundation-models",
+    "action": "open-weight-release-of-cellgemma",
+    "stage": "available",
+    "dateBasis": "2026-12-01 Google DeepMind release announcement, corroborated Dec 2 by GIGAZINE.",
+    "deduplicationReason": "New open-weight cellular-response model distinct from MedGemma 2 (clinical healthcare) and SynthID Bio.",
+    "comparedEventIds": [
+      "google-synthid-bio-2026",
+      "thinkingmachines-inkling-2-mini-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is open release of a scientific/biological foundation model and benchmarked perturbation-prediction capability."
+  },
+  "significance": {
+    "rationale": "Rated L1: open release with vendor-reported benchmarks and collaborative wet-lab screening results, but no independent third-party biological replication yet.",
+    "whyNotHigher": "L2-CAPABILITY requires verified independent replication outside Google DeepMind and its collaborators.",
+    "whyNotLower": "L1 reflects immediate public availability of a compact 564M-cell-state open biological model.",
+    "comparisonEventIds": [
+      "google-synthid-bio-2026",
+      "thinkingmachines-inkling-2-mini-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-CAPABILITY",
+        "criteria": {
+          "previously_infeasible_task": {
+            "value": true,
+            "rationale": "Predicts multi-intervention cellular expression responses using whole-gene tokenization at 1/6 the size of prior 27B model.",
+            "evidenceIds": [
+              "c08-ev-blog-1",
+              "c08-ev-blog-2"
+            ]
+          },
+          "comparable_baseline": {
+            "value": true,
+            "rationale": "Compares against statistical average baselines and Google's prior 27B cell model.",
+            "evidenceIds": [
+              "c08-ev-blog-2"
+            ]
+          },
+          "independent_replication": {
+            "value": null,
+            "rationale": "No independent third-party replication of biological signal or wet-lab screening results published by 2026-12-07.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c08-ev-blog-2",
+        "c08-ev-gigazine-2"
+      ],
+      "observedSince": "2026-12-01",
+      "observedUntil": "2026-12-07",
+      "baseline": "Previous 27B cellular foundation models required substantially larger compute footprints.",
+      "outcome": "CellGemma became publicly downloadable on Hugging Face at one-sixth the parameter scale for cellular response prediction.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Model release and specifications are verified; independent biomedical evaluations are not yet published.",
+    "evidenceIds": [
+      "c08-ev-gigazine-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No substantive dispute recorded as of 2026-12-07.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Biological signal gains (+50% over statistical average) and cancer screening experiments are reported by Google DeepMind and collaborators rather than independently replicated."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for deepmind-cellgemma-open-cell-model-2026."
+  },
+  "evidence": [
+    {
+      "id": "c08-ev-blog-1",
+      "sourceId": "ea012-c08-bloggoogle",
+      "claimId": "c08-fact",
+      "originId": "deepmind-2026-12-01-cellgemma",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Overview section",
+      "quote": "564 million cell states, CellGemma predicts how cells react across four major types of biological interventions:",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c08-bloggoogle.txt",
+      "sha256": "e62e18799e1295c5f6f6d09e4179163bcfdfb662ada0487877388f76515fde90"
+    },
+    {
+      "id": "c08-ev-blog-2",
+      "sourceId": "ea012-c08-bloggoogle",
+      "claimId": "c08-impact",
+      "originId": "deepmind-2026-12-01-cellgemma",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Under the hood section",
+      "quote": "At one-sixth the size of our 27B model from last year , CellGemma captures nearly 50% more true biological signal than a simple statistical average — a bar existing models have struggled to beat.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c08-bloggoogle.txt",
+      "sha256": "e62e18799e1295c5f6f6d09e4179163bcfdfb662ada0487877388f76515fde90"
+    },
+    {
+      "id": "c08-ev-gigazine-1",
+      "sourceId": "ea012-c08-gigazine",
+      "claimId": "c08-fact",
+      "originId": "gigazine-2026-12-02-cellgemma",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 1",
+      "quote": "Google DeepMind has announced ' CellGemma ,' an AI-powered tool that predicts cellular responses. It can be downloaded from Hugging Face.",
+      "url": "https://gigazine.net/gsc_news/en/20261202-google-deepmind-cellgemma/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c08-gigazine2.txt",
+      "sha256": "db1d068aa5631dde0ea67b69dbcf452a9616527509b71413b2d9b48efa5c2547"
+    },
+    {
+      "id": "c08-ev-gigazine-2",
+      "sourceId": "ea012-c08-gigazine",
+      "claimId": "c08-impact",
+      "originId": "gigazine-2026-12-02-cellgemma",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 1 download line",
+      "quote": "It can be downloaded from Hugging Face.",
+      "url": "https://gigazine.net/gsc_news/en/20261202-google-deepmind-cellgemma/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c08-gigazine2.txt",
+      "sha256": "db1d068aa5631dde0ea67b69dbcf452a9616527509b71413b2d9b48efa5c2547"
+    }
+  ]
+}

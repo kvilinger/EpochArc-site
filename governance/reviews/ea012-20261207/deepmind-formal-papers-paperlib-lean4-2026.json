@@ -1,0 +1,173 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "deepmind-formal-papers-paperlib-lean4-2026",
+  "subjectDigest": "0450a96a9371bc443a821f75d80c9f32206f063114e2ef8d463540c89a137985",
+  "inputsDigest": "e60e49bae7c28cb1b609e8cda6f4bfa308fe80565aaa7e7eb6abe281915bd103",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "deepmind-formal-papers-paperlib-lean4-20261204",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c07-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-formal-mathematics-ecosystems",
+    "action": "open-source-release-of-formal-papers-and-paperlib",
+    "stage": "available",
+    "dateBasis": "2026-12-04 initial public Copybara commit timestamp (2026-12-04T23:10:12Z) in google-deepmind/formal-papers GitHub commit feed, corroborated by PANews (Dec 7).",
+    "deduplicationReason": "Distinct open corpus/library release by Google DeepMind; no prior canonical entry.",
+    "comparedEventIds": [
+      "thinkingmachines-inkling-2-mini-2026",
+      "alpoge-claude-riemann-hypothesis-proof-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is releasing a large-scale AI-generated formal mathematics corpus and Lean 4 library."
+  },
+  "significance": {
+    "rationale": "Rated L1: major open release of AI-formalized Lean 4 corpus, but independent follow-on works (>=2 for L2-METHOD) and semantic-fidelity audits have not yet accumulated.",
+    "whyNotHigher": "L2-METHOD requires >=2 independent follow-on works; DeepMind explicitly warns users to expect translation mistakes.",
+    "whyNotLower": "L1 reflects concrete public release of an unprecedented scale of Lean 4 formalization artifacts.",
+    "comparisonEventIds": [
+      "thinkingmachines-inkling-2-mini-2026",
+      "alpoge-claude-riemann-hypothesis-proof-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-METHOD",
+        "criteria": {
+          "new_method_or_framework": {
+            "value": true,
+            "rationale": "Introduces PaperLib and traceable @[megatheorem] axiom-backed formalization at ~28K-paper scale.",
+            "evidenceIds": [
+              "c07-ev-gh-1"
+            ]
+          },
+          "independent_follow_on_works": {
+            "value": null,
+            "rationale": "Newly released; no >=2 independent follow-on works verified yet.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c07-ev-gh-2",
+        "c07-ev-panews-2"
+      ],
+      "observedSince": "2026-12-04",
+      "observedUntil": "2026-12-07",
+      "baseline": "Formalizing research papers in Lean 4 required researchers to manually construct missing prerequisite libraries beyond Mathlib.",
+      "outcome": "Google DeepMind made PaperLib and ~27,939 sorry-free Lean 4 paper formalizations publicly accessible on GitHub.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Repository availability and structure are directly verified; semantic accuracy across the ~28K translations remains unaudited.",
+    "evidenceIds": [
+      "c07-ev-gh-2"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No dispute over release facts; DeepMind itself foregrounds expected translation errors.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "The 27,939 paper count and 1,109 refuted-section count come from PANews citing Emergent's repository tally rather than an inline number in the top-level README.",
+    "OfficeChai returned HTTP 403 and was excluded; third-party tutorial blog agentspulse.github.io was excluded to avoid non-newsroom sources."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for deepmind-formal-papers-paperlib-lean4-2026."
+  },
+  "evidence": [
+    {
+      "id": "c07-ev-gh-1",
+      "sourceId": "ea012-c07-deepmind-github",
+      "claimId": "c07-fact",
+      "originId": "deepmind-2026-12-04-formal-papers",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "README opening",
+      "quote": "**Formal Papers** is an open collection of machine-checked mathematical and computer science formalizations in **Lean 4**, built on **PaperLib**, a shared library of reusable definitions, structures, and theorems.",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "artifact": "governance/evidence/ea012-20261207/sources/c07-github-readme.txt",
+      "sha256": "f441fecfa082e97215627ac860ddbaf2d0442a12f2e567efda47c06fd5c8d232"
+    },
+    {
+      "id": "c07-ev-gh-date",
+      "sourceId": "ea012-c07-deepmind-commits",
+      "claimId": "c07-fact",
+      "originId": "deepmind-2026-12-04-formal-papers",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Initial Copybara import commit",
+      "quote": "<updated>2026-12-04T23:10:12Z</updated>",
+      "url": "https://github.com/google-deepmind/formal-papers/commits/main.atom",
+      "artifact": "governance/evidence/ea012-20261207/sources/c07-github-commits.txt",
+      "sha256": "0d0230ec14bfa0b62bbd6e077a0c822169ff62f9143ae7c68460e162aa644ea3"
+    },
+    {
+      "id": "c07-ev-gh-2",
+      "sourceId": "ea012-c07-deepmind-github",
+      "claimId": "c07-impact",
+      "originId": "deepmind-2026-12-04-formal-papers",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "README paragraph 2",
+      "quote": "We are sharing these AI-generated formalizations and **PaperLib** to reduce that burden.",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "artifact": "governance/evidence/ea012-20261207/sources/c07-github-readme.txt",
+      "sha256": "f441fecfa082e97215627ac860ddbaf2d0442a12f2e567efda47c06fd5c8d232"
+    },
+    {
+      "id": "c07-ev-panews-1",
+      "sourceId": "ea012-c07-panewslab",
+      "claimId": "c07-fact",
+      "originId": "panews-2026-12-07-deepmind-formal-papers",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Main paragraph",
+      "quote": "Emergentの集計によると、初期版には計27,939本の論文が収録され、その大部分はGemini 4によって生成された。",
+      "url": "https://www.panewslab.com/ja/articles/01a24df7-b48a-727b-bce3-85aeb597f6c6",
+      "artifact": "governance/evidence/ea012-20261207/sources/c07-panewslab.txt",
+      "sha256": "fafd158a07d76af8dea19ec083f84b2d02b5c1ceee2f82b184f0eff6117a8fb8"
+    },
+    {
+      "id": "c07-ev-panews-2",
+      "sourceId": "ea012-c07-panewslab",
+      "claimId": "c07-impact",
+      "originId": "panews-2026-12-07-deepmind-formal-papers",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Main paragraph opening",
+      "quote": "GoogleのDeepMindがFormal Papersプロジェクトをオープンソース化した。",
+      "url": "https://www.panewslab.com/ja/articles/01a24df7-b48a-727b-bce3-85aeb597f6c6",
+      "artifact": "governance/evidence/ea012-20261207/sources/c07-panewslab.txt",
+      "sha256": "fafd158a07d76af8dea19ec083f84b2d02b5c1ceee2f82b184f0eff6117a8fb8"
+    }
+  ]
+}

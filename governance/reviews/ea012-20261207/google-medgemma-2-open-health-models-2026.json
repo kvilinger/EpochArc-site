@@ -1,0 +1,159 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-medgemma-2-open-health-models-2026",
+  "subjectDigest": "6c84d001ffb806482d34f2afff7c8f4cf17da6af38e3840c5ca25064bbbc2ea1",
+  "inputsDigest": "f1c12cddf903a72a1f70af5eed1e9977ad1cf1fbee543911e50437310d96a350",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "google-medgemma-2-open-health-models-20261203",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c15-fact"
+  ],
+  "identity": {
+    "seriesId": "open-healthcare-foundation-models",
+    "action": "general-availability-of-medgemma-2",
+    "stage": "available",
+    "dateBasis": "2026-12-03 Google Research official publication date.",
+    "deduplicationReason": "Distinct clinical healthcare developer model family from Dec 1 CellGemma cellular biology model.",
+    "comparedEventIds": [
+      "apple-health-ai-usage-study-2026",
+      "thinkingmachines-inkling-2-mini-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is general availability release of open-weight developer models for healthcare applications."
+  },
+  "significance": {
+    "rationale": "Rated L1: concrete general-availability release of tool-enabled open medical models, but independent clinical deployments of MedGemma 2 across >=2 unaffiliated organizations are not yet verified (the 10M downloads metric belongs to prior MedGemma 1/1.5).",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires >=2 unaffiliated production organizations verified deploying MedGemma 2 specifically.",
+    "whyNotLower": "L1 reflects immediate GA release of both 26B MoE and offline edge E4B open healthcare models.",
+    "comparisonEventIds": [
+      "apple-health-ai-usage-study-2026",
+      "thinkingmachines-inkling-2-mini-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Adds native medical tool calling and offline edge E4B alongside 26B MoE in general availability.",
+            "evidenceIds": [
+              "c15-ev-google-1",
+              "c15-ev-gigazine-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "No >=2 unaffiliated production deployments of MedGemma 2 verified yet (10M downloads figure is for 2025 MedGemma 1/1.5).",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c15-ev-google-2",
+        "c15-ev-gigazine-2"
+      ],
+      "observedSince": "2026-12-03",
+      "observedUntil": "2026-12-07",
+      "baseline": "MedGemma 1 and 1.5 focused on static Q&A without native medical tool calling or a Gemma 4-based 26B MoE / offline E4B split.",
+      "outcome": "MedGemma 2 became generally available to health AI developers with native medical tool calling and offline smartphone/tablet deployment support.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Availability and model specifications are verified via Google Research and GIGAZINE; independent clinical benchmarks for MedGemma 2 are not yet published.",
+    "evidenceIds": [
+      "c15-ev-gigazine-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "MedGemma's 10M downloads / 60K users / 2,000 publications statistics in Google's blog refer to the 2025 MedGemma 1/1.5 ecosystem, not MedGemma 2."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for google-medgemma-2-open-health-models-2026."
+  },
+  "evidence": [
+    {
+      "id": "c15-ev-google-1",
+      "sourceId": "ea012-c15-research-google",
+      "claimId": "c15-fact",
+      "originId": "google-2026-12-03-medgemma-2",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "GA announcement paragraph",
+      "quote": "Today, we are thrilled to announce the general availability of MedGemma 2 , our most capable open model for health AI developers.",
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c15-research-google.txt",
+      "sha256": "ba266b47c98b7871ea8a6d1e1fbdd692d50cec96850670c407227afe47316c8b"
+    },
+    {
+      "id": "c15-ev-google-2",
+      "sourceId": "ea012-c15-research-google",
+      "claimId": "c15-impact",
+      "originId": "google-2026-12-03-medgemma-2",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "At a glance paragraph",
+      "quote": "MedGemma 2 at a glance. Multimodal input and text output, offered in two sizes: 26-billion-parameter Mixture-of-Experts model activating 4B parameters per token (26B MoE) and Effective 4-billion-parameter model (E4B).",
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c15-research-google.txt",
+      "sha256": "ba266b47c98b7871ea8a6d1e1fbdd692d50cec96850670c407227afe47316c8b"
+    },
+    {
+      "id": "c15-ev-gigazine-1",
+      "sourceId": "ea012-c15-gigazine",
+      "claimId": "c15-fact",
+      "originId": "gigazine-2026-12-04-medgemma-2",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "On December 3, 2026, Google released ' MedGemma 2, ' an open model specifically designed for the medical field. In addition to answering medical questions and analyzing medical images, MedGemma 2 supports complex processing using external tools, such as retrieving patient information from electronic medical records and performing calculations based on clinical guidelines.",
+      "url": "https://gigazine.net/gsc_news/en/20261204-google-deepmind-medgemma-2/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c15-gigazine.txt",
+      "sha256": "5df992865df456931b21f93fa088f3d77c4056b36f192435c0616044ce123c22"
+    },
+    {
+      "id": "c15-ev-gigazine-2",
+      "sourceId": "ea012-c15-gigazine",
+      "claimId": "c15-impact",
+      "originId": "gigazine-2026-12-04-medgemma-2",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph sentence 3",
+      "quote": "A lightweight model that operates completely offline on smartphones and tablets is also available.",
+      "url": "https://gigazine.net/gsc_news/en/20261204-google-deepmind-medgemma-2/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c15-gigazine.txt",
+      "sha256": "5df992865df456931b21f93fa088f3d77c4056b36f192435c0616044ce123c22"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "minimax-m4-multimodal-moe-launch-2026",
+  "slug": "minimax-m4-multimodal-moe-launch-2026",
+  "title": {
+    "en": "MiniMax Unveils 2.74-Trillion-Parameter Multimodal MoE Model MiniMax-M4, With Open Weights Pending",
+    "zhHans": "MiniMax 发布 2.74 万亿参数原生多模态 MoE 旗舰模型 MiniMax-M4，开放权重尚待后续发布"
+  },
+  "searchSummary": {
+    "en": "MiniMax released technical details of MiniMax-M4 (2.74T total / 66B active parameters, 1M context, SSD KV-cache offloading via MSA2 and MFlashKV) on Dec 3 around China's compute constraints, with model weights listed as 'release soon' on GitHub.",
+    "zhHans": "MiniMax 于 12 月 3 日公布面向算力受限环境设计的 2.74 万亿参数（66B 激活、100 万上下文）多模态 MoE 模型 MiniMax-M4，引入 MSA2 与 MFlashKV 固态硬盘卸载架构，GitHub 仓库显示开源权重将稍后放出。"
+  },
+  "summary": {
+    "en": "On December 3, 2026, Chinese AI firm MiniMax Group unveiled MiniMax-M4, a natively multimodal Mixture-of-Experts model with 2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token context window—making MiniMax the third Chinese company to launch a model trained above 2 trillion parameters, according to Caixin Global. MiniMax's GitHub technical overview highlights model-system co-design including MiniMax Sparse Attention 2 (MSA2) and MFlashKV to offload runtime KV caches directly to SSDs across diverse accelerators such as Huawei Ascend 950DT, while explicitly noting under 'Release Status' that open weights have not yet been posted ('We will release the weights soon').",
+    "zhHans": "2026 年 12 月 3 日，中国大模型公司 MiniMax 发布原生多模态混合专家（MoE）模型 MiniMax-M4，总参数量达 2.74 万亿、单词元激活参数 660 亿并支持 100 万词元上下文窗口。据财新国际（Caixin Global）报道，MiniMax 由此成为第三家推出 2 万亿参数以上训练模型的中国厂商。MiniMax 官方 GitHub 仓库介绍称，M4 通过 MiniMax Sparse Attention 2（MSA2）与 MFlashKV 实现运行时 KV 缓存直接卸载至 SSD，从而在华为昇腾 Ascend 950DT 等多元加速卡上缓解显存瓶颈；不过仓库“发布状态”明确标注开源权重尚未放出（“We will release the weights soon”）。"
+  },
+  "narrative": {
+    "en": "Speaking at MiniMax Partner Day on December 6, CEO Yan Junjie told attendees (per Caixin Global) that M4 was designed specifically around China's constrained compute supply and that MiniMax built nearly 80% of its AI infrastructure over the past year. MiniMax also introduced a 'scale-out-then-scale-in' reinforcement-learning pipeline using multi-teacher on-policy distillation (MOPD) and claimed higher throughput and lower latency on Ascend 950DT than smaller open-weight models on GB300. Because open weights are not yet publicly downloadable and frozen public sources do not verify external API terms or independent production adoption, real-world external impact remains unobserved as of December 7, 2026.",
+    "zhHans": "据财新国际报道，MiniMax 创始人兼首席执行官闫俊杰于 12 月 6 日合作伙伴日表示，M4 专为应对中国算力受限环境而设计，公司过去一年自建了近 80% 的 AI 算力基础设施。MiniMax 在技术说明中还介绍了“先扩后收”的多教师在线策略蒸馏（MOPD）强化学习管线，并声称 M4 在昇腾 950DT 上的吞吐量与延迟表现优于部分运行在 GB300 上的较小开源模型。由于开源权重尚未开放下载、公开可核查来源亦未证实对外 API 开放条款或独立第三方生产采用，截至 2026 年 12 月 7 日其实际外部影响尚未显现。"
+  },
+  "date": "2026-12-03",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 0,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [],
+  "claims": [
+    {
+      "id": "c12-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c12-minimax-github",
+        "ea012-c12-caixin"
+      ],
+      "text": {
+        "en": "On December 3, 2026, MiniMax launched MiniMax-M4 (2.74T total / 66B active parameters, 1M context, MSA2 + MFlashKV SSD offloading), becoming the third Chinese lab to release a >2T-parameter model, while its GitHub repository lists open weights as pending release.",
+        "zhHans": "2026 年 12 月 3 日，MiniMax 发布 2.74 万亿总参数（66B 激活、100 万上下文、MSA2 与 MFlashKV SSD 卸载）的 MiniMax-M4，成为第三家发布 2 万亿参数以上模型的中国公司，其 GitHub 仓库标注开源权重尚待发布。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea012-c12-minimax-github",
+      "supports": [
+        "c12-fact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c12-caixin",
+      "supports": [
+        "c12-fact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "deepseek-deepinfer-huawei-ascend-open-source-2026",
+    "zai-glm-5-4-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "reviewedAt": "2026-12-07",
+    "lastSourceCheckAt": "2026-12-07",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea012-20261207/minimax-m4-multimodal-moe-launch-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-07",
+        "changeType": "created",
+        "summary": "EA-012 v2.4 staging event created and independently audited by antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f"
+      }
+    ],
+    "publishedAt": "2026-12-07"
+  }
+}

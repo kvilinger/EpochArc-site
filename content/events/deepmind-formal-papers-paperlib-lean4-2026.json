@@ -1,0 +1,124 @@
+{
+  "id": "deepmind-formal-papers-paperlib-lean4-2026",
+  "slug": "deepmind-formal-papers-paperlib-lean4-2026",
+  "title": {
+    "en": "Google DeepMind Open-Sources Formal Papers and PaperLib, Putting ~28,000 AI-Formalized Lean 4 Papers on GitHub",
+    "zhHans": "Google DeepMind 开源 Formal Papers 与 PaperLib，公开约 2.8 万篇由 AI 形式化的 Lean 4 数学与计算机论文"
+  },
+  "searchSummary": {
+    "en": "Google DeepMind published Formal Papers and the shared Lean 4 library PaperLib across 42 sharded GitHub repositories containing ~27,939 AI-generated sorry-free formalizations, explicitly warning users to expect translation mistakes.",
+    "zhHans": "Google DeepMind 在 GitHub 开源 Formal Papers 与共享库 PaperLib，跨 42 个分期仓库收录约 27,939 篇由 AI 生成、通过 Lean 4 内核且不含 sorry 的形式化论文，同时明确警示存在自然语言转译偏差。"
+  },
+  "summary": {
+    "en": "On December 4, 2026 (first public Copybara import commit on GitHub), Google DeepMind open-sourced Formal Papers and PaperLib (`google-deepmind/formal-papers`), a collection of machine-checked Lean 4 formalizations of mathematics and computer science papers built on Mathlib, TauCeti, and cslib. Organized across 42 period-based repositories plus PaperLib—totaling 27,939 papers in the initial release per Emergent's tally reported by PANews, mostly generated autonomously by Gemini 4—every proof passes the Lean 4 kernel without `sorry`, while unproved background results are explicitly tracked via `@[megatheorem]` axioms. DeepMind prominently included an 'Expect Mistakes' warning noting that AI-generated definitions and theorem statements can diverge from informal source papers even when proofs type-check.",
+    "zhHans": "2026 年 12 月 4 日（GitHub 首个公开 Copybara 导入提交日期），Google DeepMind 在 GitHub（`google-deepmind/formal-papers`）开源 Formal Papers 项目及共享库 PaperLib，收录基于 Mathlib、TauCeti 与 cslib 构建的数学与计算机科学论文 Lean 4 机器核验形式化代码。据 PANews 援引 Emergent 统计，首批公开跨 42 个按时期划分的仓库，收录约 27,939 篇论文，其中绝大多数由 Gemini 4 自主生成；所有证明均不含 `sorry` 并通过 Lean 4 内核检查，尚未形式化的前置定理则通过 `@[megatheorem]` 私有公理显式标注依赖链。DeepMind 同时突出发布“预期存在错误（Expect Mistakes）”警示，指出即使证明通过内核检查，AI 转译的定义与定理陈述仍可能偏离原论文语义。"
+  },
+  "narrative": {
+    "en": "Formalizing research literature in proof assistants traditionally requires years of manual effort to encode prerequisite definitions missing from Mathlib. By releasing PaperLib and an explicit megatheorem dependency mechanism (`lake exe axioms`), DeepMind provides formal-verification researchers and developers immediate open access to thousands of reusable definitions and machine-checked skeletons. However, DeepMind cautioned that formalization notes flagging discrepancies—including roughly 1,109 papers (4.0%) containing refuted-claim sections per PANews—frequently stem from AI transcription errors or implicit assumptions in informal prose rather than confirmed errors in the original publications.",
+    "zhHans": "在证明辅助器中将科研文献形式化历来需要耗费数年人力补齐 Mathlib 缺失的前置定义。借助开源 PaperLib 与可追踪公理依赖的 megatheorem 机制（`lake exe axioms`），DeepMind 为形式化验证研究者与开发者直接提供了数以万计可复用的定义与机器核验骨架。与此同时，DeepMind 明确提示，每篇论文说明中记录的偏差（据 PANews 报道其中 1,109 篇即 4.0% 含“反证主要结论”章节）多半源于 AI 转录偏差或原文未明言的隐含假设，不应直接视为原论文存在错误。"
+  },
+  "date": "2026-12-04",
+  "datePrecision": "day",
+  "categories": [
+    "capability"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Public GitHub release of Formal Papers and PaperLib immediately expands open access to reusable Lean 4 formalizations and traceable megatheorem libraries for mathematics and formal-verification researchers.",
+        "zhHans": "Formal Papers 与 PaperLib 在 GitHub 公开，使数学与形式化验证研究者及开发者可直接获取大规模可复用 Lean 4 形式化库与可追踪公理依赖骨架。"
+      },
+      "affectedGroups": [
+        "researchers",
+        "developers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c07-deepmind-github",
+        "ea012-c07-panewslab"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c07-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c07-deepmind-github",
+        "ea012-c07-deepmind-commits",
+        "ea012-c07-panewslab"
+      ],
+      "text": {
+        "en": "Google DeepMind open-sourced Formal Papers and PaperLib on GitHub across 42 period-based repositories (~27,939 AI-formalized Lean 4 papers without sorry), introducing @[megatheorem] dependency tracking alongside an 'Expect Mistakes' warning about semantic translation errors.",
+        "zhHans": "Google DeepMind 在 GitHub 开源 Formal Papers 与 PaperLib，跨 42 个分期仓库收录约 27,939 篇不含 sorry 的 AI 形式化 Lean 4 论文，引入 @[megatheorem] 依赖追踪并附“预期存在错误”语义偏差警示。"
+      }
+    },
+    {
+      "id": "c07-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c07-deepmind-github",
+        "ea012-c07-panewslab"
+      ],
+      "text": {
+        "en": "Releasing PaperLib and 42 public repositories lowers the prerequisite formalization barrier for researchers and Lean developers working on mathematical and computer-science literature.",
+        "zhHans": "PaperLib 与 42 个公开仓库的发布直接降低了研究者与 Lean 开发者开展数学及计算机文献形式化的前置门槛。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea012-c07-deepmind-github",
+      "supports": [
+        "c07-fact",
+        "c07-impact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c07-deepmind-commits",
+      "supports": [
+        "c07-fact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c07-panewslab",
+      "supports": [
+        "c07-fact",
+        "c07-impact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "alpoge-claude-riemann-hypothesis-proof-2026",
+    "openai-smooth-4d-poincare-disproof-preprints-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "reviewedAt": "2026-12-07",
+    "lastSourceCheckAt": "2026-12-07",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea012-20261207/deepmind-formal-papers-paperlib-lean4-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-07",
+        "changeType": "created",
+        "summary": "EA-012 v2.4 staging event created and independently audited by antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f"
+      }
+    ],
+    "publishedAt": "2026-12-07"
+  }
+}

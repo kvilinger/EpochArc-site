@@ -1,0 +1,186 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "openeurollm-prelude-9b-open-model-2026",
+  "subjectDigest": "8b62fe1608ca1b5983a7f5352246125bed064892622632f4cb8dd482ed2cbcb5",
+  "inputsDigest": "ac698d8420ffafd6e504697e6947de71db26659a16fe414b35683b5e4b71c02d",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "openeurollm-prelude-9b-open-model-20261202",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c16-fact"
+  ],
+  "identity": {
+    "seriesId": "european-sovereign-open-models",
+    "action": "fully-open-release-of-openeurollm-prelude-9b",
+    "stage": "available",
+    "dateBasis": "2026-12-02 official publication date on openeurollm.eu/blog ('Dec. 2, 2026'), corroborated by GIGAZINE (Dec 4).",
+    "deduplicationReason": "First official model release from OpenEuroLLM; no prior canonical entry.",
+    "comparedEventIds": [
+      "thinkingmachines-inkling-2-mini-2026",
+      "google-gemini-4-neon-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is public release of a fully open European base language model and training artifacts."
+  },
+  "significance": {
+    "rationale": "Rated L1: milestone fully open European consortium release (weights + pre-annealing data + checkpoints + logs under Apache 2.0), but instruct models are pending and >=2 unaffiliated production organizations are not yet verified.",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires >=2 unaffiliated production deployments; currently a base-only research release.",
+    "whyNotLower": "L1 reflects complete end-to-end Apache 2.0 availability of a 10T-token multilingual base model.",
+    "comparisonEventIds": [
+      "thinkingmachines-inkling-2-mini-2026",
+      "google-gemini-4-neon-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Publishes weights, pre-annealing training data, intermediate checkpoints, code, and W&B logs under Apache 2.0.",
+            "evidenceIds": [
+              "c16-ev-oellm-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "Base model only (instruct pending); no >=2 unaffiliated production deployments documented.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c16-ev-oellm-2",
+        "c16-ev-gigazine-2"
+      ],
+      "observedSince": "2026-12-02",
+      "observedUntil": "2026-12-07",
+      "baseline": "Most European and frontier open-weight releases withheld training datasets, intermediate checkpoints, and training logs.",
+      "outcome": "OpenEuroLLM published Prelude 9B's weights, pre-annealing training data, intermediate checkpoints, training code, and W&B logs under Apache 2.0.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Full Apache 2.0 availability and Dec 2 release date are verified by OpenEuroLLM's official blog and GIGAZINE.",
+    "evidenceIds": [
+      "c16-ev-gigazine-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Prelude 9B is an unaligned base model with no instruction tuning or safety filtering; annealing-phase data is still being packed and instruct models remain pending as of 2026-12-07."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for openeurollm-prelude-9b-open-model-2026."
+  },
+  "evidence": [
+    {
+      "id": "c16-ev-oellm-1",
+      "sourceId": "ea012-c16-openeurollm",
+      "claimId": "c16-fact",
+      "originId": "openeurollm-2026-12-02-prelude-9b",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Fully open section",
+      "quote": "This release includes the base model, pre-anneal and post-anneal checkpoints (instruct pending), intermediate checkpoints, the training data, the training configuration and code, W&B training logs, and evaluation results — all under Apache 2.0.",
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "artifact": "governance/evidence/ea012-20261207/sources/c16-openeurollm-prelude.txt",
+      "sha256": "b8c40e4e32816eb1c9653214ac643f18341f7d5b112ed9ed4decc4a95f6324de"
+    },
+    {
+      "id": "c16-ev-blog-date",
+      "sourceId": "ea012-c16-openeurollm-blog",
+      "claimId": "c16-fact",
+      "originId": "openeurollm-2026-12-02-prelude-9b",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Blog index entry",
+      "quote": "Dec. 2, 2026",
+      "url": "https://openeurollm.eu/blog",
+      "artifact": "governance/evidence/ea012-20261207/sources/c16-openeurollm-news.txt",
+      "sha256": "b613ffc3edf17c7e02e7cae2cf5513f07d1c5bb2605e40878f24d9e890ce40cd"
+    },
+    {
+      "id": "c16-ev-blog-funding",
+      "sourceId": "ea012-c16-openeurollm-blog",
+      "claimId": "c16-fact",
+      "originId": "openeurollm-2026-12-02-prelude-9b",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Funding footer",
+      "quote": "This project has received funding from the Digital Europe Programme under grant agreement No 101195233.",
+      "url": "https://openeurollm.eu/blog",
+      "artifact": "governance/evidence/ea012-20261207/sources/c16-openeurollm-news.txt",
+      "sha256": "b613ffc3edf17c7e02e7cae2cf5513f07d1c5bb2605e40878f24d9e890ce40cd"
+    },
+    {
+      "id": "c16-ev-oellm-2",
+      "sourceId": "ea012-c16-openeurollm",
+      "claimId": "c16-impact",
+      "originId": "openeurollm-2026-12-02-prelude-9b",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Built on Leonardo section",
+      "quote": "It was trained on the European supercomputer Leonardo (CINECA) with 1,024 GPUs on approximately 10 trillion tokens, with a 256k SentencePiece BPE tokenizer we trained ourselves for European languages (a 128k variant is also available).",
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "artifact": "governance/evidence/ea012-20261207/sources/c16-openeurollm-prelude.txt",
+      "sha256": "b8c40e4e32816eb1c9653214ac643f18341f7d5b112ed9ed4decc4a95f6324de"
+    },
+    {
+      "id": "c16-ev-gigazine-1",
+      "sourceId": "ea012-c16-gigazine",
+      "claimId": "c16-fact",
+      "originId": "gigazine-2026-12-04-prelude-9b",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "OpenEuroLLM has now announced its first open model, Prelude 9B .",
+      "url": "https://gigazine.net/gsc_news/en/20261204-openeurollm-prelude-9b/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c16-gigazine.txt",
+      "sha256": "8271e99cc339bda649e8e141ac41c29810fa90c9780bfc149d0fe837a6f909eb"
+    },
+    {
+      "id": "c16-ev-gigazine-2",
+      "sourceId": "ea012-c16-gigazine",
+      "claimId": "c16-impact",
+      "originId": "gigazine-2026-12-04-prelude-9b",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Apache 2.0 paragraph",
+      "quote": "All are released under the Apache License 2.0 .",
+      "url": "https://gigazine.net/gsc_news/en/20261204-openeurollm-prelude-9b/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c16-gigazine.txt",
+      "sha256": "8271e99cc339bda649e8e141ac41c29810fa90c9780bfc149d0fe837a6f909eb"
+    }
+  ]
+}

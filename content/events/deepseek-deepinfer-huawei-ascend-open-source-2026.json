@@ -1,0 +1,123 @@
+{
+  "id": "deepseek-deepinfer-huawei-ascend-open-source-2026",
+  "slug": "deepseek-deepinfer-huawei-ascend-open-source-2026",
+  "title": {
+    "en": "DeepSeek Open-Sources DeepInfer Inference Framework Under Apache 2.0 to Run V4.1 Flash on Huawei Ascend 950DT",
+    "zhHans": "DeepSeek 以 Apache 2.0 开源生产级推理框架 DeepInfer，支持华为昇腾 Ascend 950DT 运行 V4.1 Flash"
+  },
+  "searchSummary": {
+    "en": "DeepSeek open-sourced DeepInfer on GitHub under Apache 2.0, releasing the production inference runtime, custom kernels, and Ascend 950DT optimizations used to serve DeepSeek-V4.1-Flash.",
+    "zhHans": "DeepSeek 在 GitHub 以 Apache 2.0 开源生产级推理框架 DeepInfer，公开其用于部署 DeepSeek-V4.1-Flash 的核心算子、批量不变推理与华为昇腾 Ascend 950DT 适配优化。"
+  },
+  "summary": {
+    "en": "On December 1, 2026, DeepSeek open-sourced DeepInfer (`deepseek-ai/DeepInfer`) on GitHub under the Apache 2.0 license, releasing the offline inference engine and core runtime components used to power its large-scale production services for DeepSeek-V4.1-Flash. Per DeepSeek's GitHub repository and corroborated by Huawei Central and 36Kr Europe, the release exposes custom kernels (including FlashMLA, DeepGEMM, DeepEP, and TileLang ops), MoE expert parallelism with load balancing (EP + EPLB), asynchronous zero-overhead batch scheduling, batch-invariant inference, and deterministic sampling tailored for Huawei Ascend 950DT accelerators.",
+    "zhHans": "2026 年 12 月 1 日，DeepSeek 在 GitHub 以 Apache 2.0 协议开源生产级推理框架 DeepInfer（`deepseek-ai/DeepInfer`），公开其支撑 DeepSeek-V4.1-Flash 大规模生产服务的离线推理引擎与核心运行时。据 DeepSeek 官方 GitHub 仓库说明并经 Huawei Central 与 36Kr Europe 报道印证，此次开源涵盖针对华为昇腾 Ascend 950DT 芯片优化的自定义算子（含 FlashMLA、DeepGEMM、DeepEP 与 TileLang 算子）、MoE 专家并行与负载均衡（EP + EPLB）、异步零开销批调度、批量不变推理与确定性采样。"
+  },
+  "narrative": {
+    "en": "Releasing the production inference stack for non-CUDA domestic accelerators gives developers direct access to battle-tested kernel and scheduling primitives for running large MoE models on Huawei Ascend hardware. At the same time, DeepSeek's README clarifies that the initial public drop covers offline inference with core serving features rather than full distributed online serving clusters, and 36Kr noted that even with deep software optimization, single-card hardware throughput on Ascend remains physically constrained relative to top Nvidia accelerators.",
+    "zhHans": "将面向非 CUDA 国产加速卡的生产级推理栈开源，使开发者能够直接复用经高并发验证的算子与调度基础组件，在华为昇腾硬件上部署大型 MoE 模型。同时，DeepSeek 在 README 中明确本次首发提供的是含核心服务特性的离线推理引擎，而非完整分布式在线服务集群；36Kr 亦指出，即便软件优化做到极致，昇腾单卡在商业吞吐量上相对顶级英伟达加速卡仍存在物理硬件差距。"
+  },
+  "date": "2026-12-01",
+  "datePrecision": "day",
+  "categories": [
+    "capability"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Open-sourcing DeepInfer under Apache 2.0 immediately expands developer access to production-tested MoE inference kernels and Huawei Ascend 950DT deployment tooling outside the NVIDIA CUDA stack.",
+        "zhHans": "DeepInfer 以 Apache 2.0 开源，直接扩大了开发者在 NVIDIA CUDA 生态之外获取生产级 MoE 推理算子与华为昇腾 Ascend 950DT 部署工具链的能力。"
+      },
+      "affectedGroups": [
+        "developers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c11-deepinfer-github",
+        "ea012-c11-huaweicentral"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c11-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c11-deepinfer-github",
+        "ea012-c11-huaweicentral",
+        "ea012-c11-36kr"
+      ],
+      "text": {
+        "en": "On December 1, 2026, DeepSeek open-sourced DeepInfer (Apache 2.0) on GitHub, releasing its offline production inference runtime for DeepSeek-V4.1-Flash with custom kernels, asynchronous scheduling, batch-invariant inference, and Huawei Ascend 950DT support.",
+        "zhHans": "2026 年 12 月 1 日，DeepSeek 在 GitHub 以 Apache 2.0 开源 DeepInfer，发布面向 DeepSeek-V4.1-Flash 的生产级离线推理运行时，包含自定义算子、异步调度、批量不变推理与华为昇腾 Ascend 950DT 支持。"
+      }
+    },
+    {
+      "id": "c11-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c11-deepinfer-github",
+        "ea012-c11-huaweicentral"
+      ],
+      "text": {
+        "en": "Public Apache 2.0 release of DeepInfer lowers engineering barriers for developers deploying DeepSeek-V4.1-Flash and large MoE workloads on Huawei Ascend accelerators.",
+        "zhHans": "DeepInfer 的 Apache 2.0 公开降低了开发者在华为昇腾加速卡上部署 DeepSeek-V4.1-Flash 及大型 MoE 推理负载的工程门槛。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea012-c11-deepinfer-github",
+      "supports": [
+        "c11-fact",
+        "c11-impact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c11-huaweicentral",
+      "supports": [
+        "c11-fact",
+        "c11-impact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c11-36kr",
+      "supports": [
+        "c11-fact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "minimax-m4-multimodal-moe-launch-2026",
+    "us-bis-remote-access-ai-chips-rule-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "reviewedAt": "2026-12-07",
+    "lastSourceCheckAt": "2026-12-07",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea012-20261207/deepseek-deepinfer-huawei-ascend-open-source-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-07",
+        "changeType": "created",
+        "summary": "EA-012 v2.4 staging event created and independently audited by antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f"
+      }
+    ],
+    "publishedAt": "2026-12-07"
+  }
+}

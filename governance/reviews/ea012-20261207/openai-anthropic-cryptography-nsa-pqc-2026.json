@@ -1,0 +1,230 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "openai-anthropic-cryptography-nsa-pqc-2026",
+  "subjectDigest": "826710a230de0676d98a268bc9cd7e8c679db77a147182a4c96e61ab468a0d4f",
+  "inputsDigest": "6111caa24eac0481afd52bc801ef0eeab41c36d2dd96f2831c338315f6da35a8",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "openai-anthropic-cryptography-nsa-pqc-20261202",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c01-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-cryptanalysis-and-pqc-transition",
+    "action": "disclosure-of-ai-discovered-classical-cryptography-weaknesses-and-pqc-acceleration",
+    "stage": "disclosed",
+    "dateBasis": "2026-12-02 date of NSA PQC advisory and 9-company joint statement, confirmed by Anthropic/OpenAI Dec 5 joint statement.",
+    "deduplicationReason": "Distinct from Anthropic's Nov 30 theoretical lattice cryptography papers (explicitly declared unrelated in Dec 5 joint statement) and prior cyber intrusion events.",
+    "comparedEventIds": [
+      "malspark-huggingface-malicious-gguf-2026",
+      "openrouter-inference-provider-incidents-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core event is an AI-driven cryptographic security risk disclosure triggering immediate external remediation by national security agencies and internet infrastructure operators."
+  },
+  "significance": {
+    "rationale": "Rated L1: while documented disclosures and concrete external remedial actions (Cloudflare 2029->2027 pull-forward, Chrome/Edge/Windows P-256 CA/root distrust plans) are verified, Anthropic and OpenAI withheld attack methods and outside experts (Bruce Schneier, Mozilla) lack technical details, leaving L2-SAFETY independent_investigation unsatisfied.",
+    "whyNotHigher": "L2-SAFETY strictly requires independent_investigation=true; Filippo Valsorda's Dec 2 personal blog is Tier 3 context ('reading between the lines') and SecurityWeek confirms external researchers do not yet have access to the withheld cryptanalytic findings.",
+    "whyNotLower": "L1 with impactIndex 3 (risk_creation -2) captures the material, multi-operator post-quantum remediation triggered by coordinated disclosures while upholding L2-SAFETY independent-investigation discipline.",
+    "comparisonEventIds": [
+      "malspark-huggingface-malicious-gguf-2026",
+      "openrouter-inference-provider-incidents-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY",
+        "criteria": {
+          "documented_incident": {
+            "value": true,
+            "rationale": "Anthropic and OpenAI jointly confirmed that unreleased models independently uncovered underlying mathematical weaknesses in classical internet cryptography, reported to the U.S. government and cited in the Dec 2 NSA advisory (pre-release vulnerability disclosure rather than active exploitation).",
+            "evidenceIds": [
+              "c01-ev-anthropic-1",
+              "c01-ev-securityweek-1"
+            ]
+          },
+          "external_remedial_action": {
+            "value": true,
+            "rationale": "Unaffiliated operators executed immediate concrete remediation: Cloudflare moved its full post-quantum target from 2029 to 2027 citing AI-accelerated research and the Dec 2 NSA/CISA/ONCD statement, and Google/Microsoft scheduled Feb–Mar 2027 ECDSA P-256 CA/root distrust in Chrome, Edge, and Windows.",
+            "evidenceIds": [
+              "c01-ev-cloudflare-1",
+              "c01-ev-securityweek-3",
+              "c01-ev-openai-1"
+            ]
+          },
+          "independent_investigation": {
+            "value": null,
+            "rationale": "Exact mathematical methods remain withheld by Anthropic and OpenAI; Filippo Valsorda's Tier 3 personal blog interprets public statements ('reading between the lines') and SecurityWeek notes Bruce Schneier and Mozilla lack technical details, so no independent investigation of the underlying attack exists yet.",
+            "evidenceIds": [
+              "c01-ev-filippo-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "risk_creation",
+      "observation": "observed",
+      "evidenceIds": [
+        "c01-ev-anthropic-2",
+        "c01-ev-cloudflare-1",
+        "c01-ev-securityweek-2",
+        "c01-ev-securityweek-3"
+      ],
+      "observedSince": "2026-12-02",
+      "observedUntil": "2026-12-07",
+      "baseline": "Major internet infrastructure operators such as Cloudflare previously targeted 2029 and NSA CNSA 2.0 targeted 2030 for full post-quantum transitions, while browsers trusted ECDSA P-256 CA/root certificates.",
+      "outcome": "AI-discovered weaknesses in classical cryptography prompted Dec 2 NSA urgent guidance, pulled Cloudflare's full PQC target forward by two years to 2027, moved Anthropic/OpenAI migrations to H1 2027, and accompanied Google Chrome and Microsoft Edge/Windows plans to distrust ECDSA P-256 CA/root certificates in Feb–Mar 2027.",
+      "materialChange": true
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Labs, government advisories, and infrastructure operators align on accelerating PQC migration and moving away from P-256, while exact affected classical algorithms and cryptanalytic complexity remain undisclosed.",
+    "evidenceIds": [
+      "c01-ev-cloudflare-1",
+      "c01-ev-securityweek-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No dispute over the existence of the disclosures or PQC migration acceleration, though exact technical details remain non-public.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Direct fetch of nsa.gov press release and reuters.com Dec 6 article returned HTTP 403 and HTTP 401 respectively; recorded without bypass and corroborated via Anthropic, OpenAI, Cloudflare, Filippo Valsorda (Tier 3 context), and SecurityWeek.",
+    "Anthropic and OpenAI withheld exact affected algorithms, mathematical methods, and discovery timelines to prevent misuse, preventing independent investigation and keeping this event at L1 and evidence grade B."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for openai-anthropic-cryptography-nsa-pqc-2026."
+  },
+  "evidence": [
+    {
+      "id": "c01-ev-anthropic-1",
+      "sourceId": "ea012-c01-anthropic-joint",
+      "claimId": "c01-fact",
+      "originId": "anthropic-openai-2026-12-05-crypto-joint",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraph",
+      "quote": "In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet.",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "artifact": "governance/evidence/ea012-20261207/sources/c01-anthropic-joint.txt",
+      "sha256": "acc92764b1910baf46b3a95711a13f045990a80b85c21c001c0629f56b5e81e4"
+    },
+    {
+      "id": "c01-ev-anthropic-2",
+      "sourceId": "ea012-c01-anthropic-joint",
+      "claimId": "c01-impact",
+      "originId": "anthropic-openai-2026-12-05-crypto-joint",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 4",
+      "quote": "Anthropic and OpenAI are aggressively bringing forward the migration of our own systems from several years out to the first half of 2027, with critical systems finishing migration earlier.",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "artifact": "governance/evidence/ea012-20261207/sources/c01-anthropic-joint.txt",
+      "sha256": "acc92764b1910baf46b3a95711a13f045990a80b85c21c001c0629f56b5e81e4"
+    },
+    {
+      "id": "c01-ev-openai-1",
+      "sourceId": "ea012-c01-openai-joint",
+      "claimId": "c01-fact",
+      "originId": "nine-company-2026-12-02-pqc-joint",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Statement lead",
+      "quote": "A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle.",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c01-openai-joint.txt",
+      "sha256": "ffe9c78af03da00ffb08480f9720241c3c1d2aaea97146cf75b75487524786cc"
+    },
+    {
+      "id": "c01-ev-cloudflare-1",
+      "sourceId": "ea012-c01-cloudflare",
+      "claimId": "c01-impact",
+      "originId": "cloudflare-2026-12-03-pqc-2027",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Acceleration announcement",
+      "quote": "Earlier this year we announced we planned to be fully post-quantum by 2029. We are accelerating that plan to complete the work next year, 2027.",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c01-cloudflare-pqc.txt",
+      "sha256": "ba70afe832580d2bff6054dd2b142556dd1d300ab8bc12b3209fe744c14139d2"
+    },
+    {
+      "id": "c01-ev-filippo-1",
+      "sourceId": "ea012-c01-filippo",
+      "claimId": "c01-fact",
+      "originId": "filippo-2026-12-02-nsa-analysis",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "context",
+      "locator": "Summary bullets",
+      "quote": "256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought;",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c01-filippo.txt",
+      "sha256": "f67a5e8dc38c42d9fe9d940425fed00b4cf0a3734447e4ab55019aa51d45226c"
+    },
+    {
+      "id": "c01-ev-securityweek-1",
+      "sourceId": "ea012-c01-securityweek",
+      "claimId": "c01-fact",
+      "originId": "securityweek-2026-12-07-crypto-flaws",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Anthropic and OpenAI on Saturday confirmed that they had independently discovered mathematical weaknesses in existing cryptography.",
+      "url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c01-securityweek.txt",
+      "sha256": "a9d290ce3baec8a3fc4b9c2cc432d641ea47c5ff9c08b3558fec41a64d28b456"
+    },
+    {
+      "id": "c01-ev-securityweek-2",
+      "sourceId": "ea012-c01-securityweek",
+      "claimId": "c01-impact",
+      "originId": "securityweek-2026-12-07-crypto-flaws",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 5",
+      "quote": "Both companies said they have moved their PQC migration deadlines to the first half of 2027, with critical systems expected to transition even sooner.",
+      "url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c01-securityweek.txt",
+      "sha256": "a9d290ce3baec8a3fc4b9c2cc432d641ea47c5ff9c08b3558fec41a64d28b456"
+    },
+    {
+      "id": "c01-ev-securityweek-3",
+      "sourceId": "ea012-c01-securityweek",
+      "claimId": "c01-impact",
+      "originId": "securityweek-2026-12-07-crypto-flaws",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Major organizations moving away from P-256",
+      "quote": "Google and Microsoft said they are planning to change default trust policies in Chrome and Edge by March 2027. Websites relying on certificate chains with ECDSA P-256 certificate authority (CA) keys will get warnings in the browsers.",
+      "url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c01-securityweek.txt",
+      "sha256": "a9d290ce3baec8a3fc4b9c2cc432d641ea47c5ff9c08b3558fec41a64d28b456"
+    }
+  ]
+}

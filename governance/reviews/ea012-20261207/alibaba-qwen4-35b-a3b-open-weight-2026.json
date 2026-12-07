@@ -1,0 +1,174 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "alibaba-qwen4-35b-a3b-open-weight-2026",
+  "subjectDigest": "fb38f0cc0bd2f3d7d8e42afdc4f68f02889ee7544aade341ededba4e8e4f1b96",
+  "inputsDigest": "0a7294ed5708908b6ab4c2785abeed97c46c8a3631b98e3db4c6c77e189074de",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "alibaba-qwen4-35b-a3b-open-weight-20261204",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c13-fact"
+  ],
+  "identity": {
+    "seriesId": "qwen-open-weight-releases",
+    "action": "open-weight-release-of-qwen4-35b-a3b",
+    "stage": "available",
+    "dateBasis": "2026-12-04 release date confirmed by Impress PC Watch and Hugging Face model card.",
+    "deduplicationReason": "First Qwen4 open-weight release; no duplicate in canonical 266 events.",
+    "comparedEventIds": [
+      "thinkingmachines-inkling-2-mini-2026",
+      "google-gemini-4-neon-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is public open-weight model release with immediate developer serving support."
+  },
+  "significance": {
+    "rationale": "Rated L1: significant open-weight multimodal MoE release verified by Day-0 vLLM serving support, but >=2 unaffiliated production deployments are not yet verified.",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires >=2 unaffiliated production organizations verified deploying the model.",
+    "whyNotLower": "L1 fits an Apache 2.0 generational open-weight launch with verified third-party serving infrastructure.",
+    "comparisonEventIds": [
+      "thinkingmachines-inkling-2-mini-2026",
+      "google-gemini-4-neon-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Apache 2.0 single-GPU 1M-context multimodal MoE weights with Day-0 vLLM recipe.",
+            "evidenceIds": [
+              "c13-ev-hf-1",
+              "c13-ev-vllm-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "Released Dec 4; >=2 unaffiliated production deployments not yet documented.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c13-ev-hf-2",
+        "c13-ev-vllm-1"
+      ],
+      "observedSince": "2026-12-04",
+      "observedUntil": "2026-12-07",
+      "baseline": "Qwen4 architecture was previously only available via hosted API (Qwen4-Max) or prior Qwen3.8 models without 1M native NVFP4 single-GPU support.",
+      "outcome": "Qwen4-35B-A3B became publicly downloadable under Apache 2.0 with verified vLLM single-GPU NVFP4 serving support.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Availability, license, and architecture are corroborated across Hugging Face, vLLM, and Impress PC Watch.",
+    "evidenceIds": [
+      "c13-ev-vllm-1",
+      "c13-ev-impress-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Benchmark comparisons against Qwen3.8-27B and Qwen3.8-Flash-Next are vendor-reported and have not yet undergone broad independent leaderboard evaluation."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for alibaba-qwen4-35b-a3b-open-weight-2026."
+  },
+  "evidence": [
+    {
+      "id": "c13-ev-hf-1",
+      "sourceId": "ea012-c13-qwen4-hf",
+      "claimId": "c13-fact",
+      "originId": "qwen-2026-12-04-qwen4-35b-a3b",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Qwen4 Highlights",
+      "quote": "Built on a hybrid of linear attention and sparse attention, the Qwen4 architecture delivers outstanding efficiency in long-sequence scenarios — with faster inference and a drastically reduced cache footprint, enabling a native 1,000,000-token context window.",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "artifact": "governance/evidence/ea012-20261207/sources/c13-qwen4-hf-readme.txt",
+      "sha256": "281699305a2641fe351ee786519554c36b2d379e3d0e30bda31ed54fdab50fc1"
+    },
+    {
+      "id": "c13-ev-hf-2",
+      "sourceId": "ea012-c13-qwen4-hf",
+      "claimId": "c13-impact",
+      "originId": "qwen-2026-12-04-qwen4-35b-a3b",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Compatibility note",
+      "quote": "These artifacts are compatible with Hugging Face Transformers, vLLM, SGLang, TokenSpeed, etc.",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "artifact": "governance/evidence/ea012-20261207/sources/c13-qwen4-hf-readme.txt",
+      "sha256": "281699305a2641fe351ee786519554c36b2d379e3d0e30bda31ed54fdab50fc1"
+    },
+    {
+      "id": "c13-ev-vllm-1",
+      "sourceId": "ea012-c13-vllm",
+      "claimId": "c13-impact",
+      "originId": "vllm-2026-12-04-qwen4-recipe",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Recipe header",
+      "quote": "Native NVFP4 K/V cache, about 3.6x smaller than BF16 K/V, with 3B active parameters on a single GPU",
+      "url": "https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B",
+      "artifact": "governance/evidence/ea012-20261207/sources/c13-vllm.txt",
+      "sha256": "eac354a3ec1290c7fee6bdfb73265666946ab3a64feb6ccc39042fabc31779ba"
+    },
+    {
+      "id": "c13-ev-vllm-2",
+      "sourceId": "ea012-c13-vllm",
+      "claimId": "c13-fact",
+      "originId": "vllm-2026-12-04-qwen4-recipe",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Model summary",
+      "quote": "Qwen4 multimodal MoE (35B with 3B active, plus 20B N-gram embeddings and 2B MTP) with a native NVFP4 KV cache, built-in MTP and a 1M-token context window",
+      "url": "https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B",
+      "artifact": "governance/evidence/ea012-20261207/sources/c13-vllm.txt",
+      "sha256": "eac354a3ec1290c7fee6bdfb73265666946ab3a64feb6ccc39042fabc31779ba"
+    },
+    {
+      "id": "c13-ev-impress-1",
+      "sourceId": "ea012-c13-impress",
+      "claimId": "c13-fact",
+      "originId": "impress-2026-12-04-qwen4",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "AlibabaのAI開発チームQwenは12月4日(日本時間)、Qwen4世代で初のオープンウェイト(モデルの重み)となる「Qwen4-35B-A3B」を公開した。",
+      "url": "https://pc.watch.impress.co.jp/docs/news/2161928.html",
+      "artifact": "governance/evidence/ea012-20261207/sources/c13-impress.txt",
+      "sha256": "da53dd1adecc049f381d21796875ee8048427f43eeb4dd5ff1eda5b38d5d4129"
+    }
+  ]
+}

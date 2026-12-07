@@ -1,0 +1,108 @@
+TITLE: Anthropic Publishes AI-Discovered Quasi-Polynomial Quantum Algorithm for Structured Lattices - Quantum Computing Report
+
+Anthropic Publishes AI-Discovered Quasi-Polynomial Quantum Algorithm for Structured Lattices - Quantum Computing Report
+Skip to content
+Quantum Computing Report by
+What’s new About
+Newsletter
+Sign in
+Subscribe
+News
+Analysis
+Qnalysis
+Players In GQI Portal
+Resources
+All resources
+Conferences
+Tools
+Education
+Books
+Other Websites
+Scorecards In GQI Portal
+Podcasts
+Intelligence Portal → GQI’s intelligence platform. Free preview with your QCR account.
+What’s new
+About
+Newsletter
+Sign in
+Subscribe
+Search QCR
+Search
+Written by the team at Global Quantum Intelligence
+News
+Analysis
+Qnalysis
+Resources
+All resources
+Conferences
+Tools
+Education
+Books
+Other Websites
+Podcasts
+Search
+Intelligence Portal
+GQI’s intelligence platform, from the team that publishes QCR. Your QCR account includes a free preview.
+Players
+Scorecards
+Search QCR
+Search
+QCR has a new look Players and Scorecards are in the GQI Portal.
+What’s new
+QCR has a new look. The same reporting, on a new homepage and redesigned article pages.
+The new Intelligence Portal link opens the GQI Portal, the intelligence platform from the team that publishes QCR. One sign-in works for both, and your QCR account includes a free preview.
+Players and Scorecards are in the Portal. Your QCR sign-in opens them. Players → Scorecards →
+News
+Anthropic Publishes AI-Discovered Quasi-Polynomial Quantum Algorithm for Structured Lattices
+November 30, 2026 · 3 min read
+Share
+Copy link
+Artificial intelligence developer Anthropic has published four theoretical research papers and a machine-checked Lean 4 formalization detailing an AI-discovered quantum algorithm targeting structured lattice problems underlying major post-quantum cryptography (PQC) standards. Led by a 283-page paper titled “ Galactic quasi-polynomial quantum algorithms for integral and module lattices ,” the release was discovered by an internal research Claude model, previewed in commentary by quantum computing theorist Scott Aaronson, and evaluated by the Cryptography Incident Review Group (CIRG) .
+Anthropic Module-Lattice Quantum Algorithm & Security Assessment
+Assessment Dimension Technical Scope & Concrete Bounds
+Lead Attack Paper “Galactic quasi-polynomial quantum algorithms for integral and module lattices” (283 pp.): approximates SVP, SIVP, and CVP within O ( kn ), solves random search Module-LWE (rank d ≤ log O (1) n ) and Module-SIS over Z [ x ]/( x n + 1), and recovers NTRU rank-one submodules
+Companion Hardness Papers Three companion papers (114 pp., 95 pp., and 49 pp.) extending worst-case-to-average-case reductions below the smoothing parameter, proving a quantum converse to the dual attack, and tightening classical encryption reductions from GapSVP within Õ ( n )
+Affected & Unaffected Standards Targets NIST-standardized Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM, FIPS 203) and Digital Signature Algorithm (ML-DSA, FIPS 204) asymptotically; unstructured LWE, code-based schemes, hash-based signatures, and RSA remain unaffected
+Algorithmic Complexity & Cost Quasi-polynomial runtime scaling as 2 O ( k 4 + k 2 log n ) 2 steps on a fault-tolerant quantum computer; CIRG estimates that even 2 1000 quantum operations fall far below the attack cost on ML-KEM-512 and ML-DSA-44
+Lean 4 Formal Verification 132 main theorem statements and 190 intermediate statements across all four papers (including 81 main theorems for the lead attack paper) formalized in Lean 4 on a quantum word RAM model
+Operational Guidance Both Anthropic and CIRG advise continuing PQC migration using highest available security levels, crypto-agile architectures, and hybrid classical-quantum deployments
+The lead algorithm relies on discrete Gaussian sampling on the duals of integral lattices and hidden-subgroup state conversion to compute canonical filtrations of module lattices of polylogarithmic rank k over power-of-two cyclotomic rings of degree n . However, because ML-KEM and ML-DSA scale security by increasing module rank k while holding ring degree fixed at n = 256, and because class-state sampling carries prohibitive constants (requiring roughly 2 840 class-state copies in rank 1,024), Anthropic states that the method is strictly asymptotic and dramatically slower than known attacks at all standardized parameter sizes. Simultaneously, the three companion papers strengthen worst-case hardness foundations for general, unstructured lattice schemes.
+While both Anthropic and the Cryptography Incident Review Group confirmed that the findings pose no practical threat to deployed encryption, and Germany’s Federal Office for Information Security (BSI) noted that separate rumors claiming RSA-2048 had been broken remain unsubstantiated, researchers observed that the lead result lowers long-term confidence in structured algebraic rings and underscores the value of crypto-agile and hybrid deployments in case future refinements narrow the algorithm’s constants.
+Bottom line: This particular research does not represent any threat to the existing classical cryptographic algorithms including RSA or ECDSA in use today. Nor does it represent a threat to existing implementations of the post-quantum algorithms that have previously been approved by NIST as this approach would require an impracticably large number of operations to implement, even for the very large quantum processors anticipated in the future. However, this research does represent the first known effort we’ve seen to attack the NIST PQC candidates using a quantum computing approach. But there are sure to be more in the future; which is why operational guidance from Anthropic and CIRQ listed listed above is advice well worth taking.
+Read the lead paper on GitHub here , access all four papers and the Lean 4 formalization repository here , view the Cryptography Incident Review Group assessment here , and read Scott Aaronson’s technical commentary here .
+In GQI Portal
+The players behind the news
+The team that writes QCR tracks every company, deal and technology in the GQI Factory, GQI's verified database of the quantum industry. Next up: every story linked to its players, coming to QCR's paid plans.
+Players → Companies and institutions across the quantum industry, by segment.
+Scorecards → How the players compare on hardware, software, funding and more.
+Newsletter
+QCR Alerts in your inbox
+The latest reporting and analysis from Quantum Computing Report. Free, unsubscribe any time.
+Sign up for QCR Alerts
+Leave a comment Cancel reply
+All fields are required. Your email address will not be published.
+Comment
+Name
+Email
+Type in the text displayed above
+Δ
+More in News
+6 Dec 2026 QuantWare Releases Technical Whitepaper Detailing VIO 3D QPU Scaling Benchmarks and 2027-2028 Hardware Roadmap
+6 Dec 2026 IonQ Wins £12.9 Million ($16.7 Million USD) UK ProQure Contract to Build 256-Qubit OCTET System at NQCC
+6 Dec 2026 Infleqtion Wins £14 Million ($18.2 Million USD) UK ProQure Contract to Build 1,000-Qubit Dual-Species Neutral-Atom System
+5 Dec 2026 Creotech Quantum Signs PLN 11 Million ($2.67 Million USD) Contract with Polish Agency for Enterprise Development for Hybrid QKD-PQC System
+5 Dec 2026 UK Government Awards Over £140 Million ($181.8 Million USD) Across 11 Quantum Computing Firms Under ProQure Phase 1
+All news →
+Quantum Computing Report by
+Tracking the companies, people, science and capital shaping quantum technology since 2015.
+About
+Sign-in and access Contact
+Privacy
+Newsletter
+Subscribe
+Global Quantum Intelligence provides decision intelligence for strategic stakeholders in quantum. Its team writes Quantum Computing Report.
+global-qi.com →
+Nexus, powered by GQI, connects quantum startups and investors through verified profiles and strategic matchmaking.
+nexus-hub.com →
+© 2026 Global Quantum Intelligence
+Advertise with QCR

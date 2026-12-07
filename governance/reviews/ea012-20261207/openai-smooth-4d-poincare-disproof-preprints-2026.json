@@ -1,0 +1,171 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "openai-smooth-4d-poincare-disproof-preprints-2026",
+  "subjectDigest": "bb9b3f5f3e60d3c13f58061a702099a69a69f04634c68d496b9feb3adf43c5f6",
+  "inputsDigest": "a6e833cdeb3e960a7838661b4916bc12308d7bb0b4d153a3120a74027bfdee29",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "openai-smooth-4d-poincare-disproof-preprints-20261204",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c05-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-discovered-mathematics-and-cryptanalysis",
+    "action": "preprint-release-claiming-4d-smooth-poincare-disproof",
+    "stage": "disclosed",
+    "dateBasis": "2026-12-04 edition date on OpenAI Math preprint directory (committed early Dec 5 UTC).",
+    "deduplicationReason": "Distinct mathematical problem (smooth 4D Poincaré conjecture by OpenAI) from Alpöge/Claude Riemann Hypothesis proof.",
+    "comparedEventIds": [
+      "alpoge-claude-riemann-hypothesis-proof-2026",
+      "openai-scientific-results-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is disclosure of AI-generated frontier mathematical research preprints."
+  },
+  "significance": {
+    "rationale": "Rated L1: independent replication and peer review have not occurred (Lean/Comparator not run on PR; topologists explicitly state checking has just started).",
+    "whyNotHigher": "L2-CAPABILITY strictly requires independent_replication=true; an unverified preprint claim cannot receive L2.",
+    "whyNotLower": "L1 records a major public preprint claim from a frontier lab on a celebrated open topology conjecture while preserving verification discipline.",
+    "comparisonEventIds": [
+      "alpoge-claude-riemann-hypothesis-proof-2026",
+      "openai-scientific-results-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-CAPABILITY",
+        "criteria": {
+          "previously_infeasible_task": {
+            "value": null,
+            "rationale": "Claimed disproof of smooth 4D Poincaré conjecture has not yet been independently verified.",
+            "evidenceIds": [
+              "c05-ev-4d-1",
+              "c05-ev-mlq-1"
+            ]
+          },
+          "comparable_baseline": {
+            "value": true,
+            "rationale": "Smooth 4D Poincaré conjecture is a well-defined open problem in 4-manifold topology.",
+            "evidenceIds": [
+              "c05-ev-4d-1"
+            ]
+          },
+          "independent_replication": {
+            "value": null,
+            "rationale": "Topologists Paul Wedrich and Ciprian Manolescu stated verification has only just begun, and Lean/Comparator were not run during PR preparation.",
+            "evidenceIds": [
+              "c05-ev-mlq-1",
+              "c05-ev-mlq-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "The posting and its unverified status are confirmed, while mathematical correctness remains wholly unverified as of 2026-12-07.",
+    "evidenceIds": [
+      "c05-ev-tnw-1",
+      "c05-ev-mlq-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No formal refutation has been published yet; community audit is at its initial stage.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Direct access to Nature's original article was not fetched; Wedrich, Manolescu, and Alpöge quotes are attributed to Nature via The Next Web (human-authored) and MLQ.ai (which discloses AI-assisted newsroom drafting human-edited by Peter Foy).",
+    "Zero observed real-world impact as of 2026-12-07 because the mathematical claim is unverified and unreviewed."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for openai-smooth-4d-poincare-disproof-preprints-2026."
+  },
+  "evidence": [
+    {
+      "id": "c05-ev-repo-1",
+      "sourceId": "ea012-c05-openai-math-readme",
+      "claimId": "c05-fact",
+      "originId": "openai-2026-12-04-math-repo",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "README intro",
+      "quote": "This repository contains mathematical manuscripts and supporting proof artifacts produced by an unnamed internal OpenAI model.",
+      "url": "https://github.com/openai/math",
+      "artifact": "governance/evidence/ea012-20261207/sources/c05-openai-math-readme.txt",
+      "sha256": "9fcd404dcfb526f7de20aa083f4addd14b143c108f46a0b90087833eed312088"
+    },
+    {
+      "id": "c05-ev-4d-1",
+      "sourceId": "ea012-c05-openai-4d-readme",
+      "claimId": "c05-fact",
+      "originId": "openai-2026-12-04-math-repo",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Abstract paragraph",
+      "quote": "The paper constructs smooth homotopy four-spheres that disprove the smooth four-dimensional Poincaré conjecture.",
+      "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+      "artifact": "governance/evidence/ea012-20261207/sources/c05-openai-4d-readme.txt",
+      "sha256": "181505cbac4eb5d8bb437c5823028a04766bed7187691d840fc5f25a10a40aec"
+    },
+    {
+      "id": "c05-ev-tnw-1",
+      "sourceId": "ea012-c05-tnw",
+      "claimId": "c05-fact",
+      "originId": "tnw-2026-12-07-openai-4d-poincare",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "OpenAI says an internal AI model has disproved the smooth four-dimensional Poincaré conjecture. It is one of the best-known open problems in topology. The company posted six manuscripts and a Lean formalisation to its public maths repository on 4 December.",
+      "url": "https://thenextweb.com/news/openai-smooth-4d-poincare-conjecture-disproof",
+      "artifact": "governance/evidence/ea012-20261207/sources/c05-tnw.txt",
+      "sha256": "6ec33a138d9ecbb0b02b3591b8bc67f24d0dd17372449c32f0afaec5866cfdee"
+    },
+    {
+      "id": "c05-ev-mlq-1",
+      "sourceId": "ea012-c05-mlq",
+      "claimId": "c05-fact",
+      "originId": "mlq-2026-12-05-openai-4d-poincare",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Key points",
+      "quote": "Paul Wedrich, co-author of the skein lasagna modules the lead paper uses, told Nature: \"We've just started to look at the details\" [9] .",
+      "url": "https://mlq.ai/news/openai-posts-a-claimed-disproof-of-the-smooth-4d-poincare-conjecture/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c05-mlq.txt",
+      "sha256": "7fe27535f298af88ea5c65e1c44439ea4fdb6a894571ec1ff3a32536545c2ec9"
+    },
+    {
+      "id": "c05-ev-mlq-2",
+      "sourceId": "ea012-c05-mlq",
+      "claimId": "c05-fact",
+      "originId": "mlq-2026-12-05-openai-4d-poincare",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Key points",
+      "quote": "OpenAI's pull request says Lean and Comparator were not run while it was prepared; the Lean target covers only the negation of the conjecture [3] [5] .",
+      "url": "https://mlq.ai/news/openai-posts-a-claimed-disproof-of-the-smooth-4d-poincare-conjecture/",
+      "artifact": "governance/evidence/ea012-20261207/sources/c05-mlq.txt",
+      "sha256": "7fe27535f298af88ea5c65e1c44439ea4fdb6a894571ec1ff3a32536545c2ec9"
+    }
+  ]
+}

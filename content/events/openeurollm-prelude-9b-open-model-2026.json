@@ -1,0 +1,124 @@
+{
+  "id": "openeurollm-prelude-9b-open-model-2026",
+  "slug": "openeurollm-prelude-9b-open-model-2026",
+  "title": {
+    "en": "EU-Backed OpenEuroLLM Releases Fully Open 9B Base Model Prelude 9B Under Apache 2.0",
+    "zhHans": "欧盟支持的 OpenEuroLLM 联盟以 Apache 2.0 开源首个全透明欧洲基础模型 Prelude 9B"
+  },
+  "searchSummary": {
+    "en": "EU Digital Europe Programme-backed OpenEuroLLM released its first official model, Prelude 9B, on Dec 2—trained on ~10T tokens across 35 languages on CINECA's Leonardo supercomputer—publishing weights, pre-annealing training data, intermediate checkpoints, code, and W&B logs under Apache 2.0.",
+    "zhHans": "欧盟数字欧洲计划支持的 OpenEuroLLM 联盟于 12 月 2 日发布首个官方基础模型 Prelude 9B，在意大利 Leonardo 超算上基于 35 种语言约 10 万亿词元训练，并以 Apache 2.0 开放权重、退火前训练数据、中间检查点、代码与日志。"
+  },
+  "summary": {
+    "en": "On December 2, 2026, the OpenEuroLLM public-private consortium—funded by the EU's Digital Europe Programme (grant agreement No. 101195233)—released Prelude 9B on Hugging Face and GitHub as its first official dense text-only base model. Following the 36-layer Qwen 3 architecture and trained on 1,024 GPUs at Italy's CINECA Leonardo supercomputer over approximately 10 trillion tokens across 35 languages (80% English, math, and code; 20% other European languages, extended to 256K context), Prelude 9B is released under Apache 2.0 with pre- and post-anneal weights, intermediate checkpoints, training code, Weights & Biases logs, evaluation results, and pre-annealing training datasets (with annealing-phase data still being packed and instruction-tuned variants pending).",
+    "zhHans": "2026 年 12 月 2 日，由欧盟“数字欧洲”计划（资助协议编号 101195233）支持的公私合作联盟 OpenEuroLLM 在 Hugging Face 与 GitHub 正式发布其首个官方稠密纯文本基础模型 Prelude 9B。该模型沿用 36 层 Qwen 3 架构，在意大利 CINECA 超算中心的 Leonardo 超级计算机上使用 1,024 张 GPU、基于覆盖 35 种语言的约 10 万亿词元完成训练（80% 为英语、数学与代码，20% 覆盖其余欧洲语言，上下文扩展至 256K）。OpenEuroLLM 以 Apache 2.0 协议开放退火前后权重、训练中间检查点、训练代码、Weights & Biases 训练日志、评测结果以及退火前训练数据集（退火阶段数据仍在打包中，指令微调版本亦待后续发布）。"
+  },
+  "narrative": {
+    "en": "Unlike open-weight releases that share only final model weights, Prelude 9B provides end-to-end training reproducibility—weights, pre-annealing data (with annealing-phase data being packed), intermediate checkpoints, and logs—under a permissive Apache 2.0 license designed for European multilingual research and sovereign downstream fine-tuning. OpenEuroLLM explicitly cautions that Prelude 9B is an unaligned base model without refusal behavior or conversational tuning and should not be deployed directly as a chatbot without further fine-tuning and safety mitigations.",
+    "zhHans": "与仅公开最终权重的“开放权重”发布不同，Prelude 9B 在宽松的 Apache 2.0 许可下提供了涵盖权重、退火前数据（退火阶段数据正在打包）、中间检查点与训练日志的端到端可复现开源，面向欧洲多语种科研与主权下游微调需求。OpenEuroLLM 同时明确提醒，Prelude 9B 属于未经指令微调、对齐或安全过滤的纯基座模型，不具备拒答与对话能力，在完成进一步微调与安全防护前不得直接作为聊天机器人部署。"
+  },
+  "date": "2026-12-02",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "End-to-end Apache 2.0 release of Prelude 9B's weights, pre-annealing training data, intermediate checkpoints, and W&B logs immediately expands fully reproducible European multilingual base-model resources for researchers and developers.",
+        "zhHans": "Prelude 9B 以 Apache 2.0 开放权重、退火前训练数据、中间检查点与训练日志，直接扩充了研究者与开发者可获取的全透明欧洲多语种开源基座资源。"
+      },
+      "affectedGroups": [
+        "researchers",
+        "developers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c16-openeurollm",
+        "ea012-c16-gigazine"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c16-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c16-openeurollm",
+        "ea012-c16-openeurollm-blog",
+        "ea012-c16-gigazine"
+      ],
+      "text": {
+        "en": "On December 2, 2026, EU Digital Europe Programme-backed OpenEuroLLM released Prelude 9B—a 9B dense base model trained on ~10T tokens across 35 languages on CINECA's Leonardo supercomputer—publishing weights, pre-annealing training data (annealing data being packed), intermediate checkpoints, code, and W&B logs under Apache 2.0 (instruct pending).",
+        "zhHans": "2026 年 12 月 2 日，欧盟数字欧洲计划支持的 OpenEuroLLM 发布 Prelude 9B（在 CINECA Leonardo 超算上基于 35 语种约 10 万亿词元训练的 9B 稠密基座模型），以 Apache 2.0 开放权重、退火前数据（退火数据打包中）、中间检查点、代码与 W&B 日志（指令版待发布）。"
+      }
+    },
+    {
+      "id": "c16-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c16-openeurollm",
+        "ea012-c16-gigazine"
+      ],
+      "text": {
+        "en": "Making the 10T-token training pipeline, intermediate checkpoints, pre-annealing datasets, and 35-language base model available under Apache 2.0 broadens reproducible multilingual AI research and sovereign fine-tuning access.",
+        "zhHans": "以 Apache 2.0 公开 10 万亿词元训练链路、中间检查点、退火前数据集及 35 语种基座模型，拓宽了可复现多语种 AI 研究与合规下游微调的可及性。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea012-c16-openeurollm",
+      "supports": [
+        "c16-fact",
+        "c16-impact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c16-openeurollm-blog",
+      "supports": [
+        "c16-fact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c16-gigazine",
+      "supports": [
+        "c16-fact",
+        "c16-impact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "alibaba-qwen4-35b-a3b-open-weight-2026",
+    "eu-ai-act-nudification-ban-watermark-effective-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "reviewedAt": "2026-12-07",
+    "lastSourceCheckAt": "2026-12-07",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea012-20261207/openeurollm-prelude-9b-open-model-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-07",
+        "changeType": "created",
+        "summary": "EA-012 v2.4 staging event created and independently audited by antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f"
+      }
+    ],
+    "publishedAt": "2026-12-07"
+  }
+}

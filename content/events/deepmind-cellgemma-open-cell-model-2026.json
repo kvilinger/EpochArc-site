@@ -1,0 +1,116 @@
+{
+  "id": "deepmind-cellgemma-open-cell-model-2026",
+  "slug": "deepmind-cellgemma-open-cell-model-2026",
+  "title": {
+    "en": "Google DeepMind Releases Open-Weight CellGemma Model on Gemma 4 E4B for Cellular Drug-Response Prediction",
+    "zhHans": "Google DeepMind 开源基于 Gemma 4 E4B 的细胞响应模型 CellGemma，用于预测细胞药物干预响应"
+  },
+  "searchSummary": {
+    "en": "Google DeepMind open-sourced CellGemma on Hugging Face, trained on 564 million cell states with ~20,000 dedicated whole-gene tokens at one-sixth the size of its 27B predecessor, reporting lab-tested cancer target predictions.",
+    "zhHans": "Google DeepMind 在 Hugging Face 开源基于 5.64 亿细胞状态训练的 CellGemma，以约 2 万个整基因专用词元及前代 27B 模型六分之一的参数规模预测药物与 CRISPR 干预响应，并报告了癌症湿实验验证案例。"
+  },
+  "summary": {
+    "en": "On December 1, 2026, Google DeepMind released CellGemma, an open-weight biological foundation model available on Hugging Face built on the Gemma 4 E4B architecture (one-sixth the size of Google's 27B predecessor). Trained on 564 million cell states, CellGemma introduces nearly 20,000 dedicated whole-gene tokens so each human gene is represented as a single unit inside 'cell sentences,' predicting how cells respond differently from baseline averages across small-molecule drugs, cytokines, CRISPR perturbations, and patient tumor treatments.",
+    "zhHans": "2026 年 12 月 1 日，Google DeepMind 发布并在 Hugging Face 开源生物基础模型 CellGemma。该模型基于 Gemma 4 E4B 架构（规模仅为谷歌去年 27B 模型的六分之一），在 5.64 亿个细胞状态上训练，引入近 2 万个整基因专用词元将每个人类基因作为独立单元编码为“细胞句子”，用于预测细胞在小分子药物、细胞因子、CRISPR 基因扰动及真实肿瘤治疗下相对基线均值的基因表达响应。"
+  },
+  "narrative": {
+    "en": "Google DeepMind reported that CellGemma captures nearly 50% more true biological signal than a simple statistical average at a fraction of prior model size, allowing biomedical labs to run virtual perturbation screens on standard workstation hardware rather than hyperscale clusters. Alongside the open release, Google highlighted collaborative cancer research using virtual screening to identify drug candidates that upregulate target antigen expression in resistant thyroid cancer cells—later tested in physical lab experiments—though independent third-party replication of those wet-lab claims and clinical translation remain ahead.",
+    "zhHans": "Google DeepMind 报告称，CellGemma 以远小于前代的体积捕获了较简单统计均值高出近 50% 的真实生物信号，使常规生物医学实验室可在单台工作站硬件而非超大规模集群上开展虚拟扰动筛选。伴随模型开源，谷歌披露其与合作研究团队利用虚拟筛选在耐药甲状腺癌细胞中定位到可上调靶标抗原表达的候选药物并在实体实验室完成验证；不过相关湿实验结果的第三方独立复现及临床转化仍有待后续检验。"
+  },
+  "date": "2026-12-01",
+  "datePrecision": "day",
+  "categories": [
+    "capability"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Open-weight release of CellGemma on Hugging Face at one-sixth the size of Google's prior 27B cell model immediately expands accessible cellular-perturbation modeling for academic and biomedical researchers.",
+        "zhHans": "CellGemma 以约为前代 27B 模型六分之一的轻量规模在 Hugging Face 开源权重，直接降低了学术界与生物医药研究者开展细胞扰动模拟的门槛并拓宽了可及性。"
+      },
+      "affectedGroups": [
+        "researchers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c08-bloggoogle",
+        "ea012-c08-gigazine"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c08-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c08-bloggoogle",
+        "ea012-c08-gigazine"
+      ],
+      "text": {
+        "en": "On December 1, 2026, Google DeepMind released open-weight CellGemma (built on Gemma 4 E4B, trained on 564 million cell states with ~20,000 dedicated whole-gene tokens) on Hugging Face to predict cellular responses across drugs, cytokines, CRISPR perturbations, and patient tumor datasets.",
+        "zhHans": "2026 年 12 月 1 日，Google DeepMind 在 Hugging Face 发布开源权重模型 CellGemma（基于 Gemma 4 E4B、经 5.64 亿细胞状态训练并设近 2 万个整基因专用词元），用于预测药物、细胞因子、CRISPR 扰动与肿瘤数据的细胞响应。"
+      }
+    },
+    {
+      "id": "c08-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c08-bloggoogle",
+        "ea012-c08-gigazine"
+      ],
+      "text": {
+        "en": "Public Hugging Face availability of a compact Gemma 4 E4B-based cell foundation model lowers hardware barriers for researchers running in-silico drug and gene perturbation screens.",
+        "zhHans": "基于 Gemma 4 E4B 的轻量级细胞基础模型在 Hugging Face 公开下载，降低了研究者开展虚拟药物与基因扰动筛选的硬件门槛。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea012-c08-bloggoogle",
+      "supports": [
+        "c08-fact",
+        "c08-impact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c08-gigazine",
+      "supports": [
+        "c08-fact",
+        "c08-impact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "google-medgemma-2-open-health-models-2026",
+    "google-synthid-bio-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "reviewedAt": "2026-12-07",
+    "lastSourceCheckAt": "2026-12-07",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea012-20261207/deepmind-cellgemma-open-cell-model-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-07",
+        "changeType": "created",
+        "summary": "EA-012 v2.4 staging event created and independently audited by antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f"
+      }
+    ],
+    "publishedAt": "2026-12-07"
+  }
+}

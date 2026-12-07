@@ -1,0 +1,197 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "china-nrta-ai-microdrama-crackdown-2026",
+  "subjectDigest": "a8e563723bba0cd7fe47d7c644d6ac9e28fdac57ca1ac2ce85d311904c61cc33",
+  "inputsDigest": "638ca122a6e90ae356b441e1e64b7ecd4597bf48b3e275dd2b0ef7c8c10033d5",
+  "evidenceCutoff": "2026-12-07",
+  "runId": "latest-data-full-2026-12-07",
+  "candidateId": "china-nrta-ai-microdrama-crackdown-20261201",
+  "runDigest": "9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "711d2f32-adb3-4c98-b878-b4a7ae61736f",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c19-fact"
+  ],
+  "identity": {
+    "seriesId": "china-generative-ai-content-governance",
+    "action": "nrta-eight-point-microdrama-and-ai-content-enforcement-meeting",
+    "stage": "deployed",
+    "dateBasis": "2026-12-01 NRTA national enforcement meeting date (building on 2026-11-06 NRTA campaign notice).",
+    "deduplicationReason": "Distinct China audiovisual regulatory crackdown on AI-amplified microdramas; no prior canonical entry.",
+    "comparedEventIds": [
+      "us-bis-remote-access-ai-chips-rule-2026",
+      "new-york-ai-chatbot-toy-ban-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is national audiovisual regulatory enforcement targeting AI-amplified microdramas, algorithmic promotion, and face/voice cloning."
+  },
+  "significance": {
+    "rationale": "Rated L1: nationwide regulatory enforcement with concrete takedown figures, but lacks independent legal analysis required for L2-GOVERNANCE.",
+    "whyNotHigher": "L2-GOVERNANCE requires independent_legal_analysis=true; current sources are official NRTA/People's Daily notices and news reporting (Lianhe Zaobao).",
+    "whyNotLower": "L1 fits a nationwide regulatory enforcement escalation backed by official takedown counts and platform-wide directives.",
+    "comparisonEventIds": [
+      "us-bis-remote-access-ai-chips-rule-2026",
+      "new-york-ai-chatbot-toy-ban-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": true,
+            "rationale": "NRTA issued eight nationwide administrative enforcement directives with platform compliance checks and penalties.",
+            "evidenceIds": [
+              "c19-ev-pd-1",
+              "c19-ev-zaobao-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": true,
+            "rationale": "Applies across all major Chinese online audiovisual platforms and microdrama producers.",
+            "evidenceIds": [
+              "c19-ev-pd-1",
+              "c19-ev-zaobao-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "No independent legal analysis of statutory enforceability documented as of 2026-12-07.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "economic_disruption",
+      "observation": "observed",
+      "evidenceIds": [
+        "c19-ev-nrta-2",
+        "c19-ev-pd-1",
+        "c19-ev-zaobao-2"
+      ],
+      "observedSince": "2026-12-01",
+      "observedUntil": "2026-12-07",
+      "baseline": "Microdrama platforms previously relied heavily on 'watch-for-cash' retention perks, algorithmic amplification of formulaic genres, and lighter UGC screening.",
+      "outcome": "NRTA reported 195,000 microdrama takedown instances, 280,000 homogenized-title cleanups, and 42,000 face/voice-theft removals while directing major platforms to phase out 'watch-for-cash' by year-end and enforce full human review.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "NRTA's Nov 6 AI-focus notice, Dec 1 meeting tallies, and eight enforcement measures are corroborated across NRTA, People's Daily, and Lianhe Zaobao.",
+    "evidenceIds": [
+      "c19-ev-zaobao-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute over the regulatory measures; Zaobao notes viewer pushback on Weibo over genre restrictions.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "The Guardian returned HTTP 403 and was excluded without bypass; official enforcement tallies (195K / 280K / 42K) are self-reported by NRTA via People's Daily.",
+    "NRTA's Dec 1 meeting covers microdramas broadly while explicitly building on the Nov 6 campaign targeting AI-amplified vulgarity, homogenization, and face/voice theft."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for china-nrta-ai-microdrama-crackdown-2026."
+  },
+  "evidence": [
+    {
+      "id": "c19-ev-nrta-1",
+      "sourceId": "ea012-c19-nrta",
+      "claimId": "c19-fact",
+      "originId": "nrta-2026-11-06-microdrama-campaign",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraph",
+      "quote": "针对AI微短剧质量良莠不齐、AI技术助长低俗不良内容反弹等问题，部署开展新一轮微短剧低俗化同质化专项治理工作，治理为期两个月，自11月1日起至12月底。",
+      "url": "https://www.nrta.gov.cn/art/2026/11/6/art_114_74410.html",
+      "artifact": "governance/evidence/ea012-20261207/sources/c19-nrta.txt",
+      "sha256": "f6d37b4e561413359bfeb7f77af482ad5a296e19695435d6a3348221286c7ec8"
+    },
+    {
+      "id": "c19-ev-nrta-2",
+      "sourceId": "ea012-c19-nrta",
+      "claimId": "c19-impact",
+      "originId": "nrta-2026-11-06-microdrama-campaign",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 3 enforcement baseline",
+      "quote": "今年以来，通过开展微短剧低俗有害内容和侵权盗版专项治理，累计下架违规微短剧7.5万部，处置违规账号1500余个",
+      "url": "https://www.nrta.gov.cn/art/2026/11/6/art_114_74410.html",
+      "artifact": "governance/evidence/ea012-20261207/sources/c19-nrta.txt",
+      "sha256": "f6d37b4e561413359bfeb7f77af482ad5a296e19695435d6a3348221286c7ec8"
+    },
+    {
+      "id": "c19-ev-pd-1",
+      "sourceId": "ea012-c19-peoples-daily",
+      "claimId": "c19-impact",
+      "originId": "peoples-daily-2026-12-02-nrta-meeting",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "全网下线有害低俗微短剧19.5万部次，清理各类同质化作品28万部次；清理有害低俗引流素材95.9万余条、不良弹幕评论4400余万条；清理“盗脸”“偷声”类内容4.2万部次。",
+      "url": "https://finance.sina.com.cn/jjxw/2026-12-02/doc-inkasyrp2667874.shtml",
+      "artifact": "governance/evidence/ea012-20261207/sources/c19-sina.txt",
+      "sha256": "a1e85d21efbe4a4188ed04bc6290a6351f2f45770753152b24d99b92d5c2b9a6"
+    },
+    {
+      "id": "c19-ev-pd-2",
+      "sourceId": "ea012-c19-peoples-daily",
+      "claimId": "c19-fact",
+      "originId": "peoples-daily-2026-12-02-nrta-meeting",
+      "accessedAt": "2026-12-07",
+      "relationship": "primary",
+      "verification": "reported",
+      "locator": "Paragraph 1",
+      "quote": "国家广播电视总局1日召开微短剧专项治理推进会，突出问题导向，加大整治力度，明确部署治理重点。",
+      "url": "https://finance.sina.com.cn/jjxw/2026-12-02/doc-inkasyrp2667874.shtml",
+      "artifact": "governance/evidence/ea012-20261207/sources/c19-sina.txt",
+      "sha256": "a1e85d21efbe4a4188ed04bc6290a6351f2f45770753152b24d99b92d5c2b9a6"
+    },
+    {
+      "id": "c19-ev-zaobao-1",
+      "sourceId": "ea012-c19-zaobao",
+      "claimId": "c19-fact",
+      "originId": "zaobao-2026-12-02-nrta-microdramas",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 3",
+      "quote": "China’s National Radio and Television Administration (NRTA) held a meeting on Tuesday to advance its microdrama crackdown, identifying eight priorities, including tackling repetitive content.",
+      "url": "https://www.zaobao.com.sg/en/news/china/afternoon-briefing-will-curbs-domineering-ceos-and-second-lives-reshape-chinas-microdramas",
+      "artifact": "governance/evidence/ea012-20261207/sources/c19-zaobao.txt",
+      "sha256": "490ee7f49960bc9a80a3f56462409be9e190f2004f3beae7857b36e1c7f440f9"
+    },
+    {
+      "id": "c19-ev-zaobao-2",
+      "sourceId": "ea012-c19-zaobao",
+      "claimId": "c19-impact",
+      "originId": "zaobao-2026-12-02-nrta-microdramas",
+      "accessedAt": "2026-12-07",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 4",
+      "quote": "Recommendation algorithms must not give such productions priority or boost their visibility, while search algorithms must not deliberately rank them first.",
+      "url": "https://www.zaobao.com.sg/en/news/china/afternoon-briefing-will-curbs-domineering-ceos-and-second-lives-reshape-chinas-microdramas",
+      "artifact": "governance/evidence/ea012-20261207/sources/c19-zaobao.txt",
+      "sha256": "490ee7f49960bc9a80a3f56462409be9e190f2004f3beae7857b36e1c7f440f9"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "anthropic-claude-lattice-quantum-algorithm-2026",
+  "slug": "anthropic-claude-lattice-quantum-algorithm-2026",
+  "title": {
+    "en": "Anthropic Releases Four AI-Discovered Lattice Cryptography Papers With Lean 4 Proofs; CIRG Confirms No Practical PQC Threat",
+    "zhHans": "Anthropic 发布内部 Claude 发现的四篇格密码理论论文与 Lean 4 形式化证明，CIRG 初评确认无现实后量子威胁"
+  },
+  "searchSummary": {
+    "en": "Anthropic published four AI-discovered papers led by a 283-page quasi-polynomial quantum algorithm for structured lattices with Lean 4 formalizations; independent CIRG review confirmed the result is purely asymptotic and poses no practical threat to NIST ML-KEM or ML-DSA.",
+    "zhHans": "Anthropic 公布四篇由内部 Claude 模型发现的格密码论文及 Lean 4 形式化证明（主论文 283 页，提出结构化格的准多项式量子算法）；独立机构 CIRG 初评指出该算法属“银河级”纯渐近理论结果，对现行 NIST ML-KEM/ML-DSA 不构成实用威胁。"
+  },
+  "summary": {
+    "en": "On November 30, 2026, Anthropic published four theoretical research papers and a companion Lean 4 formalization in its `anthropics/formal-math` repository, stating that the results were discovered by an internal research Claude model and formalized by AI models. The flagship 283-page paper presents a 'galactic' quasi-polynomial-time quantum algorithm targeting structured lattice problems including variants of Ring-LWE and Module-LWE, while companion papers strengthen theoretical foundations for unstructured lattices. In a same-day independent assessment, the Cryptography Incident Review Group (CIRG)—which received advance responsible disclosure on November 16—confirmed the asymptotic significance while emphasizing that for NIST's deployed ML-KEM and ML-DSA standards, the algorithm requires vastly more quantum computation than existing attacks and poses no near-term practical threat.",
+    "zhHans": "2026 年 11 月 30 日，Anthropic 在 `anthropics/formal-math` 仓库公开四篇格密码理论论文及配套 Lean 4 形式化证明，说明全部数学结论由内部研究版 Claude 模型发现、形式化证明由 AI 模型编写。其中 283 页主论文针对包括部分 Ring-LWE 与 Module-LWE 在内的结构化格问题提出了“银河级”准多项式时间量子算法，其余三篇论文则涉及近似 SVP 归约及非结构化格的理论加固。此前于 11 月 16 日获负责任提前披露的独立机构密码学事件评审组（CIRG）同日发布初评，认可其渐近理论意义，但强调该算法作用于现行 NIST 标准（ML-KEM 与 ML-DSA）时所需量子计算资源远超已知攻击，短期内不构成任何现实安全威胁。"
+  },
+  "narrative": {
+    "en": "Anthropic's repository formalizes 132 main theorem statements and 190 intermediate results in Lean 4 checked via Comparator without assuming unproved conjectures, defining a quantum word RAM model in roughly 1,000 lines of code. CIRG welcomed the responsible disclosure and highlighted an important contrast: Anthropic reported no improvement in classical attacks on either structured or unstructured lattices, and no improvement in quantum attacks on unstructured lattices, whose security foundations were actually reinforced by the companion results. Notably, Anthropic and OpenAI later explicitly clarified on December 5 that these theoretical lattice papers are unrelated to the separate classical-cryptography weaknesses that triggered the December 2 NSA post-quantum advisory.",
+    "zhHans": "Anthropic 仓库通过 Lean 4 与 Comparator 形式化核验了 132 条主定理与 190 条中间结论，未假设未证猜想，并用约 1,000 行代码定义了量子字随机访问机（quantum word RAM）计算模型。CIRG 对负责任披露表示欢迎并指出关键区分：Anthropic 既未改进针对结构化或非结构化格的经典攻击，也未改进针对非结构化格的量子攻击，相反配套结论强化了非结构化格后量子密码的理论基础。值得注意的是，Anthropic 与 OpenAI 已在 12 月 5 日联合声明中明确澄清，这四篇格密码理论论文与触发 12 月 2 日 NSA 后量子警告的经典互联网加密弱点并无关联。"
+  },
+  "date": "2026-11-30",
+  "datePrecision": "day",
+  "categories": [
+    "capability"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 0,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [],
+  "claims": [
+    {
+      "id": "c02-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea012-c02-anthropic-lattices",
+        "ea012-c02-cirg",
+        "ea012-c02-qcr",
+        "ea012-c01-anthropic-joint"
+      ],
+      "text": {
+        "en": "On November 30, 2026, Anthropic published four AI-discovered lattice cryptography papers (132 formalized main theorems in Lean 4) led by a 283-page quasi-polynomial quantum algorithm for structured lattices; CIRG assessed the attack as purely asymptotic ('galactic') with no improvement on classical attacks or practical threat to NIST ML-KEM/ML-DSA.",
+        "zhHans": "2026 年 11 月 30 日，Anthropic 公布四篇由内部 Claude 发现的格密码论文及 132 条主定理的 Lean 4 形式化证明（主论文 283 页，提出结构化格准多项式量子算法）；CIRG 初评认为该攻击属纯渐近“银河级”结果，未改进经典攻击，对 NIST ML-KEM/ML-DSA 无现实威胁。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea012-c02-anthropic-lattices",
+      "supports": [
+        "c02-fact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c02-cirg",
+      "supports": [
+        "c02-fact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c02-qcr",
+      "supports": [
+        "c02-fact"
+      ]
+    },
+    {
+      "sourceId": "ea012-c01-anthropic-joint",
+      "supports": [
+        "c02-fact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "alpoge-claude-riemann-hypothesis-proof-2026",
+    "openai-anthropic-cryptography-nsa-pqc-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "reviewedAt": "2026-12-07",
+    "lastSourceCheckAt": "2026-12-07",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea012-20261207/anthropic-claude-lattice-quantum-algorithm-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-07",
+        "changeType": "created",
+        "summary": "EA-012 v2.4 staging event created and independently audited by antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f"
+      }
+    ],
+    "publishedAt": "2026-12-07"
+  }
+}
