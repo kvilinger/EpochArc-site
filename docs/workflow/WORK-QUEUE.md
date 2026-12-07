@@ -1,6 +1,6 @@
 # 当前工作清单与接手状态
 
-最后核对：**2026-12-01 UTC**。维护者：当前协调 Agent；任务 owner 另记。
+最后核对：**2026-12-07 UTC**。维护者：当前协调 Agent；任务 owner 另记。
 
 这是当前待办的唯一索引，不是编辑规则、自动调度器或发布授权。规则见 [EDITORIAL-STANDARD](EDITORIAL-STANDARD.md)，执行见 [WORKFLOW](WORKFLOW.md)，认领规则见 [根目录 AGENTS.md](../../AGENTS.md)。旧批次中的 status/progress/README 只是当时快照；冲突时核对 Git、实际批准及发布报告，不能按文件名猜测。
 
@@ -36,6 +36,20 @@
 ## 当前任务卡
 
 状态与认领字段定义见文末。优先顺序不是执行授权。
+
+### EA-012：新一轮增量发现与内容生产（2026-11-30 至 2026-12-07 UTC）
+
+- status：`done`
+- 最新授权：2026-12-07T23:45:24Z（本地 2026-12-08T07:45:24+08:00）用户明确回复「批准」，批准 `EA012_EXACT_APPROVAL_REQUEST.json`（SHA-256: `c5be3d8e4f0b614904b94761e8517ad60bf090b8440406672ba1cbe3cb16cb45`）对应的全部 20 条事件、60 条新来源及白名单提交/推送/线上核验
+- owner / claimedAtUTC：antigravity-eb6ae22d / 2026-12-07T13:09:30Z
+- baseCommit / workspace：发布父提交 `4e09dc20e4a744e15c047060677aea5575a4692c` / `/Users/gang/pi-cwd-20260526/epocharc-workspace/active/2026-11-30-to-2026-12-07-discover/`
+- 已完成、精确批准、推送并公网核验（勿重复发布）：
+  - **正式内容与治理记录**：写入 20 条 `status: "published"`（`publishedAt: "2026-12-07"`）新事件（含 1 条 L2：`eu-ai-act-nudification-ban-watermark-effective-2026` [`L2-GOVERNANCE`, idx 4]，与 19 条 L1 [`12` 条有实质影响分含 C01 `idx 3` + `7` 条零外部影响]），尾部追加 60 条 `ea012-*` 来源（存量 814 条零改动，合计 874 条），写入 `governance/runs/latest-data-full-2026-12-07.json`（`runDigest`: `9aad08636e5ecc9fba23b95ff7f57c05ad5f821963f3e38678e05957e7560463`）、20 份 `governance/reviews/ea012-20261207/*.json`、冻结证据 `governance/evidence/ea012-20261207/`（102/102 逐字校验原句）、真实人工批准上下文 `governance/evidence/2026-12-07/human/ea012-20-exact-approval-context.json`（SHA-256: `8470732415c77209de5ab29b0f993ab51b694e2fdd57044cb37186b09d728a10`）及 20 份 `governance/approvals/*.json`。另按 `EVID-03` 如实留置 1 项（`C06` `ias-anonymous-lean-resolution-singularities-20261206`：IAS 主页 HTTP 403 且匿名作者无 AI 证明实证）。
+  - **独立复核与正式库验收**：独立只读子会话 `antigravity-subagent:711d2f32-adb3-4c98-b878-b4a7ae61736f`（模型 `gemini-4-neon-high`，同模型家族独立只读会话，非跨模型校准实验）Round 1 `REVISE_REQUIRED`（11 项阻断问题全量修复并补抓 7 份原始来源）→ Round 2 签发 **`ACCEPT`**（0 阻断项，`bilingualParity: true`，`provenanceIntegrity: true`）；正式仓库执行 `python3 -B scripts/validate_all.py`（0 错误，286 事件 / 874 来源 / 4 方向 / 6 主线，6 历史警告）、`report_impact_batch.py`（`flags: []`）、`npm run test:editorial`、`npm run test:impact-ui`（6/6）、`npm run build`（300 EN + 300 zh-hans 页 / 600 sitemap URL / 187.7 KB `rss.xml`）及 `npm run test:seo`（10/10）全部通过。
+  - **白名单提交与推送**：128 路径白名单提交并推送至 `origin/main`：**`927634a9424bba11eeb3d33e4624c4579170281f`**。
+  - **公网核验（`2026-12-07T23:48:50Z`，严格 HTTPS TLS，报告 `production-verification.json`、`release-report.json`）**：`data/events.json`（286 条）、`data/events_summary.json`（286 条）、`data/sources.json`（874 条）、`rss.xml`（286 条）4 份核心文件 SHA-256 与构建产物 100% 字节级一致；`sitemap.xml`（600 URL，含全部 40 个新增双语路由，唯一差异仅为 Cloudflare Pages UTC `2026-12-07` 与本地 UTC+8 `2026-12-08` 在 8 个静态索引页上的 `<lastmod>` 日期，其余 0 差异）；42/42 双语页面（2 个首页 + 40 个新事件中英文详情页）均返回 HTTP 200 且 canonical 与标题匹配；4/4 `/governance/*` 探测返回 HTTP 404，治理材料未公开暴露。
+- blocker：无
+- nextAction：无（本批次已结案上线；勿重复发布；下一次增量发现请从 `2026-12-07` 起算）
 
 ### EA-011：新一轮增量发现与内容生产（2026-11-24 至 2026-11-30 UTC）
 
