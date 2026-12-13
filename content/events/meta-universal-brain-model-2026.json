@@ -1,0 +1,128 @@
+{
+  "id": "meta-universal-brain-model-2026",
+  "slug": "meta-universal-brain-model-2026",
+  "title": {
+    "en": "Meta FAIR Releases Universal Brain Model Pretrained on 113,000 Hours of Multi-Modal Human Neuroimaging",
+    "zhHans": "Meta FAIR 发布通用大脑基础模型 Universal Brain Model，基于 11.3 万小时多模态人脑记录预训练"
+  },
+  "searchSummary": {
+    "en": "Meta FAIR released the Universal Brain Model and NeuralBench (74 tasks) on Dec 9, unifying EEG, MEG, iEEG, fMRI, and fNIRS recordings across 526 studies (>35,000 people) with MIT code and CC BY-NC 4.0 weights.",
+    "zhHans": "Meta FAIR 于 12 月 9 日发布通用大脑模型与涵盖 74 项任务的 NeuralBench 基准，在统一编码器下整合来自 526 项研究、逾 3.5 万人的 11.3 万小时 EEG/MEG/iEEG/fMRI/fNIRS 数据，开放 MIT 代码与 CC BY-NC 4.0 权重。"
+  },
+  "summary": {
+    "en": "On December 9, 2026, Meta FAIR's Brain & AI team publicly released the Universal Brain Model alongside its GitHub repository (facebookresearch/universal-brain) and the 74-task NeuralBench evaluation suite. Pretrained by masked-recording prediction on 113,000 hours of human brain activity from 526 studies and more than 35,000 participants spanning five recording modalities—EEG, MEG, intracranial EEG (iEEG), fMRI, and fNIRS—the single shared-encoder architecture ranks first across every device track on NeuralBench according to Meta FAIR, with code released under MIT and model weights under CC BY-NC 4.0.",
+    "zhHans": "2026 年 12 月 9 日，Meta FAIR 旗下 Brain & AI 团队公开发布通用大脑基础模型（Universal Brain Model）、GitHub 仓库（facebookresearch/universal-brain）及包含 74 项任务的 NeuralBench 评测集。该模型通过遮蔽重构方式，在来自 526 项研究、超过 35,000 名受试者的 113,000 小时人脑活动记录上完成预训练，横跨 EEG、MEG、颅内脑电（iEEG）、fMRI 与 fNIRS 五类神经成像设备；据 Meta FAIR 公布，这一统一编码器架构在 NeuralBench 全部五类设备赛道均位列第一，并同步以 MIT 许可开放代码、以 CC BY-NC 4.0 许可开放模型权重。"
+  },
+  "narrative": {
+    "en": "Neuroscience modeling has historically been fragmented across device-specific architectures, datasets, and benchmarks—from scalp electrical fields (EEG) and magnetic fields (MEG) to invasive electrodes (iEEG) and hemodynamic imaging (fMRI and fNIRS). By unifying all five modalities inside one pretrained encoder and releasing both code and non-commercial research weights on December 9, Meta FAIR provides academic neuroscientists with a shared baseline across tasks ranging from sleep-stage scoring and epileptic seizure detection to speech and image decoding. Independent clinical validation and third-party replication outside NeuralBench remain ahead, and the CC BY-NC 4.0 weight license restricts direct commercial deployment.",
+    "zhHans": "神经科学建模长期受限于设备壁垒，头皮脑电（EEG）、脑磁图（MEG）、颅内电极（iEEG）及血氧成像（fMRI、fNIRS）各自依赖独立的数据集、模型架构与评价标准。Meta FAIR 将五类模态整合进单一预训练编码器并同步开放代码与非商业研究权重，为学界在睡眠分期、癫痫发作检测到语言与视觉解码等 74 项任务上提供了统一基线。不过，模型目前仅公布了 Meta 团队主导的 NeuralBench 评测结果，独立第三方临床复现尚待开展，且权重采用 CC BY-NC 4.0 协议限制了直接商业使用。"
+  },
+  "date": "2026-12-09",
+  "datePrecision": "day",
+  "categories": [
+    "capability"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Public release of Universal Brain Model code (MIT), pretrained weights (CC BY-NC 4.0), and NeuralBench immediately gives neuroscience researchers a unified open foundation model spanning five neuroimaging modalities.",
+        "zhHans": "Universal Brain Model 开放 MIT 代码、CC BY-NC 4.0 预训练权重及 NeuralBench 基准，直接为神经科学研究者提供了横跨五类脑成像设备的统一开源基础模型。"
+      },
+      "affectedGroups": [
+        "researchers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c03-meta-readme",
+        "ea013-c03-thedecoder"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c03-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c03-meta-blog",
+        "ea013-c03-meta-commits",
+        "ea013-c03-thedecoder"
+      ],
+      "text": {
+        "en": "On December 9, 2026, Meta FAIR released the Universal Brain Model pretrained on 113,000 hours of EEG, MEG, iEEG, fMRI, and fNIRS recordings from 526 studies and over 35,000 people alongside the 74-task NeuralBench suite, MIT-licensed code, and CC BY-NC 4.0 weights.",
+        "zhHans": "2026 年 12 月 9 日，Meta FAIR 发布基于 526 项研究、逾 3.5 万人共 11.3 万小时 EEG/MEG/iEEG/fMRI/fNIRS 数据预训练的通用大脑基础模型及 74 项任务的 NeuralBench 基准，并开放 MIT 代码与 CC BY-NC 4.0 权重。"
+      }
+    },
+    {
+      "id": "c03-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c03-meta-readme",
+        "ea013-c03-thedecoder"
+      ],
+      "text": {
+        "en": "Openly releasing a single encoder covering five previously siloed neuroimaging devices immediately broadens cross-device foundation-model tooling for academic neuroscience.",
+        "zhHans": "将五类原本割裂的脑成像设备统一于单一开源编码器并公开权重与基准，直接拓宽了神经科学学界的跨模态基础模型研究工具。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea013-c03-meta-blog",
+      "supports": [
+        "c03-fact"
+      ]
+    },
+    {
+      "sourceId": "ea013-c03-meta-commits",
+      "supports": [
+        "c03-fact"
+      ]
+    },
+    {
+      "sourceId": "ea013-c03-thedecoder",
+      "supports": [
+        "c03-fact",
+        "c03-impact"
+      ]
+    },
+    {
+      "sourceId": "ea013-c03-meta-readme",
+      "supports": [
+        "c03-impact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "deepmind-cellgemma-open-cell-model-2026",
+    "google-medgemma-2-open-health-models-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "reviewedAt": "2026-12-13",
+    "lastSourceCheckAt": "2026-12-13",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea013-20261213/meta-universal-brain-model-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-13",
+        "changeType": "created",
+        "summary": "EA-013 v2.4 staging event created and independently audited by antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3"
+      }
+    ],
+    "publishedAt": "2026-12-13"
+  }
+}

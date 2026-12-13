@@ -1,0 +1,199 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "nvidia-q3-10q-megaspeed-subpoena-2026",
+  "subjectDigest": "3c21e04d850f902c2cb17ef2e17ddd5fc382310223ca35dcdfcf6231f29c4808",
+  "inputsDigest": "9fd60b207d6353be5ca583fca926040978f345c75bdc4042567589fd66fe472c",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "nvidia-q3-10q-megaspeed-subpoena-20261209",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c16-fact"
+  ],
+  "identity": {
+    "seriesId": "nvidia-governance-and-export-compliance-2026",
+    "action": "nvidia-files-q3-fy27-form-10q",
+    "stage": "disclosed",
+    "dateBasis": "2026-12-09 SEC EDGAR filing date, corroborated by TechCrunch (Dec 9) and Morningstar UK (Dec 10).",
+    "deduplicationReason": "Standalone formal Form 10-Q filing with new Megaspeed grand jury subpoena, Taiwan compliance review, and 11 risk factors; intentionally kept separate from EA-012's Dec 4 Form 12b-25 delay notice without altering the published Dec 4 event.",
+    "comparedEventIds": [
+      "nvidia-10q-delay-internal-control-weaknesses-2026",
+      "nvidia-jensen-huang-reinstatement-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is a mandatory SEC regulatory disclosure (Form 10-Q) detailing federal subpoenas, export-control compliance reviews, and financial-control weaknesses."
+  },
+  "significance": {
+    "rationale": "Major formal SEC filing revealing a federal grand jury subpoena and expanded export-control/Neocloud risks at the dominant AI chip supplier, but represents disclosure of ongoing investigations rather than a final enforcement penalty or binding judgment.",
+    "whyNotHigher": "L2-GOVERNANCE requires binding enforcement action, sanction, or precedential ruling; investigations and self-reviews remain ongoing.",
+    "whyNotLower": "L1 captures an official SEC Form 10-Q from Nvidia with verified multi-agency subpoena and material-fine risk disclosures.",
+    "comparisonEventIds": [
+      "nvidia-10q-delay-internal-control-weaknesses-2026",
+      "us-bis-remote-access-ai-chips-rule-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "Form 10-Q discloses active subpoenas and reviews; no fine, indictment, or restatement order has been issued.",
+            "evidenceIds": [
+              "c16-ev-sec-1",
+              "c16-ev-sec-2"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": true,
+            "rationale": "Filing also documents five-country BIS licensing rules and Neocloud financing headwinds affecting external data-center partners.",
+            "evidenceIds": [
+              "c16-ev-sec-3"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "No final enforcement adjudication yet.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "economic_disruption",
+      "observation": "observed",
+      "evidenceIds": [
+        "c16-ev-sec-1",
+        "c16-ev-sec-2",
+        "c16-ev-mstar-1"
+      ],
+      "observedSince": "2026-12-09",
+      "observedUntil": "2026-12-13",
+      "baseline": "Prior quarter's Form 10-Q contained three risk-factor warnings without disclosed Megaspeed grand jury subpoena details, Taiwan compliance review fine warnings, or Neocloud financing-delay acknowledgments.",
+      "outcome": "December 9 Form 10-Q expanded to 11 risk factors documenting active federal criminal/regulatory probes, potential material export fines, and Neocloud partner capital/land/power delays.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "All financial figures, subpoena details, and risk-factor language are verified directly in Nvidia's SEC EDGAR Form 10-Q and corroborated by TechCrunch and Morningstar UK.",
+    "evidenceIds": [
+      "c16-ev-sec-1",
+      "c16-ev-tc-1",
+      "c16-ev-mstar-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Active securities class-action litigation and multi-agency federal investigations scrutinize Nvidia's Megaspeed disclosures and export-control compliance.",
+    "evidenceIds": [
+      "c16-ev-sec-1"
+    ]
+  },
+  "limitations": [
+    "SEC Form 10-Q risk factors are forward-looking/disclosure statements; whether federal probes or the Taiwan review result in material penalties or restatements remains undetermined as of 2026-12-13."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for nvidia-q3-10q-megaspeed-subpoena-2026."
+  },
+  "evidence": [
+    {
+      "id": "c16-ev-sec-1",
+      "sourceId": "ea013-c16-sec-10q",
+      "claimId": "c16-fact",
+      "originId": "nvidia-2026-12-09-q3-fy27-10q",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Legal proceedings / Megaspeed subpoena",
+      "quote": "the U.S. Attorney’s Office for the Northern District of California served NVIDIA with a grand jury subpoena seeking information concerning Megaspeed and related entities and individuals.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "artifact": "governance/evidence/ea013-20261213/sources/c16-sec-10q-2026-12-09.txt",
+      "sha256": "09b6498b50ab429720c3a10108b4e7029b99e5b7030c4b6f7f2bc0a591fb3c3c"
+    },
+    {
+      "id": "c16-ev-sec-2",
+      "sourceId": "ea013-c16-sec-10q",
+      "claimId": "c16-impact",
+      "originId": "nvidia-2026-12-09-q3-fy27-10q",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Export Control Compliance note",
+      "quote": "We continue to review certain Taiwan deliveries of controlled products involving one customer to ensure compliance with U.S. export rules and regulations. If we have violated applicable export control rules and regulations with respect to these deliveries, we will self-report and could be subject to fines and penalties.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "artifact": "governance/evidence/ea013-20261213/sources/c16-sec-10q-2026-12-09.txt",
+      "sha256": "09b6498b50ab429720c3a10108b4e7029b99e5b7030c4b6f7f2bc0a591fb3c3c"
+    },
+    {
+      "id": "c16-ev-sec-3",
+      "sourceId": "ea013-c16-sec-10q",
+      "claimId": "c16-fact",
+      "originId": "nvidia-2026-12-09-q3-fy27-10q",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Export controls five-country licensing",
+      "quote": "The new export control rules also require a BIS license for exports and reexports to, and transfers within, Brazil, Indonesia, Malaysia, Singapore and Thailand of covered advanced computing products regardless of the end-use or end-user, unless a specified exclusion applies.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "artifact": "governance/evidence/ea013-20261213/sources/c16-sec-10q-2026-12-09.txt",
+      "sha256": "09b6498b50ab429720c3a10108b4e7029b99e5b7030c4b6f7f2bc0a591fb3c3c"
+    },
+    {
+      "id": "c16-ev-tc-1",
+      "sourceId": "ea013-c16-techcrunch",
+      "claimId": "c16-fact",
+      "originId": "techcrunch-2026-12-09-nvidia-10q",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 1",
+      "quote": "Nvidia on Wednesday filed its official, delayed quarterly 10-Q report with the SEC and, as expected, its Risk Factors section was substantial. Nvidia issued 11 beefy risk factor warnings in this report, compared to the three it had from the previous quarter.",
+      "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c16-techcrunch-nvidia.txt",
+      "sha256": "cdf4c856087df7b4891e213fd28d6273e5db0464954ab4cc1ac85d2a5b2a4988"
+    },
+    {
+      "id": "c16-ev-tc-2",
+      "sourceId": "ea013-c16-techcrunch",
+      "claimId": "c16-limitation",
+      "originId": "techcrunch-2026-12-09-nvidia-10q",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Financial controls paragraph",
+      "quote": "While it didn’t restate any of its historical financial results (even for this quarter), it warns it might have to do that in the future.",
+      "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c16-techcrunch-nvidia.txt",
+      "sha256": "cdf4c856087df7b4891e213fd28d6273e5db0464954ab4cc1ac85d2a5b2a4988"
+    },
+    {
+      "id": "c16-ev-mstar-1",
+      "sourceId": "ea013-c16-morningstar",
+      "claimId": "c16-impact",
+      "originId": "morningstar-2026-12-10-nvidia-10q",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Neocloud analysis paragraph",
+      "quote": "We raise an eyebrow at the risk disclosure that Neoclouds “have experienced, and may continue to experience, delays or changes in planned capital raising and challenges securing land and power.”",
+      "url": "https://global.morningstar.com/en-gb/stocks/nvidia-10-q-filing-overcomes-one-many-steps-needed-resolve-companys-turmoil",
+      "artifact": "governance/evidence/ea013-20261213/sources/c16-morningstar.txt",
+      "sha256": "178b361d1465f4b9d0fc49127a515363b087beb880bf2f2b3ab2da5ba72f09bf"
+    }
+  ]
+}

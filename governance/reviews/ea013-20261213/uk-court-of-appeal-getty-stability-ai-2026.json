@@ -1,0 +1,214 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "uk-court-of-appeal-getty-stability-ai-2026",
+  "subjectDigest": "fa3080a9511198de93d2042b20b5639478c38d42cbf67f438f22e189f833c7f3",
+  "inputsDigest": "92fcbf407454e02c5097da842ddcdeed5f454e16810bebb2bb7a1d5e07019edf",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "uk-court-of-appeal-getty-stability-ai-20261210",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c12-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-copyright-appellate-precedents",
+    "action": "uk-court-of-appeal-dismisses-getty-appeal",
+    "stage": "judgment",
+    "dateBasis": "2026-12-10 official judgment hand-down date ('10.30am on 10 December 2026', [2026] EWCA Civ 1599).",
+    "deduplicationReason": "First UK appellate judgment on AI model weights and secondary copyright infringement; distinct from Nov 2025 High Court ruling and foreign copyright cases.",
+    "comparedEventIds": [
+      "suno-gema-copyright-ruling-2026",
+      "ninth-circuit-github-copilot-dmca-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is a binding appellate court judgment interpreting statutory UK copyright law (CDPA 1988 ss.22, 23, 27(3)) for AI models."
+  },
+  "significance": {
+    "rationale": "Meets all three L2-GOVERNANCE criteria: unanimous binding appellate precedent ([2026] EWCA Civ 1599), applies beyond Getty and Stability AI to all providers deploying overseas-trained AI model weights electronically in the UK, and verified by unaffiliated legal analysis from A&O Shearman plus UK press quoting independent IP counsel at Simkins.",
+    "whyNotHigher": "L3 requires >=365 days of observed cross-category structural impact; potential UK Supreme Court appeal or parliamentary statutory reform remains ahead.",
+    "whyNotLower": "Binding appellate statutory construction affecting every overseas-trained AI model deployed into the UK clearly satisfies L2-GOVERNANCE.",
+    "comparisonEventIds": [
+      "ninth-circuit-github-copilot-dmca-2026",
+      "suno-gema-copyright-ruling-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": true,
+            "rationale": "Unanimous Court of Appeal of England and Wales approved judgment [2026] EWCA Civ 1599 dismissing Getty's appeal.",
+            "evidenceIds": [
+              "c12-ev-court-1",
+              "c12-ev-court-2"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": true,
+            "rationale": "Interprets ss.22, 23, and 27(3) CDPA 1988 across England and Wales for all overseas-trained AI model weights distributed electronically in the UK (with BPI intervening on industry-wide impact).",
+            "evidenceIds": [
+              "c12-ev-aoshearman-1",
+              "c12-ev-cityam-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": true,
+            "rationale": "Unaffiliated London IP law firm A&O Shearman published detailed legal analysis (distinct from party counsel Fieldfisher/Bird & Bird/DLA Piper listed in judgment header), corroborated by City A.M. quoting Simkins IP partner Nick Eziefula.",
+            "evidenceIds": [
+              "c12-ev-aoshearman-1",
+              "c12-ev-aoshearman-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "paradigm_shift",
+      "observation": "observed",
+      "evidenceIds": [
+        "c12-ev-court-3",
+        "c12-ev-aoshearman-1"
+      ],
+      "observedSince": "2026-12-10",
+      "observedUntil": "2026-12-13",
+      "baseline": "The November 2025 High Court judgment ([2025] EWHC 2862 (Ch)) had held that intangible AI models could qualify as 'articles' under CDPA while rejecting 'infringing copy' status, leaving appellate uncertainty.",
+      "outcome": "The UK Court of Appeal unanimously narrowed 'article' strictly to tangible objects and reaffirmed that non-memorizing weights are not 'infringing copies', establishing binding UK appellate precedent.",
+      "materialChange": true
+    },
+    {
+      "dimension": "economic_disruption",
+      "observation": "observed",
+      "evidenceIds": [
+        "c12-ev-aoshearman-1",
+        "c12-ev-cityam-1"
+      ],
+      "observedSince": "2026-12-10",
+      "observedUntil": "2026-12-13",
+      "baseline": "UK creative rightsholders sought to rely on CDPA secondary-infringement provisions against overseas-trained AI models deployed into the UK market.",
+      "outcome": "Dismissal of Getty's appeal closed the secondary-infringement route for non-memorizing electronic weights, prompting creative-industry counsel to warn of a route around UK copyright.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "debated",
+    "reason": "The legal holdings are undisputed as recorded in [2026] EWCA Civ 1599 and A&O Shearman's analysis, while policy implications are actively contested between AI developers and creative rightsholders.",
+    "evidenceIds": [
+      "c12-ev-court-1",
+      "c12-ev-aoshearman-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Creative-industry interveners (BPI) and IP practitioners (Simkins partner Nick Eziefula) criticized the outcome as leaving AI developers a route around UK copyright via overseas training, whereas the court emphasized territorial statutory boundaries.",
+    "evidenceIds": [
+      "c12-ev-cityam-1"
+    ]
+  },
+  "limitations": [
+    "Note on source independence: Bird & Bird LLP instructed counsel for Respondent Stability AI per judgment page 1, so Bird & Bird's client alert was excluded as an independent verification source in favor of unaffiliated law firm A&O Shearman."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for uk-court-of-appeal-getty-stability-ai-2026."
+  },
+  "evidence": [
+    {
+      "id": "c12-ev-court-1",
+      "sourceId": "ea013-c12-nationalarchives",
+      "claimId": "c12-fact",
+      "originId": "ewca-2026-12-10-getty-stability-1599",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Header and Conclusion paras 182–184",
+      "quote": "This judgment was handed down remotely at 10.30am on 10 December 2026 by circulation to the parties or their representatives by e-mail and by release to the National Archives.",
+      "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+      "artifact": "governance/evidence/ea013-20261213/sources/c12-nationalarchives.txt",
+      "sha256": "6faf1801e763160d221ffd7688b4d48788c341e43ba29d0ad7dedb2ae6d45454"
+    },
+    {
+      "id": "c12-ev-court-3",
+      "sourceId": "ea013-c12-nationalarchives",
+      "claimId": "c12-impact",
+      "originId": "ewca-2026-12-10-getty-stability-1599",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Overall conclusion para 182",
+      "quote": "For the reasons given above I would dismiss Getty’s appeal.",
+      "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+      "artifact": "governance/evidence/ea013-20261213/sources/c12-nationalarchives.txt",
+      "sha256": "6faf1801e763160d221ffd7688b4d48788c341e43ba29d0ad7dedb2ae6d45454"
+    },
+    {
+      "id": "c12-ev-court-2",
+      "sourceId": "ea013-c12-nationalarchives",
+      "claimId": "c12-limitation",
+      "originId": "ewca-2026-12-10-getty-stability-1599",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 2",
+      "quote": "Unlike in some disputes which are before the courts in some jurisdictions, it is not suggested that the Model has “memorised” any of the Copyright Works, whether as a result of overfitting or otherwise.",
+      "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+      "artifact": "governance/evidence/ea013-20261213/sources/c12-nationalarchives.txt",
+      "sha256": "6faf1801e763160d221ffd7688b4d48788c341e43ba29d0ad7dedb2ae6d45454"
+    },
+    {
+      "id": "c12-ev-aoshearman-1",
+      "sourceId": "ea013-c12-aoshearman",
+      "claimId": "c12-impact",
+      "originId": "aoshearman-2026-12-11-getty-stability",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Summary paragraph 3",
+      "quote": "The decision confirms that UK secondary copyright liability only extends to model weights trained overseas if they are imported into the UK in tangible form and contain or store a copy of the original works. Broader issues surrounding potential copyright infringement during AI training and possible liability for making models available are left unresolved.",
+      "url": "https://www.aoshearman.com/en/insights/stability-ai-not-liable-for-uk-secondary-copyright-infringement",
+      "artifact": "governance/evidence/ea013-20261213/sources/c12-aoshearman.txt",
+      "sha256": "1440a69ee8759215e3e6f56be1a16b179ab005f19d7cc40fa855c4993537bf1d"
+    },
+    {
+      "id": "c12-ev-aoshearman-2",
+      "sourceId": "ea013-c12-aoshearman",
+      "claimId": "c12-fact",
+      "originId": "aoshearman-2026-12-11-getty-stability",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Issue 1 conclusion",
+      "quote": "Accordingly, the word “article” in relation to secondary copyright infringement was found to refer to a tangible article. Because the downloads of the Stable Diffusion model weights, which were transmitted to the UK, were not tangible, Getty’s claim for secondary infringement failed.",
+      "url": "https://www.aoshearman.com/en/insights/stability-ai-not-liable-for-uk-secondary-copyright-infringement",
+      "artifact": "governance/evidence/ea013-20261213/sources/c12-aoshearman.txt",
+      "sha256": "1440a69ee8759215e3e6f56be1a16b179ab005f19d7cc40fa855c4993537bf1d"
+    },
+    {
+      "id": "c12-ev-cityam-1",
+      "sourceId": "ea013-c12-cityam",
+      "claimId": "c12-impact",
+      "originId": "cityam-2026-12-10-getty-stability",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Industry reaction",
+      "quote": "Nick Eziefula, partner and intellectual property lawyer at Simkins, said it is “disappointing result for the creative industries, leaving AI developers with a potential route around UK copyright protections by training their models overseas.”",
+      "url": "https://www.cityam.com/uk-courts-set-defining-boundary-on-ai-and-copyright-as-getty-images-loses-appeal/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c12-cityam.txt",
+      "sha256": "ca0afc3050464676fb866a38e4994ced294c2fec45edc92afd2c66cac0949422"
+    }
+  ]
+}

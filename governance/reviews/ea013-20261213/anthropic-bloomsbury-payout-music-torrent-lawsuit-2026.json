@@ -1,0 +1,182 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "anthropic-bloomsbury-payout-music-torrent-lawsuit-2026",
+  "subjectDigest": "ae0483fab5dddbe83168ec46ca310ec4f3f5ef08379ce00f153f4483ea544f65",
+  "inputsDigest": "c0c618a078a61171269e1e2c9ff844b47f3c62749a67cbb3ce25c00432b5e9ab",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "anthropic-bloomsbury-payout-music-torrent-lawsuit-20261208",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c25-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-shadow-library-copyright-settlements-and-litigation",
+    "action": "bloomsbury-first-bartz-payout-and-music-publishers-amended-complaint",
+    "stage": "disclosed",
+    "dateBasis": "2026-12-08 Bloomsbury initial payout disclosure reported by The Independent ('08 December 2026'), paired with Dec 10 Tom's Hardware coverage of the Bartz-linked music-publisher third amended complaint.",
+    "deduplicationReason": "Distinct Dec 2026 disbursement milestone and Bartz-discovery music-lawsuit escalation; no prior Bartz payout event in catalog.",
+    "comparedEventIds": [
+      "nvidia-pirated-books-adobe-amended-complaint-2026",
+      "suno-gema-copyright-ruling-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "society",
+    "reason": "Core action captures concrete creator/publisher economic payouts and escalating rightsholder copyright claims reshaping AI-creative-industry compensation."
+  },
+  "significance": {
+    "rationale": "First tangible multi-million-pound publisher payout under the $1.5B Bartz settlement paired with a major $3B+ amended music-publisher complaint, but involves a single company's settlement/litigation without a new binding appellate precedent or 90-day multi-population societal measurement.",
+    "whyNotHigher": "L2-SOCIETY requires >=90 days of measured behavior change across >=2 independent populations; L2-GOVERNANCE requires a binding appellate precedent beyond named parties.",
+    "whyNotLower": "L1 captures verified real-world disbursement (£7.2M) under the largest U.S. copyright settlement and major discovery-driven music litigation.",
+    "comparisonEventIds": [
+      "suno-gema-copyright-ruling-2026",
+      "nvidia-pirated-books-adobe-amended-complaint-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SOCIETY",
+        "criteria": {
+          "measured_behavior_change": {
+            "value": false,
+            "rationale": "Documents concrete settlement payout and amended litigation rather than a longitudinal population behavior study.",
+            "evidenceIds": [
+              "c25-ev-ind-1",
+              "c25-ev-toms-1"
+            ]
+          },
+          "independent_populations": {
+            "value": null,
+            "rationale": "Not a multi-population longitudinal study.",
+            "evidenceIds": []
+          },
+          "observed_days": {
+            "value": null,
+            "rationale": "Observed Dec 8–13, 2026 (<90 days).",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "economic_disruption",
+      "observation": "observed",
+      "evidenceIds": [
+        "c25-ev-ind-1",
+        "c25-ev-toms-1"
+      ],
+      "observedSince": "2026-12-08",
+      "observedUntil": "2026-12-13",
+      "baseline": "Major AI book-copyright settlements had not yet resulted in disclosed multi-million-pound publisher cash disbursements, nor had Bartz torrenting admissions been leveraged into a $3B+ third amended music-publisher complaint.",
+      "outcome": "Bloomsbury received an initial £7.2M payout from Anthropic's $1.5B settlement (clearing $10M acquisition debt and sharing proceeds with authors), while UMG, Concord, and ABKCO filed an amended complaint seeking $107.1M + $3.18B.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "debated",
+    "reason": "Bloomsbury's £7.2M receipt is reported by The Independent and the UMG/Concord/ABKCO third amended filing is reported by Tom's Hardware; liability in the music suit remains actively contested.",
+    "evidenceIds": [
+      "c25-ev-ind-1",
+      "c25-ev-toms-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Music publishers allege willful infringement and BitTorrent distribution liability seeking $107.1M + $3.18B in statutory damages, which remains actively litigated.",
+    "evidenceIds": [
+      "c25-ev-toms-1",
+      "c25-ev-toms-2"
+    ]
+  },
+  "limitations": [
+    "Bloomsbury's RNS regulatory filing and the federal music-lawsuit docket PDF were not directly archived; figures are verified via The Independent and Tom's Hardware, keeping the executed Bartz books settlement distinct from the pending music-publisher complaint."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for anthropic-bloomsbury-payout-music-torrent-lawsuit-2026."
+  },
+  "evidence": [
+    {
+      "id": "c25-ev-ind-1",
+      "sourceId": "ea013-c25-independent",
+      "claimId": "c25-fact",
+      "originId": "independent-2026-12-08-bloomsbury-anthropic",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Harry Potter publisher Bloomsbury has received an initial £7.2 million payout following a landmark $1.5 billion (£1.1 billion) copyright settlement with artificial intelligence firm Anthropic in the United States .",
+      "url": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
+      "artifact": "governance/evidence/ea013-20261213/sources/c25-independent-anthropic.txt",
+      "sha256": "ae9b7c68fed62d019868e04bb3257840f151822dac7c7a031dc26053b59039b7"
+    },
+    {
+      "id": "c25-ev-ind-2",
+      "sourceId": "ea013-c25-independent",
+      "claimId": "c25-impact",
+      "originId": "independent-2026-12-08-bloomsbury-anthropic",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraphs 3–5",
+      "quote": "Bloomsbury confirmed that it will share settlement proceeds with its authors and expects to receive further financial instalments across the second half of its financial year.",
+      "url": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
+      "artifact": "governance/evidence/ea013-20261213/sources/c25-independent-anthropic.txt",
+      "sha256": "ae9b7c68fed62d019868e04bb3257840f151822dac7c7a031dc26053b59039b7"
+    },
+    {
+      "id": "c25-ev-toms-1",
+      "sourceId": "ea013-c25-tomshardware",
+      "claimId": "c25-fact",
+      "originId": "tomshardware-2026-12-10-anthropic-music-lawsuit",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "Universal Music Publishing Group, Concord, and ABKCO have filed a third amended complaint against Anthropic, its CEO Dario Amodei, and co-founder Benjamin Mann over the responses in a previous copyright lawsuit filed by authors Andrea Bartz, Charles Graeber, and Kirk Wallace Johnson.",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/lawsuit-claims-anthropic-ceo-dario-amodei-admitted-to-authorizing-torrented-music-for-use-training-ai-being-sued-for-usd107-million-over-700-works-identified-as-torrented-with-a-further-20-000-allegedly-illegally-used-for-ai-training",
+      "artifact": "governance/evidence/ea013-20261213/sources/c25-tomshardware.txt",
+      "sha256": "d363cdd8872996330338e8a8372358ed566bc45bf2c95fa0d7340c698a80a140"
+    },
+    {
+      "id": "c25-ev-toms-3",
+      "sourceId": "ea013-c25-tomshardware",
+      "claimId": "c25-impact",
+      "originId": "tomshardware-2026-12-10-anthropic-music-lawsuit",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Headline",
+      "quote": "$107 million lawsuit claims Anthropic CEO Dario Amodei admitted to authorizing torrented music for use training AI — over 700 works identified as torrented, with a further 20,000 allegedly illegally used for AI training",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/lawsuit-claims-anthropic-ceo-dario-amodei-admitted-to-authorizing-torrented-music-for-use-training-ai-being-sued-for-usd107-million-over-700-works-identified-as-torrented-with-a-further-20-000-allegedly-illegally-used-for-ai-training",
+      "artifact": "governance/evidence/ea013-20261213/sources/c25-tomshardware.txt",
+      "sha256": "d363cdd8872996330338e8a8372358ed566bc45bf2c95fa0d7340c698a80a140"
+    },
+    {
+      "id": "c25-ev-toms-2",
+      "sourceId": "ea013-c25-tomshardware",
+      "claimId": "c25-limitation",
+      "originId": "tomshardware-2026-12-10-anthropic-music-lawsuit",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Final paragraph",
+      "quote": "714 musical works were identified in the torrents, bringing the potential amount to $107.1 million, with a further $3.18 billion sought in the broader lawsuit involving 20,517 additional musical works allegedly used for AI training.",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/lawsuit-claims-anthropic-ceo-dario-amodei-admitted-to-authorizing-torrented-music-for-use-training-ai-being-sued-for-usd107-million-over-700-works-identified-as-torrented-with-a-further-20-000-allegedly-illegally-used-for-ai-training",
+      "artifact": "governance/evidence/ea013-20261213/sources/c25-tomshardware.txt",
+      "sha256": "d363cdd8872996330338e8a8372358ed566bc45bf2c95fa0d7340c698a80a140"
+    }
+  ]
+}

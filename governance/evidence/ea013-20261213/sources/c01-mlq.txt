@@ -1,0 +1,68 @@
+MIT mathematician's checks pass OpenAI's Lean Riemann and abc proofs | MLQ.ai Skip to content MLQ Home News Analysis Companies Models Investors Filings Infrastructure Tools Academy Following
+API
+Subscribe Sign in
+MLQ
+Home News Analysis Companies Models Investors Filings Infrastructure Tools Academy Following API Search companies
+Back to News
+AI ANTHROPIC OPENAI TECH
+MIT mathematician's checks pass OpenAI's Lean Riemann and abc proofs
+Updated Dec 12, 8:11 PM EST · Dec 12, 2026 · 6:12 PM · By MLQ.ai Newsroom · Edited by Peter Foy · 7 min read
+Key points
+MIT mathematician Andrew Sutherland's independent checks pass every test on OpenAI's Lean proof of the extended Riemann hypothesis, including the classical Riemann hypothesis statement [8] .
+For abc, three of four Lean challenges pass every check, including classical and effective abc; one auxiliary result fails OpenAI's Comparator tool on a proof-term mismatch [9] .
+The Schanuel proof, 1.4 million lines of Lean, passes every export check, but kernel replays stopped early for lack of memory, with no module rejected [10] .
+The checks confirm the Lean code proves OpenAI's formal statements; whether those match what the papers claim is not settled by them [8] .
+OpenAI added 12 manuscripts claiming proofs of Schanuel's conjecture, abc and the extended Riemann hypothesis to its math repository on Dec. 12 [1] [6] .
+Independent checks run by MIT mathematician Andrew Sutherland have passed OpenAI's Lean proof of the extended Riemann hypothesis and most of its abc proof, an outside check by a named mathematician of the 12 manuscripts OpenAI posted on Saturday, Dec. 12, claiming to settle Schanuel's conjecture, the abc conjecture and the Riemann hypothesis for every number field [1] [8] [9] .
+The checks verify that OpenAI's machine-checkable code proves the formal statements in its challenge files; they do not judge whether those statements say what the papers claim [8] . OpenAI calls its collection "raw research data, rather than polished academic papers" [6] . The papers were merged into OpenAI's public GitHub repository at 17:28 UTC on Dec. 12, bringing it to 748 manuscripts in 379 result families [6] [7] .
+What OpenAI claims
+The release has three parts [1] . Eight manuscripts on transcendence build a theory OpenAI calls "arithmetic tensor geometry," which it says grew out of the tensor results it posted on Nov. 24 [1] . The 21-page Schanuel paper, dated Dec. 9, states: "We prove Schanuel's conjecture" [2] . The conjecture says that if m complex numbers are linearly independent over the rationals, then at least m of those numbers and their exponentials are algebraically independent [2] .
+If correct, that settles questions that have been open for decades. The paper says e, pi, log pi, e to the power pi and pi to the power e are jointly algebraically independent, which means no nonzero polynomial with rational coefficients relates them, and that the four exponentials conjecture follows [2] . Through an earlier theorem of Macintyre and Wilkie, it also makes the first-order theory of the real exponential field decidable, answering a question posed by Tarski [1] [2] . The same family claims the algebraic independence of pi, zeta(3), zeta(5) and the other odd zeta values, Zagier's dimension formula for multiple zeta values, the Mumford-Tate conjecture for abelian varieties, and the Leopoldt and Gross-Kuz'min conjectures for every number field and prime [1] .
+Three Diophantine manuscripts claim an explicit constant for the abc conjecture, an effective version of Vojta's truncated height inequality for points of bounded degree with consequences for the strong Bombieri-Lang conjecture, and effective Zilber-Pink results for mixed Shimura varieties [1] [4] . A final 145-page paper claims that for every number field, all nontrivial zeros of its Dedekind zeta function lie on the critical line; for the rational numbers this is the classical Riemann hypothesis [1] [5] .
+What Lean checks, and what it doesn't
+OpenAI published Lean formalization notes with each family. It says Lean proves complex and p-adic Schanuel, the algebraic independence of e and pi, the four exponentials conjecture and the odd zeta value results [3] . The notes say the formal statements do not cover the papers' general tensor bounds, the monodromy theorem, the Mumford-Tate conjecture or the decidability of the real exponential field [3] .
+For the Diophantine family, OpenAI says Lean gives an explicit bound c ≤ Kε rad(abc)^(1+ε) for coprime positive integers with a + b = c, and proves abc over every number field [4] . For the Riemann family, it says Lean proves the extended Riemann hypothesis for Dedekind zeta functions of all number fields, the classical Riemann hypothesis and the generalized Riemann hypothesis for primitive Dirichlet characters [5] . A Lean proof checks that a formal statement follows from its axioms; mathematicians still have to confirm that the formal statements match the conjectures as stated.
+OpenAI says about 42% of the collection's top-line results are formalized and that some unformalized results "could have issues" [6] . OpenAI has previously withdrawn three of the 722 manuscripts in its first release ( our report ).
+An MIT mathematician's independent checks
+Andrew Sutherland, a senior research scientist in MIT's mathematics department who works on computational number theory, posted verification reports for all three Lean families on his MIT web page on Dec. 12 [8] [9] [10] [11] . The reports rebuild OpenAI's code at a fixed commit on a 192-core machine in a sandbox without network access, then run Lean's own kernel, the independent lean4lean checker and several external kernels on the result, "whatever OpenAI's own Comparator configuration enables" [8] .
+For the extended Riemann hypothesis family, the report reads "Current state: all pass" [8] . The proof is 1,081 modules and 199,784 lines of Lean on top of Mathlib; it built with zero errors, all five checked theorems depend only on Lean's three standard axioms, and both kernel replays accepted every module [8] . The checked statements include the classical Riemann hypothesis, written with Mathlib's definition and described in OpenAI's challenge file as the official Millennium Prize problem [8] .
+For the abc family, three of four challenges pass every check, including the classical and effective abc statements [9] . The fourth, a result called MinimalFourTermException, fails OpenAI's own Comparator tool because an auxiliary proof term differs between the challenge file and the solution; the report says the difference is in proofs of auxiliary propositions, not in any statement, and "cannot change what the theorems say" [9] .
+The Schanuel family is the largest, at 5,993 modules and 1,410,020 lines [10] . All nine of its challenges, including Schanuel's conjecture, the algebraic independence of e and pi and the four exponentials conjecture, pass every check run on the exported proofs, but the module-by-module kernel replays were stopped for lack of memory after 1,896 and 1,177 modules, with none rejected [10] . When MLQ.ai checked, the page still listed the run as in progress [10] .
+Each report carries the same caveat: "The statements checked are those in OpenAI's challenge files; whether they say what the papers claim is a separate question, not settled by these checks" [8] [9] [10] . No mathematician had publicly judged the papers' mathematics at the time of writing. Sutherland has posted similar reports on earlier AI-produced Lean proofs, including the Riemann hypothesis proofs in November and OpenAI's Dec. 4 four-dimensional Poincaré disproof [11] .
+Overlap with Anthropic's Alpöge
+OpenAI's update notes that on Dec. 7, Anthropic mathematician Levent Alpöge announced that he and a colleague had used Claude to obtain results on several of the same problems, covering the abc/Vojta family and the extended Riemann hypothesis, and had shared formal problem statements in Lean [1] . "We wanted to share our own approach," OpenAI wrote, pointing to a connection between number theory and its tensor geometry work [1] . MLQ.ai covered Alpöge's abc and Vojta claims ( our report ).
+The Riemann hypothesis was already the subject of competing AI claims. The Clay Mathematics Institute said on Dec. 2 it had not decided whether to award its $1 million Millennium Prize after Alpöge's Claude-assisted proof ( our report ), and Axiom posted a Lean proof of the extended Riemann hypothesis for totally real and CM number fields on Nov. 29 ( our report ). OpenAI's paper claims the result for every number field [5] . OpenAI's previous release, on Dec. 4, claimed a disproof of the smooth four-dimensional Poincaré conjecture ( our report ). Our scorecard of which AI math claims have been checked is here .
+OpenAI says it defers "to the math community completely on matters of credit, precedence, and concurrent work" [6] .
+Disclosure: MLQ.ai's newsroom uses AI tools, including Anthropic's Claude, to help produce its coverage.
+Companies mentioned
+Anthropic Private OpenAI Private
+Further sources
+[1] OpenAI math repository: history.md, December 12, 2026 update ↗ [2] OpenAI: Schanuel's conjecture (manuscript dated Dec. 9, 2026) ↗ [3] OpenAI math repository: Lean formalization scope, family 382 (transcendence) ↗ [4] OpenAI math repository: Lean formalization scope, family 383 (Diophantine probl… ↗ [5] OpenAI math repository: Lean formalization scope, family 384 (extended Riemann … ↗ [6] OpenAI math repository: README ↗ +5 more
+This article was produced by MLQ.ai's AI newsroom and checked against primary sources such as company filings, official releases and court documents. Reports from a single outlet are attributed. Editor: Peter Foy . How we work · Spotted an error? Tell us .
+More like this
+$100 AI audit flags reused figures in 17 top Alzheimer's labs
+Dec 13
+Anthropic's $200 Claude Ultra plan lists 10x Pro usage, not 20x
+Dec 12
+Gemini Live redesign lets you type and talk in the same session
+GOOGL · Dec 12
+Nvidia's 96 MW Aurora data center will throttle AI for the grid in 2027
+NVDA · Dec 12
+Video game lures slowed AI hacking agents 2.7x in Tracebit tests
+BABA · Dec 12
+MLQ Newsletter
+At the intersection of AI, tech, and markets.
+The stories that matter, in one email. Free, unsubscribe anytime.
+Subscribe
+You're subscribed!
+Share
+𝕏 f in ✉
+MLQ Pro
+Every report. All the data.
+Full research and analysis, 10+ years of financials, 13F ownership and AI infrastructure data, with filing alerts on the companies you follow.
+See MLQ Pro →
+MLQ
+News, research and data on frontier tech: AI, infrastructure and the companies behind them.
+Product News Analysis Companies Models Investors Infrastructure Filings API Pricing Company About Contact Support Legal Terms Privacy Disclaimer
+© 2026 MLQ.ai. Not investment advice. Data from SEC EDGAR and company filings.
+Home News Analysis Companies Following

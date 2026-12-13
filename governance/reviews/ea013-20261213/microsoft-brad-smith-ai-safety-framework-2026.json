@@ -1,0 +1,131 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "microsoft-brad-smith-ai-safety-framework-2026",
+  "subjectDigest": "888a6ee2fad31469180234464e62da77aacc0632c6e2d0ff9cc62cbc6d2b04c9",
+  "inputsDigest": "431ddd575e89cca89a5d0ddba97411c1da1b21d3ef1fb4477c4046bda965548d",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "microsoft-brad-smith-ai-safety-framework-20261208",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c20-fact"
+  ],
+  "identity": {
+    "seriesId": "frontier-lab-ai-safety-governance-proposals",
+    "action": "microsoft-releases-five-point-ai-safety-white-paper",
+    "stage": "proposed",
+    "dateBasis": "2026-12-08 publication date confirmed by CNN Business ('PUBLISHED Dec 8, 2026', 'wrote Microsoft President Brad Smith in a blog post Tuesday') and Fortune ('Dec. 8, 2026').",
+    "deduplicationReason": "Distinct Dec 8 Microsoft corporate policy white paper advocating outright statutory capability bans; separate from OpenAI's Nov 30 principles and Anthropic's Dec 8 terms update.",
+    "comparedEventIds": [
+      "openai-superintelligence-control-principles-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is a hyperscaler's public AI-safety policy white paper proposing statutory red lines on dangerous AI capabilities."
+  },
+  "significance": {
+    "rationale": "Notable corporate escalation calling for outright statutory bans on encryption-breaking and uncontrolled self-improving AI, but remains an unenforceable corporate white paper without enacted legislation or multi-lab binding commitments.",
+    "whyNotHigher": "L2-SAFETY-PRACTICE and L2-GOVERNANCE require concrete multi-organization operational adoption or binding legal rules; this is a proposed corporate white paper.",
+    "whyNotLower": "L1 documents a major hyperscaler's explicit shift toward advocating statutory AI capability prohibitions ahead of Capitol Hill lobbying.",
+    "comparisonEventIds": [
+      "openai-superintelligence-control-principles-2026",
+      "paris-call-ai-safety-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY-PRACTICE",
+        "criteria": {
+          "new_safety_practice": {
+            "value": false,
+            "rationale": "Proposes future federal legislation rather than enacting a verified operational practice across organizations.",
+            "evidenceIds": [
+              "c20-ev-cnn-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "Single-company policy proposal as of 2026-12-13.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "White paper proposals and Brad Smith's warnings are independently corroborated across CNN Business, Anadolu Agency (citing BBC Radio 4), and Fortune.",
+    "evidenceIds": [
+      "c20-ev-cnn-1",
+      "c20-ev-aa-1",
+      "c20-ev-fortune-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded on the white paper's contents.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Microsoft's primary blog URL (blogs.microsoft.com) returned HTTP 403 during strict-TLS archiving and was recorded without bypass; all facts are verified via three independent Tier 2 outlets (CNN Business, Anadolu Agency, and Fortune)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for microsoft-brad-smith-ai-safety-framework-2026."
+  },
+  "evidence": [
+    {
+      "id": "c20-ev-cnn-1",
+      "sourceId": "ea013-c20-cnn",
+      "claimId": "c20-fact",
+      "originId": "cnn-2026-12-08-microsoft-ai-law",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead and paragraph 3",
+      "quote": "“It’s imperative that governments and countries put dangerous AI capabilities off limits,” wrote Microsoft President Brad Smith in a blog post Tuesday.\nThe five-point proposal, detailed in a white paper ahead of Smith’s meetings with lawmakers on Capitol Hill today, goes further than other companies’ calls for regulation.",
+      "url": "https://edition.cnn.com/2026/12/08/tech/microsoft-ai-law",
+      "artifact": "governance/evidence/ea013-20261213/sources/c20-cnn.txt",
+      "sha256": "fe34398fccea4b7c42449f1e267278e24a6a5411255cc8d00e8765db535f8516"
+    },
+    {
+      "id": "c20-ev-aa-1",
+      "sourceId": "ea013-c20-aa",
+      "claimId": "c20-fact",
+      "originId": "aa-2026-12-09-microsoft-brad-smith",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "“I think if we stay on our current course, if we continue to do too little, then we're increasingly living on some borrowed time,” Smith told the BBC.",
+      "url": "https://www.aa.com.tr/en/artificial-intelligence/world-living-on-borrowed-time-over-ai-safety-microsoft-president-warns/4153039",
+      "artifact": "governance/evidence/ea013-20261213/sources/c20-aa.txt",
+      "sha256": "d757a6fd02e125bd5bfc506bb29f82657ab0d4d6123aada84bd0aeceea86317f"
+    },
+    {
+      "id": "c20-ev-fortune-1",
+      "sourceId": "ea013-c20-fortune",
+      "claimId": "c20-limitation",
+      "originId": "fortune-2026-12-10-microsoft-brad-smith",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 3",
+      "quote": "Smith predicted that the most likely near-term accident would be a cyber-based disruption of critical infrastructure, such as the water supply, food chain, or electrical grid. That could happen in the next 60 days, he said",
+      "url": "https://fortune.com/2026/12/10/microsoft-brad-smith-interview-ai-safety-accident-risk/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c20-fortune.txt",
+      "sha256": "f510c444e923608012e6f498d0bd0e768ad17b486a2055de45b140638d755d9e"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "openai-gpt-6-3-astra-2026",
+  "subjectDigest": "0e2a5c51695e576e6af5b074a526ed6803fa00f57ceba9f9bc3d5bd6acfee05b",
+  "inputsDigest": "cdfba4d60c0f221a3e9fcd334be561ce0f865b93d57a8b09068702b67631d079",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "openai-gpt-6-3-astra-20261211",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c06-fact"
+  ],
+  "identity": {
+    "seriesId": "openai-gpt-6-series",
+    "action": "general-availability-of-gpt-6-3-astra",
+    "stage": "available",
+    "dateBasis": "2026-12-11 OpenAI release announcement, Artificial Analysis independent benchmark report, and gihyo.jp coverage.",
+    "deduplicationReason": "Distinct successor model GPT-6.3 Astra released Dec 11, separate from Nov 17 GPT-6.2 Astra and Nov 26 usage-limits fix.",
+    "comparedEventIds": [
+      "openai-gpt-6-2-astra-sol-2026",
+      "openai-gpt62-usage-limits-fix-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is general availability release of a commercial frontier model across ChatGPT and API with pricing, speed, and quota updates."
+  },
+  "significance": {
+    "rationale": "Major frontier model launch with independent Artificial Analysis verification showing #2 intelligence at ~4x lower cost per task, but independent production deployments across >=2 unaffiliated organizations are not yet verified (AMD and Datadog quotes are vendor-curated).",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires >=2 unaffiliated production organizations independently verified adopting the release; vendor blog quotes alone do not satisfy independent verification.",
+    "whyNotLower": "L1 reflects immediate GA rollout with independently verified cost-performance gains and 3x subscriber usage expansion.",
+    "comparisonEventIds": [
+      "openai-gpt-6-2-astra-sol-2026",
+      "claude-fable-mythos-5-2-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Triples paid ChatGPT usage vs. GPT-6.2 Astra, increases API speed 25%, and delivers #2 Intelligence Index at ~4x lower task cost than #1.",
+            "evidenceIds": [
+              "c06-ev-openai-1",
+              "c06-ev-aa-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "Only vendor-selected early tester quotes (AMD, Datadog) appear in OpenAI's blog; >=2 unaffiliated production orgs not independently verified.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c06-ev-openai-1",
+        "c06-ev-aa-1"
+      ],
+      "observedSince": "2026-12-11",
+      "observedUntil": "2026-12-13",
+      "baseline": "GPT-6.2 Astra had 1/3 the ChatGPT subscriber usage quota and lacked native motion/sound perception and persistent reasoning; #1 Claude Fable 5.2 cost $26.54 per Intelligence Index task.",
+      "outcome": "GPT-6.3 Astra rolled out immediately with 3x subscriber usage, 25% faster API serving, and independently verified #2 intelligence at $6.13 per task.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Release specifications, pricing, and benchmark performance (including hallucination regression) are independently corroborated by Artificial Analysis and gihyo.jp.",
+    "evidenceIds": [
+      "c06-ev-aa-1",
+      "c06-ev-gihyo-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "AMD and Datadog endorsements appear only as OpenAI-curated testimonials; independent evaluation highlighted higher AA-Omniscience hallucination rate (64%) and tiered pricing ($16/$60) above 272K input tokens."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for openai-gpt-6-3-astra-2026."
+  },
+  "evidence": [
+    {
+      "id": "c06-ev-openai-1",
+      "sourceId": "ea013-c06-openai",
+      "claimId": "c06-fact",
+      "originId": "openai-2026-12-11-gpt-6-3-astra",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Rollout and speed paragraph",
+      "quote": "We’re increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users to put our frontier model within reach of more people, for more of their work. And in the API, we’re increasing the speeds at which we serve both standard and fast modes by 25%, making GPT-6.3 Astra our fastest frontier model to date.",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c06-openai-gpt63.txt",
+      "sha256": "7fadfa86e7be395a878c4f00c9cd35cee1bfe93945bbde7fc01946f04d18c88d"
+    },
+    {
+      "id": "c06-ev-openai-2",
+      "sourceId": "ea013-c06-openai",
+      "claimId": "c06-impact",
+      "originId": "openai-2026-12-11-gpt-6-3-astra",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Medium-effort benchmark paragraph",
+      "quote": "At medium effort, a setting people more commonly use for day-to-day work, GPT‑6.3 Astra achieves the highest scores and the lowest cost per task across key benchmarks.",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c06-openai-gpt63.txt",
+      "sha256": "7fadfa86e7be395a878c4f00c9cd35cee1bfe93945bbde7fc01946f04d18c88d"
+    },
+    {
+      "id": "c06-ev-aa-0",
+      "sourceId": "ea013-c06-aa",
+      "claimId": "c06-fact",
+      "originId": "aa-2026-12-11-gpt-6-3-astra",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Cost per task paragraph",
+      "quote": "GPT-6.3 Astra costs $6.13 per Intelligence Index task at max effort, against $26.54 for Claude Fable 5.2 and $6.44 for Gemini 4 Neon.",
+      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+      "artifact": "governance/evidence/ea013-20261213/sources/c06-aa-gpt63.txt",
+      "sha256": "62484e7a6806aa1b0ab6e65e448acecbd0b3d8619222c8d180abf6e535431341"
+    },
+    {
+      "id": "c06-ev-aa-1",
+      "sourceId": "ea013-c06-aa",
+      "claimId": "c06-impact",
+      "originId": "aa-2026-12-11-gpt-6-3-astra",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Key takeaways",
+      "quote": "With max effort, GPT-6.3 Astra gains 2 points over GPT-6.2 Astra to 64, behind only Claude Fable 5.2 (65) and still ahead of Gemini 4 Neon (62)",
+      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+      "artifact": "governance/evidence/ea013-20261213/sources/c06-aa-gpt63.txt",
+      "sha256": "62484e7a6806aa1b0ab6e65e448acecbd0b3d8619222c8d180abf6e535431341"
+    },
+    {
+      "id": "c06-ev-aa-2",
+      "sourceId": "ea013-c06-aa",
+      "claimId": "c06-limitation",
+      "originId": "aa-2026-12-11-gpt-6-3-astra",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Weaker spots bullet",
+      "quote": "Its AA-Omniscience hallucination rate rises 5 points to 64%, above GPT-6.2 Astra and Claude Fable 5.2 (59%), and it slips 1 point to 76% in AutomationBench-AA",
+      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+      "artifact": "governance/evidence/ea013-20261213/sources/c06-aa-gpt63.txt",
+      "sha256": "62484e7a6806aa1b0ab6e65e448acecbd0b3d8619222c8d180abf6e535431341"
+    },
+    {
+      "id": "c06-ev-gihyo-1",
+      "sourceId": "ea013-c06-gihyo",
+      "claimId": "c06-fact",
+      "originId": "gihyo-2026-12-11-gpt-6-3-astra",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "OpenAIは2026年12月11日、新たなフロンティアモデル 「GPT-6. 3 Astra」 を発表した。",
+      "url": "https://gihyo.jp/article/2026/12/gpt-6-3-astra",
+      "artifact": "governance/evidence/ea013-20261213/sources/c06-gihyo.txt",
+      "sha256": "d6f6ff854d034e40d4a341d3c6d29443b2a784f9b56e6cc93109c179c19f3604"
+    }
+  ]
+}

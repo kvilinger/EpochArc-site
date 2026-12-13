@@ -1,0 +1,204 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "anthropic-claude-cryptography-research-restrictions-2026",
+  "subjectDigest": "7fa833094f331e402a21e66b80bedf34ccec235de64550bab5da72594bbf0525",
+  "inputsDigest": "34f2771fcb119d03e6416fc758d28b3b110b121eb797a048e2897aa2d6dcdd0b",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "anthropic-claude-cryptography-research-restrictions-20261208",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c19-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-cryptography-safeguards-and-access-controls",
+    "action": "anthropic-updates-claude-usage-policy-and-crypto-safeguards",
+    "stage": "effective",
+    "dateBasis": "2026-12-08 enactment date confirmed by CNN Business ('Anthropic on Tuesday, several hours after Microsoft released its white paper, updated its terms of use') and Paul Grubbs' Dec 8 essay.",
+    "deduplicationReason": "Distinct Dec 8 commercial terms-of-use and model-safeguard enforcement across Fable 5.2 / Opus 5.5 / Mythos 5.2 plus academic cryptographer backlash, separate from EA-012's Dec 2–5 NSA PQC warning event.",
+    "comparedEventIds": [
+      "openai-anthropic-cryptography-nsa-pqc-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is immediate enforcement of dual-use AI cybersecurity safeguards and usage-policy restrictions across flagship models, sparking a safety-vs-open-research dispute."
+  },
+  "significance": {
+    "rationale": "Immediate policy and technical safeguard change on flagship Claude models backed by UK government endorsement and contested by academic cryptographers, but represents a single lab's policy update rather than a binding multi-lab standard.",
+    "whyNotHigher": "L2-SAFETY-PRACTICE requires verified adoption by >=2 unaffiliated production organizations; this Dec 8 terms-of-use update is Anthropic-specific.",
+    "whyNotLower": "L1 records live product-policy enforcement affecting dual-use cryptography research and public security debate.",
+    "comparisonEventIds": [
+      "openai-anthropic-cryptography-nsa-pqc-2026",
+      "claude-fable-ban-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY-PRACTICE",
+        "criteria": {
+          "new_safety_practice": {
+            "value": true,
+            "rationale": "Expanded cryptography-breaking usage policy and model safeguards across Fable 5.2, Opus 5.5, and Mythos 5.2.",
+            "evidenceIds": [
+              "c19-ev-bbc-1",
+              "c19-ev-cnn-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "Enacted by Anthropic only on Dec 8; UK Minister encouraged other labs to follow, not yet adopted across >=2 labs.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c19-ev-bbc-1",
+        "c19-ev-cnn-1",
+        "c19-ev-grubbs-1"
+      ],
+      "observedSince": "2026-12-08",
+      "observedUntil": "2026-12-13",
+      "baseline": "Prior to Dec 8, academic cryptographers used frontier Claude models for ordinary cryptographic research without Anthropic's dedicated cryptography-breaking usage-policy ban and expanded model-level filters.",
+      "outcome": "Anthropic enacted expanded safeguards and usage-policy restrictions across Claude Fable 5.2, Opus 5.5, and Mythos 5.2, earning UK ministerial support while academic cryptographers reported refusals on ordinary research.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "debated",
+    "reason": "Anthropic's Dec 8 safeguard expansion and UK ministerial endorsement are verified by BBC News and CNN Business, while academic impact is actively debated.",
+    "evidenceIds": [
+      "c19-ev-bbc-1",
+      "c19-ev-cnn-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "University of Michigan cryptographer Paul Grubbs argued that sweeping restrictions on LLM cryptography usage already block legitimate academic work and risk letting intelligence agencies strangle public cryptography research.",
+    "evidenceIds": [
+      "c19-ev-grubbs-1"
+    ]
+  },
+  "limitations": [
+    "Sam McCandlish's original X announcement was not directly archived and is verified via BBC News and CNN Business; Paul Grubbs' essay is a Tier 3 individual academic commentary providing context on researcher impact."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for anthropic-claude-cryptography-research-restrictions-2026."
+  },
+  "evidence": [
+    {
+      "id": "c19-ev-bbc-1",
+      "sourceId": "ea013-c19-bbc",
+      "claimId": "c19-fact",
+      "originId": "bbc-2026-12-09-anthropic-crypto-block",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraphs 7–9",
+      "quote": "Writing on social media platform X, McCandlish said Anthropic had expanded its cyber-security safeguards for AI models Claude Fable 5.2, Claude Opus 5.5, and Claude Mythos 5.2 and has also updated the firm's usage policy.",
+      "url": "https://www.bbc.com/news/articles/cmg46px4gee7o",
+      "artifact": "governance/evidence/ea013-20261213/sources/c19-bbc-anthropic-crypto.txt",
+      "sha256": "ffda1c93abd5022ac137040ca90068235da862074a5b2de4c5760bc785161503"
+    },
+    {
+      "id": "c19-ev-bbc-2",
+      "sourceId": "ea013-c19-bbc",
+      "claimId": "c19-impact",
+      "originId": "bbc-2026-12-09-anthropic-crypto-block",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Ministerial endorsement",
+      "quote": "Ian Murray, the minister for digital government and data, welcomed Anthropic's announcement and said he would \"encourage all AI companies to do the same\".",
+      "url": "https://www.bbc.com/news/articles/cmg46px4gee7o",
+      "artifact": "governance/evidence/ea013-20261213/sources/c19-bbc-anthropic-crypto.txt",
+      "sha256": "ffda1c93abd5022ac137040ca90068235da862074a5b2de4c5760bc785161503"
+    },
+    {
+      "id": "c19-ev-bbc-3",
+      "sourceId": "ea013-c19-bbc",
+      "claimId": "c19-limitation",
+      "originId": "bbc-2026-12-09-anthropic-crypto-block",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Undisclosed findings caveat",
+      "quote": "He told MPs the government knew what AI firms found which led to last week's warnings from US tech giants about encryption - though he did not share the findings for security reasons.",
+      "url": "https://www.bbc.com/news/articles/cmg46px4gee7o",
+      "artifact": "governance/evidence/ea013-20261213/sources/c19-bbc-anthropic-crypto.txt",
+      "sha256": "ffda1c93abd5022ac137040ca90068235da862074a5b2de4c5760bc785161503"
+    },
+    {
+      "id": "c19-ev-cnn-1",
+      "sourceId": "ea013-c20-cnn",
+      "claimId": "c19-fact",
+      "originId": "cnn-2026-12-08-microsoft-ai-law",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "What Microsoft wants banned",
+      "quote": "Anthropic on Tuesday, several hours after Microsoft released its white paper, updated its terms of use to prevent customers from using its Claude models to break or uncover potential exploits for vulnerabilities in widely used cryptography tools.",
+      "url": "https://edition.cnn.com/2026/12/08/tech/microsoft-ai-law",
+      "artifact": "governance/evidence/ea013-20261213/sources/c20-cnn.txt",
+      "sha256": "fe34398fccea4b7c42449f1e267278e24a6a5411255cc8d00e8765db535f8516"
+    },
+    {
+      "id": "c19-ev-cnn-2",
+      "sourceId": "ea013-c20-cnn",
+      "claimId": "c19-impact",
+      "originId": "cnn-2026-12-08-microsoft-ai-law",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "What Microsoft wants banned",
+      "quote": "updated its terms of use to prevent customers from using its Claude models to break or uncover potential exploits for vulnerabilities in widely used cryptography tools.",
+      "url": "https://edition.cnn.com/2026/12/08/tech/microsoft-ai-law",
+      "artifact": "governance/evidence/ea013-20261213/sources/c20-cnn.txt",
+      "sha256": "fe34398fccea4b7c42449f1e267278e24a6a5411255cc8d00e8765db535f8516"
+    },
+    {
+      "id": "c19-ev-grubbs-1",
+      "sourceId": "ea013-c19-paulgrubbs",
+      "claimId": "c19-impact",
+      "originId": "paulgrubbs-2026-12-08-crypto-essay",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "context",
+      "locator": "Paragraph 2",
+      "quote": "But I am already hearing from colleagues whose attempts to use frontier models for ordinary academic cryptographic research are being rebuffed, in some cases for work that these same models would readily have assisted with only weeks ago. Even as this essay was being written, Anthropic announced sweeping new restrictions on the usage of their LLMs for cryptography.",
+      "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+      "artifact": "governance/evidence/ea013-20261213/sources/c19-paulgrubbs-essay.txt",
+      "sha256": "5b545617e1a353e40440cb21cb3e4a4dc3f19000a5e3ff65346773f7a7ae53ba"
+    },
+    {
+      "id": "c19-ev-grubbs-2",
+      "sourceId": "ea013-c19-paulgrubbs",
+      "claimId": "c19-limitation",
+      "originId": "paulgrubbs-2026-12-08-crypto-essay",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "context",
+      "locator": "Paragraph 2 scope",
+      "quote": "The precise scope of these restrictions, and the mechanisms by which they would be enforced, remain unclear.",
+      "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+      "artifact": "governance/evidence/ea013-20261213/sources/c19-paulgrubbs-essay.txt",
+      "sha256": "5b545617e1a353e40440cb21cb3e4a4dc3f19000a5e3ff65346773f7a7ae53ba"
+    }
+  ]
+}

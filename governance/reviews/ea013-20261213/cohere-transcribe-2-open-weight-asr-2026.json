@@ -1,0 +1,174 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "cohere-transcribe-2-open-weight-asr-2026",
+  "subjectDigest": "6999c35c4be297d1c7dbd73eb8ca048b5770eb25d3af363b80f105aeb613068c",
+  "inputsDigest": "c48fa435932165e475a728f4ce5201754361ceea4d7fb2527ca3e68b234e738c",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "cohere-transcribe-2-open-weight-asr-20261207",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c09-fact"
+  ],
+  "identity": {
+    "seriesId": "open-weight-speech-recognition-models",
+    "action": "cohere-releases-transcribe-2-and-nano",
+    "stage": "available",
+    "dateBasis": "2026-12-07 Cohere official blog release ('Dec 07, 2026'), corroborated by GIGAZINE and PC Watch (Impress).",
+    "deduplicationReason": "Distinct Dec 7 open-weight ASR release from Cohere, separate from Dec 10 closed-API Google Gemini Transcribe 1.",
+    "comparedEventIds": [
+      "google-gemini-transcribe-1-live-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is general open-weight product release of two speech-recognition models under Apache 2.0 with managed API and ecosystem integrations."
+  },
+  "significance": {
+    "rationale": "Strong permissive Apache 2.0 open-weight ASR release with day-one ecosystem integration, though independent enterprise production deployments across >=2 unaffiliated organizations beyond small consumer dictation apps are not yet independently verified.",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires >=2 unaffiliated production organizations independently verified deploying the release.",
+    "whyNotLower": "L1 reflects immediate Apache 2.0 open-weight release of 2B and 450M edge models across 14 languages.",
+    "comparisonEventIds": [
+      "google-gemini-4-live-translate-2026",
+      "amazon-ergo-open-weight-trainium3sr-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Releases Apache 2.0 2B and 450M edge ASR weights with word-level timestamps and 14-language support on Hugging Face.",
+            "evidenceIds": [
+              "c09-ev-cohere-1",
+              "c09-ev-gigazine-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "Dictation-app integrations (Superwhisper, Handy, Spokenly) are vendor-listed; >=2 independent organization deployments not separately verified.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c09-ev-cohere-1",
+        "c09-ev-gigazine-1"
+      ],
+      "observedSince": "2026-12-07",
+      "observedUntil": "2026-12-13",
+      "baseline": "Prior Cohere Transcribe (March 2026) had 1.87 points higher English WER and lacked a 450M edge Nano tier, word-level timestamps, and clean/verbatim modes.",
+      "outcome": "Cohere released Transcribe 2 (2B) and Transcribe 2 Nano (450M) under Apache 2.0 on Hugging Face, vLLM, OpenRouter, and third-party dictation apps.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "License, model sizes, 14-language coverage, and Open ASR Leaderboard claims are verified across Cohere's blog, GIGAZINE, and PC Watch.",
+    "evidenceIds": [
+      "c09-ev-cohere-1",
+      "c09-ev-gigazine-1",
+      "c09-ev-impress-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "WER metrics (4.39% English) and dictation-app compatibility lists are drawn from Cohere's launch announcement and Japanese tech press summaries without separately frozen Open ASR Leaderboard snapshots."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for cohere-transcribe-2-open-weight-asr-2026."
+  },
+  "evidence": [
+    {
+      "id": "c09-ev-cohere-1",
+      "sourceId": "ea013-c09-cohere",
+      "claimId": "c09-fact",
+      "originId": "cohere-2026-12-07-transcribe-2",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Performance and licensing",
+      "quote": "Both models are released under Apache 2.0, with the flexibility to run them on-device, in your own cloud environment or Model Vault, or via OpenRouter for $0.000025 (Transcribe 2) and $0.00000833 (Transcribe 2 Nano) per second of audio.",
+      "url": "https://cohere.com/blog/transcribe-2",
+      "artifact": "governance/evidence/ea013-20261213/sources/c09-cohere-transcribe2.txt",
+      "sha256": "023bbee22715fc3b0e36daca3a3634067de4a655826a9dc4390d107ccc1b0acf"
+    },
+    {
+      "id": "c09-ev-cohere-2",
+      "sourceId": "ea013-c09-cohere",
+      "claimId": "c09-impact",
+      "originId": "cohere-2026-12-07-transcribe-2",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Performance paragraph",
+      "quote": "On the seven public English datasets, Transcribe 2 achieves a WER of 4.39% — a 1.87 percentage point reduction from the original Cohere Transcribe (03-2026) and 3.45 percentage points from open-source heavyweights like OpenAI Whisper large-v3.",
+      "url": "https://cohere.com/blog/transcribe-2",
+      "artifact": "governance/evidence/ea013-20261213/sources/c09-cohere-transcribe2.txt",
+      "sha256": "023bbee22715fc3b0e36daca3a3634067de4a655826a9dc4390d107ccc1b0acf"
+    },
+    {
+      "id": "c09-ev-gigazine-1",
+      "sourceId": "ea013-c09-gigazine",
+      "claimId": "c09-fact",
+      "originId": "gigazine-2026-12-08-cohere-transcribe-2",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "カナダのAI企業であるCohereが2026年12月7日、音声を高精度かつ高速に文字起こしできるAIモデル「Cohere Transcribe 2」と小型モデル「Cohere Transcribe 2 Nano」を発表しました。両モデルは日本語を含む14言語に対応しており、商用利用も可能なApache 2.0ライセンスでモデルの重みが公開されています。",
+      "url": "https://gigazine.net/news/20261208-cohere-transcribe-2/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c09-gigazine.txt",
+      "sha256": "1af55dffa583f1bbdff424f0839c195755344b2258697255a1baf483cd01a34d"
+    },
+    {
+      "id": "c09-ev-gigazine-2",
+      "sourceId": "ea013-c09-gigazine",
+      "claimId": "c09-impact",
+      "originId": "gigazine-2026-12-08-cohere-transcribe-2",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Hugging Face and apps paragraph",
+      "quote": "なお、記事作成時点ですでに「Superwhisper」や「Handy」「Spokenly」といった音声入力アプリが新モデルに対応したとのこと。",
+      "url": "https://gigazine.net/news/20261208-cohere-transcribe-2/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c09-gigazine.txt",
+      "sha256": "1af55dffa583f1bbdff424f0839c195755344b2258697255a1baf483cd01a34d"
+    },
+    {
+      "id": "c09-ev-impress-1",
+      "sourceId": "ea013-c09-impress",
+      "claimId": "c09-fact",
+      "originId": "impress-2026-12-08-cohere-transcribe-2",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Leaderboard paragraph",
+      "quote": "認識精度では、同社の発表時点でTranscribe 2が「Open ASR Leaderboard」の英語および多言語評価にて、オープンウェイトモデルの中で首位を獲得。",
+      "url": "https://pc.watch.impress.co.jp/docs/news/2162911.html",
+      "artifact": "governance/evidence/ea013-20261213/sources/c09-impress.txt",
+      "sha256": "7b750829eae9e044d8159b404ab0a9ddec61c852d98171a835098d201a4a1cdd"
+    }
+  ]
+}

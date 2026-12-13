@@ -1,0 +1,140 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "us-house-trace-act-open-weight-kyc-2026",
+  "subjectDigest": "f6f4af3217b98f292daf9df75e21e87a7cd84996f92cd9e1b7c6e3bedc294236",
+  "inputsDigest": "006c5b090945929e41b008b8ac4b767d55c61c6deb23f38b8eb45fc16b5711c3",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "us-house-trace-act-open-weight-kyc-20261209",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c14a-fact"
+  ],
+  "identity": {
+    "seriesId": "us-open-weight-ai-export-and-kyc-policy",
+    "action": "house-introduction-of-trace-act",
+    "stage": "proposed",
+    "dateBasis": "2026-12-09 official House press release date ('Wednesday, December 9, 2026').",
+    "deduplicationReason": "Distinct bipartisan House KYC bill for open-source AI platforms introduced Dec 9; separate from Nov 19 BIS chip rule and out-of-window Dec 2 SAFE AI Act draft.",
+    "comparedEventIds": [
+      "us-bis-remote-access-ai-chips-rule-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is formal introduction of bipartisan federal legislation targeting open-source AI model distribution platforms."
+  },
+  "significance": {
+    "rationale": "Notable bipartisan congressional proposal introducing KYC rules for GitHub and Hugging Face, but remains an unpassed bill referred to committee.",
+    "whyNotHigher": "L2-GOVERNANCE requires binding or precedential action; a newly introduced bill has no legal force.",
+    "whyNotLower": "L1 captures formal bipartisan congressional introduction led by the House China Select Committee Chair.",
+    "comparisonEventIds": [
+      "us-bis-remote-access-ai-chips-rule-2026",
+      "ai-kill-switch-act-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "Bill was introduced Dec 9 and referred to House Energy & Commerce Committee; not enacted.",
+            "evidenceIds": [
+              "c14a-ev-house-1",
+              "c14a-ev-ct-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": true,
+            "rationale": "If enacted, would apply across open-source hosting platforms distributing designated foreign AI tools.",
+            "evidenceIds": [
+              "c14a-ev-house-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "Introduced bill only; no enacted statute.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "debated",
+    "reason": "Bill introduction, sponsors, scope, and committee referral are directly confirmed by Rep. Gottheimer's press release and Cointelegraph.",
+    "evidenceIds": [
+      "c14a-ev-house-1",
+      "c14a-ev-ct-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Geopolitical attribution of state-backed AI cyberattacks cited by bill sponsors is contested by Beijing, and mandatory KYC on open-source code/model hubs faces competing national-security and open-source governance perspectives.",
+    "evidenceIds": [
+      "c14a-ev-ct-2"
+    ]
+  },
+  "limitations": [
+    "Full statutory bill text PDF was not separately archived; technical thresholds for 'powerful AI models' are summarized from the sponsors' press release and Cointelegraph."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for us-house-trace-act-open-weight-kyc-2026."
+  },
+  "evidence": [
+    {
+      "id": "c14a-ev-house-1",
+      "sourceId": "ea013-c14a-gottheimer",
+      "claimId": "c14a-fact",
+      "originId": "us-house-2026-12-09-trace-act",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Lead paragraph",
+      "quote": "Today, Wednesday, December 9, 2026, Congressman Josh Gottheimer (NJ-5) and Congressman John Moolenaar (MI-2) introduced the TRACE Act, new bipartisan legislation that would require open source platforms like Hugging Face and GitHub to register anyone who uploads or downloads powerful AI models, AI agents, and hacking tools developed by foreign adversaries including China.",
+      "url": "https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools",
+      "artifact": "governance/evidence/ea013-20261213/sources/c14a-house-gottheimer.txt",
+      "sha256": "47b9a6a380e5c8dae7906ad210be3393891c4958373a3a5d94858b3efa3eb3e0"
+    },
+    {
+      "id": "c14a-ev-ct-1",
+      "sourceId": "ea013-c14a-cointelegraph",
+      "claimId": "c14a-fact",
+      "originId": "cointelegraph-2026-12-10-trace-act",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "The bill was referred to the House Energy and Commerce Committee for consideration.",
+      "url": "https://cointelegraph.com/news/us-bipartisan-trace-act-targets-anonymous-access-ai-hacking-tools",
+      "artifact": "governance/evidence/ea013-20261213/sources/c14a-cointelegraph.txt",
+      "sha256": "9189b6e3d00bc985d0f216338be2e3fe64ac68851609c50397438a8948c3689e"
+    },
+    {
+      "id": "c14a-ev-ct-2",
+      "sourceId": "ea013-c14a-cointelegraph",
+      "claimId": "c14a-limitation",
+      "originId": "cointelegraph-2026-12-10-trace-act",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 4",
+      "quote": "Beijing has previously pushed back against allegations of state-sponsored cyberattacks. In response to reports that China-linked hackers used AI tools to breach US government systems, a Chinese Embassy spokesperson told Reuters that China opposes hacking and the use of cybersecurity issues to discredit the country.",
+      "url": "https://cointelegraph.com/news/us-bipartisan-trace-act-targets-anonymous-access-ai-hacking-tools",
+      "artifact": "governance/evidence/ea013-20261213/sources/c14a-cointelegraph.txt",
+      "sha256": "9189b6e3d00bc985d0f216338be2e3fe64ac68851609c50397438a8948c3689e"
+    }
+  ]
+}

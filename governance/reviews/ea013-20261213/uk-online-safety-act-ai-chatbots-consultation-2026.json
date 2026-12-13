@@ -1,0 +1,137 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "uk-online-safety-act-ai-chatbots-consultation-2026",
+  "subjectDigest": "9dad0168e9d0f0d9ed64717180d6c09b9510b7d8d261c6a6fc2225e8ba1a1441",
+  "inputsDigest": "43699b53bf2d9906c6a2d8f8670e832e1fb7545e2007391eeeba4d89357339f6",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "uk-online-safety-act-ai-chatbots-consultation-20261208",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c13-fact"
+  ],
+  "identity": {
+    "seriesId": "uk-ai-online-safety-regulation",
+    "action": "dcms-opens-ai-chatbot-osa-consultation",
+    "stage": "proposed",
+    "dateBasis": "2026-12-08 GOV.UK DCMS official press release date ('Published: 8 December 2026').",
+    "deduplicationReason": "Distinct UK Online Safety Act consultation launched Dec 8; separate from EU AI Act nudification enforcement on Dec 2.",
+    "comparedEventIds": [
+      "eu-ai-act-nudification-ban-watermark-effective-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is an official national government regulatory consultation proposing statutory expansion of the Online Safety Act."
+  },
+  "significance": {
+    "rationale": "Official national government consultation on regulating standalone AI chatbots, but remains at the proposed consultation stage without enacted binding regulations.",
+    "whyNotHigher": "L2-GOVERNANCE requires a binding or precedential action; a public consultation is proposed-stage only.",
+    "whyNotLower": "L1 records an official UK cabinet-department consultation exercising statutory Crime and Policing Act 2026 powers.",
+    "comparisonEventIds": [
+      "eu-ai-act-nudification-ban-watermark-effective-2026",
+      "new-york-ai-chatbot-toy-ban-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "Seven-week public consultation seeking views; secondary legislation has not yet been laid or enacted.",
+            "evidenceIds": [
+              "c13-ev-govuk-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": true,
+            "rationale": "Proposed scope spans standalone AI chatbots, media generators, and agents across the UK.",
+            "evidenceIds": [
+              "c13-ev-govuk-2"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "Proposed consultation only; no binding law to analyze yet.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Consultation launch, scope, and Grok/Ofcom jurisdictional context are directly confirmed by GOV.UK and Entrepreneur UK.",
+    "evidenceIds": [
+      "c13-ev-govuk-1",
+      "c13-ev-ent-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Final statutory definitions, provider compliance duties, and effective dates depend on post-consultation secondary legislation."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for uk-online-safety-act-ai-chatbots-consultation-2026."
+  },
+  "evidence": [
+    {
+      "id": "c13-ev-govuk-1",
+      "sourceId": "ea013-c13-govuk",
+      "claimId": "c13-fact",
+      "originId": "uk-dcms-2026-12-08-ai-chatbots-osa",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Header and body",
+      "quote": "The government wants to make protection from illegal content consistent, which is why it took the power to close this gap in the Crime and Policing Act 2026. The consultation, which opens today, asks how best to use that power.",
+      "url": "https://www.gov.uk/government/news/government-seeks-views-to-help-plug-gaps-in-laws-for-ai-chatbots-and-protect-people-from-illegal-content",
+      "artifact": "governance/evidence/ea013-20261213/sources/c13-govuk.txt",
+      "sha256": "88ef2ccde9922019ad3d5061451d5c884ddedb4b10e0b092dba2d114ecdfcf66"
+    },
+    {
+      "id": "c13-ev-govuk-2",
+      "sourceId": "ea013-c13-govuk",
+      "claimId": "c13-limitation",
+      "originId": "uk-dcms-2026-12-08-ai-chatbots-osa",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Scope paragraph",
+      "quote": "It seeks views on which services should be covered and what they should be required to do. It covers a wide range of AI services, including image, video and audio generators and tools that act on a user’s behalf.",
+      "url": "https://www.gov.uk/government/news/government-seeks-views-to-help-plug-gaps-in-laws-for-ai-chatbots-and-protect-people-from-illegal-content",
+      "artifact": "governance/evidence/ea013-20261213/sources/c13-govuk.txt",
+      "sha256": "88ef2ccde9922019ad3d5061451d5c884ddedb4b10e0b092dba2d114ecdfcf66"
+    },
+    {
+      "id": "c13-ev-ent-1",
+      "sourceId": "ea013-c13-entrepreneur",
+      "claimId": "c13-fact",
+      "originId": "entrepreneur-uk-2026-12-08-osa-chatbots",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "The seven-week consultation, launched on 8 December 2026, seeks views on extending the scope of the Online Safety Act to cover AI services that currently fall outside its protections.",
+      "url": "https://uk.entrepreneur.com/technology/uk-ai-chatbot-online-safety-laws",
+      "artifact": "governance/evidence/ea013-20261213/sources/c13-entrepreneur.txt",
+      "sha256": "d4bcc22e36da08831897b16b2f3556a09c100bcb43addbe3ad1b8a68e743247e"
+    }
+  ]
+}

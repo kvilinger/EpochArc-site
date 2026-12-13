@@ -1,0 +1,132 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "deepseek-reported-250b-star-market-ipo-2026",
+  "subjectDigest": "a793c848a83d4f826fd6b726ca8f427a8783cf8edf545dbebd354ea5b762c1b8",
+  "inputsDigest": "fe560ee6e73c41bf336e23a1555fe922511c81fc8741cd28357ad0e6e6867309",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "deepseek-reported-250b-star-market-ipo-20261210",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c22-fact"
+  ],
+  "identity": {
+    "seriesId": "frontier-ai-lab-ipos-2026-2027",
+    "action": "media-reports-deepseek-250b-star-market-ipo-plan",
+    "stage": "proposed",
+    "dateBasis": "2026-12-10 initial report date by The Paper (cited in Yicai Global's Dec 11 article 'The Paper reported yesterday').",
+    "deduplicationReason": "New Dec 10–11 reported $250B STAR Market IPO target for DeepSeek; no prior DeepSeek IPO event in catalog.",
+    "comparedEventIds": [
+      "anthropic-ipo-2026",
+      "deepseek-v4-pro-ga-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "commerce",
+    "reason": "Core action is reported preparation for a major capital-markets IPO and valuation milestone by a leading frontier AI company."
+  },
+  "significance": {
+    "rationale": "High-profile financial media reports of a ~$250B Shanghai STAR Market IPO target, but unconfirmed by DeepSeek with no formal exchange filing or completed transaction yet.",
+    "whyNotHigher": "L2-COMMERCE requires an executed structural change; no IPO prospectus or completed offering exists as of 2026-12-13.",
+    "whyNotLower": "L1 records corroborated financial-press reporting (Yicai Global citing The Paper, plus Economies.com) with verifiable 2026 Tianyancha fundraising context.",
+    "comparisonEventIds": [
+      "anthropic-ipo-2026",
+      "anthropic-ipo-roadshow-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-COMMERCE",
+        "criteria": {
+          "structural_change_executed": {
+            "value": false,
+            "rationale": "Unconfirmed pre-filing media reports only; no prospectus filed or IPO completed.",
+            "evidenceIds": [
+              "c22-ev-yicai-1",
+              "c22-ev-econ-1"
+            ]
+          },
+          "external_actors_affected": {
+            "value": null,
+            "rationale": "No completed market transaction yet.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Two independent financial outlets report the same Dec 10 The Paper scoop and note DeepSeek has not commented; prior 2026 fundraising figures are corroborated via Yicai Global's Tianyancha citations.",
+    "evidenceIds": [
+      "c22-ev-yicai-1",
+      "c22-ev-econ-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No official denial recorded, but DeepSeek has not confirmed the report.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Unconfirmed media reports based on anonymous sources cited by The Paper; DeepSeek has not responded to Yicai Global's comment request, and The Japan Times corroboration was paywalled past its headline and excluded from quotes."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for deepseek-reported-250b-star-market-ipo-2026."
+  },
+  "evidence": [
+    {
+      "id": "c22-ev-yicai-1",
+      "sourceId": "ea013-c22-yicai",
+      "claimId": "c22-fact",
+      "originId": "yicai-2026-12-11-deepseek-ipo",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraphs 1–2",
+      "quote": "(Yicai) Dec. 11 -- DeepSeek, one of China’s artificial intelligence champions, is planning to file for an initial public offering application by next February, targeting a valuation of about USD250 billion, The Paper reported yesterday, citing sources familiar with the matter.",
+      "url": "https://www.yicaiglobal.com/news/chinas-deepseek-eyes-usd250-billion-valuation-in-ipo-report-says",
+      "artifact": "governance/evidence/ea013-20261213/sources/c22-yicai.txt",
+      "sha256": "c7cd4335e36e66795fec5fc3f196fc34455997dc1ed1e6ce4ca6856b749eee99"
+    },
+    {
+      "id": "c22-ev-yicai-2",
+      "sourceId": "ea013-c22-yicai",
+      "claimId": "c22-limitation",
+      "originId": "yicai-2026-12-11-deepseek-ipo",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "The Hangzhou-based startup has not yet responded to Yicai’s request for comment on the media report.",
+      "url": "https://www.yicaiglobal.com/news/chinas-deepseek-eyes-usd250-billion-valuation-in-ipo-report-says",
+      "artifact": "governance/evidence/ea013-20261213/sources/c22-yicai.txt",
+      "sha256": "c7cd4335e36e66795fec5fc3f196fc34455997dc1ed1e6ce4ca6856b749eee99"
+    },
+    {
+      "id": "c22-ev-econ-1",
+      "sourceId": "ea013-c22-economies",
+      "claimId": "c22-fact",
+      "originId": "economies-2026-12-11-deepseek-ipo",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraphs 2 and 4",
+      "quote": "The company is seeking to submit its listing application by February 6, 2027, with shares expected to begin trading on the Shanghai Stock Exchange's technology-focused STAR Market around the middle of next year.",
+      "url": "https://www.economies.com/markets/asia-pacific-news/deepseek-targets-250-billion-valuation-in-planned-shanghai-ipo-51128",
+      "artifact": "governance/evidence/ea013-20261213/sources/c22-economies.txt",
+      "sha256": "b4cd2007e74add66c56485bc3bd8147ee5bf6f142a26a8c0d03c871106b8a894"
+    }
+  ]
+}

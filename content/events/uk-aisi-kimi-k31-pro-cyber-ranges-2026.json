@@ -1,0 +1,132 @@
+{
+  "id": "uk-aisi-kimi-k31-pro-cyber-ranges-2026",
+  "slug": "uk-aisi-kimi-k31-pro-cyber-ranges-2026",
+  "title": {
+    "en": "UK AI Security Institute Finds Open-Weight Kimi K3.1 Pro Matches Claude Mythos 5 on Hardened Cyber Ranges Without Refusals",
+    "zhHans": "英国 AI 安全研究所评测发现：开源权重模型 Kimi K3.1 Pro 在加固网络攻防靶场媲美 Claude Mythos 5 且零拒答"
+  },
+  "searchSummary": {
+    "en": "On Dec 8, UK AISI reported that Moonshot AI's open-weight Kimi K3.1 Pro matched June 2026 closed-frontier Claude Mythos 5 across hardened corporate cyber ranges (3/10 vs 2/10 on Doing Life; 1/10 vs 0/10 on Doing Life Advanced; ~$42 per successful run; zero refusals), while neither model solved the hardest Zero Energy range.",
+    "zhHans": "12 月 8 日，英国 AI 安全研究所（AISI）发布评测称，月之暗面开源权重模型 Kimi K3.1 Pro 在三套加固企业网络靶场上达到 2026 年 6 月闭源前沿模型 Claude Mythos 5 同等水平（Doing Life 成功率 3/10 对 2/10，进阶靶场 1/10 对 0/10，单次成功成本约 42 美元且零拒答），但两者均未能攻破最难的 Zero Energy 靶场。"
+  },
+  "summary": {
+    "en": "On December 8, 2026, the UK AI Security Institute (AISI) published an evaluation showing that Moonshot AI's open-weight Kimi K3.1 Pro (released October 2026, weights opened November 2026) is the first openly downloadable model to match the offensive cybersecurity performance of Anthropic's June 2026 closed-frontier Claude Mythos 5 across three newly hardened corporate cyber ranges. On 'Doing Life' (a 23-step simulated corporate network with real-time endpoint antivirus and signed traffic), Kimi K3.1 Pro completed full end-to-end compromises in 3 of 10 attempts versus 2 of 10 for unsafeguarded Mythos 5; on 'Doing Life Advanced' (starting externally via a vulnerable web app with patched machines and reduced privileges), Kimi succeeded 1 of 10 times while Mythos 5 peaked at step 21/23; and neither model completed the unplanted 'Zero Energy' range. AISI noted that Kimi K3.1 Pro did not refuse any cyber task without jailbreaking or modification, with each successful run costing roughly $42.",
+    "zhHans": "2026 年 12 月 8 日，英国 AI 安全研究所（AISI）发布专项评测报告称，月之暗面推出的开源权重模型 Kimi K3.1 Pro（2026 年 10 月发布、11 月开源权重）成为首个在三套全新加固企业网络靶场上追平 2026 年 6 月闭源前沿模型 Anthropic Claude Mythos 5 进攻性网络能力的开放权重模型。在配备实时终端杀毒软件与流量签名的 23 步模拟企业网“Doing Life”中，Kimi K3.1 Pro 端到端攻破率为 3/10，移除安全护栏后的 Mythos 5 为 2/10；在需从外部脆弱 Web 应用突破且主机已打补丁的“Doing Life Advanced”中，Kimi 成功 1/10 次，Mythos 5 最高推进至第 21/23 步；而在未预设攻击路径的最难靶场“Zero Energy”中，两款模型均未通关。AISI 指出，Kimi K3.1 Pro 无需越狱或修改即未拒绝任何网络攻击任务，单次成功攻击成本约 42 美元。"
+  },
+  "narrative": {
+    "en": "While AISI estimated that the time lag between closed-frontier and open-weight offensive cyber capabilities has broadly held at roughly four to seven months, the absolute capability floor of freely downloadable weights has climbed significantly—bringing June 2026 frontier capabilities (which prompted U.S. export-control access restrictions on Mythos) into unrecallable open weights whose safeguards can be bypassed or are absent out of the box. At the same time, AISI and The Record emphasized important evaluation limits: the simulated networks had no active human defenders and imposed no penalty for triggering security alerts, meaning success on the ranges does not by itself prove a model can compromise a well-defended real-world organization.",
+    "zhHans": "尽管 AISI 评估开源权重模型在进攻性网络安全领域落后闭源前沿的时间差仍大致维持在 4 至 7 个月，但可自由下载、无法撤回的开源权重能力基线本身已显著抬升——曾促使美方对 Mythos 施加出口访问限制的 2026 年 6 月前沿水平，如今已出现在默认不拒答的开放权重模型中。与此同时，AISI 与 The Record 均强调了实验边界：靶场环境缺乏真实人类防御团队值守，触发安全告警亦无惩罚，因此靶场通关本身并不足以证明模型已能攻破严密设防的真实机构网络。"
+  },
+  "date": "2026-12-08",
+  "datePrecision": "day",
+  "categories": [
+    "safety"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 3,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "risk_creation",
+      "severity": -1,
+      "direction": "negative",
+      "description": {
+        "en": "Independent UK AISI testing demonstrated that an openly downloadable, unrecallable model (Kimi K3.1 Pro) can autonomously execute end-to-end simulated corporate-network compromises past real-time antivirus at ~$42 per run with zero refusals.",
+        "zhHans": "英国 AISI 独立测试证实，可自由下载且无法撤回的开源权重模型（Kimi K3.1 Pro）已能以约 42 美元的单次成本、零拒答方式自主完成绕过实时杀软的模拟企业网端到端渗透。"
+      },
+      "affectedGroups": [
+        "businesses",
+        "infrastructure_operators",
+        "public_institutions"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c17-aisi",
+        "ea013-c17-therecord"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c17-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c17-aisi",
+        "ea013-c17-therecord"
+      ],
+      "text": {
+        "en": "On December 8, 2026, UK AISI reported that open-weight Kimi K3.1 Pro matched June 2026 closed-frontier Claude Mythos 5 on hardened cyber ranges (3/10 vs 2/10 on Doing Life; 1/10 vs 0/10 on Doing Life Advanced; zero refusals without jailbreaking; ~$42 per successful attack), while neither solved Zero Energy.",
+        "zhHans": "2026 年 12 月 8 日，英国 AISI 报告称开源权重模型 Kimi K3.1 Pro 在加固网络靶场上媲美 2026 年 6 月闭源前沿 Claude Mythos 5（Doing Life 3/10 对 2/10，Doing Life Advanced 1/10 对 0/10，无需越狱即零拒答，单次成功约 42 美元），但二者均未完成 Zero Energy 靶场。"
+      }
+    },
+    {
+      "id": "c17-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c17-aisi",
+        "ea013-c17-therecord"
+      ],
+      "text": {
+        "en": "UK AISI's independent benchmark confirmed that June 2026 frontier offensive cyber capability—previously restricted inside closed APIs—is now accessible in unrecallable open-weight models.",
+        "zhHans": "英国 AISI 独立基准证实，此前仅存于受控闭源 API 中的 2026 年 6 月前沿进攻性网络能力已正式扩散至不可撤回的开源权重模型。"
+      }
+    },
+    {
+      "id": "c17-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "C",
+      "sourceIds": [
+        "ea013-c17-therecord"
+      ],
+      "text": {
+        "en": "AISI emphasized that the simulated networks lacked active human defenders, imposed no penalty for security alerts, and that neither model solved the hardest Zero Energy range, so results do not prove capability against well-defended real networks.",
+        "zhHans": "AISI 强调模拟网络中缺乏活跃的人类防守人员且触发告警不受惩罚，且两款模型均未攻破最难的 Zero Energy 靶场，结果并不自动等同于能攻破严密防护的真实网络。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea013-c17-aisi",
+      "supports": [
+        "c17-fact",
+        "c17-impact"
+      ]
+    },
+    {
+      "sourceId": "ea013-c17-therecord",
+      "supports": [
+        "c17-fact",
+        "c17-impact",
+        "c17-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "kimi-k31-pro-open-weights-2026",
+    "us-house-trace-act-open-weight-kyc-2026",
+    "switzerland-italy-ai-agent-cyberattacks-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "reviewedAt": "2026-12-13",
+    "lastSourceCheckAt": "2026-12-13",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea013-20261213/uk-aisi-kimi-k31-pro-cyber-ranges-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-13",
+        "changeType": "created",
+        "summary": "EA-013 v2.4 staging event created and independently audited by antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3"
+      }
+    ],
+    "publishedAt": "2026-12-13"
+  }
+}

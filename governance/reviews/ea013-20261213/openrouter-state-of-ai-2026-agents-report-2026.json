@@ -1,0 +1,134 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "openrouter-state-of-ai-2026-agents-report-2026",
+  "subjectDigest": "af86423822689f7851a28978835df5260a40424aa2ef490dc441ee7907c39026",
+  "inputsDigest": "e8ed08aa71948adc7c683a9e03086061575f85cdb274254bfb61dcdd4441f374",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "openrouter-state-of-ai-2026-agents-report-20261209",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c23-fact"
+  ],
+  "identity": {
+    "seriesId": "empirical-ai-usage-and-agent-adoption-reports",
+    "action": "openrouter-publishes-state-of-ai-2026-report",
+    "stage": "disclosed",
+    "dateBasis": "2026-12-09 release coverage date in AiThority ('On Dec 9, 2026') covering OpenRouter's Dec 2025–Nov 2026 empirical dataset.",
+    "deduplicationReason": "Distinct annual OpenRouter usage/economics report; separate from Nov 22 OpenRouter inference provider incidents.",
+    "comparedEventIds": [
+      "openrouter-inference-provider-incidents-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "society",
+    "reason": "Core action is publication of a landmark large-scale empirical usage study documenting how developers and organizations shifted toward autonomous agents and open-weight models across 2026."
+  },
+  "significance": {
+    "rationale": "High-value empirical telemetry dataset across 3.13 quadrillion tokens and 209B requests, but derives from a single platform's telemetry rather than >=2 independent populations.",
+    "whyNotHigher": "L2-SOCIETY requires measured behavior change corroborated across >=2 independent populations; this report reflects OpenRouter's single-platform dataset.",
+    "whyNotLower": "L1 captures an exceptionally large cross-lab empirical measurement of 2026 agentic takeoff and token economics.",
+    "comparisonEventIds": [
+      "openrouter-inference-provider-incidents-2026",
+      "apple-health-ai-usage-study-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SOCIETY",
+        "criteria": {
+          "measured_behavior_change": {
+            "value": null,
+            "rationale": "Single-platform OpenRouter telemetry rather than independent multi-population verification.",
+            "evidenceIds": []
+          },
+          "independent_populations": {
+            "value": null,
+            "rationale": "Single API-gateway platform dataset (OpenRouter); not independently replicated across >=2 distinct populations.",
+            "evidenceIds": []
+          },
+          "observed_days": {
+            "value": null,
+            "rationale": "Retrospective report released Dec 9 covering Dec 2025–Nov 2026; single platform only.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "All headline figures (3.13 quadrillion tokens, 209B requests, 79% agentic, 78% open-weight weekly share, 84% price decline) are verified directly from OpenRouter's primary report and corroborated by AiThority.",
+    "evidenceIds": [
+      "c23-ev-or-1",
+      "c23-ev-or-2",
+      "c23-ev-ait-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "OpenRouter's dataset reflects multi-model API-gateway traffic rather than direct consumer apps (ChatGPT/Claude/Gemini) or private enterprise cloud contracts."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for openrouter-state-of-ai-2026-agents-report-2026."
+  },
+  "evidence": [
+    {
+      "id": "c23-ev-or-1",
+      "sourceId": "ea013-c23-openrouter",
+      "claimId": "c23-fact",
+      "originId": "openrouter-2026-12-09-state-of-ai-2026",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Part I Introduction",
+      "quote": "By November, agentic API keys were sending 79% of tokens, up from 19% in December 2025.",
+      "url": "https://openrouter.ai/state-of-ai/2026",
+      "artifact": "governance/evidence/ea013-20261213/sources/c23-openrouter-state2026.txt",
+      "sha256": "b8eddd38b2e72aa799658e1b5c4ea43cd6c6f7e809159dd5aa97aa4447d86775"
+    },
+    {
+      "id": "c23-ev-or-2",
+      "sourceId": "ea013-c23-openrouter",
+      "claimId": "c23-limitation",
+      "originId": "openrouter-2026-12-09-state-of-ai-2026",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Part I Methodology summary",
+      "quote": "This report covers 3.13 quadrillion tokens and 209 billion requests from December 2025 through November 2026. While OpenRouter isn't the whole market, we see a broad, cross-model swath of AI usage.",
+      "url": "https://openrouter.ai/state-of-ai/2026",
+      "artifact": "governance/evidence/ea013-20261213/sources/c23-openrouter-state2026.txt",
+      "sha256": "b8eddd38b2e72aa799658e1b5c4ea43cd6c6f7e809159dd5aa97aa4447d86775"
+    },
+    {
+      "id": "c23-ev-ait-1",
+      "sourceId": "ea013-c23-aithority",
+      "claimId": "c23-fact",
+      "originId": "aithority-2026-12-09-openrouter-state2026",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Subheading",
+      "quote": "Analysis of 3.13 quadrillion tokens and 209 billion requests reveals that autonomous AI agents now generate 79% of all platform traffic, while performant open-weight models capture 78% of weekly token volume.",
+      "url": "https://aithority.com/machine-learning/generative-ai/openrouter-releases-state-of-ai-2026-report/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c23-aithority.txt",
+      "sha256": "b8d198122ac01b7f1447792d9b67363ee98a097ad901b25b5709eaf28a7b622f"
+    }
+  ]
+}

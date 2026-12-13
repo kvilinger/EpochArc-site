@@ -1,0 +1,125 @@
+{
+  "id": "cohere-transcribe-2-open-weight-asr-2026",
+  "slug": "cohere-transcribe-2-open-weight-asr-2026",
+  "title": {
+    "en": "Cohere Releases Apache 2.0 Open-Weight Speech Recognition Models Transcribe 2 (2B) and Transcribe 2 Nano (450M)",
+    "zhHans": "Cohere 以 Apache 2.0 协议发布开源权重语音识别模型 Transcribe 2（2B）与轻量版 Nano（450M）"
+  },
+  "searchSummary": {
+    "en": "Cohere released Transcribe 2 (2B, 4.39% English WER) and edge-sized Transcribe 2 Nano (450M) under Apache 2.0 on Dec 7 across 14 languages, shipping on Hugging Face, vLLM, OpenRouter, and third-party dictation apps.",
+    "zhHans": "Cohere 于 12 月 7 日以 Apache 2.0 协议发布覆盖 14 种语言的开源权重语音识别模型 Transcribe 2（2B，英语 WER 4.39%）与端侧轻量版 Nano（450M），同步登陆 Hugging Face、vLLM、OpenRouter 及多款听写应用。"
+  },
+  "summary": {
+    "en": "On December 7, 2026, Cohere released two open-weight automatic speech recognition models under the permissive Apache 2.0 license: Cohere Transcribe 2 (2B parameters) and edge-focused Cohere Transcribe 2 Nano (450M parameters), built on a FastConformer encoder-decoder architecture trained from scratch across 14 languages (including English, Mandarin Chinese, Japanese, Korean, Arabic, and nine European languages). Available on Hugging Face, vLLM, Cohere's API and Model Vault, OpenRouter ($0.000025/sec and $0.00000833/sec), and dictation apps including Superwhisper, Handy, and Spokenly, Transcribe 2 reports a 4.39% word error rate across the seven public English datasets on the Hugging Face Open ASR Leaderboard—a 1.87 percentage-point improvement over March 2026's Cohere Transcribe and 3.45 points below OpenAI Whisper large-v3—while adding native word-level timestamps, automatic language detection, and verbatim/clean output modes.",
+    "zhHans": "2026 年 12 月 7 日，Cohere 以宽松的 Apache 2.0 许可发布两款开源权重自动语音识别模型：20 亿参数的 Cohere Transcribe 2 与面向端侧的 4.5 亿参数 Cohere Transcribe 2 Nano。两款模型采用从零训练的 FastConformer 编码器-解码器架构，覆盖英语、中文普通话、日语、韩语、阿拉伯语及九种欧洲语言共 14 个语种，并新增原生词级时间戳、自动语种检测与逐字/精简双转写模式。据 Cohere 公布，Transcribe 2 在 Hugging Face Open ASR 榜单七项公开英语数据集上取得 4.39% 的词错率（较 2026 年 3 月初代 Transcribe 下降 1.87 个百分点、较 OpenAI Whisper large-v3 低 3.45 个百分点）；模型已于首日登陆 Hugging Face、vLLM、Cohere API/Model Vault、OpenRouter（每秒 0.000025 美元与 0.00000833 美元）以及 Superwhisper、Handy、Spokenly 等语音听写应用。"
+  },
+  "narrative": {
+    "en": "Pairing a 2B flagship open-weight model with a 450M Nano variant that matches the March 2026 model at one-quarter the parameter count lowers the compute barrier for on-device and private-cloud speech transcription without proprietary API lock-in. Day-one adoption in consumer dictation clients (Superwhisper, Handy, Spokenly) and Apache 2.0 commercial permissions give developers immediate deployment paths, though independent third-party benchmark replication beyond Cohere's Open ASR Leaderboard submission remains ahead.",
+    "zhHans": "将 2B 主力开源权重模型与仅四分之一参数量却匹敌 3 月初代精度的 450M Nano 版本打包发布，大幅降低了端侧设备与私有云部署高精度语音转写的算力与合规门槛，摆脱了对闭源 API 的锁定。Apache 2.0 商用许可及 Superwhisper、Handy、Spokenly 等听写工具的首日适配提供了即用落地渠道，但除 Cohere 提交的 Open ASR 榜单成绩外，其在复杂真实声学环境下的独立第三方评测仍有待补充。"
+  },
+  "date": "2026-12-07",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 3,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Apache 2.0 open-weight release of Transcribe 2 (2B) and edge-capable Transcribe 2 Nano (450M) across 14 languages with day-one Hugging Face, vLLM, and dictation-app support expands commercial and on-device ASR access.",
+        "zhHans": "Transcribe 2（2B）与端侧版 Nano（450M）以 Apache 2.0 协议开放 14 语种权重，并首日支持 Hugging Face、vLLM 及多款听写应用，显著拓宽了商用与本地离线语音识别的可及性。"
+      },
+      "affectedGroups": [
+        "developers",
+        "businesses",
+        "consumers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c09-cohere",
+        "ea013-c09-gigazine"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c09-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c09-cohere",
+        "ea013-c09-gigazine",
+        "ea013-c09-impress"
+      ],
+      "text": {
+        "en": "On December 7, 2026, Cohere released Apache 2.0 open-weight models Transcribe 2 (2B) and Transcribe 2 Nano (450M) across 14 languages on Hugging Face, vLLM, OpenRouter, and dictation apps, reporting 4.39% English WER on the Open ASR Leaderboard.",
+        "zhHans": "2026 年 12 月 7 日，Cohere 以 Apache 2.0 协议发布覆盖 14 种语言的开源权重模型 Transcribe 2（2B）与 Transcribe 2 Nano（450M），上线 Hugging Face、vLLM、OpenRouter 及多款听写应用，并公布其 Open ASR 榜单英语 WER 为 4.39%。"
+      }
+    },
+    {
+      "id": "c09-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c09-cohere",
+        "ea013-c09-gigazine"
+      ],
+      "text": {
+        "en": "Permissive Apache 2.0 weights in 2B and 450M edge sizes with immediate vLLM and dictation-app integrations expand private and local multilingual transcription capabilities.",
+        "zhHans": "2B 与 450M 端侧双规格配合 Apache 2.0 商用许可及 vLLM、听写应用首日集成，扩大了私有化与本地多语种语音转写选择。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea013-c09-cohere",
+      "supports": [
+        "c09-fact",
+        "c09-impact"
+      ]
+    },
+    {
+      "sourceId": "ea013-c09-gigazine",
+      "supports": [
+        "c09-fact",
+        "c09-impact"
+      ]
+    },
+    {
+      "sourceId": "ea013-c09-impress",
+      "supports": [
+        "c09-fact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "google-gemini-transcribe-1-live-2026",
+    "canada-cohere-equity-commitment-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "reviewedAt": "2026-12-13",
+    "lastSourceCheckAt": "2026-12-13",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea013-20261213/cohere-transcribe-2-open-weight-asr-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-13",
+        "changeType": "created",
+        "summary": "EA-013 v2.4 staging event created and independently audited by antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3"
+      }
+    ],
+    "publishedAt": "2026-12-13"
+  }
+}

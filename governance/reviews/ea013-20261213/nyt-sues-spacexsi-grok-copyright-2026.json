@@ -1,0 +1,139 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "nyt-sues-spacexsi-grok-copyright-2026",
+  "subjectDigest": "7623e3e50f6ded084170590df67e6ce0673916e7650cf6765dee449b975f4c0a",
+  "inputsDigest": "de3a518deeb4157be1a472a0b03c1157f6a756656c5d5c47d5f514be4a46d878",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "nyt-sues-spacexsi-grok-copyright-20261207",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c15-fact"
+  ],
+  "identity": {
+    "seriesId": "news-publishers-ai-copyright-litigation",
+    "action": "nyt-files-federal-copyright-suit-against-spacexsi",
+    "stage": "proposed",
+    "dateBasis": "2026-12-07 filing date ('Monday evening' per Dec 8 TechCrunch and 'sued ... Monday' per Dec 8 TheWrap; Dec 7, 2026 was Monday).",
+    "deduplicationReason": "New Dec 7 copyright lawsuit specifically naming SpaceX Super Intelligence / Grok; distinct from NYT's prior OpenAI/Microsoft/Perplexity/Brave suits.",
+    "comparedEventIds": [
+      "nvidia-pirated-books-adobe-amended-complaint-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is filing of a major federal copyright infringement lawsuit against a frontier AI operator (SpaceXSI/Grok)."
+  },
+  "significance": {
+    "rationale": "High-profile federal copyright filing extending NYT's litigation campaign to Elon Musk's SpaceXSI/Grok, but remains an initial complaint with no ruling or binding precedent.",
+    "whyNotHigher": "L2-GOVERNANCE requires a binding judgment, injunction, or statute; a newly filed complaint has no legal effect yet.",
+    "whyNotLower": "L1 records a major publisher's federal copyright escalation against a top-tier AI subsidiary.",
+    "comparisonEventIds": [
+      "nvidia-pirated-books-adobe-amended-complaint-2026",
+      "california-ag-openai-suit-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "Initial federal complaint filed Dec 7; no ruling, injunction, or settlement yet.",
+            "evidenceIds": [
+              "c15-ev-thewrap-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": false,
+            "rationale": "Complaint binds only litigation proceedings between NYT and SpaceXSI unless future precedent issues.",
+            "evidenceIds": [
+              "c15-ev-thewrap-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "Filing stage only.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "debated",
+    "reason": "Filing date, Northern California venue, 41-page complaint scope, and remedies sought are independently corroborated by TechCrunch and TheWrap (referencing Reuters).",
+    "evidenceIds": [
+      "c15-ev-tc-1",
+      "c15-ev-thewrap-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Active federal copyright litigation contesting whether commercial LLM training and retrieval-based reproduction of paywalled news articles constitute infringement or fair use.",
+    "evidenceIds": [
+      "c15-ev-thewrap-2"
+    ]
+  },
+  "limitations": [
+    "The raw federal court docket PDF was not directly archived; allegations are verified from two independent Tier 2 reports (TechCrunch and TheWrap)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for nyt-sues-spacexsi-grok-copyright-2026."
+  },
+  "evidence": [
+    {
+      "id": "c15-ev-tc-1",
+      "sourceId": "ea013-c15-techcrunch",
+      "claimId": "c15-fact",
+      "originId": "techcrunch-2026-12-08-nyt-spacexai",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "The New York Times filed a lawsuit against Elon Musk’s SpaceXAI on Monday evening, alleging that the Grok chatbot maker trained its AI on copyrighted works from the newspaper.",
+      "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c15-techcrunch.txt",
+      "sha256": "9ae1492b68fa12daf03d825579b4f560184770382ae2a1c5a566ad64f57f5324"
+    },
+    {
+      "id": "c15-ev-thewrap-1",
+      "sourceId": "ea013-c15-thewrap",
+      "claimId": "c15-fact",
+      "originId": "thewrap-2026-12-08-nyt-spacexsi",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "In a 41-page complaint filed in federal court in Northern California, the Times accused SpaceX Super Intelligence, a wholly owned subsidiary of SpaceX, of using millions of copies of its copyrighted works without permission to train its AI chatbot Grok.",
+      "url": "https://www.thewrap.com/industry-news/public-policy-legal/new-york-times-elon-musk-spacex-grok-copyright-lawsuit/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c15-thewrap.txt",
+      "sha256": "db942e9d07d5b80bc01d6725387132b2371554d03259cec8f112aa937e6809c4"
+    },
+    {
+      "id": "c15-ev-thewrap-2",
+      "sourceId": "ea013-c15-thewrap",
+      "claimId": "c15-limitation",
+      "originId": "thewrap-2026-12-08-nyt-spacexsi",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 7",
+      "quote": "“SpaceXSI has stolen millions of our copyrighted works without permission or compensation to operate commercial AI products and services that substitute for The Times’s journalism,” a Times spokesperson told TheWrap.",
+      "url": "https://www.thewrap.com/industry-news/public-policy-legal/new-york-times-elon-musk-spacex-grok-copyright-lawsuit/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c15-thewrap.txt",
+      "sha256": "db942e9d07d5b80bc01d6725387132b2371554d03259cec8f112aa937e6809c4"
+    }
+  ]
+}

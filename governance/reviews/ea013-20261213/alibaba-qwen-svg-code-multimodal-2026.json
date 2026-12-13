@@ -1,0 +1,145 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "alibaba-qwen-svg-code-multimodal-2026",
+  "subjectDigest": "d99c875097cf8e7d62a2f3bc179efe76445e1d98b6e5f9debff66666526ba66c",
+  "inputsDigest": "2731c552aed58967a9c0b75fe92aacfac7909ab25d33dee15e6f2d666f51979a",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "alibaba-qwen-svg-code-multimodal-20261209",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c10-fact"
+  ],
+  "identity": {
+    "seriesId": "code-unified-multimodal-generation",
+    "action": "qwen-svg-paper-and-demo-release",
+    "stage": "disclosed",
+    "dateBasis": "2026-12-09 arXiv submission date ('arXiv:2612.15631v1 [cs.AI] 09 Dec 2026').",
+    "deduplicationReason": "Distinct code-based multimodal research paper from Qwen-Image Team, separate from Dec 4 Qwen 4 35B-A3B open-weight LLM release.",
+    "comparedEventIds": [
+      "alibaba-qwen4-35b-a3b-open-weight-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is a research paper proposing a novel pure-code unified multimodal representation (vision, language, audio in SVG)."
+  },
+  "significance": {
+    "rationale": "Novel research formulation unifying SVG graphics, animation, text, and MDCT audio in executable code, but weights/APIs are unreleased and no independent follow-on works exist yet.",
+    "whyNotHigher": "L2-METHOD requires >=2 independent follow-on works adopting the representation.",
+    "whyNotLower": "L1 documents a concrete research paper with working browser-executable audiovisual SVG artifacts from a major lab.",
+    "comparisonEventIds": [
+      "alibaba-qwen4-35b-a3b-open-weight-2026",
+      "minimax-m4-multimodal-moe-launch-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-METHOD",
+        "criteria": {
+          "new_method_or_framework": {
+            "value": true,
+            "rationale": "Introduces CodeLanguage, CodeImage, CodeVideo, and MDCT-based CodeAudio unified inside single executable SVG files.",
+            "evidenceIds": [
+              "c10-ev-arxiv-1",
+              "c10-ev-readme-1"
+            ]
+          },
+          "independent_follow_on_works": {
+            "value": null,
+            "rationale": "Published Dec 9; no >=2 independent follow-on works exist yet.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Technical formulation and nine-task demo scope are verified directly in arXiv:2612.15631v1 and QwenLM/Qwen-SVG README.",
+    "evidenceIds": [
+      "c10-ev-arxiv-1",
+      "c10-ev-afnet-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "No open model weights or API are publicly available as of 2026-12-13; AF.net corroboration syndicates MLQ.ai (which discloses an AI-assisted newsroom workflow), so technical claims are anchored directly to arXiv:2612.15631v1."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for alibaba-qwen-svg-code-multimodal-2026."
+  },
+  "evidence": [
+    {
+      "id": "c10-ev-arxiv-1",
+      "sourceId": "ea013-c10-arxiv",
+      "claimId": "c10-fact",
+      "originId": "qwen-2026-12-09-qwen-svg-paper",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Abstract",
+      "quote": "Building on this insight, we introduce Qwen-SVG , which unifies vision, language, and audio generation in a single code generation problem.",
+      "url": "https://arxiv.org/html/2612.15631v1",
+      "artifact": "governance/evidence/ea013-20261213/sources/c10-arxiv.txt",
+      "sha256": "60570dc2888306f7e0aedd1adb275fcaa0cca004611a5385d75a014bbc5a83f8"
+    },
+    {
+      "id": "c10-ev-readme-1",
+      "sourceId": "ea013-c10-readme",
+      "claimId": "c10-fact",
+      "originId": "qwen-2026-12-09-qwen-svg-paper",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Tea scene demo description",
+      "quote": "The tea scene uses **CodeImage for appearance, CodeVideo for motion, CodeLanguage for subtitles, and CodeAudio for sound**.",
+      "url": "https://raw.githubusercontent.com/QwenLM/Qwen-SVG/main/README.md",
+      "artifact": "governance/evidence/ea013-20261213/sources/c10-qwen-svg-readme.txt",
+      "sha256": "1c8844ede86d0242b0229ef161118f330cf040e1865f47be95ec9c1940211277"
+    },
+    {
+      "id": "c10-ev-afnet-0",
+      "sourceId": "ea013-c10-afnet",
+      "claimId": "c10-fact",
+      "originId": "mlq-afnet-2026-12-10-qwen-svg",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Alibaba's Qwen research team has introduced Qwen-SVG, an experimental multimodal artificial intelligence framework that generates vector imagery, animated motion, multilingual text",
+      "url": "https://af.net/realtime/alibabas-qwen-team-introduces-qwen-svg-to-combine-graphics-video-and-audio-in-a-single-code-file/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c10-afnet.txt",
+      "sha256": "2c46ecd9eb2eb4d0ddd4283b4863f45b30d9ab48ecbcfcae547940c5bde07e5b"
+    },
+    {
+      "id": "c10-ev-afnet-1",
+      "sourceId": "ea013-c10-afnet",
+      "claimId": "c10-limitation",
+      "originId": "mlq-afnet-2026-12-10-qwen-svg",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Closing analysis",
+      "quote": "framing Qwen-SVG as an early foundation for multimodal systems whose outputs can be read, edited, composed, and executed like software.",
+      "url": "https://af.net/realtime/alibabas-qwen-team-introduces-qwen-svg-to-combine-graphics-video-and-audio-in-a-single-code-file/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c10-afnet.txt",
+      "sha256": "2c46ecd9eb2eb4d0ddd4283b4863f45b30d9ab48ecbcfcae547940c5bde07e5b"
+    }
+  ]
+}

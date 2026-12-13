@@ -1,0 +1,132 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-anneal-rust-lean4-verifier-2026",
+  "subjectDigest": "fb47155a0666d70d36b9b2c43a3567604d681040cb8c3861a845c2fd3fff1bd9",
+  "inputsDigest": "146c3c39c9c77979b99ba48936dcb13a019d7e1f84e2c2184f23190abb032587",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "google-anneal-rust-lean4-verifier-20261209",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c02-fact"
+  ],
+  "identity": {
+    "seriesId": "formal-verification-systems-software",
+    "action": "google-open-sources-anneal-rust-verifier",
+    "stage": "available",
+    "dateBasis": "2026-12-09 MLQ.ai release report and google/anneal public repository launch.",
+    "deduplicationReason": "Distinct systems-software Lean 4 verifier for unsafe Rust, separate from DeepMind's Dec 4 mathematical Paperlib release.",
+    "comparedEventIds": [
+      "deepmind-formal-papers-paperlib-lean4-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is open-sourcing an experimental formal-verification tool bridging Lean 4 and unsafe Rust semantics."
+  },
+  "significance": {
+    "rationale": "Notable open-source formal-verification tooling release from Google, explicitly marked alpha-quality with no verified external production adoption or follow-on studies yet.",
+    "whyNotHigher": "L2-METHOD requires >=2 independent follow-on works; Anneal is newly released alpha software with no independent follow-on studies yet.",
+    "whyNotLower": "L1 captures an active public Google engineering effort bringing Lean 4 formal verification to unsafe Rust.",
+    "comparisonEventIds": [
+      "deepmind-formal-papers-paperlib-lean4-2026",
+      "alpoge-claude-riemann-hypothesis-proof-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-METHOD",
+        "criteria": {
+          "new_method_or_framework": {
+            "value": true,
+            "rationale": "Introduces Lean 4 verification workflow with MIR semantics anchored to lean-miri/MiniRust and human-readable receipts for unsafe Rust.",
+            "evidenceIds": [
+              "c02-ev-readme-1",
+              "c02-ev-mlq-1"
+            ]
+          },
+          "independent_follow_on_works": {
+            "value": null,
+            "rationale": "Alpha release on Dec 9; no >=2 independent follow-on works observed by 2026-12-13.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Tool architecture and alpha limitations are directly confirmed by the google/anneal README and commit history and corroborated by MLQ.ai.",
+    "evidenceIds": [
+      "c02-ev-readme-1",
+      "c02-ev-mlq-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Anneal is explicitly alpha software ('not yet a trustworthy oracle for program correctness') with FFI and inline assembly unchecked.",
+    "Secondary coverage relies on MLQ.ai, which discloses an AI-assisted newsroom workflow; technical scope is verified directly against google/anneal's README."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for google-anneal-rust-lean4-verifier-2026."
+  },
+  "evidence": [
+    {
+      "id": "c02-ev-readme-1",
+      "sourceId": "ea013-c02-google-anneal-readme",
+      "claimId": "c02-fact",
+      "originId": "google-2026-12-09-anneal-repo",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "README intro",
+      "quote": "Anneal is built to extend this aphorism beyond safe Rust (to unsafe Rust)\nand beyond memory safety (to other safety or correctness properties).",
+      "url": "https://raw.githubusercontent.com/google/anneal/main/README.md",
+      "artifact": "governance/evidence/ea013-20261213/sources/c02-google-anneal-readme.txt",
+      "sha256": "63d3865f6ee3dee0508ae29fb756b0d9f776666fccb8e625a42138f9db94909e"
+    },
+    {
+      "id": "c02-ev-readme-2",
+      "sourceId": "ea013-c02-google-anneal-readme",
+      "claimId": "c02-limitation",
+      "originId": "google-2026-12-09-anneal-repo",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "README Warning block",
+      "quote": "Anneal is alpha quality software in rapid development. While it is not yet a\n> trustworthy oracle for program correctness, it *is* a useful oracle for program\n> bugginess.",
+      "url": "https://raw.githubusercontent.com/google/anneal/main/README.md",
+      "artifact": "governance/evidence/ea013-20261213/sources/c02-google-anneal-readme.txt",
+      "sha256": "63d3865f6ee3dee0508ae29fb756b0d9f776666fccb8e625a42138f9db94909e"
+    },
+    {
+      "id": "c02-ev-mlq-1",
+      "sourceId": "ea013-c02-mlq",
+      "claimId": "c02-fact",
+      "originId": "mlq-2026-12-09-google-anneal",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Google has open-sourced Anneal, an experimental formal verifier that brings machine-checked Lean 4 proofs to unsafe Rust code and developer-defined correctness contracts [1] .",
+      "url": "https://mlq.ai/news/google-open-sources-anneal-to-formally-verify-unsafe-rust-code-in-lean-4/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c02-mlq.txt",
+      "sha256": "99b158d2adf70f6c4236d932670b8ab9d6137875ee47e57bc67083a506517293"
+    }
+  ]
+}

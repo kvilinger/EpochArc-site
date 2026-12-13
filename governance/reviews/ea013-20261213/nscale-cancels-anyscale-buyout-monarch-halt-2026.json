@@ -1,0 +1,189 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "nscale-cancels-anyscale-buyout-monarch-halt-2026",
+  "subjectDigest": "f281a2b7fd4a10ee896bffd0bb842bfee1c9bae2bb570d93f934d9710b72e9fb",
+  "inputsDigest": "b6f0fa336882500591dc4b109048b877fd8672361bbd3084da12a59839a1fdb4",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "nscale-cancels-anyscale-buyout-monarch-halt-20261209",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c21-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-neocloud-infrastructure-financing",
+    "action": "nscale-terminates-anyscale-buyout-and-pauses-monarch",
+    "stage": "withdrawn",
+    "dateBasis": "2026-12-09 official Nscale press release terminating Anyscale acquisition, paired with Dec 10 Monarch construction pause reported via Bloomberg/The Edge Malaysia.",
+    "deduplicationReason": "Distinct Dec 9–10 Nscale financing crunch event; no prior Nscale event in catalog.",
+    "comparedEventIds": [
+      "nvidia-q3-10q-megaspeed-subpoena-2026",
+      "spacex-44b-nvidia-chip-financing-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "commerce",
+    "reason": "Core action is a terminated $1.65B corporate acquisition and paused multi-billion-dollar AI data-center build driven by financing constraints."
+  },
+  "significance": {
+    "rationale": "Concrete commercial pullback affecting Nscale, Anyscale, and Anthropic's West Virginia campus timeline, but represents one neocloud's temporary financing pause rather than an industry-wide structural collapse.",
+    "whyNotHigher": "L2-COMMERCE requires structural industry-wide change executed across >=2 external actors with independent confirmation of enduring structural shift; Monarch is currently a temporary pause targeting Q1 2027 close.",
+    "whyNotLower": "L1 captures an executed $1.65B M&A termination and paused $45B-linked AI compute campus.",
+    "comparisonEventIds": [
+      "nvidia-10q-delay-internal-control-weaknesses-2026",
+      "spacex-44b-nvidia-chip-financing-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-COMMERCE",
+        "criteria": {
+          "structural_change_executed": {
+            "value": false,
+            "rationale": "Acquisition terminated and campus temporarily paused pending Q1 2027 financing rather than a permanent insolvency or industry-wide cancellation.",
+            "evidenceIds": [
+              "c21-ev-nscale-1",
+              "c21-ev-edge-1"
+            ]
+          },
+          "external_actors_affected": {
+            "value": null,
+            "rationale": "Temporary pause affecting Anyscale and Anthropic schedule; permanent industry-wide structural shift not established.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "economic_disruption",
+      "observation": "observed",
+      "evidenceIds": [
+        "c21-ev-nscale-1",
+        "c21-ev-edge-1",
+        "c21-ev-edge-2"
+      ],
+      "observedSince": "2026-12-09",
+      "observedUntil": "2026-12-13",
+      "baseline": "Nscale had signed a July 30, 2026 agreement to acquire Anyscale ($1.65B) and was actively constructing the Monarch Compute Campus for Anthropic's $45B six-year deal.",
+      "outcome": "Nscale mutually canceled the Anyscale acquisition, froze hiring, delayed invoices, and initiated a managed construction ramp-down at Monarch pending Q1 2027 financing.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "The Anyscale deal termination is confirmed directly by Nscale's Dec 9 press release, and the Monarch campus pause and financing crunch are corroborated via Bloomberg syndication in The Edge Malaysia.",
+    "evidenceIds": [
+      "c21-ev-nscale-1",
+      "c21-ev-edge-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Direct Facebook statement by Nscale on Monarch and MetroNews original local report were not separately archived; details are verified via Bloomberg syndication published by The Edge Malaysia."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for nscale-cancels-anyscale-buyout-monarch-halt-2026."
+  },
+  "evidence": [
+    {
+      "id": "c21-ev-nscale-1",
+      "sourceId": "ea013-c21-nscale",
+      "claimId": "c21-fact",
+      "originId": "nscale-2026-12-09-anyscale-termination",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Lead paragraph",
+      "quote": "Nscale, the full-stack AI cloud company, and Anyscale, the AI compute platform built by the creators of Ray, today announced that they have mutually agreed to end the acquisition agreement announced on July 30, 2026, and transition their relationship to a strategic partnership.",
+      "url": "https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement",
+      "artifact": "governance/evidence/ea013-20261213/sources/c21-nscale.txt",
+      "sha256": "04ae8d325ee965f3eeb33add77521a51c40c2c0e6a0592f70df6ea58b4a448fa"
+    },
+    {
+      "id": "c21-ev-nscale-2",
+      "sourceId": "ea013-c21-nscale",
+      "claimId": "c21-impact",
+      "originId": "nscale-2026-12-09-anyscale-termination",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 2",
+      "quote": "Under the new partnership, an inference service built on Anyscale and powered by Nscale infrastructure will be available via OpenRouter.",
+      "url": "https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement",
+      "artifact": "governance/evidence/ea013-20261213/sources/c21-nscale.txt",
+      "sha256": "04ae8d325ee965f3eeb33add77521a51c40c2c0e6a0592f70df6ea58b4a448fa"
+    },
+    {
+      "id": "c21-ev-nscale-3",
+      "sourceId": "ea013-c21-nscale",
+      "claimId": "c21-limitation",
+      "originId": "nscale-2026-12-09-anyscale-termination",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 3",
+      "quote": "Both companies remain independent, with no change to existing customer contracts or support.",
+      "url": "https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement",
+      "artifact": "governance/evidence/ea013-20261213/sources/c21-nscale.txt",
+      "sha256": "04ae8d325ee965f3eeb33add77521a51c40c2c0e6a0592f70df6ea58b4a448fa"
+    },
+    {
+      "id": "c21-ev-edge-1",
+      "sourceId": "ea013-c21-theedge",
+      "claimId": "c21-fact",
+      "originId": "bloomberg-theedge-2026-12-10-nscale-monarch",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "“We are beginning a managed ramp-down of work at the Monarch Compute Campus, with work expected to temporarily pause as we address project financing,” the London-based company wrote in a statement on Facebook.",
+      "url": "https://theedgemalaysia.com/node/829160",
+      "artifact": "governance/evidence/ea013-20261213/sources/c21-theedge.txt",
+      "sha256": "782358113e8d024c342b9aadb604f8b89acec444f93edee50f02060fc68668ae"
+    },
+    {
+      "id": "c21-ev-edge-2",
+      "sourceId": "ea013-c21-theedge",
+      "claimId": "c21-impact",
+      "originId": "bloomberg-theedge-2026-12-10-nscale-monarch",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 3–4",
+      "quote": "The Monarch data centre is key to Nscale’s growth: Anthropic has agreed to spend US$45 billion over six years for the first portion of the project. However, the AI company can walk away if Nscale can’t deliver the computing power on time.",
+      "url": "https://theedgemalaysia.com/node/829160",
+      "artifact": "governance/evidence/ea013-20261213/sources/c21-theedge.txt",
+      "sha256": "782358113e8d024c342b9aadb604f8b89acec444f93edee50f02060fc68668ae"
+    },
+    {
+      "id": "c21-ev-edge-3",
+      "sourceId": "ea013-c21-theedge",
+      "claimId": "c21-limitation",
+      "originId": "bloomberg-theedge-2026-12-10-nscale-monarch",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2 & 8",
+      "quote": "Financing is expected to close in the first quarter of 2027, Nscale wrote.",
+      "url": "https://theedgemalaysia.com/node/829160",
+      "artifact": "governance/evidence/ea013-20261213/sources/c21-theedge.txt",
+      "sha256": "782358113e8d024c342b9aadb604f8b89acec444f93edee50f02060fc68668ae"
+    }
+  ]
+}

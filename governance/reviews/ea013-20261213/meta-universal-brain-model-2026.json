@@ -1,0 +1,180 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "meta-universal-brain-model-2026",
+  "subjectDigest": "2c25b18ec559ec5140654cd4dcdec1e0fd0d9e00cfdca5f5ba908f5157b7a677",
+  "inputsDigest": "408fe142a0d22383d883f4b27b0442ab8335ddcb926160950fc577463140f26d",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "meta-universal-brain-model-20261209",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c03-fact"
+  ],
+  "identity": {
+    "seriesId": "scientific-foundation-models-neuroscience",
+    "action": "meta-fair-releases-universal-brain-model",
+    "stage": "available",
+    "dateBasis": "2026-12-09 initial GitHub commit timestamp (2026-12-09T14:07:26Z) and Meta FAIR blog launch.",
+    "deduplicationReason": "Distinct multi-modal human neuroimaging foundation model from Meta FAIR; no duplicate in canonical catalog.",
+    "comparedEventIds": [
+      "deepmind-cellgemma-open-cell-model-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is a new cross-modality scientific foundation model unifying five brain-recording technologies in a single architecture."
+  },
+  "significance": {
+    "rationale": "Significant open scientific foundation model unifying 113K hours across five neuroimaging modalities, but independent third-party replications and clinical follow-on studies are not yet verified.",
+    "whyNotHigher": "L2-CAPABILITY requires independent replication outside the author team's benchmark; NeuralBench results are author-reported as of 2026-12-13.",
+    "whyNotLower": "L1 reflects public release of code, pretrained weights, and a 74-task cross-device neuroscience benchmark.",
+    "comparisonEventIds": [
+      "deepmind-cellgemma-open-cell-model-2026",
+      "google-medgemma-2-open-health-models-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-CAPABILITY",
+        "criteria": {
+          "previously_infeasible_task": {
+            "value": true,
+            "rationale": "Unified single encoder spanning five distinct neuroimaging devices (EEG, MEG, iEEG, fMRI, fNIRS) across 74 tasks.",
+            "evidenceIds": [
+              "c03-ev-blog-1",
+              "c03-ev-decoder-1"
+            ]
+          },
+          "comparable_baseline": {
+            "value": true,
+            "rationale": "Compared against device-specialized models across NeuralBench.",
+            "evidenceIds": [
+              "c03-ev-decoder-1"
+            ]
+          },
+          "independent_replication": {
+            "value": null,
+            "rationale": "No independent third-party replication verified yet as of 2026-12-13.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c03-ev-readme-1",
+        "c03-ev-decoder-2"
+      ],
+      "observedSince": "2026-12-09",
+      "observedUntil": "2026-12-13",
+      "baseline": "Neuroimaging AI models were fragmented across separate device-specific datasets and architectures.",
+      "outcome": "Meta FAIR publicly released MIT-licensed code and CC BY-NC 4.0 weights for a unified 5-modality neuroimaging model plus NeuralBench.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Training corpus scale, architecture scope, and licensing are directly verified in Meta FAIR's blog, GitHub commits, and README, corroborated by The Decoder.",
+    "evidenceIds": [
+      "c03-ev-blog-1",
+      "c03-ev-decoder-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Model weights are licensed CC BY-NC 4.0 (non-commercial research only), and benchmark leadership is currently reported on Meta FAIR's own NeuralBench suite without independent clinical replication."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for meta-universal-brain-model-2026."
+  },
+  "evidence": [
+    {
+      "id": "c03-ev-blog-1",
+      "sourceId": "ea013-c03-meta-blog",
+      "claimId": "c03-fact",
+      "originId": "meta-2026-12-09-universal-brain",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Section 02 Data",
+      "quote": "Our Universal Brain Model learns from 113,000 hours of recordings, from 526 studies and more than 35,000 people. They come from five kinds of devices, each capturing the brain in its own way.",
+      "url": "https://aidemos.atmeta.com/universal-brain/blog/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c03-meta-ub-blog.txt",
+      "sha256": "6a231cb47799fe948f9a5b9b70ef46ba854bcadec8e9dcafd39d7c360da8b5ed"
+    },
+    {
+      "id": "c03-ev-readme-1",
+      "sourceId": "ea013-c03-meta-readme",
+      "claimId": "c03-impact",
+      "originId": "meta-2026-12-09-universal-brain",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "README license badges",
+      "quote": "[![Code: MIT](https://img.shields.io/badge/Code-MIT-2ea44f?style=flat-square)](https://github.com/facebookresearch/universal-brain/blob/main/LICENSE)\n[![Weights: CC BY-NC 4.0](https://img.shields.io/badge/Weights-CC_BY--NC_4.0-lightgrey?style=flat-square)](https://creativecommons.org/licenses/by-nc/4.0/)",
+      "url": "https://raw.githubusercontent.com/facebookresearch/universal-brain/main/README.md",
+      "artifact": "governance/evidence/ea013-20261213/sources/c03-meta-ub-readme.txt",
+      "sha256": "0d5519587482ff9e4c8ff886ec01ac2a2992c7db82ad8776973a70c04025746b"
+    },
+    {
+      "id": "c03-ev-commits-1",
+      "sourceId": "ea013-c03-meta-commits",
+      "claimId": "c03-fact",
+      "originId": "meta-2026-12-09-universal-brain",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Atom feed initial commit",
+      "quote": "<updated>2026-12-09T14:07:26Z</updated>",
+      "url": "https://github.com/facebookresearch/universal-brain/commits/main.atom",
+      "artifact": "governance/evidence/ea013-20261213/sources/c03-meta-ub-commits.txt",
+      "sha256": "69bc2e6e767c372a81352a14223ad5540c7fb81e603fac45485acb76d08b12cb"
+    },
+    {
+      "id": "c03-ev-decoder-1",
+      "sourceId": "ea013-c03-thedecoder",
+      "claimId": "c03-fact",
+      "originId": "thedecoder-2026-12-10-universal-brain",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Its new Universal Brain Model handles five kinds of brain recordings in a single AI architecture and outperforms even the team's own specialized models.",
+      "url": "https://the-decoder.com/meta-brings-the-foundation-model-approach-behind-modern-ai-to-brain-research/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c03-thedecoder.txt",
+      "sha256": "42935c02d3286f16e0aca76980134bc0774ce45d3171620cafecd2525590972d"
+    },
+    {
+      "id": "c03-ev-decoder-2",
+      "sourceId": "ea013-c03-thedecoder",
+      "claimId": "c03-impact",
+      "originId": "thedecoder-2026-12-10-universal-brain",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Headline",
+      "quote": "Meta brings the foundation model approach behind modern AI to brain research",
+      "url": "https://the-decoder.com/meta-brings-the-foundation-model-approach-behind-modern-ai-to-brain-research/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c03-thedecoder.txt",
+      "sha256": "42935c02d3286f16e0aca76980134bc0774ce45d3171620cafecd2525590972d"
+    }
+  ]
+}

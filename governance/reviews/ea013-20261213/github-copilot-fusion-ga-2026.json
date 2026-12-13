@@ -1,0 +1,161 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "github-copilot-fusion-ga-2026",
+  "subjectDigest": "85051b5ac6d82cae564e5f258742f3378072cd07ed7eb606352a12abce66ae8d",
+  "inputsDigest": "732f1e4978e9ca95f5cadf2521ccbb09b29d8121acd3650c634988703e961e22",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "github-copilot-fusion-ga-20261207",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c11-fact"
+  ],
+  "identity": {
+    "seriesId": "github-copilot-platform-evolution",
+    "action": "general-availability-of-copilot-fusion",
+    "stage": "available",
+    "dateBasis": "2026-12-07 GitHub official blog publication date ('December 7, 2026') and GitHub Docs GA page.",
+    "deduplicationReason": "Distinct Dec 7 GA launch of multi-model runtime router Copilot Fusion; no duplicate in catalog.",
+    "comparedEventIds": [
+      "github-copilot-2022",
+      "anthropic-claude-ship-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is general availability release of a multi-model coding-agent orchestrator across all GitHub Copilot plans."
+  },
+  "significance": {
+    "rationale": "Major developer-platform GA shipping turn-by-turn multi-model orchestration, but benchmark claims are vendor-cited in GitHub's blog and >=2 unaffiliated enterprise production deployments are not yet independently verified.",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires >=2 unaffiliated production organizations independently verified deploying Copilot Fusion.",
+    "whyNotLower": "L1 reflects general availability across all Copilot plans with documented multi-model routing architecture.",
+    "comparisonEventIds": [
+      "anthropic-claude-ship-2026",
+      "github-copilot-2022"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Brings automated turn-by-turn multi-model coding orchestration (Single/Cascade/Critique) to all Copilot plans.",
+            "evidenceIds": [
+              "c11-ev-blog-1",
+              "c11-ev-docs-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "No >=2 unaffiliated production organizations independently verified adopting Copilot Fusion as of 2026-12-13.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c11-ev-docs-1",
+        "c11-ev-dailyscrum-2"
+      ],
+      "observedSince": "2026-12-07",
+      "observedUntil": "2026-12-13",
+      "baseline": "Copilot users previously selected a single static model per session or used research preview Project HydraFusion.",
+      "outcome": "Copilot Fusion became generally available across all Copilot plans with dynamic multi-model routing and a 30% paid-plan discount through Dec 31, 2026.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "General availability, architecture, and promotional discount are directly verified via GitHub Blog and GitHub Docs and corroborated by The Daily Scrum News.",
+    "evidenceIds": [
+      "c11-ev-blog-1",
+      "c11-ev-docs-1",
+      "c11-ev-dailyscrum-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Artificial Analysis Coding Agent Index #1 and Terminal-Bench 4.1 (71.2%) figures are cited from GitHub's launch post without a separately frozen Artificial Analysis leaderboard snapshot (note that by Dec 11 Artificial Analysis listed Antigravity CLI with Gemini 4 Neon and Claude Code with Claude Fable 5.2 leading its standalone Coding Agent Index)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for github-copilot-fusion-ga-2026."
+  },
+  "evidence": [
+    {
+      "id": "c11-ev-blog-1",
+      "sourceId": "ea013-c11-github-blog",
+      "claimId": "c11-fact",
+      "originId": "github-2026-12-07-copilot-fusion",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 3",
+      "quote": "Copilot Fusion grew out of Project HydraFusion , our research preview, and is now generally available on all Copilot plans. You pick an effort level (Standard, High, or Max). For every turn, Copilot Fusion decides which models to use, how they work together, and how hard each one should think.",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c11-github-copilot-fusion.txt",
+      "sha256": "8147de629b868b6fbcf894115cb03e3a040db9ed522f00e23d08988fc2c752a6"
+    },
+    {
+      "id": "c11-ev-docs-1",
+      "sourceId": "ea013-c11-github-docs",
+      "claimId": "c11-impact",
+      "originId": "github-2026-12-07-copilot-fusion",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Availability and billing note",
+      "quote": "Through December 31, 2026, users on paid Copilot plans receive a 30% discount on model costs when using Copilot Fusion.",
+      "url": "https://docs.github.com/en/copilot/concepts/models/copilot-fusion",
+      "artifact": "governance/evidence/ea013-20261213/sources/c11-github-changelog.txt",
+      "sha256": "9ee2cc55063945b2fb2751d2bb7dd08f242899e1f91b26f5e963a662ac45b883"
+    },
+    {
+      "id": "c11-ev-dailyscrum-1",
+      "sourceId": "ea013-c11-dailyscrum",
+      "claimId": "c11-fact",
+      "originId": "dailyscrum-2026-12-08-copilot-fusion",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "GitHub Copilot Fusion is now generally available on all Copilot plans following an announcement on December 7 2026 reported in the Dev News Digest of December 8 2026.",
+      "url": "https://www.thedailyscrumnews.com/github-copilot-fusion-becomes-generally-available-on-all-copilot-plans/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c11-dailyscrum.txt",
+      "sha256": "a7f4bd03c3ea425e62e1bf965e62e7b53fa9d8af005759c7eced493dc17a22e2"
+    },
+    {
+      "id": "c11-ev-dailyscrum-2",
+      "sourceId": "ea013-c11-dailyscrum",
+      "claimId": "c11-impact",
+      "originId": "dailyscrum-2026-12-08-copilot-fusion",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Routing description",
+      "quote": "Fusion is a routing system that selects the model, the workflow and the reasoning effort for each turn of an agentic coding task rather than leaving a developer to choose a single model for an entire session.",
+      "url": "https://www.thedailyscrumnews.com/github-copilot-fusion-becomes-generally-available-on-all-copilot-plans/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c11-dailyscrum.txt",
+      "sha256": "a7f4bd03c3ea425e62e1bf965e62e7b53fa9d8af005759c7eced493dc17a22e2"
+    }
+  ]
+}

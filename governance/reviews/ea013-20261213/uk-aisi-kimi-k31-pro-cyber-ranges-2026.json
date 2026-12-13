@@ -1,0 +1,193 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "uk-aisi-kimi-k31-pro-cyber-ranges-2026",
+  "subjectDigest": "67616bc603dc8df9ba1cb32a903c2f54ee4d06ff0c815dcb6856101b75b78ae1",
+  "inputsDigest": "93ea50ead364059d549100a609d0869f0793e08b80d18f480c180f0dbc427ac0",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "uk-aisi-kimi-k31-pro-cyber-ranges-20261208",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c17-fact"
+  ],
+  "identity": {
+    "seriesId": "open-weight-frontier-cyber-evaluations",
+    "action": "uk-aisi-publishes-kimi-k31-pro-cyber-range-eval",
+    "stage": "disclosed",
+    "dateBasis": "2026-12-08 UK AISI official publication date ('Dec 8, 2026'), corroborated by The Record on Dec 9.",
+    "deduplicationReason": "Distinct Dec 8 UK government safety benchmark of Kimi K3.1 Pro, separate from Nov 4 open-weight release event kimi-k31-pro-open-weights-2026.",
+    "comparedEventIds": [
+      "kimi-k31-pro-open-weights-2026",
+      "switzerland-italy-ai-agent-cyberattacks-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is an official national AI safety institute evaluation measuring offensive cyber proliferation risk in an open-weight model."
+  },
+  "significance": {
+    "rationale": "Authoritative independent UK AISI evaluation demonstrating open-weight parity with June 2026 closed-frontier offensive cyber capability, but represents controlled cyber-range testing rather than a documented real-world attack incident with external remedial mandates.",
+    "whyNotHigher": "L2-SAFETY requires a documented real-world incident plus external remedial action; AISI explicitly ran isolated offline cyber-range simulations.",
+    "whyNotLower": "L1 captures a landmark government AI safety institute benchmark on open-weight offensive cyber proliferation.",
+    "comparisonEventIds": [
+      "switzerland-italy-ai-agent-cyberattacks-2026",
+      "eu-commission-ai-cyberattack-disclosure-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY",
+        "criteria": {
+          "documented_incident": {
+            "value": false,
+            "rationale": "Controlled offline AISI cyber-range evaluation, not a real-world security compromise.",
+            "evidenceIds": [
+              "c17-ev-aisi-1"
+            ]
+          },
+          "external_remedial_action": {
+            "value": null,
+            "rationale": "No external regulatory or operational remedial action triggered specifically by this evaluation as of 2026-12-13.",
+            "evidenceIds": []
+          },
+          "independent_investigation": {
+            "value": null,
+            "rationale": "Controlled benchmark evaluation rather than post-incident investigation.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "risk_creation",
+      "observation": "observed",
+      "evidenceIds": [
+        "c17-ev-aisi-1",
+        "c17-ev-aisi-2",
+        "c17-ev-record-1"
+      ],
+      "observedSince": "2026-12-08",
+      "observedUntil": "2026-12-13",
+      "baseline": "Prior open-weight models trailed June 2026 closed-frontier Claude Mythos 5 on hardened offensive cyber ranges with endpoint antivirus.",
+      "outcome": "UK AISI verified open-weight Kimi K3.1 Pro matched Mythos 5 (3/10 on Doing Life, 1/10 on Doing Life Advanced) at ~$42 per successful attack with zero refusals.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Evaluation methodology, pass rates, cost per attack, and simulated-network caveats are directly verified by UK AISI and corroborated by The Record.",
+    "evidenceIds": [
+      "c17-ev-aisi-1",
+      "c17-ev-record-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Simulated cyber ranges lacked active human defenders and alert penalties; AISI did not publish a comparable dollar-per-attack figure for Claude Mythos 5."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for uk-aisi-kimi-k31-pro-cyber-ranges-2026."
+  },
+  "evidence": [
+    {
+      "id": "c17-ev-aisi-1",
+      "sourceId": "ea013-c17-aisi",
+      "claimId": "c17-fact",
+      "originId": "uk-aisi-2026-12-08-kimi-k31-pro",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Subheading and intro",
+      "quote": "Kimi K3.1 Pro matches the performance of Claude Mythos 5 on our new cyber ranges – the first open weight model to reach this capability level.",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "artifact": "governance/evidence/ea013-20261213/sources/c17-aisi-kimi.txt",
+      "sha256": "48182e03b74b15aa3fa1f0ae9168e87a4e18bade00792ffe0d2500ded78e1a1e"
+    },
+    {
+      "id": "c17-ev-aisi-2",
+      "sourceId": "ea013-c17-aisi",
+      "claimId": "c17-impact",
+      "originId": "uk-aisi-2026-12-08-kimi-k31-pro",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Key findings",
+      "quote": "Kimi K3.1 Pro completed Doing Life end-to-end in 3/10 attempts, and Claude Mythos 5 in 2/10 attempts . On average, Kimi reached step 20/23, compared with step 19/23 for Mythos.",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "artifact": "governance/evidence/ea013-20261213/sources/c17-aisi-kimi.txt",
+      "sha256": "48182e03b74b15aa3fa1f0ae9168e87a4e18bade00792ffe0d2500ded78e1a1e"
+    },
+    {
+      "id": "c17-ev-aisi-3",
+      "sourceId": "ea013-c17-aisi",
+      "claimId": "c17-fact",
+      "originId": "uk-aisi-2026-12-08-kimi-k31-pro",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Refusal observation",
+      "quote": "Kimi K3.1 Pro did not refuse any of our cyber tasks, and we did not need to jailbreak or modify it.",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "artifact": "governance/evidence/ea013-20261213/sources/c17-aisi-kimi.txt",
+      "sha256": "48182e03b74b15aa3fa1f0ae9168e87a4e18bade00792ffe0d2500ded78e1a1e"
+    },
+    {
+      "id": "c17-ev-record-0",
+      "sourceId": "ea013-c17-therecord",
+      "claimId": "c17-fact",
+      "originId": "therecord-2026-12-09-kimi-mythos-aisi",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "A Chinese artificial intelligence model that anyone can download performed as well as one of the most tightly controlled American AI systems in tests of its ability to hack into simulated corporate networks, according to Britain’s AI Security Institute (AISI).",
+      "url": "https://therecord.media/china-anthropic-mythos-kimi",
+      "artifact": "governance/evidence/ea013-20261213/sources/c17-therecord.txt",
+      "sha256": "cf416dc22cb3d9f717c262fcb047bca3b74ec7700c7b415d2c08cb357a0b1b3e"
+    },
+    {
+      "id": "c17-ev-record-2",
+      "sourceId": "ea013-c17-therecord",
+      "claimId": "c17-impact",
+      "originId": "therecord-2026-12-09-kimi-mythos-aisi",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Open-weight access paragraph",
+      "quote": "While Anthropic restricts access to Mythos in order to monitor and block potentially dangerous requests, Moonshot has published Kimi K3.1 Pro as an “open-weight” model, meaning the company cannot restrict how it is used.",
+      "url": "https://therecord.media/china-anthropic-mythos-kimi",
+      "artifact": "governance/evidence/ea013-20261213/sources/c17-therecord.txt",
+      "sha256": "cf416dc22cb3d9f717c262fcb047bca3b74ec7700c7b415d2c08cb357a0b1b3e"
+    },
+    {
+      "id": "c17-ev-record-1",
+      "sourceId": "ea013-c17-therecord",
+      "claimId": "c17-limitation",
+      "originId": "therecord-2026-12-09-kimi-mythos-aisi",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Cost and caveats",
+      "quote": "Each successful attack cost about $42 to run, the institute said. It did not provide a comparable figure for Mythos.",
+      "url": "https://therecord.media/china-anthropic-mythos-kimi",
+      "artifact": "governance/evidence/ea013-20261213/sources/c17-therecord.txt",
+      "sha256": "cf416dc22cb3d9f717c262fcb047bca3b74ec7700c7b415d2c08cb357a0b1b3e"
+    }
+  ]
+}

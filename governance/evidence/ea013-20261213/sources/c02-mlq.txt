@@ -1,0 +1,61 @@
+Google Open-Sources Anneal to Formally Verify Unsafe Rust Code in Lean 4 | MLQ.ai Skip to content MLQ Home News Analysis Companies Models Investors Filings Infrastructure Tools Academy Following
+API
+Subscribe Sign in
+MLQ
+Home News Analysis Companies Models Investors Filings Infrastructure Tools Academy Following API Search companies
+Back to News
+TECH FORMAL VERIFICATION GOOGLE LEAN 4 OPEN SOURCE RUST
+Google Open-Sources Anneal to Formally Verify Unsafe Rust Code in Lean 4
+Dec 9, 2026 · 5:10 AM · By MLQ.ai Newsroom · Edited by Peter Foy · 3 min read
+Key points
+Google open-sourced Anneal (github.com/google/anneal), a formal verifier designed to extend Rust's compile-time guarantees beyond safe Rust to unsafe code blocks and custom correctness contracts.
+Anneal translates rustc's Mid-level Intermediate Representation (MIR) into Lean 4, separating untrusted proof search from a small Lean 4 typechecking kernel and emitting an auditable receipt of what is proven, assumed, or failing.
+Marked alpha-quality software, Anneal anchors its MIR semantics with formal refinement proofs against lean-miri and MiniRust plus differential testing against rustc and Miri, while leaving FFI and inline assembly unchecked.
+Google has open-sourced Anneal, an experimental formal verifier that brings machine-checked Lean 4 proofs to unsafe Rust code and developer-defined correctness contracts [1] .
+Available on GitHub under github.com/google/anneal, the tool aims to extend Rust's core compile-time guarantee to code blocks where the standard rustc type checker cannot rule out undefined behavior [1] .
+Extending Rust Safety Beyond the Type System
+Safe Rust enforces memory safety through its type system, guaranteeing that any safe function handles every type-valid input without memory corruption [1] . Unsafe Rust, however, allows operations such as unchecked arithmetic or pointer manipulation where type-safe inputs can still trigger undefined behavior at runtime [1] .
+Anneal requires three inputs: the Rust program, a formal specification of intended behavior, and a proof that the program satisfies that specification [1] . Running cargo anneal verify checks those artifacts and outputs a human-readable receipt distinguishing what has been proven, what is assumed, and what fails verification [1] . In the current alpha, specifications live in out-of-line Lean modules, with first-class inline Rust syntax listed as roadmap work [1] .
+Dimension Standard Rust Google Anneal
+Command cargo check cargo anneal verify
+Contract surface Rust types Rust types + formal Lean 4 specifications
+Guarantee Safe code is memory safe Verified code is UB-free and meets stated specs
+Unchecked boundary All unsafe blocks Code outside Rust Abstract Machine (FFI, inline asm)
+Human review surface All unsafe blocks and safety invariants Specifications + Trusted Computing Base audit log
+Small Trusted Kernel and Continuous Red-Teaming
+To make Anneal auditable for security-critical software, Google separates proof search from proof checking [1] . Untrusted tactics and proof scripts run inside OS sandboxes with default-deny pre-flight checks, while Lean 4's minimal typechecking kernel verifies proof terms from first principles so a buggy or adversarial proof cannot sneak a false theorem past verification [1] .
+Soundness-critical code is isolated inside a four-part Trusted Computing Base covering compiler-to-MIR capture, specification and boundary auditing, receipt integrity, and mechanized Rust MIR semantics [1] . In blocking continuous integration, Anneal proves refinement and fault-equivalence theorems against pinned lean-miri and MiniRust reference models for its scalar profile, while running differential fuzzing against rustc and Miri plus agent-driven red-teaming [1] . Google cautions that Anneal is alpha software and not yet a trustworthy oracle for correctness, though it already works as a useful bug-finding tool [1] .
+On the main branch today, universal lean-miri refinement and fault-equivalence proofs cover Anneal's default pointer-free scalar profile (Profile v1), while an experimental Profile v2 adding borrowed slices, arrays, and raw pointers without a pointer aliasing model is still being bridged [1] . Beyond checking proofs across independent kernels, Anneal's differential test suites compare scalar outputs, observable call and branch traces, panics, and undefined-behavior verdicts against rustc at both -O0 and -O2 optimization levels alongside Miri with Tree Borrows [1] .
+Companies mentioned
+Google GOOG
+Pull GOOG SEC statements, segments & 13F data programmatically Try GOOG in MLQ API & MCP →
+Further sources
+[1] Anneal: Formal verifier for Rust in Lean 4 ↗
+This article was produced by MLQ.ai's AI newsroom and checked against primary sources such as company filings, official releases and court documents. Reports from a single outlet are attributed. Editor: Peter Foy . How we work · Spotted an error? Tell us .
+More like this
+EVE Online breach exposes alt-character links and real identities
+Dec 13
+Aalo Atomics wins $7.87M Texas grant for modular nuclear factory
+Dec 13
+Ptolemy runs 3D Mac OS 9 and OS X over 5x faster on Apple Silicon
+AAPL · Dec 13
+Home Assistant update blocks cloud remote access until orjson fix
+Dec 12
+Unpatched MediaTek Wi-Fi flaws bypass WPA3 and crack keys in 10 seconds
+Dec 12
+MLQ Newsletter
+At the intersection of AI, tech, and markets.
+The stories that matter, in one email. Free, unsubscribe anytime.
+Subscribe
+You're subscribed!
+Share
+𝕏 f in ✉
+MLQ Pro
+Every report. All the data.
+Full research and analysis, 10+ years of financials, 13F ownership and AI infrastructure data, with filing alerts on the companies you follow.
+See MLQ Pro →
+MLQ
+News, research and data on frontier tech: AI, infrastructure and the companies behind them.
+Product News Analysis Companies Models Investors Infrastructure Filings API Pricing Company About Contact Support Legal Terms Privacy Disclaimer
+© 2026 MLQ.ai. Not investment advice. Data from SEC EDGAR and company filings.
+Home News Analysis Companies Following

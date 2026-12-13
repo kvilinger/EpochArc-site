@@ -1,0 +1,242 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "openai-extended-riemann-hypothesis-lean4-2026",
+  "subjectDigest": "371f77a8e5ba4c304dde6956512c568d88acdd6298bc031e890c5a7e14f2c746",
+  "inputsDigest": "9bc6333e60a1dd7ba712f710fadfe48c3be5a223b756985587f03d2582b722a5",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "openai-extended-riemann-hypothesis-lean4-20261212",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c01-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-formal-mathematics-proofs",
+    "action": "openai-erh-lean4-release-and-mit-verification",
+    "stage": "available",
+    "dateBasis": "2026-12-12 GitHub commit 0a7d702ba75d timestamp (2026-12-12T17:28:30Z) and MIT Sutherland verification page generation (21:00 UTC on 12 December 2026).",
+    "deduplicationReason": "Distinct December 12 ERH/RH/GRH/Hecke/Artin commit and MIT multi-kernel audit, separate from Dec 4 smooth 4D Poincare preprints and Nov 20 Alpoge/Claude RH proof.",
+    "comparedEventIds": [
+      "alpoge-claude-riemann-hypothesis-proof-2026",
+      "openai-smooth-4d-poincare-disproof-preprints-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is an AI-generated formal mathematical proof of Millennium-class number-theory conjectures independently verified across multiple Lean proof checkers."
+  },
+  "significance": {
+    "rationale": "Meets all three L2-CAPABILITY criteria: proves ERH/RH/GRH/Hecke/Artin L-function challenge statements in 199,784 Lean 4 lines (~87x smaller than Nov 20 Alpoge/Claude formalization), directly comparable against Mathlib's RiemannHypothesis and prior formalization, and independently replicated/verified on a 192-core sandboxed AWS machine by MIT's Andrew Sutherland across five independent kernels (leanchecker, lean4lean, con-leche, con-ron, nanoda).",
+    "whyNotHigher": "L3 requires >=365 days of observed cross-category structural impact; human auditing of custom challenge definitions beyond Mathlib's RiemannHypothesis is still ongoing.",
+    "whyNotLower": "Independent multi-kernel verification by an unaffiliated MIT number theorist satisfies L2-CAPABILITY in direct parallel to alpoge-claude-riemann-hypothesis-proof-2026.",
+    "comparisonEventIds": [
+      "alpoge-claude-riemann-hypothesis-proof-2026",
+      "openai-smooth-4d-poincare-disproof-preprints-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-CAPABILITY",
+        "criteria": {
+          "previously_infeasible_task": {
+            "value": true,
+            "rationale": "Machine-checked Lean 4 formalization extending to Extended Riemann Hypothesis for Dedekind zeta functions plus Hecke and Artin L-functions in 199,784 lines.",
+            "evidenceIds": [
+              "c01-ev-openai-1",
+              "c01-ev-mit-1"
+            ]
+          },
+          "comparable_baseline": {
+            "value": true,
+            "rationale": "Uses Mathlib's exact RiemannHypothesis type and compresses proof length ~87x versus November's 17.37M-line Alpoge/Claude RH+GRH codebase while adding ERH/Hecke/Artin.",
+            "evidenceIds": [
+              "c01-ev-mit-1",
+              "c01-ev-mit-2"
+            ]
+          },
+          "independent_replication": {
+            "value": true,
+            "rationale": "MIT mathematician Andrew Sutherland independently rebuilt all 1,081 modules offline against pristine Mathlib and verified all 5 theorems across leanchecker, lean4lean, con-leche, con-ron, nanoda, leanchecker-paranoid, and lake comparator.",
+            "evidenceIds": [
+              "c01-ev-mit-2",
+              "c01-ev-mit-3"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "capability_leap",
+      "observation": "observed",
+      "evidenceIds": [
+        "c01-ev-openai-3",
+        "c01-ev-mit-2"
+      ],
+      "observedSince": "2026-12-12",
+      "observedUntil": "2026-12-13",
+      "baseline": "Prior November 20, 2026 Alpoge/Claude formalization covered RH and Dirichlet GRH in 17,374,215 lines of Lean 4 without Dedekind ERH, Hecke, or Artin L-functions.",
+      "outcome": "OpenAI's December 12 formalization passed independent MIT multi-kernel verification across all 5 ERH/RH/GRH/Hecke/Artin challenge theorems in 1,081 modules and 199,784 lines using only standard Lean axioms.",
+      "materialChange": true
+    },
+    {
+      "dimension": "paradigm_shift",
+      "observation": "observed",
+      "evidenceIds": [
+        "c01-ev-openai-3",
+        "c01-ev-mit-2",
+        "c01-ev-mlq-2"
+      ],
+      "observedSince": "2026-12-12",
+      "observedUntil": "2026-12-13",
+      "baseline": "Only one frontier lab had previously produced a machine-verified formal proof of the Riemann Hypothesis.",
+      "outcome": "A second frontier lab released a ~87x more compact Lean 4 proof family verified within hours via standardized multi-kernel external checker pipelines.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Mechanical kernel checks for all five family 384 challenge theorems are unanimously verified across five checkers by MIT's Andrew Sutherland, while human mathematical review of custom challenge definitions and companion manuscripts remains underway.",
+    "evidenceIds": [
+      "c01-ev-mit-2",
+      "c01-ev-mlq-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No flaw has been found in family 384's Lean proofs; Sutherland explicitly notes that checking whether custom formal statements match manuscript prose is separate from kernel verification.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Sutherland's mechanical audit verifies OpenAI's formal challenge files rather than whether every custom definition (beyond Mathlib's RiemannHypothesis) faithfully matches manuscript prose.",
+    "MLQ.ai discloses an AI-assisted newsroom workflow; all primary technical metrics are anchored directly to OpenAI's GitHub commit feed and Andrew Sutherland's MIT verification page."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for openai-extended-riemann-hypothesis-lean4-2026."
+  },
+  "evidence": [
+    {
+      "id": "c01-ev-openai-1",
+      "sourceId": "ea013-c01-openai-commits",
+      "claimId": "c01-fact",
+      "originId": "openai-2026-12-12-math-repo",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Atom feed entry 1",
+      "quote": "Add December 12 mathematics manuscripts and Lean formalizations",
+      "url": "https://github.com/openai/math/commits/main.atom",
+      "artifact": "governance/evidence/ea013-20261213/sources/c01-openai-math-commits.txt",
+      "sha256": "38c28ad6b68af3d6085a74d36186916d1ff452b8e7be1352ce322c574c5adf8c"
+    },
+    {
+      "id": "c01-ev-openai-3",
+      "sourceId": "ea013-c01-openai-commits",
+      "claimId": "c01-impact",
+      "originId": "openai-2026-12-12-math-repo",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Atom feed merge commit",
+      "quote": "Merge pull request #8 from openai/codex/update-12-12",
+      "url": "https://github.com/openai/math/commits/main.atom",
+      "artifact": "governance/evidence/ea013-20261213/sources/c01-openai-math-commits.txt",
+      "sha256": "38c28ad6b68af3d6085a74d36186916d1ff452b8e7be1352ce322c574c5adf8c"
+    },
+    {
+      "id": "c01-ev-openai-2",
+      "sourceId": "ea013-c01-openai-readme",
+      "claimId": "c01-limitation",
+      "originId": "openai-2026-12-12-math-repo",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraphs",
+      "quote": "This repository contains mathematical manuscripts and supporting proof artifacts produced by an unnamed internal OpenAI model.",
+      "url": "https://raw.githubusercontent.com/openai/math/main/README.md",
+      "artifact": "governance/evidence/ea013-20261213/sources/c01-openai-math-readme.txt",
+      "sha256": "30d44623c688d783b916065fa00928378de07045b44242c6399d8dadd6c0f513"
+    },
+    {
+      "id": "c01-ev-mit-1",
+      "sourceId": "ea013-c01-mit-sutherland",
+      "claimId": "c01-fact",
+      "originId": "mit-sutherland-2026-12-12-erh-check",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Header summary",
+      "quote": "Source: openai/math at commit 0a7d702ba75d , Lean v4.34.1, Mathlib d13f23b7 . The solution modules for these challenges and everything they import from the repository come to 1,081 modules and 199,784 lines of Lean , on top of Mathlib and nothing else.",
+      "url": "https://math.mit.edu/~drew/erh/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c01-mit-sutherland-erh.txt",
+      "sha256": "9467a6166c87f78c70e8784adbd37a528932866dd8bbb73eb5e447c9ae18a674"
+    },
+    {
+      "id": "c01-ev-mit-2",
+      "sourceId": "ea013-c01-mit-sutherland",
+      "claimId": "c01-impact",
+      "originId": "mit-sutherland-2026-12-12-erh-check",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Whole build table",
+      "quote": "#print axioms for every theorem pass 5 of 5 theorems depend on exactly propext , Classical.choice , Quot.sound .",
+      "url": "https://math.mit.edu/~drew/erh/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c01-mit-sutherland-erh.txt",
+      "sha256": "9467a6166c87f78c70e8784adbd37a528932866dd8bbb73eb5e447c9ae18a674"
+    },
+    {
+      "id": "c01-ev-mit-3",
+      "sourceId": "ea013-c01-mit-sutherland",
+      "claimId": "c01-limitation",
+      "originId": "mit-sutherland-2026-12-12-erh-check",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Scope caveat paragraph",
+      "quote": "The statements checked are those in OpenAI’s challenge files; whether they say what the papers claim is a separate question, not settled by these checks.",
+      "url": "https://math.mit.edu/~drew/erh/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c01-mit-sutherland-erh.txt",
+      "sha256": "9467a6166c87f78c70e8784adbd37a528932866dd8bbb73eb5e447c9ae18a674"
+    },
+    {
+      "id": "c01-ev-mlq-1",
+      "sourceId": "ea013-c01-mlq",
+      "claimId": "c01-fact",
+      "originId": "mlq-2026-12-12-openai-erh-abc",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Key points",
+      "quote": "MIT mathematician Andrew Sutherland's independent checks pass every test on OpenAI's Lean proof of the extended Riemann hypothesis, including the classical Riemann hypothesis statement [8] .",
+      "url": "https://mlq.ai/news/openai-posts-claimed-proofs-of-schanuels-and-abc-conjectures/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c01-mlq.txt",
+      "sha256": "374ac64206cc73ffe3738f07faa970d1d343e97258fdaf2343091d3f9ab507dc"
+    },
+    {
+      "id": "c01-ev-mlq-2",
+      "sourceId": "ea013-c01-mlq",
+      "claimId": "c01-impact",
+      "originId": "mlq-2026-12-12-openai-erh-abc",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Headline",
+      "quote": "MIT mathematician's checks pass OpenAI's Lean Riemann and abc proofs",
+      "url": "https://mlq.ai/news/openai-posts-claimed-proofs-of-schanuels-and-abc-conjectures/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c01-mlq.txt",
+      "sha256": "374ac64206cc73ffe3738f07faa970d1d343e97258fdaf2343091d3f9ab507dc"
+    }
+  ]
+}

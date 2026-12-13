@@ -1,0 +1,159 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-gemini-transcribe-1-live-2026",
+  "subjectDigest": "663e54be382dffaf124a2361eee6f039d1262e052c84e47245a7afacbb7be921",
+  "inputsDigest": "292bcc61a420114cdd45d5d2060311cdfaea01e6fec1871c09237d1d1c005d6f",
+  "evidenceCutoff": "2026-12-13",
+  "runId": "latest-data-full-2026-12-13",
+  "candidateId": "google-gemini-transcribe-1-live-20261210",
+  "runDigest": "492472f0f87cee62bf486c163cb428a12cc79b8ecc08b26886e2b42ec7669c82",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c08-fact"
+  ],
+  "identity": {
+    "seriesId": "google-gemini-audio-models",
+    "action": "launch-of-gemini-transcribe-1-family",
+    "stage": "available",
+    "dateBasis": "2026-12-10 Google official blog publication date ('Dec 10, 2026') and MLQ.ai Dec 10 report.",
+    "deduplicationReason": "Distinct dedicated speech-to-text transcription family released Dec 10, separate from Dec 2 Gemini 4 Live Translate conversational model.",
+    "comparedEventIds": [
+      "google-gemini-4-live-translate-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is commercial developer and consumer rollout of two new Gemini speech-to-text models."
+  },
+  "significance": {
+    "rationale": "Immediate API availability of specialized real-time and long-form ASR models, but independent third-party benchmark verification and >=2 unaffiliated production enterprise deployments are not yet verified.",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires >=2 unaffiliated production organizations verified deploying the models.",
+    "whyNotLower": "L1 reflects live developer availability in AI Studio and Gemini API alongside consumer surface rollouts.",
+    "comparisonEventIds": [
+      "google-gemini-4-live-translate-2026",
+      "google-gemini-4-neon-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Introduces dedicated real-time 8kHz telephony streaming and 8-hour diarized batch transcription with 1,000 custom terms.",
+            "evidenceIds": [
+              "c08-ev-google-1",
+              "c08-ev-google-2"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "No >=2 unaffiliated production deployments independently verified as of 2026-12-13.",
+            "evidenceIds": []
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c08-ev-google-1",
+        "c08-ev-mlq-1"
+      ],
+      "observedSince": "2026-12-10",
+      "observedUntil": "2026-12-13",
+      "baseline": "Gemini 3.5 Transcribe had 2.6% non-streaming WER on Artificial Analysis and lacked the new dedicated Transcribe Live 1 / Transcribe 1 lineup.",
+      "outcome": "Gemini Transcribe Live 1 and Transcribe 1 launched in AI Studio and Gemini API with 1,000 custom vocabulary terms, 8kHz telephony streaming, and 8-hour batch support.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Availability and model specifications are verified directly via Google's official announcement and corroborated by MLQ.ai.",
+    "evidenceIds": [
+      "c08-ev-google-1",
+      "c08-ev-mlq-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Voice Arena and Artificial Analysis WER metrics are vendor-cited inside Google's blog rather than independently frozen from third-party leaderboard pages; MLQ.ai discloses an AI-assisted newsroom workflow."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for google-gemini-transcribe-1-live-2026."
+  },
+  "evidence": [
+    {
+      "id": "c08-ev-google-1",
+      "sourceId": "ea013-c08-google",
+      "claimId": "c08-fact",
+      "originId": "google-2026-12-10-gemini-transcribe-1",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Summary paragraph",
+      "quote": "We're launching Gemini Transcribe Live 1 and Gemini Transcribe 1, our latest speech-to-text models built for real-time streaming and long-form batch audio. Both models deliver higher accuracy across dozens of languages, handle background noise on phone calls, and let you add up to 1,000 custom terms to capture specialized vocabulary correctly. Developers and businesses can start building with both models today through Google AI Studio and the Gemini API.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c08-google-transcribe1.txt",
+      "sha256": "1bf2058b73596730ae47cb8a973369b6846fc1edb4ac496afe4b0f3a3e45069c"
+    },
+    {
+      "id": "c08-ev-google-2",
+      "sourceId": "ea013-c08-google",
+      "claimId": "c08-impact",
+      "originId": "google-2026-12-10-gemini-transcribe-1",
+      "accessedAt": "2026-12-13",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Model breakdown",
+      "quote": "Gemini Transcribe 1 : Built for batch transcription on audio up to 8 hours long, offering word-level timestamps and recognition of up to 8 speakers on recordings under 15 minutes.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c08-google-transcribe1.txt",
+      "sha256": "1bf2058b73596730ae47cb8a973369b6846fc1edb4ac496afe4b0f3a3e45069c"
+    },
+    {
+      "id": "c08-ev-mlq-1",
+      "sourceId": "ea013-c08-mlq",
+      "claimId": "c08-fact",
+      "originId": "mlq-2026-12-10-gemini-transcribe-1",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraph",
+      "quote": "Gemini Transcribe 1 cuts non-streaming WER on Artificial Analysis from 2.6% to 2.2%, runs ~30% faster than Gemini 3.5 Transcribe, handles continuous recordings up to 8 hours with word-level timestamps, and separates up to 8 speakers on clips under 15 minutes [1] .",
+      "url": "https://mlq.ai/news/deepmind-ships-gemini-transcribe-1-audio-to-text-lineup-spanning-93-languages-and-1000-custom-terms/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c08-mlq.txt",
+      "sha256": "2e9229f93ac3deeb7572485e702fa8f46f9350457b2e53f9e399d0066e6c4ec0"
+    },
+    {
+      "id": "c08-ev-mlq-2",
+      "sourceId": "ea013-c08-mlq",
+      "claimId": "c08-impact",
+      "originId": "mlq-2026-12-10-gemini-transcribe-1",
+      "accessedAt": "2026-12-13",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraph sentence 3",
+      "quote": "Both models accept up to 1,000 custom vocabulary terms per request",
+      "url": "https://mlq.ai/news/deepmind-ships-gemini-transcribe-1-audio-to-text-lineup-spanning-93-languages-and-1000-custom-terms/",
+      "artifact": "governance/evidence/ea013-20261213/sources/c08-mlq.txt",
+      "sha256": "2e9229f93ac3deeb7572485e702fa8f46f9350457b2e53f9e399d0066e6c4ec0"
+    }
+  ]
+}

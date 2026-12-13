@@ -1,0 +1,95 @@
+{
+  "id": "google-anneal-rust-lean4-verifier-2026",
+  "slug": "google-anneal-rust-lean4-verifier-2026",
+  "title": {
+    "en": "Google Open-Sources Anneal, an Alpha Lean 4 Formal Verifier for Unsafe Rust Code",
+    "zhHans": "谷歌开源用于形式化验证非安全 Rust 代码的 Alpha 版 Lean 4 验证工具 Anneal"
+  },
+  "searchSummary": {
+    "en": "Google published Anneal on GitHub (google/anneal) on Dec 9, an experimental Lean 4 formal verifier for unsafe Rust that validates programs, specifications, and proofs into human-readable verification receipts.",
+    "zhHans": "谷歌于 12 月 9 日在 GitHub（google/anneal）开源实验性 Lean 4 形式化验证工具 Anneal，面向非安全 Rust 代码联合校验程序、规约与证明并输出可读验证回执。"
+  },
+  "summary": {
+    "en": "On December 9, 2026, Google open-sourced Anneal on GitHub (github.com/google/anneal), an experimental formal verifier built in Lean 4 designed to extend Rust's compile-time memory-safety guarantees into unsafe Rust blocks and developer-defined functional correctness contracts. Anneal takes a Rust program, a behavioral specification, and a proof, checks them against each other using MIR semantics anchored to lean-miri and MiniRust plus differential testing against rustc and Miri, and emits a human-readable receipt distinguishing what is proven, assumed, or failing.",
+    "zhHans": "2026 年 12 月 9 日，谷歌在 GitHub（github.com/google/anneal）开源实验性形式化验证工具 Anneal，旨在借助 Lean 4 将 Rust 的编译期内存安全保障延伸至 unsafe Rust 代码块及开发者自定义的功能正确性契约。Anneal 接收程序、行为规约与证明三项输入，依托与 lean-miri、MiniRust 对齐的 MIR 语义及针对 rustc/Miri 的差分测试进行交叉校验，并输出清晰区分“已证明”“假定成立”与“未通过”的人类可读验证回执。"
+  },
+  "narrative": {
+    "en": "Google's repository README prominently labels Anneal as alpha-quality software under rapid development, cautioning that while it is already a useful oracle for finding program bugs, it is not yet a trustworthy oracle for full program correctness and leaves foreign-function interfaces (FFI) and inline assembly unchecked. Its release reflects growing convergence between formal theorem provers like Lean 4 and systems-programming verification pipelines, though production adoption across external Rust codebases remains ahead.",
+    "zhHans": "谷歌在仓库 README 中醒目标注 Anneal 尚处于快速演进的 Alpha 阶段，明确提醒该工具目前虽可作为发现程序缺陷的有效预言机，但尚未达到可完全信赖的程序正确性认证水准，且暂未覆盖外部函数接口（FFI）与内联汇编。Anneal 的开源体现了 Lean 4 形式化证明基础设施与系统编程语言验证管线的加速融合，但其在外部生产级 Rust 代码库中的实际落地仍有待观察。"
+  },
+  "date": "2026-12-09",
+  "datePrecision": "day",
+  "categories": [
+    "capability"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 0,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [],
+  "claims": [
+    {
+      "id": "c02-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c02-google-anneal-readme",
+        "ea013-c02-mlq"
+      ],
+      "text": {
+        "en": "On December 9, 2026, Google open-sourced Anneal (github.com/google/anneal), an alpha Lean 4 formal verifier for unsafe Rust that validates programs, specifications, and proofs to emit human-readable verification receipts.",
+        "zhHans": "2026 年 12 月 9 日，谷歌在 GitHub（github.com/google/anneal）开源 Alpha 版 Lean 4 形式化验证工具 Anneal，用于对非安全 Rust 程序、规约与证明进行交叉校验并输出可读回执。"
+      }
+    },
+    {
+      "id": "c02-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "C",
+      "sourceIds": [
+        "ea013-c02-google-anneal-readme"
+      ],
+      "text": {
+        "en": "Google explicitly warns that Anneal is alpha-quality software that is not yet a trustworthy oracle for program correctness and leaves FFI and inline assembly unchecked.",
+        "zhHans": "谷歌明确提示 Anneal 仍为 Alpha 质量软件，尚不可作为程序正确性的可信最终认证工具，且未涵盖 FFI 与内联汇编。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea013-c02-google-anneal-readme",
+      "supports": [
+        "c02-fact",
+        "c02-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea013-c02-mlq",
+      "supports": [
+        "c02-fact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "deepmind-formal-papers-paperlib-lean4-2026",
+    "openai-extended-riemann-hypothesis-lean4-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "reviewedAt": "2026-12-13",
+    "lastSourceCheckAt": "2026-12-13",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea013-20261213/google-anneal-rust-lean4-verifier-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-13",
+        "changeType": "created",
+        "summary": "EA-013 v2.4 staging event created and independently audited by antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3"
+      }
+    ],
+    "publishedAt": "2026-12-13"
+  }
+}

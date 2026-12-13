@@ -1,0 +1,123 @@
+{
+  "id": "github-copilot-fusion-ga-2026",
+  "slug": "github-copilot-fusion-ga-2026",
+  "title": {
+    "en": "GitHub Makes Multi-Model Orchestrator Copilot Fusion Generally Available Across All Copilot Plans",
+    "zhHans": "GitHub 全面上线多模型动态编排系统 Copilot Fusion，覆盖全部 Copilot 订阅方案"
+  },
+  "searchSummary": {
+    "en": "GitHub launched Copilot Fusion generally on Dec 7 across all Copilot plans, dynamically routing coding-agent turns across Single, Cascade, and Critique multi-model workflows (Standard/High/Max) at roughly one-third the per-task cost of single-model frontier runs.",
+    "zhHans": "GitHub 于 12 月 7 日在全部 Copilot 方案全面上线多模型编排器 Copilot Fusion，按每轮任务自动选择 Single/Cascade/Critique 协作模式与推理档位，据官方披露单任务成本降至单一前沿模型的约三分之一。"
+  },
+  "summary": {
+    "en": "On December 7, 2026, GitHub announced the general availability of GitHub Copilot Fusion across all Copilot plans (graduating from its Project HydraFusion research preview), paired with a 30% model-cost discount for paid Copilot users through December 31, 2026. Rather than locking a coding session to a single LLM, Copilot Fusion dynamically selects a workflow pattern—Single, Cascade (efficient model plus read-only judge escalating to a stronger repair model), or Critique (draft plus up to three cross-family critics)—alongside per-role models and reasoning effort across Standard, High, and Max tiers while preserving root-model prompt-cache stability. GitHub reported that Copilot Fusion Max ranked #1 on the Artificial Analysis Coding Agent Index at roughly one-third the cost per task of Claude Code with Claude Opus 5.5 (max), and achieved 71.2% on Terminal-Bench 4.1 at 88% lower cost than Claude Fable 5.2 and 57% lower cost than Opus 5.5.",
+    "zhHans": "2026 年 12 月 7 日，GitHub 宣布由研究预览项目 Project HydraFusion 演进而来的多模型动态编排器 GitHub Copilot Fusion 面向全部 Copilot 订阅方案正式开放（付费用户截至 2026 年 12 月 31 日另享 30% 模型费用折扣）。Copilot Fusion 打破单会话固定单一模型的做法，在 Standard、High 与 Max 三档下逐轮自动决策协作模式——包括单模型（Single）、级联评审（Cascade，轻量模型起草并由只读评审打分，不达标则升级强模型修复）及跨家族互审（Critique，最多三个不同家族模型评审修改）——同时通过固定主根模型保持提示词缓存命中率。GitHub 披露，Copilot Fusion Max 在 Artificial Analysis 编程智能体榜单登顶，单任务成本约为 Claude Code + Opus 5.5（max）的三分之一，并在 Terminal-Bench 4.1 达到 71.2% 解决率，成本较 Fable 5.2 低 88%、较 Opus 5.5 低 57%。"
+  },
+  "narrative": {
+    "en": "A central engineering insight highlighted in GitHub's launch post is prompt-cache stability in multi-model routing: naive switching across models dropped full cache hits from ~90% to ~10% by invalidating conversation prefixes, prompting GitHub to keep a single root model owning the main context while judges and critics return read-only feedback (cutting root-model switches from 52% to 37% of turns). Making turn-by-turn multi-model orchestration default-accessible across all Copilot plans shifts coding-agent competition from single-model benchmarks toward runtime routing systems, though real-world enterprise cost savings remain to be verified by independent customer data.",
+    "zhHans": "GitHub 在技术文中重点揭示了多模型路由中的隐性成本瓶颈——提示词缓存失效：早期朴素切换模型会使对话前缀频繁变化，导致完整缓存命中率从近九成骤降至约一成；为此系统改由单一根模型持有主上下文，评审与批评模型仅以只读方式返回反馈，将根模型切换比例从 52% 降至 37%。将逐轮多模型编排全面下放至全部 Copilot 方案，标志着编程智能体竞争正从“单模型跑分”转向“运行时路由编排系统”，但其真实企业生产环境中的降本幅度仍有待独立客户数据验证。"
+  },
+  "date": "2026-12-07",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "General availability of turn-by-turn multi-model routing (Standard, High, Max) across all GitHub Copilot plans immediately broadens cost-efficient agentic coding orchestration to Copilot's developer base.",
+        "zhHans": "Copilot Fusion 在全部 GitHub Copilot 方案全面上线逐轮多模型路由（Standard/High/Max 档位），直接向广大开发者普及了高性价比的多模型编程智能体编排能力。"
+      },
+      "affectedGroups": [
+        "developers",
+        "businesses"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c11-github-docs",
+        "ea013-c11-dailyscrum"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c11-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c11-github-blog",
+        "ea013-c11-dailyscrum"
+      ],
+      "text": {
+        "en": "On December 7, 2026, GitHub made Copilot Fusion generally available on all Copilot plans, introducing turn-by-turn Single, Cascade, and Critique multi-model routing across Standard, High, and Max tiers with cache-preserving root-model scheduling.",
+        "zhHans": "2026 年 12 月 7 日，GitHub 在全部 Copilot 方案全面上线 Copilot Fusion，提供涵盖 Standard、High 与 Max 三档的 Single/Cascade/Critique 逐轮多模型路由及缓存优先根模型调度机制。"
+      }
+    },
+    {
+      "id": "c11-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c11-github-docs",
+        "ea013-c11-dailyscrum"
+      ],
+      "text": {
+        "en": "Availability across all Copilot plans (with a 30% paid-plan model-cost discount through Dec 31, 2026) immediately puts automated multi-model coding-agent orchestration into developers' daily workflows.",
+        "zhHans": "面向全部 Copilot 方案开放并附带截至 2026 年底的付费 30% 模型费用折扣，使自动化多模型编程编排即刻进入开发者日常工作流。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea013-c11-github-blog",
+      "supports": [
+        "c11-fact"
+      ]
+    },
+    {
+      "sourceId": "ea013-c11-dailyscrum",
+      "supports": [
+        "c11-fact",
+        "c11-impact"
+      ]
+    },
+    {
+      "sourceId": "ea013-c11-github-docs",
+      "supports": [
+        "c11-impact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "github-copilot-2022",
+    "openai-gpt-6-3-astra-2026",
+    "anthropic-claude-ship-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "reviewedAt": "2026-12-13",
+    "lastSourceCheckAt": "2026-12-13",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea013-20261213/github-copilot-fusion-ga-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-13",
+        "changeType": "created",
+        "summary": "EA-013 v2.4 staging event created and independently audited by antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3"
+      }
+    ],
+    "publishedAt": "2026-12-13"
+  }
+}

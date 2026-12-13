@@ -1,0 +1,101 @@
+{
+  "id": "alibaba-qwen-svg-code-multimodal-2026",
+  "slug": "alibaba-qwen-svg-code-multimodal-2026",
+  "title": {
+    "en": "Alibaba Qwen Team Introduces Qwen-SVG, Unifying Vision, Language, and Audio Inside Single Executable Code Files",
+    "zhHans": "阿里通义 Qwen 团队发布 Qwen-SVG 论文，以单一可执行代码文件统一视觉、语言与音频生成"
+  },
+  "searchSummary": {
+    "en": "On Dec 9, Alibaba's Qwen-Image Team published arXiv:2612.15631 and a demo repository for Qwen-SVG, encoding vector graphics, animations, multilingual text, and MDCT-synthesized audio inside browser-executable SVG files.",
+    "zhHans": "12 月 9 日，阿里 Qwen-Image 团队发布论文 arXiv:2612.15631 及示例仓库 Qwen-SVG，将矢量图像、动画、多语种文字与基于 MDCT 的 JavaScript 合成音频统一编码于单个浏览器可执行 SVG 文件中。"
+  },
+  "summary": {
+    "en": "On December 9, 2026, Alibaba's Qwen-Image Team published paper arXiv:2612.15631v1 and companion repository github.com/QwenLM/Qwen-SVG introducing Qwen-SVG, an experimental multimodal research framework that formulates vision, language, and audio generation as a single executable code-generation task. Using four sub-representations—CodeLanguage (multilingual typeset or calligraphic text), CodeImage (SVG paths and gradients), CodeVideo (animated motion), and CodeAudio (quantized modified discrete cosine transform coefficients synthesized in-browser via JavaScript)—Qwen-SVG encodes complete audiovisual scenes inside single inspectable SVG documents across nine demonstrated tasks.",
+    "zhHans": "2026 年 12 月 9 日，阿里巴巴 Qwen-Image 团队发布论文 arXiv:2612.15631v1 及配套仓库 github.com/QwenLM/Qwen-SVG，提出实验性多模态统一研究框架 Qwen-SVG，将视觉、语言与音频生成全部归约为单一可执行代码生成问题。该框架通过 CodeLanguage（多语种排版与书法轮廓）、CodeImage（SVG 路径与渐变）、CodeVideo（矢量动画）及 CodeAudio（在代码内嵌入量化改进离散余弦变换系数并由浏览器端 JavaScript 实时合成波形）四种表示，在九类演示任务中把完整音画场景封装于单个可阅读、可编辑的 SVG 文件内。"
+  },
+  "narrative": {
+    "en": "Rather than compressing pixels and audio waveforms into opaque continuous latent tokens, Qwen-SVG explores an explicit, browser-executable symbolic representation where visual layout, animation timing, subtitles, and sound remain directly editable as software. As of December 13, the release consists of the technical paper and browser-runnable SVG demonstrations without public open model weights or a commercial API, and the authors frame it as an early research foundation that does not yet match the complexity of photorealistic real-world video.",
+    "zhHans": "与主流多模态模型将像素与波形压缩进难以解释的隐空间表示不同，Qwen-SVG 探索了一种显式、可在浏览器直接运行的符号代码路线，使视觉布局、动画轨迹、字幕与声音均可像软件代码一样被检查与改写。截至 12 月 13 日，团队仅公布了技术论文与浏览器演示文件，尚未开源模型权重或推出商用 API，且定位为早期研究探索，尚无法替代写实级复杂视频生成。"
+  },
+  "date": "2026-12-09",
+  "datePrecision": "day",
+  "categories": [
+    "capability"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 0,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [],
+  "claims": [
+    {
+      "id": "c10-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea013-c10-arxiv",
+        "ea013-c10-readme",
+        "ea013-c10-afnet"
+      ],
+      "text": {
+        "en": "On December 9, 2026, Alibaba's Qwen-Image Team published arXiv:2612.15631v1 and QwenLM/Qwen-SVG demonstrating unified generation of vector imagery, animation, multilingual text, and MDCT JavaScript-synthesized audio within single SVG code files across nine tasks.",
+        "zhHans": "2026 年 12 月 9 日，阿里 Qwen-Image 团队发布论文 arXiv:2612.15631v1 与 QwenLM/Qwen-SVG 仓库，在九项任务中展示以单个 SVG 代码文件统一生成矢量图像、动画、多语种文字与基于 MDCT 和 JavaScript 合成的音频。"
+      }
+    },
+    {
+      "id": "c10-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "C",
+      "sourceIds": [
+        "ea013-c10-afnet"
+      ],
+      "text": {
+        "en": "The release is an experimental research paper and demo collection without public open model weights or commercial API availability, and is framed as an early foundation rather than photorealistic video generation.",
+        "zhHans": "此次发布仅包含实验性研究论文与演示文件，未公开模型权重或商用 API，且被定位为早期基础探索而非写实视频生成方案。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea013-c10-arxiv",
+      "supports": [
+        "c10-fact"
+      ]
+    },
+    {
+      "sourceId": "ea013-c10-readme",
+      "supports": [
+        "c10-fact"
+      ]
+    },
+    {
+      "sourceId": "ea013-c10-afnet",
+      "supports": [
+        "c10-fact",
+        "c10-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "alibaba-qwen4-35b-a3b-open-weight-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "reviewedAt": "2026-12-13",
+    "lastSourceCheckAt": "2026-12-13",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea013-20261213/alibaba-qwen-svg-code-multimodal-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-13",
+        "changeType": "created",
+        "summary": "EA-013 v2.4 staging event created and independently audited by antigravity-subagent:801e326b-e77d-4b8e-b5b4-c0c72199d3e3"
+      }
+    ],
+    "publishedAt": "2026-12-13"
+  }
+}
