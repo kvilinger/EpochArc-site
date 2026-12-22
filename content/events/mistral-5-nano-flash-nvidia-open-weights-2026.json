@@ -1,0 +1,140 @@
+{
+  "id": "mistral-5-nano-flash-nvidia-open-weights-2026",
+  "slug": "mistral-5-nano-flash-nvidia-open-weights-2026",
+  "title": {
+    "en": "Mistral AI and NVIDIA Release Mistral 5 Nano (95B/7B) and Flash (422B/24B) 1M-Context Open-Weight Previews",
+    "zhHans": "Mistral AI 联合英伟达发布 Mistral 5 Nano（95B/7B）与 Flash（422B/24B）百万上下文开放权重预览版"
+  },
+  "searchSummary": {
+    "en": "On Dec 17, Mistral AI and NVIDIA (Nemotron Coalition) released preview weights and API access for Mistral 5 Nano (95.2B/6.7B active) and Flash (422B/24B active) with 1M context and a hybrid DeltaProduct + sparse MQA + Shortcut Latent MoE architecture under the Mistral 5 Ecosystem Open-Weight License.",
+    "zhHans": "12 月 17 日，Mistral AI 与英伟达 Nemotron 联盟发布 Mistral 5 Nano（95.2B/6.7B 激活）与 Flash（422B/24B 激活）百万上下文预览权重及 API，采用 DeltaProduct 线性注意力、稀疏 MQA 与 Shortcut Latent MoE 混合架构，适用 Mistral 5 生态开放权重许可。"
+  },
+  "summary": {
+    "en": "On December 17, 2026, Mistral AI released preview open weights and API access for the Mistral 5 family ('NemoChonks')—Mistral 5 Nano (95.2B total / 6.7B active parameters, running on a single NVIDIA H100 or H200) and Mistral 5 Flash (422B total / 24B active)—jointly pretrained with NVIDIA through the Nemotron Coalition and post-trained by Mistral. Both multimodal text-and-image models support a 1-million-token context window, tunable reasoning effort (low/high/max), and preview API pricing of $0.105/$0.21 per million input tokens respectively. Independent architecture inspection by Sebastian Raschka on December 18 confirmed a hybrid design combining sparse multi-query attention (selecting up to 2,048 token positions per query), DeltaProduct linear-attention blocks, and Shortcut Latent MoE layers that execute routed experts in parallel with attention.",
+    "zhHans": "2026 年 12 月 17 日，Mistral AI 发布 Mistral 5 系列（代号“NemoChonks”）两款开放权重预览模型及 API：Mistral 5 Nano（总参数 95.2B、激活 6.7B，可单张 H100/H200 运行）与 Mistral 5 Flash（总参数 422B、激活 24B）。两款模型由 Mistral 与英伟达 Nemotron 联盟联合预训练、Mistral 独立后训练，均支持文本与图像多模态输入、100 万 Token 上下文与三档推理强度，预览 API 输入单价分别为每百万 Token 0.105 美元与 0.21 美元。研究者 Sebastian Raschka 于 12 月 18 日的独立架构剖析确认，该系列融合了稀疏多查询注意力（每步索引至多 2,048 个位置）、DeltaProduct 线性注意力层及可与注意力并行执行的 Shortcut Latent MoE 结构。"
+  },
+  "narrative": {
+    "en": "Mistral 5 marks a notable transatlantic open-weight collaboration via NVIDIA's DSX AI Factory Platform and Nemotron Coalition, positioning European and U.S. open-weight efficiency alongside larger trillion-parameter Chinese open models. Mistral reports a 40.4 score for Flash on the Artificial Analysis Intelligence Index v5.0.2 and claims both models place in the top five open-weight entries while maintaining low inference cost and strong defensive-security refusal behavior. Crucially, unlike earlier Apache 2.0 Mistral releases, Mistral 5 weights are distributed as previews under a custom 'Mistral 5 Ecosystem Open-Weight License' rather than an OSI-approved license, and broader independent benchmark evaluations beyond vendor tables and Raschka's structural teardown are still emerging.",
+    "zhHans": "Mistral 5 代表了依托英伟达 DSX AI Factory 平台与 Nemotron 联盟展开的跨大西洋开放权重协作，旨在以更小参数体量在效率曲线上对标超万亿参数级开源模型。Mistral 披露 Flash 在 Artificial Analysis 智能指数 v5.0.2 中取得 40.4 分，两款模型双双跻身开放权重前五并兼具较低部署成本与较高恶意任务拒答率。需要注意的是，与早期 Apache 2.0 协议不同，Mistral 5 预览权重采用定制的“Mistral 5 Ecosystem Open-Weight License”而非 OSI 开源许可，且除官方跑分与 Raschka 架构拆解外，更多独立第三方实测仍在跟进。"
+  },
+  "date": "2026-12-17",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 3,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Mistral AI and NVIDIA released downloadable 1M-context multimodal open-weight previews (Nano runnable on a single H100/H200) alongside low-cost preview APIs ($0.105/$0.21 per 1M input tokens).",
+        "zhHans": "Mistral AI 与英伟达开放了支持 100 万上下文的多模态预览权重下载（Nano 可单卡 H100/H200 部署）及低价预览 API（输入 0.105/0.21 美元每百万 Token）。"
+      },
+      "affectedGroups": [
+        "developers",
+        "businesses",
+        "researchers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c08-mistral",
+        "ea014-c08-hf-nano",
+        "ea014-c08-raschka"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c08-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c08-mistral",
+        "ea014-c08-raschka"
+      ],
+      "text": {
+        "en": "On December 17, 2026, Mistral AI released preview weights and API access for Mistral 5 Nano (95.2B/6.7B active) and Flash (422B/24B active), jointly pretrained with NVIDIA under the Nemotron Coalition with 1M context, sparse MQA, DeltaProduct linear attention, and Shortcut Latent MoE.",
+        "zhHans": "2026 年 12 月 17 日，Mistral AI 发布与英伟达 Nemotron 联盟联合预训练的 Mistral 5 Nano（95.2B/6.7B 激活）与 Flash（422B/24B 激活）预览权重与 API，支持 100 万上下文并采用稀疏 MQA、DeltaProduct 线性注意力与 Shortcut Latent MoE 架构。"
+      }
+    },
+    {
+      "id": "c08-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c08-hf-nano",
+        "ea014-c08-raschka"
+      ],
+      "text": {
+        "en": "Downloadable weights and hybrid sparse-attention/MoE architecture bring 1M-context multimodal models down to single-GPU (H100/H200) self-hosting for Nano and $0.21/1M input API pricing for Flash.",
+        "zhHans": "开放权重与混合稀疏注意力/MoE 架构将百万上下文多模态模型压缩至单张 H100/H200 即可自托管（Nano），并将 Flash 预览 API 输入价压至每百万 Token 0.21 美元。"
+      }
+    },
+    {
+      "id": "c08-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c08-mistral",
+        "ea014-c08-hf-nano"
+      ],
+      "text": {
+        "en": "Both models are preview releases distributed under a custom Mistral 5 Ecosystem Open-Weight License rather than Apache 2.0, and Mistral's cyber-defense and refusal leadership claims await independent third-party evaluation.",
+        "zhHans": "两款模型均属预览版且采用定制的 Mistral 5 Ecosystem Open-Weight License（而非 Apache 2.0），官方宣称的网络防御与拒答率优势尚待独立第三方评测检验。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea014-c08-mistral",
+      "supports": [
+        "c08-fact",
+        "c08-limitation",
+        "c08-impact"
+      ]
+    },
+    {
+      "sourceId": "ea014-c08-raschka",
+      "supports": [
+        "c08-fact",
+        "c08-impact"
+      ]
+    },
+    {
+      "sourceId": "ea014-c08-hf-nano",
+      "supports": [
+        "c08-impact",
+        "c08-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "mistral-large-4-open-weights-2026",
+    "nvidia-hugging-face-acquisition-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "reviewedAt": "2026-12-21",
+    "lastSourceCheckAt": "2026-12-21",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea014-20261221/mistral-5-nano-flash-nvidia-open-weights-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-21",
+        "changeType": "created",
+        "summary": "EA-014 v2.4 staging event created and independently audited by antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2"
+      }
+    ],
+    "publishedAt": "2026-12-21"
+  }
+}

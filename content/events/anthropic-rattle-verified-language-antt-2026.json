@@ -1,0 +1,97 @@
+{
+  "id": "anthropic-rattle-verified-language-antt-2026",
+  "slug": "anthropic-rattle-verified-language-antt-2026",
+  "title": {
+    "en": "Anthropic Open-Sources Rattle Formally Verified Rust-Like Language Preview; Independent Audit Finds Three Parser Specification Bugs",
+    "zhHans": "Anthropic 开源形式化验证语言预览版 Rattle 与证明器 AnTT，独立审计次日发现三处解析器规范缺陷"
+  },
+  "searchSummary": {
+    "en": "On Dec 18, Anthropic published Rattle and its AnTT proof assistant as an unmaintained research preview targeting end-to-end x86 verification; on Dec 19, an independent compiler researcher published three syntax bugs in Rattle's verified parser specification.",
+    "zhHans": "12 月 18 日，Anthropic 以非维护研究预览形式开源类 Rust 依赖类型语言 Rattle 与证明助手 AnTT，目标实现端到端 x86 二进制验证；12 月 19 日，独立编译器研究者披露其“已验证解析器”存在三处语法规范缺陷。"
+  },
+  "summary": {
+    "en": "On December 18, 2026, Anthropic published Rattle—a Rust-like, dependently typed systems language—together with the AnTT proof assistant and a formal x86/Linux execution model on GitHub (`anthropics/rattle`) as a research preview explicitly marked unmaintained and not security audited. Designed so LLMs can help mechanize correctness proofs down to x86 executable bytes, Rattle features verified MIR-to-x86 lowering, a self-hosted O3 backend, and example artifacts including a verified zlib decompressor. One day later on December 19, an independent grammar researcher at modulovalue demonstrated three reproducible syntax bugs in Rattle's formally verified parser—involving hint attributes before character literals, traits named like contract keywords, and target clauses after bounds—illustrating that formal verification proves fidelity to an executable specification rather than to author intent.",
+    "zhHans": "2026 年 12 月 18 日，Anthropic 在 GitHub（`anthropics/rattle`）以研究预览形式开源了类 Rust 依赖类型系统语言 Rattle，随附证明助手 AnTT 及 x86 处理器与 Linux 进程形式化模型，并明确注明该项目不再维护、不接受贡献且未经安全审计。Rattle 旨在配合大模型编写端到端至 x86 可执行字节的正确性证明，包含经过验证的 MIR 到 x86 后端、自举 O3 编译器及经验证的 zlib 解压示例。次日（12 月 19 日），独立语法研究者 modulovalue 在 Rattle 经形式化验证的解析器中复现出三处语法缺陷（涉及字符字面量前的提示属性、与契约关键字同名的 trait 以及边界后的目标子句），指出形式化证明仅保证实现与可执行规范一致，而无法自动保证规范本身符合设计者意图。"
+  },
+  "narrative": {
+    "en": "Arriving nine days after Google open-sourced its alpha Rust-to-Lean verifier Anneal, Anthropic's Rattle explores a clean-slate systems language designed specifically for AI-assisted formal verification from source contracts down to machine code. Its README notes that while MIR lowering to x86 binaries is verified, the surface language lacks formal semantics so frontend lowering to MIR remains trusted—and warns that Rattle should not be used to deploy or verify untrusted code. The immediate December 19 discovery of three specification bugs in Rattle's verified parser underscored both the rapid pace of external technical scrutiny and the classic trusted-specification boundary in formal methods.",
+    "zhHans": "继 Google 于 12 月 9 日开源 Rust-to-Lean 验证器 Anneal 九天后，Anthropic 的 Rattle 探索了专为 AI 辅助形式化验证而从零设计的系统级语言路线，试图将契约证明一路延伸至 x86 机器码。其 README 坦承，尽管 MIR 至 x86 二进制的后端经过验证，但表层语法尚无形式化语义，前端到 MIR 的转换仍属受信任组件，并警示不得将其用于部署或校验不受信任代码。12 月 19 日迅速曝光的三处“已验证解析器”规范缺陷，既反映了社区极快的独立技术审查速度，也直观展示了形式化方法中“规范本身是否忠实于意图”的经典边界。"
+  },
+  "date": "2026-12-18",
+  "datePrecision": "day",
+  "categories": [
+    "capability"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 0,
+  "consensusLevel": "debated",
+  "controversy": true,
+  "impacts": [],
+  "claims": [
+    {
+      "id": "c04-fact",
+      "claimType": "fact",
+      "evidenceGrade": "A",
+      "sourceIds": [
+        "ea014-c04-anthropic-rattle",
+        "ea014-c04-modulovalue"
+      ],
+      "text": {
+        "en": "On December 18, 2026, Anthropic published the Rattle dependently typed language, AnTT proof assistant, and x86/Linux formal model on GitHub as an unmaintained research preview, and on December 19 independent researcher modulovalue published three reproducible syntax bugs in its formally verified parser.",
+        "zhHans": "2026 年 12 月 18 日，Anthropic 在 GitHub 以非维护研究预览形式发布依赖类型语言 Rattle、AnTT 证明助手及 x86/Linux 形式化模型；12 月 19 日，独立研究者 modulovalue 公开了其形式化验证解析器中的三处可复现语法缺陷。"
+      }
+    },
+    {
+      "id": "c04-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "A",
+      "sourceIds": [
+        "ea014-c04-anthropic-rattle",
+        "ea014-c04-modulovalue"
+      ],
+      "text": {
+        "en": "Anthropic states that Rattle is unmaintained, unaudited, and trusts its surface-to-MIR frontend, while modulovalue showed that formal parser proofs did not prevent three unintended specification bugs rejecting valid-looking constructs.",
+        "zhHans": "Anthropic 声明 Rattle 不再维护、未经安全审计且前端到 MIR 转换仍为受信任环节；modulovalue 则证明形式化解析器证明未能防止三处意外的规范编写缺陷。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea014-c04-anthropic-rattle",
+      "supports": [
+        "c04-fact",
+        "c04-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea014-c04-modulovalue",
+      "supports": [
+        "c04-fact",
+        "c04-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "google-anneal-rust-lean4-verifier-2026",
+    "alpoge-claude-riemann-hypothesis-proof-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "reviewedAt": "2026-12-21",
+    "lastSourceCheckAt": "2026-12-21",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea014-20261221/anthropic-rattle-verified-language-antt-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-21",
+        "changeType": "created",
+        "summary": "EA-014 v2.4 staging event created and independently audited by antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2"
+      }
+    ],
+    "publishedAt": "2026-12-21"
+  }
+}

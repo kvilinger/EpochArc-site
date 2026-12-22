@@ -1,0 +1,171 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "open-intelligence-foundation-trace-act-open-letter-2026",
+  "subjectDigest": "9608ef67184747ea5c9f49b14b72811115fcd1343185be7a0605f46d61d1405b",
+  "inputsDigest": "37d7304d42120fe4b0ae107a3c017a48429155071a66b54fee512a310343301f",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "oif-trace-act-open-letter-20261216",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c17-fact"
+  ],
+  "identity": {
+    "seriesId": "us-open-weight-kyc-policy-debate",
+    "action": "oif-open-letter-opposing-trace-act",
+    "stage": "announced",
+    "dateBasis": "2026-12-16 launch date ('began promoting an open letter and petition on Tuesday') reported by Newsweek and archived OIF letter.",
+    "deduplicationReason": "Distinct Dec 16 organized industry/academic coalition response to the Dec 9 House TRACE Act introduction.",
+    "comparedEventIds": [
+      "us-house-trace-act-open-weight-kyc-2026",
+      "openeurollm-prelude-9b-open-model-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is an organized constitutional and policy advocacy petition urging Congress to reject pending federal AI legislation."
+  },
+  "significance": {
+    "rationale": "L1 (0-impact): High-profile open-source AI coalition response to the TRACE Act, but an advocacy petition with no binding legal effect.",
+    "whyNotHigher": "L2-GOVERNANCE requires binding or precedential action; a public advocacy letter cannot satisfy L2-GOVERNANCE.",
+    "whyNotLower": "Verified primary open letter corroborated by Newsweek (including balanced opposing legal commentary) and Linuxiac.",
+    "comparisonEventIds": [
+      "us-house-trace-act-open-weight-kyc-2026",
+      "paris-call-ai-safety-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "Public advocacy letter and petition to Congress with zero legal force.",
+            "evidenceIds": [
+              "c17-ev-oif-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": false,
+            "rationale": "Advocacy campaign only.",
+            "evidenceIds": [
+              "c17-ev-nw-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "Newsweek quoted associate professor of business law Nicholas Creel questioning a First Amendment challenge, but no independent legal treatise or court ruling evaluates enacted statutory text for this unpassed bill.",
+            "evidenceIds": [
+              "c17-ev-nw-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "debated",
+    "reason": "The petition launch and signatories are verified, while constitutional validity and legislative outcome remain sharply contested.",
+    "evidenceIds": [
+      "c17-ev-oif-1",
+      "c17-ev-nw-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Lawmakers cite cyber threats like ARTEX to justify KYC tracking, while OIF cites First Amendment precedents and legal professor Nicholas Creel doubts a free-speech court challenge would prevail.",
+    "evidenceIds": [
+      "c17-ev-oif-2",
+      "c17-ev-nw-2"
+    ]
+  },
+  "limitations": [
+    "Non-binding public advocacy petition; total verified signature count is not audited in frozen sources."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for open-intelligence-foundation-trace-act-open-letter-2026."
+  },
+  "evidence": [
+    {
+      "id": "c17-ev-oif-1",
+      "sourceId": "ea014-c17-oif",
+      "claimId": "c17-fact",
+      "originId": "oif-2026-12-16-protect-open-models",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening statement",
+      "quote": "Knowledge is not contraband. Code is expression. The freedom to learn, create, and innovate is fundamental to a free society.",
+      "url": "https://openintelligence.foundation/protect-open-models/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c17-oif-protect-open.txt",
+      "sha256": "2de374cab96895e235f204c88e2601fc4c1547b9cd46c9f04ff49a9412f5abf0"
+    },
+    {
+      "id": "c17-ev-oif-2",
+      "sourceId": "ea014-c17-oif",
+      "claimId": "c17-limitation",
+      "originId": "oif-2026-12-16-protect-open-models",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Constitutional caveat",
+      "quote": "Although courts have not yet definitively addressed the constitutional status of AI model weights, these precedents provide compelling grounds for challenging the TRACE Act's mandatory identification requirements.",
+      "url": "https://openintelligence.foundation/protect-open-models/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c17-oif-protect-open.txt",
+      "sha256": "2de374cab96895e235f204c88e2601fc4c1547b9cd46c9f04ff49a9412f5abf0"
+    },
+    {
+      "id": "c17-ev-nw-1",
+      "sourceId": "ea014-c17-newsweek",
+      "claimId": "c17-fact",
+      "originId": "newsweek-2026-12-17-trace-act-oif",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "The Open Intelligence Foundation, a San Francisco nonprofit, began promoting an open letter and petition on Tuesday urging Congress to reject the bill in its current form, arguing that forcing people to register before downloading AI models raises First Amendment problems.",
+      "url": "https://www.newsweek.com/new-bill-could-require-americans-to-show-id-to-download-ai-12831372",
+      "artifact": "governance/evidence/ea014-20261221/sources/c17-newsweek-trace.txt",
+      "sha256": "8903ea1d17cdf44d1ee66f19798930883bced8dcfd84ae970568399c03d3913a"
+    },
+    {
+      "id": "c17-ev-nw-2",
+      "sourceId": "ea014-c17-newsweek",
+      "claimId": "c17-limitation",
+      "originId": "newsweek-2026-12-17-trace-act-oif",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Legal assessment",
+      "quote": "That argument may struggle in court, according to Nicholas Creel, an associate professor of business law at Georgia College and State University, who told Newsweek the bill would be \"highly unlikely to be found to violate free speech protections\" if it became law.",
+      "url": "https://www.newsweek.com/new-bill-could-require-americans-to-show-id-to-download-ai-12831372",
+      "artifact": "governance/evidence/ea014-20261221/sources/c17-newsweek-trace.txt",
+      "sha256": "8903ea1d17cdf44d1ee66f19798930883bced8dcfd84ae970568399c03d3913a"
+    },
+    {
+      "id": "c17-ev-lin-1",
+      "sourceId": "ea014-c17-linuxiac",
+      "claimId": "c17-fact",
+      "originId": "linuxiac-2026-12-18-trace-act",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Derivatives coverage",
+      "quote": "The bill explicitly covers derivatives created through fine-tuning, distillation, merging, and quantization, with potential effects on community-maintained versions optimized for consumer hardware.",
+      "url": "https://linuxiac.com/open-source-ai-advocates-push-back-against-us-model-download-restrictions/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c17-linuxiac-trace.txt",
+      "sha256": "fcc6fde88a346f80634c9a775b1d9648b58b57f2a9c8b0e3a96c57847d10afe9"
+    }
+  ]
+}

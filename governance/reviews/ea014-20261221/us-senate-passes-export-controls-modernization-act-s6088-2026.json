@@ -1,0 +1,214 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "us-senate-passes-export-controls-modernization-act-s6088-2026",
+  "subjectDigest": "e0543b7c6926bea60eb4f668d1facd57acb12d43d7c6f5070d133de0ca494183",
+  "inputsDigest": "933adbd83433c74bfde3fd4c6fb69f4415e9ffb502084e4a6886fa49322134d0",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "us-senate-s6088-export-controls-20261220",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c14-fact"
+  ],
+  "identity": {
+    "seriesId": "us-ai-chip-export-control-legislation",
+    "action": "us-senate-unanimous-passage-s6088-export-controls-modernization-act",
+    "stage": "proposed",
+    "dateBasis": "2026-12-20 official Engrossed in Senate date on GovInfo BILLS-119s6088es and SiliconANGLE Dec 20 coverage.",
+    "deduplicationReason": "Distinct Dec 20 Senate unanimous passage of omnibus S. 6088 bill; separate from Nov 19 BIS remote-access administrative rule and Dec 9 Nvidia 10-Q subpoena disclosure.",
+    "comparedEventIds": [
+      "us-bis-remote-access-ai-chips-rule-2026",
+      "nvidia-q3-10q-megaspeed-subpoena-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is U.S. Senate passage of federal semiconductor and AI export-control legislation pending House consideration."
+  },
+  "significance": {
+    "rationale": "L1 (0-impact): Major unanimous Senate passage of omnibus AI chip export-control legislation, but remains unpassed by the House and unsigned by the President as of Dec 21.",
+    "whyNotHigher": "L2-GOVERNANCE requires binding enacted law or precedential action; single-chamber passage (stage: proposed) creates no binding legal obligations yet.",
+    "whyNotLower": "Verified official engrossed bill text on GovInfo corroborated by SiliconANGLE and Korea JoongAng Daily.",
+    "comparisonEventIds": [
+      "us-bis-remote-access-ai-chips-rule-2026",
+      "us-house-trace-act-open-weight-kyc-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "Engrossed in Senate on Dec 20; still requires House passage and presidential signature to take legal effect.",
+            "evidenceIds": [
+              "c14-ev-sa-2"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": true,
+            "rationale": "If enacted, would bind U.S. chipmakers, cloud operators, and potentially allied semiconductor equipment exporters across jurisdictions.",
+            "evidenceIds": [
+              "c14-ev-gpo-1",
+              "c14-ev-kjd-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": false,
+            "rationale": "No independent legal-treatise analysis of enacted statutory text is possible prior to House passage and enactment.",
+            "evidenceIds": [
+              "c14-ev-sa-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "debated",
+    "reason": "Unanimous Senate passage and bill provisions are verified from GovInfo's engrossed bill text; allied opposition to MATCH provisions is active and House passage remains pending.",
+    "evidenceIds": [
+      "c14-ev-gpo-1",
+      "c14-ev-sa-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Dutch Prime Minister Rob Jetten condemned the MATCH Act equipment controls as 'disproportionate' and 'unacceptable,' while South Korean chip-equipment firms raised export-uncertainty concerns.",
+    "evidenceIds": [
+      "c14-ev-sa-3",
+      "c14-ev-kjd-1"
+    ]
+  },
+  "limitations": [
+    "Sen. Tom Cotton's press release URL returned HTTP 403 during strict-TLS archiving; full statutory text is directly verified via official GovInfo engrossed Senate bill BILLS-119s6088es."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for us-senate-passes-export-controls-modernization-act-s6088-2026."
+  },
+  "evidence": [
+    {
+      "id": "c14-ev-gpo-1",
+      "sourceId": "ea014-c14-govinfo-bill",
+      "claimId": "c14-fact",
+      "originId": "us-senate-2026-12-20-s6088-es",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Section 1 & Section 2(a)",
+      "quote": "This Act may be cited as the ``Export Controls Modernization Act of\n2026''.",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088es/html/BILLS-119s6088es.htm",
+      "artifact": "governance/evidence/ea014-20261221/sources/c14-govinfo-s6088-billtext.txt",
+      "sha256": "fb22d9f1c2ef751d0a86facbd2f2d917a05feb3e23c4c89fa4c8690b27cc0054"
+    },
+    {
+      "id": "c14-ev-gpo-2",
+      "sourceId": "ea014-c14-govinfo-bill",
+      "claimId": "c14-fact",
+      "originId": "us-senate-2026-12-20-s6088-es",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Section 2(b)(4)(D) 50% cap",
+      "quote": "``(D) the aggregate shipments of the covered\nintegrated circuit to the People's Republic of China\nand Macau will be not more than 50 percent of the total\ncovered integrated circuits shipped to customers for\nend use in the United States of that covered integrated\ncircuit;",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088es/html/BILLS-119s6088es.htm",
+      "artifact": "governance/evidence/ea014-20261221/sources/c14-govinfo-s6088-billtext.txt",
+      "sha256": "fb22d9f1c2ef751d0a86facbd2f2d917a05feb3e23c4c89fa4c8690b27cc0054"
+    },
+    {
+      "id": "c14-ev-gpo-3",
+      "sourceId": "ea014-c14-govinfo-bill",
+      "claimId": "c14-limitation",
+      "originId": "us-senate-2026-12-20-s6088-es",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Engrossed header",
+      "quote": "[S. 6088 Engrossed in Senate (ES)]",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088es/html/BILLS-119s6088es.htm",
+      "artifact": "governance/evidence/ea014-20261221/sources/c14-govinfo-s6088-billtext.txt",
+      "sha256": "fb22d9f1c2ef751d0a86facbd2f2d917a05feb3e23c4c89fa4c8690b27cc0054"
+    },
+    {
+      "id": "c14-ev-sa-1",
+      "sourceId": "ea014-c14-siliconangle",
+      "claimId": "c14-fact",
+      "originId": "siliconangle-2026-12-20-s6088",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Bill composition",
+      "quote": "Introduced by Senator Tom Cotton as S. 6088, the Export Controls Modernization Act combines three measures that had been working through Congress for months: the AI OVERWATCH Act, the Chip Security Act and the MATCH Act.",
+      "url": "https://siliconangle.com/2026/12/20/senate-passes-ai-chip-export-control-package-after-hearings-on-nvidia-chip-smuggling/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c14-siliconangle-s6088.txt",
+      "sha256": "7bd3fcf9472f588e20fc87a5db741cfedc21b63def10ad9101241f06e8f82355"
+    },
+    {
+      "id": "c14-ev-sa-2",
+      "sourceId": "ea014-c14-siliconangle",
+      "claimId": "c14-limitation",
+      "originId": "siliconangle-2026-12-20-s6088",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "House vote status",
+      "quote": "The House is expected to take up the package on Monday under a suspension of the rules, a fast-track procedure that requires a two-thirds majority. It remains unclear whether House members will vote on the Senate bill or on their own versions of the measures. Should the package clear the House, it would go to Trump for his signature.",
+      "url": "https://siliconangle.com/2026/12/20/senate-passes-ai-chip-export-control-package-after-hearings-on-nvidia-chip-smuggling/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c14-siliconangle-s6088.txt",
+      "sha256": "7bd3fcf9472f588e20fc87a5db741cfedc21b63def10ad9101241f06e8f82355"
+    },
+    {
+      "id": "c14-ev-sa-3",
+      "sourceId": "ea014-c14-siliconangle",
+      "claimId": "c14-limitation",
+      "originId": "siliconangle-2026-12-20-s6088",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Allied pushback",
+      "quote": "the MATCH Act “disproportionate” and “unacceptable” and has lobbied President Donald Trump’s administration against it.",
+      "url": "https://siliconangle.com/2026/12/20/senate-passes-ai-chip-export-control-package-after-hearings-on-nvidia-chip-smuggling/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c14-siliconangle-s6088.txt",
+      "sha256": "7bd3fcf9472f588e20fc87a5db741cfedc21b63def10ad9101241f06e8f82355"
+    },
+    {
+      "id": "c14-ev-kjd-1",
+      "sourceId": "ea014-c14-koreajoongang",
+      "claimId": "c14-fact",
+      "originId": "kjd-2026-12-21-s6088-match-act",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "MATCH Act jurisdiction",
+      "quote": "Among the five bills is the Multilateral Alignment of Technology Controls on Hardware, Match, Act, which would allow Washington to impose export controls on semiconductor manufacturing equipment produced in allied countries that fail to adopt restrictions on par with those of the United States.",
+      "url": "https://www.koreajoongangdaily.com/business/us-seeks-tighter-chip-export-controls-on-china-raising-uncertainty-for-korean-equipment-makers/13033266",
+      "artifact": "governance/evidence/ea014-20261221/sources/c14-koreajoongang-s6088.txt",
+      "sha256": "633065e6bf3ecc068232ccee178bd38300190cd5507520d6cb20a8c57713d71d"
+    },
+    {
+      "id": "c14-ev-kjd-2",
+      "sourceId": "ea014-c14-koreajoongang",
+      "claimId": "c14-limitation",
+      "originId": "kjd-2026-12-21-s6088-match-act",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Korean HBM equipment impact",
+      "quote": "But Korean chip equipment manufacturers could still face further restrictions on their exports to China, as the items subject to controls include advanced bonding equipment used to produce high bandwidth memory (HBM) chips.",
+      "url": "https://www.koreajoongangdaily.com/business/us-seeks-tighter-chip-export-controls-on-china-raising-uncertainty-for-korean-equipment-makers/13033266",
+      "artifact": "governance/evidence/ea014-20261221/sources/c14-koreajoongang-s6088.txt",
+      "sha256": "633065e6bf3ecc068232ccee178bd38300190cd5507520d6cb20a8c57713d71d"
+    }
+  ]
+}

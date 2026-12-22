@@ -1,0 +1,190 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "mistral-5-nano-flash-nvidia-open-weights-2026",
+  "subjectDigest": "40c6bccdd927674d0740095897934bbc7b00e92dee82c1aa570e980abcfa492e",
+  "inputsDigest": "2c7af13e9f021f10bb7ccedb94b5e6ddee067bbd6177b3cf14f31ea9db0c4146",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "mistral-5-nano-flash-nvidia-20261217",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c08-fact"
+  ],
+  "identity": {
+    "seriesId": "mistral-open-weight-models",
+    "action": "mistral-5-nano-flash-nvidia-preview-release",
+    "stage": "preview",
+    "dateBasis": "2026-12-17 official announcement date on mistral.ai/news/mistral-5/, corroborated by Dec 18 Sebastian Raschka architecture notes.",
+    "deduplicationReason": "Distinct Dec 17 Mistral 5 (NemoChonk) preview family co-pretrained with NVIDIA, separate from Oct 29 Mistral Large 4 release.",
+    "comparedEventIds": [
+      "mistral-large-4-open-weights-2026",
+      "nvidia-hugging-face-acquisition-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is releasing open-weight preview models and hosted APIs for developers and enterprise self-hosting."
+  },
+  "significance": {
+    "rationale": "L1: Major NVIDIA–Mistral open-weight hybrid-architecture preview release with verified structural innovations, but remains in preview without >=2 unaffiliated production organization deployments yet.",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires material access change plus >=2 unaffiliated production deployments; Mistral 5 just entered preview under a custom open-weight license.",
+    "whyNotLower": "Primary release and model card verified alongside independent technical architecture analysis by Sebastian Raschka.",
+    "comparisonEventIds": [
+      "mistral-large-4-open-weights-2026",
+      "zai-glm-5-4-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Single-H100 95B/7B and 422B/24B 1M-context multimodal weights released on Hugging Face.",
+            "evidenceIds": [
+              "c08-ev-hf-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "Preview released Dec 17; no >=2 unaffiliated production deployments verified yet.",
+            "evidenceIds": [
+              "c08-ev-mis-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c08-ev-mis-1",
+        "c08-ev-hf-1",
+        "c08-ev-ras-1"
+      ],
+      "observedSince": "2026-12-17",
+      "observedUntil": "2026-12-21",
+      "baseline": "Prior frontier open-weight models frequently exceeded 500B–1T parameters requiring multi-GPU nodes.",
+      "outcome": "Mistral and NVIDIA released downloadable preview weights for 95.2B/6.7B Nano (single H100/H200) and 422B/24B Flash with 1M context and $0.105/$0.21 input API pricing.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Model release, specifications, and hybrid architecture are independently confirmed; real-world enterprise performance beyond preview benchmarks remains emerging.",
+    "evidenceIds": [
+      "c08-ev-mis-1",
+      "c08-ev-ras-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Distributed under custom Mistral 5 Ecosystem Open-Weight License rather than OSI Apache 2.0; both models are labeled preview releases."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for mistral-5-nano-flash-nvidia-open-weights-2026."
+  },
+  "evidence": [
+    {
+      "id": "c08-ev-mis-1",
+      "sourceId": "ea014-c08-mistral",
+      "claimId": "c08-fact",
+      "originId": "mistral-2026-12-17-mistral-5",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Joint pretraining note",
+      "quote": "Mistral 5 - the NemoChonks - were created with NVIDIA on the DSX AI Factory Platform as part of the Nemotron Coalition. Specifically, the model was pre-trained in partnership between the Mistral and Nemotron pretraining teams, and post-trained by Mistral.",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c08-mistral5-news.txt",
+      "sha256": "2f76c8fea8263915a67b2053d00859ed9c1c4431c4bffff1b2c6cd0453f0a086"
+    },
+    {
+      "id": "c08-ev-mis-2",
+      "sourceId": "ea014-c08-mistral",
+      "claimId": "c08-limitation",
+      "originId": "mistral-2026-12-17-mistral-5",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Preview notice",
+      "quote": "These are preview releases; more improvement coming soon.",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c08-mistral5-news.txt",
+      "sha256": "2f76c8fea8263915a67b2053d00859ed9c1c4431c4bffff1b2c6cd0453f0a086"
+    },
+    {
+      "id": "c08-ev-hf-1",
+      "sourceId": "ea014-c08-hf-nano",
+      "claimId": "c08-impact",
+      "originId": "mistral-2026-12-17-mistral-5",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Model overview",
+      "quote": "Mistral 5 Nano Preview, part of the NemoChonk family, matches the frontier performance of other open-source frontier models in a mixture-of-experts package with 95.2B total parameters and 6.7B active parameters, small enough to serve on a single GPU.",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "artifact": "governance/evidence/ea014-20261221/sources/c08-hf-mistral5-nano.txt",
+      "sha256": "925480e438993a983ce944f410d8412b0c3c75bcaabedf6e32956208b152b674"
+    },
+    {
+      "id": "c08-ev-hf-2",
+      "sourceId": "ea014-c08-hf-nano",
+      "claimId": "c08-limitation",
+      "originId": "mistral-2026-12-17-mistral-5",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "License field",
+      "quote": "Mistral 5 Ecosystem Open-Weight License",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "artifact": "governance/evidence/ea014-20261221/sources/c08-hf-mistral5-nano.txt",
+      "sha256": "925480e438993a983ce944f410d8412b0c3c75bcaabedf6e32956208b152b674"
+    },
+    {
+      "id": "c08-ev-ras-1",
+      "sourceId": "ea014-c08-raschka",
+      "claimId": "c08-fact",
+      "originId": "raschka-2026-12-18-mistral-5-arch",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Sparse attention & MoE analysis",
+      "quote": "That is, for each new token, an indexer selects up to 2,048 token positions, which are also shared across all query heads.",
+      "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c08-raschka-mistral5.txt",
+      "sha256": "5513429252241a9684446146b696e5526b135301c67755b6a0f28c82ee09a9b9"
+    },
+    {
+      "id": "c08-ev-ras-2",
+      "sourceId": "ea014-c08-raschka",
+      "claimId": "c08-impact",
+      "originId": "raschka-2026-12-18-mistral-5-arch",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Shortcut Latent MoE",
+      "quote": "So, we can run 10 of the 11 active experts in parallel with the attention module.",
+      "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c08-raschka-mistral5.txt",
+      "sha256": "5513429252241a9684446146b696e5526b135301c67755b6a0f28c82ee09a9b9"
+    }
+  ]
+}

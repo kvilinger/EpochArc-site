@@ -1,0 +1,206 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "comma-ai-openpilot-1-0-end-to-end-driving-2026",
+  "subjectDigest": "0a0a42db02f363714d98607c3446c90d06d2b03498bc084ebdf5f624bed87fcd",
+  "inputsDigest": "d7620872e2cda00791e938ab3e3be9b081062ef65359d4de5200c5bec8e91818",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "comma-ai-openpilot-1-0-20261215",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c05-fact"
+  ],
+  "identity": {
+    "seriesId": "open-source-end-to-end-driving",
+    "action": "comma-ai-openpilot-1-0-general-release",
+    "stage": "available",
+    "dateBasis": "2026-12-15 publication date on blog.comma.ai/1.0release/ corroborated by Dec 16 GIGAZINE coverage.",
+    "deduplicationReason": "First openpilot 1.0 general release exiting 10-year beta with default end-to-end longitudinal control; no prior openpilot event in repository.",
+    "comparedEventIds": [
+      "gemini-robotics-er2-2026",
+      "meta-muse-spark-open-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is shipping open-source consumer product release openpilot 1.0 out of a 10-year beta with default end-to-end steering and speed control across 335 supported vehicles."
+  },
+  "significance": {
+    "rationale": "L1: Landmark 10-year open-source driver-assistance product release enabling end-to-end steering and speed control by default across 335 vehicles, but lacks verified 1M active users or >=2 unaffiliated commercial fleet deployments.",
+    "whyNotHigher": "L2-PRODUCT / L2-PRODUCT-ACCESS require >=2 unaffiliated production organizations deploying the release in routine operations (or 1M verified active users); openpilot 1.0 serves individual consumer drivers without independent multi-org production confirmation as of Dec 21.",
+    "whyNotLower": "Direct primary release notes and independent coverage confirm major consumer product graduation out of beta across 335 supported car models.",
+    "comparisonEventIds": [
+      "gemini-robotics-er2-2026",
+      "meta-muse-spark-open-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Moves world-model RL end-to-end steering and autospeed out of experimental beta into default open-source availability across 335 consumer car models.",
+            "evidenceIds": [
+              "c05-ev-notes-1",
+              "c05-ev-blog-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "entityIds": [],
+            "rationale": "Consumer aftermarket release; zero unaffiliated commercial fleet or OEM production deployments of openpilot 1.0 are documented as of Dec 21.",
+            "evidenceIds": [
+              "c05-ev-gig-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c05-ev-blog-1",
+        "c05-ev-notes-1",
+        "c05-ev-gig-1"
+      ],
+      "observedSince": "2026-12-15",
+      "observedUntil": "2026-12-21",
+      "baseline": "Prior openpilot versions kept end-to-end longitudinal control ('Experimental Mode') behind a beta toggle.",
+      "outcome": "openpilot 1.0 shipped open-source with world-model RL end-to-end steering and autospeed enabled by default across 335 supported consumer cars.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "The openpilot 1.0 release and its world-model RL architecture are verified, while real-world safety and reliability gains over prior releases remain to be independently measured.",
+    "evidenceIds": [
+      "c05-ev-notes-1",
+      "c05-ev-gig-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded; system remains driver-monitored assistance rather than unsupervised autonomy.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Independent press coverage in our frozen archive is in Japanese (GIGAZINE); benchmark superiority claims over Alpamayo and Qwen-Drive are vendor-reported."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for comma-ai-openpilot-1-0-end-to-end-driving-2026."
+  },
+  "evidence": [
+    {
+      "id": "c05-ev-blog-1",
+      "sourceId": "ea014-c05-comma-blog",
+      "claimId": "c05-impact",
+      "originId": "comma-2026-12-15-openpilot-1-0",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Vehicle support section",
+      "quote": "The “car” half of self-driving cars was never the problem. That’s why openpilot supports 335 cars from 26 brands, including Toyota, Hyundai, Ford, and Rivian.",
+      "url": "https://blog.comma.ai/openpilot1.0/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c05-comma-openpilot1.txt",
+      "sha256": "b83a6213a10ed0633d086da19b8a259c9e18f372712b73faa840f8f433bc37a8"
+    },
+    {
+      "id": "c05-ev-blog-2",
+      "sourceId": "ea014-c05-comma-blog",
+      "claimId": "c05-limitation",
+      "originId": "comma-2026-12-15-openpilot-1-0",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Driver monitoring section",
+      "quote": "With an attentive driver, openpilot can drive for hours without a disengagement.",
+      "url": "https://blog.comma.ai/openpilot1.0/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c05-comma-openpilot1.txt",
+      "sha256": "b83a6213a10ed0633d086da19b8a259c9e18f372712b73faa840f8f433bc37a8"
+    },
+    {
+      "id": "c05-ev-notes-1",
+      "sourceId": "ea014-c05-comma-notes",
+      "claimId": "c05-fact",
+      "originId": "comma-2026-12-15-openpilot-1-0",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraphs",
+      "quote": "openpilot 1.0 is the most important openpilot release to date, and the culmination of a 10-year project to bring full end-to-end driving to openpilot. In 1.0, autospeed (previously called Experimental Mode) is no longer in beta, and is always enabled by default.",
+      "url": "https://blog.comma.ai/1.0release/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c05-comma-10release.txt",
+      "sha256": "110f00d36c38f15a67c524235da8ad0af23eba2d94c3e0edae3535c1a94e4b1c"
+    },
+    {
+      "id": "c05-ev-notes-2",
+      "sourceId": "ea014-c05-comma-notes",
+      "claimId": "c05-fact",
+      "originId": "comma-2026-12-15-openpilot-1-0",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Training stack",
+      "quote": "The models are trained with a pre-training stage and a Reinforcement Learning post-training stage inside world model simulation, similar to frontier models. The model ships in full size to chestnut users, which we call Springbok, and a distilled version, Scarab, is shipped to run on-device.",
+      "url": "https://blog.comma.ai/1.0release/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c05-comma-10release.txt",
+      "sha256": "110f00d36c38f15a67c524235da8ad0af23eba2d94c3e0edae3535c1a94e4b1c"
+    },
+    {
+      "id": "c05-ev-gig-1",
+      "sourceId": "ea014-c05-gigazine",
+      "claimId": "c05-fact",
+      "originId": "gigazine-2026-12-16-openpilot-1-0",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Model training overview",
+      "quote": "トレーニングは200万件の運転セグメントからなるラベル付きビデオプールで事前学習され、その後共有ワールドモデル内で強化学習(RL)を用いて微調整されました。ワールドモデル自体は、1000万件の運転セグメントからなるデータプールを使用して学習されています。",
+      "url": "https://gigazine.net/news/20261216-openpilot-1-0/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c05-gigazine-openpilot1.txt",
+      "sha256": "260e705b8e89cd74449a9e24cdea61994cb6aba9e8ef328b101d9fa9c851e4c0"
+    },
+    {
+      "id": "c05-ev-gig-2",
+      "sourceId": "ea014-c05-gigazine",
+      "claimId": "c05-impact",
+      "originId": "gigazine-2026-12-16-openpilot-1-0",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Opening paragraph",
+      "quote": "comma.aiが提供するオープンソースの自動運転システム「openpilot」は、「openpilot 0.1 alpha」が初めてリリースされてから10年を経て、ついに「openpilot 1.0」が公開されました。",
+      "url": "https://gigazine.net/news/20261216-openpilot-1-0/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c05-gigazine-openpilot1.txt",
+      "sha256": "260e705b8e89cd74449a9e24cdea61994cb6aba9e8ef328b101d9fa9c851e4c0"
+    },
+    {
+      "id": "c05-ev-gig-3",
+      "sourceId": "ea014-c05-gigazine",
+      "claimId": "c05-limitation",
+      "originId": "gigazine-2026-12-16-openpilot-1-0",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Driver monitoring paragraph",
+      "quote": "openpilotが優れた自動運転機能を発揮できるとしても、ドライバーは走行の様子を監視する必要があり、openpilotはドライバーの注意力を維持する機能も重視しています。",
+      "url": "https://gigazine.net/news/20261216-openpilot-1-0/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c05-gigazine-openpilot1.txt",
+      "sha256": "260e705b8e89cd74449a9e24cdea61994cb6aba9e8ef328b101d9fa9c851e4c0"
+    }
+  ]
+}

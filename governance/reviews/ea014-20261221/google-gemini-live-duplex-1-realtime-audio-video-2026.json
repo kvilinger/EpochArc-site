@@ -1,0 +1,189 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-gemini-live-duplex-1-realtime-audio-video-2026",
+  "subjectDigest": "1389f43bddb58018ff4eff53bc1cf37e4266aaa163a491ae1ad09c1560f79046",
+  "inputsDigest": "128681851a46cd37e4c6118e2d31ea755142108d166e40d3f813ccb1a8168b0f",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "google-gemini-live-duplex-1-20261216",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c12b-fact"
+  ],
+  "identity": {
+    "seriesId": "google-gemini-live-audio-models",
+    "action": "google-gemini-live-1-and-duplex-1-launch",
+    "stage": "available",
+    "dateBasis": "2026-12-16 official launch date on blog.google, corroborated by Dec 17 Impress AI Watch coverage.",
+    "deduplicationReason": "Distinct Dec 16 debut of Google's first full-duplex audio-video model (Duplex 1) and Live 1, separate from Dec 2 Gemini 4 Live Translate and Dec 10 Gemini Transcribe 1.",
+    "comparedEventIds": [
+      "google-gemini-4-live-translate-2026",
+      "google-gemini-transcribe-1-live-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is launching Google's first full-duplex real-time audio-video API model alongside an upgraded multilingual consumer/enterprise voice model."
+  },
+  "significance": {
+    "rationale": "L1: Notable debut of Google's first full-duplex audiovisual model achieving #1 on the Speech-to-Speech Index at launch, but lacks >=2 unaffiliated production organization deployments verified yet.",
+    "whyNotHigher": "L2-PRODUCT requires >=2 unaffiliated production organizations verified on the new full-duplex workflow; Duplex 1 just debuted in AI Studio/API on Dec 16.",
+    "whyNotLower": "Verified primary DeepMind release across AI Studio, Live Interactions API, and mobile Gemini app corroborated by Impress AI Watch.",
+    "comparisonEventIds": [
+      "google-gemini-4-live-translate-2026",
+      "openai-gpt-live-1-api-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT",
+        "criteria": {
+          "new_workflow": {
+            "value": true,
+            "rationale": "Introduces simultaneous full-duplex see/listen/speak dialogue with active backchanneling inside Google's Live Interactions API.",
+            "evidenceIds": [
+              "c12b-ev-goo-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "Launched Dec 16; no >=2 unaffiliated enterprise production deployments of Duplex 1 are verified yet.",
+            "evidenceIds": [
+              "c12b-ev-imp-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c12b-ev-goo-2",
+        "c12b-ev-imp-2"
+      ],
+      "observedSince": "2026-12-16",
+      "observedUntil": "2026-12-21",
+      "baseline": "Prior Gemini 4 Live operated in turn-taking dialogue without native full-duplex simultaneous see/listen/speak support.",
+      "outcome": "Google launched Gemini Live Duplex 1 in AI Studio/Live Interactions API and rolled out upgraded 70+ language Gemini Live 1 to mobile users on Dec 16.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Launch details, model roles, and SynthID/caching features are verified; external developer production evaluations of Duplex 1 are still accumulating.",
+    "evidenceIds": [
+      "c12b-ev-goo-1",
+      "c12b-ev-imp-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Independent press article archived in Japanese (AI Watch Impress); Duplex 1 is initially English-optimized and API/AI Studio only."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for google-gemini-live-duplex-1-realtime-audio-video-2026."
+  },
+  "evidence": [
+    {
+      "id": "c12b-ev-goo-1",
+      "sourceId": "ea014-c12b-google",
+      "claimId": "c12b-fact",
+      "originId": "google-2026-12-16-gemini-live-duplex-1",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening announcement",
+      "quote": "Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1. Built on a shared foundation of low-latency audio-visual dialogue, Gemini Live Duplex 1 debuts as our full-duplex model that can see, listen, and talk at once, while Gemini Live 1 upgrades our production engine for global scale.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c12b-google-live-duplex.txt",
+      "sha256": "771f4c8f0140f11d47f31b180ccd5113a7468a66469e2503c23cbd4f130c7537"
+    },
+    {
+      "id": "c12b-ev-goo-2",
+      "sourceId": "ea014-c12b-google",
+      "claimId": "c12b-impact",
+      "originId": "google-2026-12-16-gemini-live-duplex-1",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Benchmark & availability",
+      "quote": "Gemini Live Duplex 1 debuts at #1 overall while Gemini Live 1 climbs to #3. Gemini Live Duplex 1 also sets a new bar on the Pareto frontier of conversational quality and task completion, pairing top human preference with strong task accuracy.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c12b-google-live-duplex.txt",
+      "sha256": "771f4c8f0140f11d47f31b180ccd5113a7468a66469e2503c23cbd4f130c7537"
+    },
+    {
+      "id": "c12b-ev-goo-3",
+      "sourceId": "ea014-c12b-google",
+      "claimId": "c12b-limitation",
+      "originId": "google-2026-12-16-gemini-live-duplex-1",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Duplex language note",
+      "quote": "Our first full-duplex model that can see, listen, and talk at the same time — built as a real-time collaborator that actively listens, chimes in, and reacts live to what you show it. Primarily optimized for English, it also supports 2000+ voices.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c12b-google-live-duplex.txt",
+      "sha256": "771f4c8f0140f11d47f31b180ccd5113a7468a66469e2503c23cbd4f130c7537"
+    },
+    {
+      "id": "c12b-ev-imp-1",
+      "sourceId": "ea014-c12b-impress",
+      "claimId": "c12b-fact",
+      "originId": "impress-2026-12-17-gemini-live-duplex-1",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Opening summary",
+      "quote": "Googleは12月16日、リアルタイムでの音声・映像対話に対応するAIモデル「Gemini Live 1」と「Gemini Live Duplex 1」を発表した。",
+      "url": "https://ai.watch.impress.co.jp/docs/news/2165531.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c12b-impress-duplex.txt",
+      "sha256": "52f2246c56b1124eb4fb0dbba2216c92fdd884bcadfa584e141d194cda2019ce"
+    },
+    {
+      "id": "c12b-ev-imp-2",
+      "sourceId": "ea014-c12b-impress",
+      "claimId": "c12b-impact",
+      "originId": "impress-2026-12-17-gemini-live-duplex-1",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Caching & SynthID",
+      "quote": "両モデルは暗黙的なコンテキストキャッシュにも対応し、キャッシュされた入力トークンの料金は通常の95%引きとなる。また、生成されたすべての音声ストリームには、AI生成音声であることを識別するための電子透かし「SynthID」が埋め込まれる。",
+      "url": "https://ai.watch.impress.co.jp/docs/news/2165531.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c12b-impress-duplex.txt",
+      "sha256": "52f2246c56b1124eb4fb0dbba2216c92fdd884bcadfa584e141d194cda2019ce"
+    },
+    {
+      "id": "c12b-ev-imp-3",
+      "sourceId": "ea014-c12b-impress",
+      "claimId": "c12b-limitation",
+      "originId": "impress-2026-12-17-gemini-live-duplex-1",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Availability split",
+      "quote": "両モデルはGoogle AI StudioおよびLive Interactions APIで利用可能。Gemini Live 1は、モバイル版Geminiアプリの「Gemini Live」にも順次導入される。",
+      "url": "https://ai.watch.impress.co.jp/docs/news/2165531.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c12b-impress-duplex.txt",
+      "sha256": "52f2246c56b1124eb4fb0dbba2216c92fdd884bcadfa584e141d194cda2019ce"
+    }
+  ]
+}

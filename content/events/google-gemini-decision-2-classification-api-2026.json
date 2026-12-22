@@ -1,0 +1,141 @@
+{
+  "id": "google-gemini-decision-2-classification-api-2026",
+  "slug": "google-gemini-decision-2-classification-api-2026",
+  "title": {
+    "en": "Google Releases Gemini Decision 2 Single-Pass Multimodal Classification Model as Decisions API Passes 30 Billion Decisions",
+    "zhHans": "Google 发布单次前向多模态判定模型 Gemini Decision 2，Decisions API 累计处理量突破 300 亿次"
+  },
+  "searchSummary": {
+    "en": "On Dec 15, Google DeepMind launched Gemini Decision 2 via the Gemini Decisions API ($0.10/1M input tokens, $0 output tokens, 120–170ms latency, 256K multimodal context), climbing 13 points to 79 on the Artificial Analysis Decision Index while disclosing over 30 billion decisions scored since November.",
+    "zhHans": "12 月 15 日，Google DeepMind 通过 Gemini Decisions API 推出 Gemini Decision 2（输入每百万 Token 0.10 美元、输出 0 计费、端到端延迟 120–170ms、支持 256K 多模态输入），Artificial Analysis 决策指数由 66 跃升至 79，并披露 API 上线一月来累计处理超 300 亿次判定。"
+  },
+  "summary": {
+    "en": "On December 15, 2026, Google DeepMind released Gemini Decision 2 (`gemini-decision-2`) in Google AI Studio (including a free tier) and public preview for Gemini for Business via the Gemini Decisions API. Unlike autoregressive chatbots, the model ingests shared text, image, audio, video, or PDF inputs up to 256K tokens and returns calibrated probability scores for up to 1,000 yes/no, multiple-choice, or rubric questions in a single pass with zero output-token billing ($0.10 per million input tokens). Google reported that Decision 2 ties for first on the Artificial Analysis Decision Index at 79 (up 13 points from Decision 1), trims end-to-end API latency to 120–170 ms, and builds on over 30 billion decisions scored across Google teams and external developers since the API's November launch.",
+    "zhHans": "2026 年 12 月 15 日，Google DeepMind 在 Google AI Studio（含免费额度）及企业版 Gemini for Business 公测中正式上线 Gemini Decision 2（`gemini-decision-2`）。与逐词生成文本的自回归对话模型不同，该判定模型在单次前向传播中读取最高 256K Token 的文本、图像、音频、视频或 PDF 共享输入，针对至多 1,000 道是非题、多选题或评分标准题直接返回校准概率值，无任何输出 Token 费用（仅按每百万输入 Token 0.10 美元计费）。Google 公布其在 Artificial Analysis 决策指数取得 79 分（较第一代提高 13 分并列榜首），端到端 API 延迟降至 120–170 毫秒，并披露 Decisions API 自 11 月上线以来已由 Google 内部团队与外部开发者累计完成超 300 亿次判定。"
+  },
+  "narrative": {
+    "en": "Gemini Decision 2 pushes specialized non-generative probabilistic models further into agentic routing, document compliance scanning, video frame inspection, and RAG reranking—replacing brittle task-specific classifiers without incurring generative output-token costs. A December 16 developer documentation walkthrough by Apidog noted the $0 free tier in Google AI Studio (200 RPM / 10K RPD) while explicitly caveating that it did not execute live scored requests or independently measure Google's benchmarks, and highlighted two operational nuances from Google's docs: first, Decision 2 does not lead every sub-benchmark (trailing Liquid d1.3-ultra on RewardBench 2 and When2Call, and Perplexity Decider v1.3 on Amazon ESCI); second, migrating from Decision 1 requires re-tuning probability thresholds because confidence calculation changed, and context caching is unsupported so repeated inputs bill in full.",
+    "zhHans": "Gemini Decision 2 将非生成式概率判定模型进一步推向代理路由、合同合规扫描、视频帧质检与检索重排等高频生产环节，无需昂贵的自回归输出即可按自然语言标准即时切换判定逻辑。开发者媒体 Apidog 在 12 月 16 日的文档拆解中介绍了 Google AI Studio 的免费额度（200 RPM / 10K RPD，同时明示其未实际跑通带密钥请求或独立复测官方基准），并梳理出多项工程细节：Decision 2 并非在所有细分榜单均居第一（在 RewardBench 2 与 When2Call 落后于 Liquid d1.3-ultra，在 Amazon ESCI 落后于 Perplexity Decider v1.3）；从 Decision 1 迁移时因置信度算法变化须重新校准阈值；且暂不支持上下文缓存，重复输入仍需全额计费。"
+  },
+  "date": "2026-12-15",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "economic_disruption",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Gemini Decision 2 raises single-pass multimodal classification accuracy (+13 points to 79 on the AA Decision Index) while maintaining $0.10/1M input pricing and $0 output-token billing across up to 1,000 questions per shared input.",
+        "zhHans": "Gemini Decision 2 在维持每百万输入 0.10 美元与零输出费用的前提下，将单次多模态批量判定准确度拉升 13 分至 79 分，支持单次共享输入并发评估千条规则。"
+      },
+      "affectedGroups": [
+        "developers",
+        "businesses"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c11a-google",
+        "ea014-c11a-apidog",
+        "ea014-c11a-impress"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c11a-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c11a-google",
+        "ea014-c11a-apidog",
+        "ea014-c11a-impress"
+      ],
+      "text": {
+        "en": "On December 15, 2026, Google DeepMind released Gemini Decision 2 via the Gemini Decisions API ($0.10/1M input tokens, $0 output, 256K multimodal context, 120–170 ms reported latency), scoring 79 (+13) on the Artificial Analysis Decision Index after 30 billion decisions scored on the API since November.",
+        "zhHans": "2026 年 12 月 15 日，Google DeepMind 通过 Gemini Decisions API 发布 Gemini Decision 2（输入 0.10 美元/百万 Token、零输出费、256K 多模态上下文、官方延迟 120–170 毫秒），Artificial Analysis 决策指数达 79 分（提高 13 分），API 累计处理量已超 300 亿次。"
+      }
+    },
+    {
+      "id": "c11a-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c11a-google",
+        "ea014-c11a-apidog"
+      ],
+      "text": {
+        "en": "Shared-input zero-output billing enables developers to run up to 1,000 compliance, routing, or multimodal scoring checks in a single API pass at $0.10 per million input tokens alongside Google AI Studio's free tier.",
+        "zhHans": "共享输入与零输出计费使开发者可在单次请求内以每百万输入 0.10 美元（及 Google AI Studio 免费额度）并发执行多达 1,000 项合规、路由或多模态打分判定。"
+      }
+    },
+    {
+      "id": "c11a-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c11a-apidog",
+        "ea014-c11a-impress"
+      ],
+      "text": {
+        "en": "Apidog's documentation walkthrough noted that Decision 2 trails rival decision models on RewardBench 2, When2Call, and Amazon ESCI, omits batch/context caching, requires threshold re-tuning when migrating from Decision 1, and returns probabilities without natural-language explanations.",
+        "zhHans": "Apidog 的文档拆解指出，Decision 2 在 RewardBench 2、When2Call 及 Amazon ESCI 子项落后于竞品，不支持批处理与上下文缓存，从第一代迁移须重调阈值，且仅返回概率分数而不提供文字解释。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea014-c11a-google",
+      "supports": [
+        "c11a-fact",
+        "c11a-impact"
+      ]
+    },
+    {
+      "sourceId": "ea014-c11a-apidog",
+      "supports": [
+        "c11a-fact",
+        "c11a-impact",
+        "c11a-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea014-c11a-impress",
+      "supports": [
+        "c11a-fact",
+        "c11a-limitation",
+        "c11a-impact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "google-gemini-decisions-api-2026",
+    "google-gemini-4-hydrogen-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "reviewedAt": "2026-12-21",
+    "lastSourceCheckAt": "2026-12-21",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea014-20261221/google-gemini-decision-2-classification-api-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-21",
+        "changeType": "created",
+        "summary": "EA-014 v2.4 staging event created and independently audited by antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2"
+      }
+    ],
+    "publishedAt": "2026-12-21"
+  }
+}

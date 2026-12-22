@@ -1,0 +1,219 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "anthropic-joins-nasdaq-100-fast-entry-2026",
+  "subjectDigest": "417ae068becf9de57dd15374aed8494ec3f2f981df171e1179216fb5bfac88ab",
+  "inputsDigest": "0209024d6c7857f85637128150de83bc0c0e8b1e1a33816c89c94befe5b271f6",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "anthropic-joins-nasdaq-100-fast-entry-20261221",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c24-fact"
+  ],
+  "identity": {
+    "seriesId": "anthropic-public-markets",
+    "action": "anthropic-nasdaq-100-fast-entry-effective-inclusion",
+    "stage": "effective",
+    "dateBasis": "2026-12-21 effective date ('effective prior to market open on Monday, December 21, 2026') confirmed by Nasdaq GlobeNewswire release and Dec 21 market reports.",
+    "deduplicationReason": "Distinct Dec 21 effective Nasdaq-100 index inclusion and CoreWeave removal milestone; separate from Nov 20 Anthropic IPO event.",
+    "comparedEventIds": [
+      "anthropic-ipo-2026",
+      "anthropic-ipo-roadshow-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "commerce",
+    "reason": "Core action is a public-equity capital-market benchmark inclusion and annual index reconstitution affecting passive institutional flows."
+  },
+  "significance": {
+    "rationale": "L1: Major capital-market milestone bringing a frontier AI lab into the $800B+ Nasdaq-100 benchmark one month post-IPO while CoreWeave exits, but index membership does not structurally alter AI supply, ownership, or market rules.",
+    "whyNotHigher": "L2-COMMERCE requires structural changes to ownership, supply-demand organization, or trading rules beyond valuation or passive fund allocation.",
+    "whyNotLower": "Verified official Nasdaq GlobeNewswire announcement corroborated by Financial Express and Clash Report on effective date Dec 21.",
+    "comparisonEventIds": [
+      "anthropic-ipo-2026",
+      "spacex-44b-nvidia-chip-financing-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-COMMERCE",
+        "criteria": {
+          "structural_change_executed": {
+            "value": false,
+            "rationale": "Standard Fast Entry equity index reconstitution reallocates passive ETF holdings rather than altering AI ownership or industry supply structure.",
+            "evidenceIds": [
+              "c24-ev-ndq-1"
+            ]
+          },
+          "external_actors_affected": {
+            "value": null,
+            "rationale": "Nasdaq reports >200 tracking investment products (>$800B AUM) and press reports CoreWeave's exit, but independent institutional portfolio verification enumerating affected external actors is not separately audited as of Dec 21.",
+            "evidenceIds": [
+              "c24-ev-ndq-2",
+              "c24-ev-cr-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "economic_disruption",
+      "observation": "observed",
+      "evidenceIds": [
+        "c24-ev-ndq-1",
+        "c24-ev-fe-1",
+        "c24-ev-cr-1"
+      ],
+      "observedSince": "2026-12-21",
+      "observedUntil": "2026-12-21",
+      "baseline": "Anthropic traded post-IPO outside major passive equity benchmarks while CoreWeave held a Nasdaq-100 slot.",
+      "outcome": "Effective Dec 21 market open, Anthropic entered the Nasdaq-100 ($800B+ tracked assets) under Fast Entry rules while CoreWeave exited in annual reconstitution.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "The Dec 21 effective inclusion, CoreWeave's exit, and Friday's $155.07 record close are verified across Nasdaq's official release and financial press.",
+    "evidenceIds": [
+      "c24-ev-ndq-1",
+      "c24-ev-fe-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No factual dispute; analysts differ on post-inclusion share trajectory ahead of January lock-up expirations.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "ir.nasdaq.com returned HTTP 403 and Invesco returned HTTP 406 during strict-TLS archiving; Nasdaq's exact official GlobeNewswire release is directly archived via Morningstar alongside Dec 21 market coverage from Financial Express and Clash Report."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for anthropic-joins-nasdaq-100-fast-entry-2026."
+  },
+  "evidence": [
+    {
+      "id": "c24-ev-ndq-1",
+      "sourceId": "ea014-c24-nasdaq-gnw",
+      "claimId": "c24-fact",
+      "originId": "nasdaq-2026-12-03-anthropic-ndx-fast-entry",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Official Nasdaq announcement",
+      "quote": "as part of the regularly scheduled annual December reconstitution, effective prior to market open on Monday, December 21, 2026.",
+      "url": "https://www.morningstar.com/news/globe-newswire/9889708/anthropic-pbc-to-join-the-nasdaq-100-index-inclusion-to-coincide-with-annual-december-reconstitution",
+      "artifact": "governance/evidence/ea014-20261221/sources/c24-morningstar-ndx.txt",
+      "sha256": "5469cba365259dfcb435303f4ca21a9686edb8cab74b92bc5c928a87d4e636c8"
+    },
+    {
+      "id": "c24-ev-ndq-2",
+      "sourceId": "ea014-c24-nasdaq-gnw",
+      "claimId": "c24-impact",
+      "originId": "nasdaq-2026-12-03-anthropic-ndx-fast-entry",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Benchmark AUM",
+      "quote": "— which measures the performance of 100 of the largest Nasdaq-listed non-financial companies — is tracked by more than 200 investment products with over $800 billion in assets under management globally.",
+      "url": "https://www.morningstar.com/news/globe-newswire/9889708/anthropic-pbc-to-join-the-nasdaq-100-index-inclusion-to-coincide-with-annual-december-reconstitution",
+      "artifact": "governance/evidence/ea014-20261221/sources/c24-morningstar-ndx.txt",
+      "sha256": "5469cba365259dfcb435303f4ca21a9686edb8cab74b92bc5c928a87d4e636c8"
+    },
+    {
+      "id": "c24-ev-fe-1",
+      "sourceId": "ea014-c24-financialexpress",
+      "claimId": "c24-fact",
+      "originId": "financialexpress-2026-12-21-anthropic-ndx",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Valuation & IPO gain",
+      "quote": "Anthropic joins the Nasdaq-100 Index on Monday, December 21, under the Nasdaq stock exchange’s Fast Entry rule. The inclusion comes as the AI company’s shares have surged to a record $155, taking its market capitalisation above $2 trillion, according to MarketWatch data.",
+      "url": "https://www.financialexpress.com/market/global-markets/anthropic-joins-nasdaq-100-as-shares-rally-86-since-ipo/4416008/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c24-financialexpress-ndx.txt",
+      "sha256": "e7729c8750b3a15af7b2539bdae15bcbcd07691a1da90b275e0259b4361a3889"
+    },
+    {
+      "id": "c24-ev-fe-2",
+      "sourceId": "ea014-c24-financialexpress",
+      "claimId": "c24-impact",
+      "originId": "financialexpress-2026-12-21-anthropic-ndx",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "JPMorgan inflow estimate",
+      "quote": "JPMorgan Chase estimates that the inclusion could generate more than $12 billion in demand for Anthropic shares, making it the largest inflow for any company added to the index this year, Bloomberg reported.",
+      "url": "https://www.financialexpress.com/market/global-markets/anthropic-joins-nasdaq-100-as-shares-rally-86-since-ipo/4416008/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c24-financialexpress-ndx.txt",
+      "sha256": "e7729c8750b3a15af7b2539bdae15bcbcd07691a1da90b275e0259b4361a3889"
+    },
+    {
+      "id": "c24-ev-fe-3",
+      "sourceId": "ea014-c24-financialexpress",
+      "claimId": "c24-limitation",
+      "originId": "financialexpress-2026-12-21-anthropic-ndx",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Historical caution",
+      "quote": "Of the 21 stocks added to the Nasdaq-100 over the previous two years, only six recorded gains in their first week after inclusion, according to Dow Jones market data shared by Bloomberg.",
+      "url": "https://www.financialexpress.com/market/global-markets/anthropic-joins-nasdaq-100-as-shares-rally-86-since-ipo/4416008/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c24-financialexpress-ndx.txt",
+      "sha256": "e7729c8750b3a15af7b2539bdae15bcbcd07691a1da90b275e0259b4361a3889"
+    },
+    {
+      "id": "c24-ev-cr-1",
+      "sourceId": "ea014-c24-clashreport",
+      "claimId": "c24-fact",
+      "originId": "clashreport-2026-12-21-anthropic-ndx-coreweave",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Reconstitution swap",
+      "quote": "General Motors, Hilton Worldwide, Kimberly-Clark and Medline joined alongside Anthropic in the annual December reconstitution. Nasdaq removed CoreWeave, Alnylam Pharmaceuticals, DexCom, Microchip Technology and Old Dominion Freight Line before Monday’s session.",
+      "url": "https://clashreport.com/world/articles/anthropic-joins-nasdaq-100-index-in-annual-reconstitution-as-coreweave-exits-gl3hz3mdm0p",
+      "artifact": "governance/evidence/ea014-20261221/sources/c24-clashreport-ndx.txt",
+      "sha256": "6a8a6cf8ad025ffc30fb54f890407e21f1a5b518e4dfddbfc46daaebe923bfc0"
+    },
+    {
+      "id": "c24-ev-cr-2",
+      "sourceId": "ea014-c24-clashreport",
+      "claimId": "c24-impact",
+      "originId": "clashreport-2026-12-21-anthropic-ndx-coreweave",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Weight & volume",
+      "quote": "JPMorgan analyst Min Moon estimated Anthropic will hold a 2.4% index weight, driving up to $18.7 billion in ETF demand.",
+      "url": "https://clashreport.com/world/articles/anthropic-joins-nasdaq-100-index-in-annual-reconstitution-as-coreweave-exits-gl3hz3mdm0p",
+      "artifact": "governance/evidence/ea014-20261221/sources/c24-clashreport-ndx.txt",
+      "sha256": "6a8a6cf8ad025ffc30fb54f890407e21f1a5b518e4dfddbfc46daaebe923bfc0"
+    },
+    {
+      "id": "c24-ev-cr-3",
+      "sourceId": "ea014-c24-clashreport",
+      "claimId": "c24-limitation",
+      "originId": "clashreport-2026-12-21-anthropic-ndx-coreweave",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Premarket dip & unlock",
+      "quote": "Shares dipped 2.3% to $151.50 in premarket trading after closing Friday at a record $155.07.",
+      "url": "https://clashreport.com/world/articles/anthropic-joins-nasdaq-100-index-in-annual-reconstitution-as-coreweave-exits-gl3hz3mdm0p",
+      "artifact": "governance/evidence/ea014-20261221/sources/c24-clashreport-ndx.txt",
+      "sha256": "6a8a6cf8ad025ffc30fb54f890407e21f1a5b518e4dfddbfc46daaebe923bfc0"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "deepseek-v4-1-flash-1214-agent-update-2026",
+  "subjectDigest": "b0fab28c0b23342cb4ef9810d7ff67d25a946c1a26e390fee8c00f33d13151cc",
+  "inputsDigest": "02cdd3beb33effd993178aadab7f723fa2398be5e52ea98dcca461ec8bb80ee6",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "deepseek-v4-1-flash-1214-20261214",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c06-fact"
+  ],
+  "identity": {
+    "seriesId": "deepseek-v4-flash-releases",
+    "action": "deepseek-v4-1-flash-1214-agentic-cua-update",
+    "stage": "available",
+    "dateBasis": "2026-12-14 official release entry in DeepSeek API Docs Change Log, corroborated by Dec 15–16 Requesty evaluation.",
+    "deduplicationReason": "Distinct Dec 14 minor model iteration (1214) adding parallel tool calling, computer use, and NVIDIA+Ascend 950DT joint training disclosure; separate from Sep 10 initial V4.1-Flash launch.",
+    "comparedEventIds": [
+      "deepseek-v4-1-flash-2026",
+      "deepseek-deepinfer-huawei-ascend-open-source-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is rolling out an updated hosted API/app product checkpoint with improved parallel tool calling, computer-use harness compatibility, and low-cost coding-agent availability."
+  },
+  "significance": {
+    "rationale": "L1: Strong iterative model update with independently verified coding-agent cost-efficiency gains, but an incremental point release rather than a new workflow adopted across >=2 unaffiliated production organizations.",
+    "whyNotHigher": "L2-PRODUCT requires a new workflow confirmed in production at >=2 unaffiliated organizations; V4.1-Flash-1214 is an iterative model upgrade evaluated on one vendor's coding benchmark.",
+    "whyNotLower": "Verified primary release paired with rigorous independent container benchmark (Requesty) confirming a 15-point accuracy jump at $0.13/task.",
+    "comparisonEventIds": [
+      "deepseek-v4-1-flash-2026",
+      "deepseek-dsh-superagent-prototype-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT",
+        "criteria": {
+          "new_workflow": {
+            "value": false,
+            "rationale": "Improves speed and cost of existing coding and computer-use agent harnesses rather than introducing a fundamentally new workflow.",
+            "evidenceIds": [
+              "c06-ev-ds-2"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "Independent Requesty benchmark ran on Dec 15, but >=2 unaffiliated organizations' production deployments of 1214 are not yet documented.",
+            "evidenceIds": [
+              "c06-ev-req-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "economic_disruption",
+      "observation": "observed",
+      "evidenceIds": [
+        "c06-ev-ds-1",
+        "c06-ev-req-1",
+        "c06-ev-req-2"
+      ],
+      "observedSince": "2026-12-14",
+      "observedUntil": "2026-12-21",
+      "baseline": "Prior V4.1-Flash-1017 scored 15 points lower on Requesty's 129-task Go benchmark, while top-three rival models cost 7.7x to 30x more per solved task.",
+      "outcome": "V4.1-Flash-1214 reached 87.6% (tied #4/36) at $0.13 per solved task on Requesty's December 15 independent container run at unchanged API pricing.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "The Dec 14 rollout and Requesty's independent Go coding-agent cost/accuracy benchmark are directly confirmed; broader multi-domain computer-use performance awaits external benchmarks.",
+    "evidenceIds": [
+      "c06-ev-ds-1",
+      "c06-ev-req-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "DeepSeek API changelog does not disclose exact open-weight checkpoint release status for 1214 on Hugging Face (where 1017 remains listed separately); independent verification currently covers Requesty's Go backend suite."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for deepseek-v4-1-flash-1214-agent-update-2026."
+  },
+  "evidence": [
+    {
+      "id": "c06-ev-ds-1",
+      "sourceId": "ea014-c06-deepseek-en",
+      "claimId": "c06-fact",
+      "originId": "deepseek-2026-12-14-v4-1-flash-1214",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "2026-12-14 update entry",
+      "quote": "DeepSeek V4.1 Flash was jointly trained on NVIDIA and Ascend 950DT GPUs and has been updated to the latest version DeepSeek-V4.1-Flash-1214. The new model is now live across Web, App & API.",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c06-deepseek-updates-en.txt",
+      "sha256": "7b3829e8e4b03ce9799f9a021905af6182864d6fd4571c0d21a6a0f4ff5d2419"
+    },
+    {
+      "id": "c06-ev-ds-2",
+      "sourceId": "ea014-c06-deepseek-en",
+      "claimId": "c06-impact",
+      "originId": "deepseek-2026-12-14-v4-1-flash-1214",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Computer Use section",
+      "quote": "DeepSeek-V4.1-Flash-1214 substantially improves its ability to autonomously operate a computer for long-horizon tasks.",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c06-deepseek-updates-en.txt",
+      "sha256": "7b3829e8e4b03ce9799f9a021905af6182864d6fd4571c0d21a6a0f4ff5d2419"
+    },
+    {
+      "id": "c06-ev-ds-3",
+      "sourceId": "ea014-c06-deepseek-en",
+      "claimId": "c06-limitation",
+      "originId": "deepseek-2026-12-14-v4-1-flash-1214",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Benchmark footnote",
+      "quote": "Note: The coding agent scores for v4.1-flash-1214 were obtained using the Claude Code harness; OSWorld V2.1 scores marked with * are evaluated on the official offline subset (82 tasks without internet access) to prevent models from retrieving answers online; THU-ResearchMath is a private test set comprising 65 research-level mathematics problems from Tsinghua University.",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c06-deepseek-updates-en.txt",
+      "sha256": "7b3829e8e4b03ce9799f9a021905af6182864d6fd4571c0d21a6a0f4ff5d2419"
+    },
+    {
+      "id": "c06-ev-req-1",
+      "sourceId": "ea014-c06-requesty",
+      "claimId": "c06-fact",
+      "originId": "requesty-2026-12-16-deepseek-v41-benchmark",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Opening results",
+      "quote": "DeepSeek V4.1 Flash 1214 solved 113 of 129 real Go backend tasks (87.6%) in our coding benchmark, tied #4 of 36 models, for $14.86 in total. That is 15 points more than 1017 at about the same cost per solved task.",
+      "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark",
+      "artifact": "governance/evidence/ea014-20261221/sources/c06-requesty-deepseek.txt",
+      "sha256": "b88abb22c7c233d6954ced87792929fd1a8cd0d32a441e6d5efaaa8d54f1d539"
+    },
+    {
+      "id": "c06-ev-req-2",
+      "sourceId": "ea014-c06-requesty",
+      "claimId": "c06-impact",
+      "originId": "requesty-2026-12-16-deepseek-v41-benchmark",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Cost comparison",
+      "quote": "That ties it for 4th place out of 36 models with Claude Sonnet 5.5 and GPT-6 Astra. The whole run cost $14.86, or $0.13 per solved task. The three models above it cost 7.7x to 30x more for each task they solve.",
+      "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark",
+      "artifact": "governance/evidence/ea014-20261221/sources/c06-requesty-deepseek.txt",
+      "sha256": "b88abb22c7c233d6954ced87792929fd1a8cd0d32a441e6d5efaaa8d54f1d539"
+    },
+    {
+      "id": "c06-ev-req-3",
+      "sourceId": "ea014-c06-requesty",
+      "claimId": "c06-limitation",
+      "originId": "requesty-2026-12-16-deepseek-v41-benchmark",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Methodology section",
+      "quote": "has 129 tasks taken from real changes to our own Go backend: the router, billing, provider adapters and analytics.",
+      "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark",
+      "artifact": "governance/evidence/ea014-20261221/sources/c06-requesty-deepseek.txt",
+      "sha256": "b88abb22c7c233d6954ced87792929fd1a8cd0d32a441e6d5efaaa8d54f1d539"
+    }
+  ]
+}

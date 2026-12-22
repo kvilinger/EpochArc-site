@@ -1,0 +1,133 @@
+{
+  "id": "deepseek-v4-1-flash-1214-agent-update-2026",
+  "slug": "deepseek-v4-1-flash-1214-agent-update-2026",
+  "title": {
+    "en": "DeepSeek Rolls Out DeepSeek-V4.1-Flash-1214 with Parallel Tool Calling and Computer Use, Tying #4 on Requesty's Coding Benchmark",
+    "zhHans": "DeepSeek 上线 DeepSeek-V4.1-Flash-1214，强化并行工具调用与自主电脑操作并在 Requesty 编程基准并列第 4"
+  },
+  "searchSummary": {
+    "en": "On Dec 14, DeepSeek updated V4.1-Flash to 1214 across Web, App, and API (unchanged pricing), trained jointly on NVIDIA and Ascend 950DT GPUs with parallel tool calls and computer use; Requesty's Dec 16 benchmark independently ranked it tied #4 of 36 models (87.6%) at $0.13 per solved Go task.",
+    "zhHans": "12 月 14 日，DeepSeek 将全端与 API 模型升级至由英伟达 GPU 与昇腾 950DT 联合训练的 DeepSeek-V4.1-Flash-1214（定价不变），重点强化并行工具调用与长程电脑操作；独立平台 Requesty 12 月 16 日实测其以 87.6% 解决率在 36 款模型中并列第 4，单题成本仅 0.13 美元。"
+  },
+  "summary": {
+    "en": "On December 14, 2026, DeepSeek rolled out DeepSeek-V4.1-Flash-1214 across its web interface, mobile app, and API at unchanged pricing, introducing an updated version of its V4.1 Flash model jointly trained on NVIDIA GPUs and Huawei Ascend 950DT accelerators. The release focuses on long-horizon agentic workflows—adding parallel tool calling to cut end-to-end wait time and expanding autonomous computer-use support across harnesses including DeepSeek Harness, Codex, Claude Code, and OpenCode as well as DSH CUA, Trycua, and Codex CUA backends. In an independent evaluation published December 16, API router Requesty tested V4.1-Flash-1214 on 129 real Go backend tasks and found it solved 113 tasks (87.6%)—tying for 4th out of 36 models alongside Claude Sonnet 5.5 and GPT-6 Astra and gaining 15 percentage points over the October 1017 version—at $14.86 total ($0.13 per solved task, 7.7x to 30x cheaper per solved task than the three models ranked above it).",
+    "zhHans": "2026 年 12 月 14 日，DeepSeek 在官方网页端、App 与 API 同步上线由英伟达 GPU 与华为昇腾 950DT 联合训练的迭代模型 DeepSeek-V4.1-Flash-1214，调用方式与定价保持不变。新版本重点强化长程复杂任务执行能力，通过并行工具调用大幅缩短端到端等待耗时，并显著提升自主操作电脑能力，支持 DeepSeek Harness、Codex、Claude Code、OpenCode 等代理框架及 DSH CUA、Trycua、Codex CUA 后端。12 月 16 日，API 路由平台 Requesty 在 129 道真实 Go 后端工程任务上的独立基准测试显示，V4.1-Flash-1214 解决 113 题（87.6%），与 Claude Sonnet 5.5 及 GPT-6 Astra 并列 36 款模型第 4 位，较 1017 版本提升 15 个百分点，总成本仅 14.86 美元（单题 0.13 美元，较排名前三模型低 7.7 至 30 倍）。"
+  },
+  "narrative": {
+    "en": "DeepSeek-V4.1-Flash-1214 illustrates two converging trends in late-2026 AI deployment: heterogeneous NVIDIA-plus-Ascend 950DT joint training in production models and steep price-performance compression for agentic coding. Requesty's head-to-head container test showed almost all of the 15-point jump over V4.1-Flash-1017 concentrated on the hardest multi-file engineering categories (+37 points on xhard tasks, +28 points on xtreme tasks) while cutting median turns on xhard tasks from 56 to 35 at essentially unchanged unit cost ($0.132 vs. $0.120). DeepSeek's changelog also notes enhanced self-improvement primitives such as kernel authoring and infrastructure design, though independent verification of its computer-use and private THU-ResearchMath scores remains pending.",
+    "zhHans": "DeepSeek-V4.1-Flash-1214 集中体现了 2026 年末 AI 部署的两大趋势：英伟达与昇腾 950DT 异构联合训练进入主力模型迭代，以及代理式编程的性价比持续下探。Requesty 在同容器、同工具条件下的对比实测表明，新版本较 1017 版本的 15 个百分点涨幅几乎全部来自高难度多文件修改任务（xhard 任务大涨 37 个百分点、xtreme 任务涨 28 个百分点），xhard 中位步数由 56 步降至 35 步，而单题成本几乎持平（0.132 美元对比 0.120 美元）。DeepSeek 更新日志还提及模型在算子编写与基础设施设计等自举能力上的提升，但其自主电脑操作及清华私有数学集 THU-ResearchMath 分数仍有待独立复测。"
+  },
+  "date": "2026-12-14",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 3,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "economic_disruption",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Independent Requesty testing showed DeepSeek-V4.1-Flash-1214 matching top-five Go coding-agent accuracy (87.6%) at $0.13 per solved task, 7.7x to 30x cheaper than the three higher-scoring frontier models.",
+        "zhHans": "Requesty 独立实测显示 DeepSeek-V4.1-Flash-1214 在 Go 后端编程代理基准达到 87.6%（并列第 4），单题成本 0.13 美元，较排名前三模型低 7.7 至 30 倍。"
+      },
+      "affectedGroups": [
+        "developers",
+        "businesses"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "A",
+      "sourceIds": [
+        "ea014-c06-deepseek-en",
+        "ea014-c06-requesty"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c06-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c06-deepseek-en",
+        "ea014-c06-requesty"
+      ],
+      "text": {
+        "en": "On December 14, 2026, DeepSeek released DeepSeek-V4.1-Flash-1214—which DeepSeek states was jointly trained on NVIDIA and Ascend 950DT GPUs with parallel tool calls and computer-use support—at unchanged pricing, and Requesty's December 16 independent evaluation measured 113/129 Go backend tasks solved (87.6%, tied #4 of 36) at $0.13 per solved task.",
+        "zhHans": "2026 年 12 月 14 日，DeepSeek 以原价上线 DeepSeek-V4.1-Flash-1214（官方称其由英伟达 GPU 与昇腾 950DT 联合训练并支持并行工具调用与电脑操作）；12 月 16 日 Requesty 独立评测测得其解决 113/129 道 Go 后端任务（87.6%，36 款模型并列第 4），单题成本 0.13 美元。"
+      }
+    },
+    {
+      "id": "c06-impact",
+      "claimType": "impact",
+      "evidenceGrade": "A",
+      "sourceIds": [
+        "ea014-c06-deepseek-en",
+        "ea014-c06-requesty"
+      ],
+      "text": {
+        "en": "The update lifts low-cost agentic coding accuracy by 15 percentage points over V4.1-Flash-1017 (+37 points on xhard tasks) while maintaining $0.13 per solved task, compressing coding-agent unit costs relative to flagship proprietary models.",
+        "zhHans": "此次更新在保持单题 0.13 美元低成本的前提下将编程代理正确率较 1017 版拉升 15 个百分点（xhard 任务大涨 37 个百分点），显著压缩相对旗舰闭源模型的单位编程成本。"
+      }
+    },
+    {
+      "id": "c06-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c06-deepseek-en",
+        "ea014-c06-requesty"
+      ],
+      "text": {
+        "en": "Requesty's independent benchmark evaluates a single Go backend codebase (129 tasks), while DeepSeek's OSWorld V2.1 offline-subset and private THU-ResearchMath scores remain self-reported.",
+        "zhHans": "Requesty 独立基准仅覆盖单一 Go 后端代码库（129 题），而 DeepSeek 公布的 OSWorld V2.1 无网子集与 THU-ResearchMath 私有测试集分数仍属厂商自报。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea014-c06-deepseek-en",
+      "supports": [
+        "c06-fact",
+        "c06-impact",
+        "c06-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea014-c06-requesty",
+      "supports": [
+        "c06-fact",
+        "c06-impact",
+        "c06-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "deepseek-v4-1-flash-2026",
+    "deepseek-deepinfer-huawei-ascend-open-source-2026",
+    "deepseek-dsh-superagent-prototype-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "reviewedAt": "2026-12-21",
+    "lastSourceCheckAt": "2026-12-21",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea014-20261221/deepseek-v4-1-flash-1214-agent-update-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-21",
+        "changeType": "created",
+        "summary": "EA-014 v2.4 staging event created and independently audited by antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2"
+      }
+    ],
+    "publishedAt": "2026-12-21"
+  }
+}

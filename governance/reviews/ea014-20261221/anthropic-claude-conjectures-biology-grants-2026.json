@@ -1,0 +1,213 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "anthropic-claude-conjectures-biology-grants-2026",
+  "subjectDigest": "c26a703a9999cc1f402d08355ca8770165c87d52799661a8cd0a6e2b95032dc7",
+  "inputsDigest": "f3038feaafb76bd5e732e19b467119fc3155a95d24dda36fdb109cec754c41b1",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "anthropic-claude-conjectures-biology-20261217",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c02-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-autonomous-scientific-discovery",
+    "action": "anthropic-claude-conjectures-catalog-and-100m-grants",
+    "stage": "announced",
+    "dateBasis": "2026-12-17 publication date on anthropic.com/conjectures and corroborating Fortune coverage.",
+    "deduplicationReason": "Distinct Dec 17 open biology hypothesis catalog and $100M external grant launch; no prior event covers Claude Conjectures.",
+    "comparedEventIds": [
+      "openai-scientific-results-2026",
+      "meta-universal-brain-model-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is deploying autonomous Claude agent swarms to generate biological discovery candidates and opening them for scientific validation."
+  },
+  "significance": {
+    "rationale": "L1: Notable open hypothesis catalog and $100M grant commitment, but independent external wet-lab replication of the AI-generated biological conjectures has not yet occurred.",
+    "whyNotHigher": "L2-CAPABILITY requires independent replication/verification of the scientific claims; as of Dec 21 only four entries have preliminary non-peer-reviewed in-house lab data and external grants have just opened.",
+    "whyNotLower": "Direct multi-source verified release combining an open scientific catalog with $100M in funded wet-lab validation grants.",
+    "comparisonEventIds": [
+      "openai-scientific-results-2026",
+      "meta-universal-brain-model-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-CAPABILITY",
+        "criteria": {
+          "previously_infeasible_task": {
+            "value": null,
+            "rationale": "Whether the AI-generated genomics hypotheses yield genuine novel biological discoveries awaits wet-lab experimentation.",
+            "evidenceIds": [
+              "c02-ev-ant-1"
+            ]
+          },
+          "comparable_baseline": {
+            "value": null,
+            "rationale": "Anthropic notes human biologists typically produce a handful of comparable ideas per year, but no controlled benchmark compares precision or hit rate.",
+            "evidenceIds": [
+              "c02-ev-ant-1"
+            ]
+          },
+          "independent_replication": {
+            "value": false,
+            "rationale": "Only four conjectures have preliminary non-peer-reviewed in-house evidence; independent wet-lab confirmation has not yet occurred.",
+            "evidenceIds": [
+              "c02-ev-pharma-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c02-ev-ant-2",
+        "c02-ev-fort-1",
+        "c02-ev-st-1"
+      ],
+      "observedSince": "2026-12-17",
+      "observedUntil": "2026-12-21",
+      "baseline": "Internal lab AI biology leads were previously kept proprietary without open catalogs or per-hypothesis wet-lab validation grants.",
+      "outcome": "Anthropic published an open catalog of several hundred curated biology conjectures paired with live grant applications offering up to $100M ($120K cash + $100K credits each).",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "The catalog release and grant terms are verified, while scientific utility and experimental hit rates remain unproven pending independent wet-lab trials.",
+    "evidenceIds": [
+      "c02-ev-ant-1",
+      "c02-ev-fort-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Scientists quoted by pharmaphorum warned that Anthropic risks prematurely hyping Claude's biological discovery capabilities prior to peer-reviewed wet-lab confirmation.",
+    "evidenceIds": [
+      "c02-ev-pharma-1"
+    ]
+  },
+  "limitations": [
+    "Anthropic's preliminary experimental evidence for four conjectures is self-reported in a non-peer-reviewed preprint; external grant outcomes will take months to materialize, and Straits Times's quote reflects pre-Dec-18 phrasing before Anthropic clarified indirect costs as 'up to $20,000'."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for anthropic-claude-conjectures-biology-grants-2026."
+  },
+  "evidence": [
+    {
+      "id": "c02-ev-ant-1",
+      "sourceId": "ea014-c02-anthropic",
+      "claimId": "c02-fact",
+      "originId": "anthropic-2026-12-17-claude-conjectures",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraphs",
+      "quote": "Over the past two months, our molecular biology team has worked with teams of Claude agents to make tens of thousands of candidate discoveries. The agents analyzed publicly available genomics data, using existing techniques and new ones developed with our team.",
+      "url": "https://www.anthropic.com/conjectures",
+      "artifact": "governance/evidence/ea014-20261221/sources/c02-anthropic-conjectures.txt",
+      "sha256": "85f6958ae9828aff1089a647cd80aa1d40ca424384e5f714949c185fcf2abeb8"
+    },
+    {
+      "id": "c02-ev-ant-2",
+      "sourceId": "ea014-c02-anthropic",
+      "claimId": "c02-impact",
+      "originId": "anthropic-2026-12-17-claude-conjectures",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Lead summary",
+      "quote": "Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them.",
+      "url": "https://www.anthropic.com/conjectures",
+      "artifact": "governance/evidence/ea014-20261221/sources/c02-anthropic-conjectures.txt",
+      "sha256": "85f6958ae9828aff1089a647cd80aa1d40ca424384e5f714949c185fcf2abeb8"
+    },
+    {
+      "id": "c02-ev-ant-3",
+      "sourceId": "ea014-c02-anthropic",
+      "claimId": "c02-limitation",
+      "originId": "anthropic-2026-12-17-claude-conjectures",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "In-house testing paragraph",
+      "quote": "We’ve also begun testing some of the conjectures in our own lab. We have preliminary evidence supporting four of them, involving a new family of RNA-guided enzymes that cut DNA, the likely role of\na bacterial enzyme that has puzzled scientists for 50 years\n,\na DNA-cutting enzyme in corals\n, and what might be the\nfirst described\n“self-splicing” proteins in animals.",
+      "url": "https://www.anthropic.com/conjectures",
+      "artifact": "governance/evidence/ea014-20261221/sources/c02-anthropic-conjectures.txt",
+      "sha256": "85f6958ae9828aff1089a647cd80aa1d40ca424384e5f714949c185fcf2abeb8"
+    },
+    {
+      "id": "c02-ev-fort-1",
+      "sourceId": "ea014-c02-fortune",
+      "claimId": "c02-impact",
+      "originId": "fortune-2026-12-17-claude-conjectures",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Opening report",
+      "quote": "A new grant program will fund scientists at academic and nonprofit labs to test them in their own experiments.",
+      "url": "https://fortune.com/2026/12/17/anthropic-claude-ai-agents-biology-discoveries-conjectures-100-million-grants/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c02-fortune.txt",
+      "sha256": "eefdce300a6cb4c5073d0d7791dff7c886cf6ab4df787a834d622c637bbd8cb6"
+    },
+    {
+      "id": "c02-ev-fort-2",
+      "sourceId": "ea014-c02-fortune",
+      "claimId": "c02-fact",
+      "originId": "fortune-2026-12-17-claude-conjectures",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Subtitle",
+      "quote": "Anthropic announced its AI models have made tens of thousands of likely new discoveries in fundamental biology. It is now offering $100 million to help scientists validate them.",
+      "url": "https://fortune.com/2026/12/17/anthropic-claude-ai-agents-biology-discoveries-conjectures-100-million-grants/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c02-fortune.txt",
+      "sha256": "eefdce300a6cb4c5073d0d7791dff7c886cf6ab4df787a834d622c637bbd8cb6"
+    },
+    {
+      "id": "c02-ev-st-1",
+      "sourceId": "ea014-c02-straitstimes",
+      "claimId": "c02-fact",
+      "originId": "straitstimes-2026-12-18-claude-conjectures",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Grant structure",
+      "quote": "Scientists can apply for grants worth US$120,000 each, including US$20,000 for “indirect costs” and US$100,000 in credits to use Claude for the research.",
+      "url": "https://www.straitstimes.com/business/anthropic-offers-us100-million-in-grants-to-help-prove-hundreds-of-biology-conjectures",
+      "artifact": "governance/evidence/ea014-20261221/sources/c02-straitstimes.txt",
+      "sha256": "9d7f159a2dce38845f9d7494888b78aa249cecd78472a44162f5f81343229552"
+    },
+    {
+      "id": "c02-ev-pharma-1",
+      "sourceId": "ea014-c02-pharmaphorum",
+      "claimId": "c02-limitation",
+      "originId": "pharmaphorum-2026-12-18-claude-conjectures",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Closing paragraph",
+      "quote": "While some scientists have applauded the effort, others have raised concerns that Anthropic is prematurely hyping up Claude's capabilities to transform biological research, without wet-lab proof.",
+      "url": "https://pharmaphorum.com/news/anthropic-puts-100m-offer-test-biology-conjectures",
+      "artifact": "governance/evidence/ea014-20261221/sources/c02-pharmaphorum.txt",
+      "sha256": "628814a1992d7e783fc3ae8881b3020824bbffeecc8be9abc8424b8b88e85b47"
+    }
+  ]
+}

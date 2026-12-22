@@ -1,0 +1,156 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "uk-burnham-plan-for-britain-trusted-ai-strategy-2026",
+  "subjectDigest": "f7779d23388e65f29966ff836c3f8785b92b87ad01be7929098912011929ba2e",
+  "inputsDigest": "a961998ae1adfce4de6620f86770802aa1d7de119a636650c8371b526a80ab55",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "uk-burnham-plan-for-britain-ai-20261217",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c15-fact"
+  ],
+  "identity": {
+    "seriesId": "uk-national-ai-strategy",
+    "action": "uk-pm-burnham-plan-for-britain-trusted-ai-vision",
+    "stage": "proposed",
+    "dateBasis": "2026-12-17 parliamentary presentation date confirmed by GOV.UK ('published on Thursday') and VWV legal analysis ('introduced in the Houses of Parliament on 17th December 2026').",
+    "deduplicationReason": "Distinct Dec 15–17 UK national AI strategy announcement by PM Andy Burnham; separate from Dec 8 DCMS Online Safety Act chatbot consultation.",
+    "comparedEventIds": [
+      "uk-online-safety-act-ai-chatbots-consultation-2026",
+      "paris-call-ai-safety-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is a prime ministerial national AI governance and industrial-policy strategy presented to Parliament."
+  },
+  "significance": {
+    "rationale": "L1 (0-impact): National strategic policy vision ahead of future Spending Review and legislative action; no binding statute or regulatory rule enacted yet.",
+    "whyNotHigher": "L2-GOVERNANCE requires binding or precedential legal action; a 10-year strategy announcement is non-binding (stage: proposed).",
+    "whyNotLower": "Verified primary GOV.UK prime ministerial announcement paired with independent UK law-firm analysis (VWV LLP).",
+    "comparisonEventIds": [
+      "uk-online-safety-act-ai-chatbots-consultation-2026",
+      "paris-call-ai-safety-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "Ten-year strategic policy vision setting principles and funding intentions rather than binding statutory law.",
+            "evidenceIds": [
+              "c15-ev-gov-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": null,
+            "rationale": "Applies aspirationally across UK public services and domestic AI industry pending Spending Review and legislation.",
+            "evidenceIds": [
+              "c15-ev-vwv-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": true,
+            "rationale": "UK law firm VWV LLP published independent legal/commercial assessment on Dec 21 highlighting funding-scale limits and unresolved IP/regulation.",
+            "evidenceIds": [
+              "c15-ev-vwv-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "debated",
+    "reason": "The government's strategy principles are officially verified, while UK legal analysts question whether announced funding levels can achieve domestic hardware sovereignty.",
+    "evidenceIds": [
+      "c15-ev-gov-1",
+      "c15-ev-vwv-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "VWV LLP questioned whether Burnham's 'AI Sovereignty' ambitions are achievable given modest regional investment figures compared with U.S. and Taiwanese chipmakers and unresolved copyright/regulatory frameworks.",
+    "evidenceIds": [
+      "c15-ev-vwv-2"
+    ]
+  },
+  "limitations": [
+    "Computer Weekly returned HTTP 403 during strict-TLS archiving; verified via primary GOV.UK release (Dec 15 preview of Dec 17 publication) and independent UK law-firm analysis (VWV LLP, Dec 21)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for uk-burnham-plan-for-britain-trusted-ai-strategy-2026."
+  },
+  "evidence": [
+    {
+      "id": "c15-ev-gov-1",
+      "sourceId": "ea014-c15-govuk",
+      "claimId": "c15-fact",
+      "originId": "uk-gov-2026-12-15-plan-for-britain-ai",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Summary bullets",
+      "quote": "Four guardrails for Trusted AI: human control, transparency, independent verification and keeping AI from those who would do harm",
+      "url": "https://www.gov.uk/government/news/prime-minister-plan-for-britain-will-treat-ai-as-foundational-to-the-economy",
+      "artifact": "governance/evidence/ea014-20261221/sources/c15-govuk-hope.txt",
+      "sha256": "bbeb9f2f076ac2e1bec9c0698c20ffd24b7a745c91d80580aff24a0dcd4c46e9"
+    },
+    {
+      "id": "c15-ev-gov-2",
+      "sourceId": "ea014-c15-govuk",
+      "claimId": "c15-limitation",
+      "originId": "uk-gov-2026-12-15-plan-for-britain-ai",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening bullet",
+      "quote": "The Plan for Britain, published on Thursday, will treat AI as foundational to the whole economy and every public service, using it to make public services more personal – and freeing up doctors, teachers and police officers to spend more time with the people they serve",
+      "url": "https://www.gov.uk/government/news/prime-minister-plan-for-britain-will-treat-ai-as-foundational-to-the-economy",
+      "artifact": "governance/evidence/ea014-20261221/sources/c15-govuk-hope.txt",
+      "sha256": "bbeb9f2f076ac2e1bec9c0698c20ffd24b7a745c91d80580aff24a0dcd4c46e9"
+    },
+    {
+      "id": "c15-ev-vwv-1",
+      "sourceId": "ea014-c15-vwv",
+      "claimId": "c15-fact",
+      "originId": "vwv-2026-12-21-burnham-ai-analysis",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Parliamentary introduction & fund",
+      "quote": "As part of his\n'Hope for Britain'\nplan introduced in the Houses of Parliament on 17th December 2026, Prime Minister Andy Burnham has outlined his vision for the future of Artificial Intelligence (\nAI\n) in the United Kingdom.",
+      "url": "https://www.vwv.co.uk/insights/articles/are-andy-burnhams-hope-for-britain-ai-ambitions-achievable-and-what-could-it-mean-for-uk-companies/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c15-vwv-hope.txt",
+      "sha256": "c23467f017858707fa9d4c2641da726eb65b602ab6cb24cb9697e876dd5eecbb"
+    },
+    {
+      "id": "c15-ev-vwv-2",
+      "sourceId": "ea014-c15-vwv",
+      "claimId": "c15-limitation",
+      "originId": "vwv-2026-12-21-burnham-ai-analysis",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Feasibility critique",
+      "quote": "This will be a difficult goal, as the figures Burnham references - such as up to £100 million of investment in Scotland's Critical Technologies Supercluster - pale in comparison with even some of the smaller American and Taiwanese semiconductor manufacturers; Britain does not currently have the capability to compete.",
+      "url": "https://www.vwv.co.uk/insights/articles/are-andy-burnhams-hope-for-britain-ai-ambitions-achievable-and-what-could-it-mean-for-uk-companies/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c15-vwv-hope.txt",
+      "sha256": "c23467f017858707fa9d4c2641da726eb65b602ab6cb24cb9697e876dd5eecbb"
+    }
+  ]
+}

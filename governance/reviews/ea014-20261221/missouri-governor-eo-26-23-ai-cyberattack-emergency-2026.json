@@ -1,0 +1,198 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "missouri-governor-eo-26-23-ai-cyberattack-emergency-2026",
+  "subjectDigest": "d1e4d6fa9624feb6a162cb648d534152e3ce30599b3310edb2e3fdd63868d682",
+  "inputsDigest": "a99e4df6cf29ef421341cf385e4fc5bb5a28c0f04994cc4fd149bd826e763f62",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "missouri-governor-eo-26-23-ai-cyber-20261215",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c21b-fact"
+  ],
+  "identity": {
+    "seriesId": "us-state-cyber-emergency-ai-attacks",
+    "action": "missouri-governor-eo-26-23-state-of-emergency",
+    "stage": "effective",
+    "dateBasis": "2026-12-15 official Missouri Governor press release date, corroborated by Dec 16 Route Fifty coverage.",
+    "deduplicationReason": "Distinct Dec 15 Missouri state-government emergency executive order (EO 26-23); separate from Dec 15 private-sector Allstate SEC Form 8-K disclosure.",
+    "comparedEventIds": [
+      "switzerland-italy-ai-agent-cyberattacks-2026",
+      "openai-australia-medicare-agent-incident-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is an emergency cybersecurity defensive mobilization triggered by AI-driven cyberattacks against public infrastructure."
+  },
+  "significance": {
+    "rationale": "L1: Concrete state-level emergency executive order activating emergency procurement over AI-driven cyberattacks, but no confirmed state data breach or independent technical forensic investigation is published yet.",
+    "whyNotHigher": "L2-SAFETY requires an independent investigation of a documented harmful incident; Missouri reports no data breach and has not released technical forensics.",
+    "whyNotLower": "Verified primary official Missouri Governor announcement corroborated by Route Fifty reporting on the 17-state attack wave.",
+    "comparisonEventIds": [
+      "switzerland-italy-ai-agent-cyberattacks-2026",
+      "openai-australia-medicare-agent-incident-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY",
+        "criteria": {
+          "documented_incident": {
+            "value": true,
+            "rationale": "Missouri confirmed attempted unauthorized access and suspicious activity on its UInteract unemployment system.",
+            "evidenceIds": [
+              "c21b-ev-mo-2"
+            ]
+          },
+          "external_remedial_action": {
+            "value": true,
+            "rationale": "Executive Order 26-23 took immediate legal effect enabling emergency procurement and disabled UInteract web functions.",
+            "evidenceIds": [
+              "c21b-ev-mo-1",
+              "c21b-ev-rf-1"
+            ]
+          },
+          "independent_investigation": {
+            "value": false,
+            "rationale": "No independent technical forensic attribution report has been published.",
+            "evidenceIds": [
+              "c21b-ev-rf-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "risk_creation",
+      "observation": "observed",
+      "evidenceIds": [
+        "c21b-ev-mo-1",
+        "c21b-ev-mo-2",
+        "c21b-ev-rf-1"
+      ],
+      "observedSince": "2026-12-15",
+      "observedUntil": "2026-12-21",
+      "baseline": "Missouri state agencies operated under routine procurement and full UInteract online functionality prior to December's attack wave.",
+      "outcome": "Governor Kehoe enacted Executive Order 26-23 bypassing standard procurement through March 31, 2027 while UInteract kept features disabled amid 17-state AI-assisted targeting.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "The executive order, UInteract restrictions, and emergency procurement bypass are officially verified and independently corroborated by Route Fifty.",
+    "evidenceIds": [
+      "c21b-ev-mo-1",
+      "c21b-ev-rf-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Missouri Secretary of State full-text PDF/HTML mirror (`sos.mo.gov`) returned HTTP 403 during strict-TLS archiving; verified directly via the official Governor's Office release (`governor.mo.gov`) and Route Fifty."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for missouri-governor-eo-26-23-ai-cyberattack-emergency-2026."
+  },
+  "evidence": [
+    {
+      "id": "c21b-ev-mo-1",
+      "sourceId": "ea014-c21b-mo-gov",
+      "claimId": "c21b-fact",
+      "originId": "mo-gov-2026-12-15-eo-26-23",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraph",
+      "quote": "Today, in light of recent artificial intelligence (AI)-driven cybersecurity incidents that have impacted public and private sector networks nationwide, Governor Mike Kehoe issued\nExecutive Order 26-23\n, declaring a State of Emergency and directing the State of Missouri’s Office of Cyber Security to evaluate all steps and resources necessary to defend Missouri’s critical cyber infrastructure against evolving threats.",
+      "url": "https://governor.mo.gov/press-releases/archive/governor-kehoe-signs-executive-order-declaring-state-emergency-further",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21b-mo-gov-eo.txt",
+      "sha256": "4dcae4bb6334ad22ff88b22d72ba35ee40fc05f21b0f7211d47e592963077560"
+    },
+    {
+      "id": "c21b-ev-mo-2",
+      "sourceId": "ea014-c21b-mo-gov",
+      "claimId": "c21b-impact",
+      "originId": "mo-gov-2026-12-15-eo-26-23",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "UInteract disruption",
+      "quote": "Missouri's Division of Employment Security’s unemployment insurance system (UInteract) application detected suspicious activity and attempted unauthorized access. As a result, certain functionalities and links found on the UInteract home page were disabled.",
+      "url": "https://governor.mo.gov/press-releases/archive/governor-kehoe-signs-executive-order-declaring-state-emergency-further",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21b-mo-gov-eo.txt",
+      "sha256": "4dcae4bb6334ad22ff88b22d72ba35ee40fc05f21b0f7211d47e592963077560"
+    },
+    {
+      "id": "c21b-ev-mo-3",
+      "sourceId": "ea014-c21b-mo-gov",
+      "claimId": "c21b-limitation",
+      "originId": "mo-gov-2026-12-15-eo-26-23",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "No-breach caveat",
+      "quote": "While state government systems have not experienced any recent data breaches, Executive Order 26-23 authorizes the Office of Cyber Security to take all actions necessary to protect state information systems, consolidated networks, and the State Data Center, and calls on all state agencies to provide assistance as needed and to continue to report any suspected security incidents or anomalies to the State of Missouri’s Office of Cyber Security.",
+      "url": "https://governor.mo.gov/press-releases/archive/governor-kehoe-signs-executive-order-declaring-state-emergency-further",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21b-mo-gov-eo.txt",
+      "sha256": "4dcae4bb6334ad22ff88b22d72ba35ee40fc05f21b0f7211d47e592963077560"
+    },
+    {
+      "id": "c21b-ev-rf-1",
+      "sourceId": "ea014-c21b-routefifty",
+      "claimId": "c21b-impact",
+      "originId": "missouri-independent-2026-12-16-mo-eo-26-23",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Procurement bypass & 17 states",
+      "quote": "The declaration will allow the state to bypass normal procurement procedures to accelerate the hiring of additional personnel and the purchase of software and support services, an Office of Administration spokeswoman told\nThe Associated Press\n.",
+      "url": "https://www.route-fifty.com/cybersecurity/2026/12/missouri-governor-declares-state-emergency-over-escalating-cyber-threats/417821/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21b-routefifty-mo.txt",
+      "sha256": "12fb635c430ed71b502e13a69d7568dcd2356f2240ccbdc766a9f07d23fed948"
+    },
+    {
+      "id": "c21b-ev-rf-2",
+      "sourceId": "ea014-c21b-routefifty",
+      "claimId": "c21b-limitation",
+      "originId": "missouri-independent-2026-12-16-mo-eo-26-23",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Unspecified scope",
+      "quote": "Neither the order nor Kehoe’s announcement Tuesday specifies how much money the administration anticipates spending, how many additional employees it might need or what particular security improvements it intends to make.",
+      "url": "https://www.route-fifty.com/cybersecurity/2026/12/missouri-governor-declares-state-emergency-over-escalating-cyber-threats/417821/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21b-routefifty-mo.txt",
+      "sha256": "12fb635c430ed71b502e13a69d7568dcd2356f2240ccbdc766a9f07d23fed948"
+    },
+    {
+      "id": "c21b-ev-rf-3",
+      "sourceId": "ea014-c21b-routefifty",
+      "claimId": "c21b-fact",
+      "originId": "missouri-independent-2026-12-16-mo-eo-26-23",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Nationwide wave",
+      "quote": "Missouri is among at least 17 states whose unemployment insurance systems were targeted this month in a series of cyberattacks reportedly aided by artificial intelligence.",
+      "url": "https://www.route-fifty.com/cybersecurity/2026/12/missouri-governor-declares-state-emergency-over-escalating-cyber-threats/417821/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21b-routefifty-mo.txt",
+      "sha256": "12fb635c430ed71b502e13a69d7568dcd2356f2240ccbdc766a9f07d23fed948"
+    }
+  ]
+}

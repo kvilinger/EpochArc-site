@@ -1,0 +1,171 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "g20-miami-doral-declaration-super-intelligence-2026",
+  "subjectDigest": "35730928084ece57ea96341f141b0d9691424bae56235e3947b84d15afef61da",
+  "inputsDigest": "4334c3da63e2c9317725a805a360e2239a3879c0859d9d44b3a5f2bc88d7c24e",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "g20-miami-doral-declaration-si-20261215",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c16-fact"
+  ],
+  "identity": {
+    "seriesId": "g20-international-ai-governance",
+    "action": "g20-miami-doral-declaration-super-intelligence-communique",
+    "stage": "announced",
+    "dateBasis": "2026-12-15 closing summit date and White House release date, corroborated by Straits Times (Dec 15) and CFR (Dec 17).",
+    "deduplicationReason": "Distinct Dec 14–15 G20 Miami Leaders' Summit Doral Declaration; separate from Sep 29 White House Super Intelligence Order and Nov 9 Paris Call.",
+    "comparedEventIds": [
+      "white-house-super-intelligence-order-accord-2026",
+      "paris-call-ai-safety-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is an international leaders' summit communiqué defining nonbinding G20 positioning on AI ('Super Intelligence') sovereignty and regulation."
+  },
+  "significance": {
+    "rationale": "L1 (0-impact): High-profile diplomatic communiqué codifying U.S. 'Super Intelligence' nomenclature and sovereign-governance framing at G20, but nonbinding with broken consensus (Brazil dissent, South Africa excluded).",
+    "whyNotHigher": "L2-GOVERNANCE requires binding or precedential legal action; a nonbinding G20 political communiqué imposes zero enforceable obligations.",
+    "whyNotLower": "Verified primary White House announcement corroborated by CFR expert breakdown and Straits Times/Bloomberg reporting.",
+    "comparisonEventIds": [
+      "white-house-super-intelligence-order-accord-2026",
+      "paris-call-ai-safety-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "CFR explicitly characterizes the Doral Declaration as a 'nonbinding political communiqué.'",
+            "evidenceIds": [
+              "c16-ev-cfr-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": false,
+            "rationale": "Creates no binding international treaty or domestic legal requirement for any nation.",
+            "evidenceIds": [
+              "c16-ev-cfr-2"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": false,
+            "rationale": "CFR provided foreign-policy commentary rather than legal analysis of binding rules.",
+            "evidenceIds": [
+              "c16-ev-cfr-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "debated",
+    "reason": "The communiqué's adoption, 'Super Intelligence' footnote, and Brazil's dissent are confirmed across official and independent sources, while leaders remained sharply divided on AI safety rules.",
+    "evidenceIds": [
+      "c16-ev-wh-1",
+      "c16-ev-cfr-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Brazil refused to endorse the Doral Declaration, European leaders warned of potential 'AI catastrophe' amid U.S. rejection of globalist regulation, and CFR noted zero consensus on verifying AI safety.",
+    "evidenceIds": [
+      "c16-ev-cfr-1",
+      "c16-ev-cfr-2"
+    ]
+  },
+  "limitations": [
+    "ANI News returned HTTP 403 during strict-TLS archiving; full summit outcomes and SI footnote wording are verified via the White House release, CFR expert breakdown, and Straits Times/Bloomberg."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for g20-miami-doral-declaration-super-intelligence-2026."
+  },
+  "evidence": [
+    {
+      "id": "c16-ev-wh-1",
+      "sourceId": "ea014-c16-whitehouse",
+      "claimId": "c16-fact",
+      "originId": "whitehouse-2026-12-15-g20-doral",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Doral Declaration highlights",
+      "quote": "Leaders embraced Super Intelligence’s “enormous potential to transform our economies.”",
+      "url": "https://www.whitehouse.gov/releases/2026/12/blockbuster-g20-summit-delivers-historic-trade-and-security-wins-for-america/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c16-whitehouse-doral.txt",
+      "sha256": "4b94240aa3c91edc959d0202267a81ab93e3bfc6b15338ab620177a5940b574f"
+    },
+    {
+      "id": "c16-ev-cfr-1",
+      "sourceId": "ea014-c16-cfr",
+      "claimId": "c16-fact",
+      "originId": "cfr-2026-12-17-g20-miami-breakdown",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Summit overview",
+      "quote": "Tensions flared over issues including the war in Ukraine, climate priorities, South Africa’s exclusion, and AI regulation, with several European leaders warning of an imminent “AI catastrophe.” It concluded with a nonbinding political communiqué—the\nDoral Declaration",
+      "url": "https://www.cfr.org/articles/an-expert-breakdown-of-the-2026-g20-summit-in-miami",
+      "artifact": "governance/evidence/ea014-20261221/sources/c16-cfr-doral.txt",
+      "sha256": "f5c6d7d62d5149d5f6bb241cbb159f28b006337fd4a70f9234c3a1110e36bff7"
+    },
+    {
+      "id": "c16-ev-cfr-2",
+      "sourceId": "ea014-c16-cfr",
+      "claimId": "c16-limitation",
+      "originId": "cfr-2026-12-17-g20-miami-breakdown",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "AI innovation section",
+      "quote": "Shortly afterward, he reversed that statement, saying Washington “totally rejects any attempt to construct a globalist regime to restrict or overregulate” AI.",
+      "url": "https://www.cfr.org/articles/an-expert-breakdown-of-the-2026-g20-summit-in-miami",
+      "artifact": "governance/evidence/ea014-20261221/sources/c16-cfr-doral.txt",
+      "sha256": "f5c6d7d62d5149d5f6bb241cbb159f28b006337fd4a70f9234c3a1110e36bff7"
+    },
+    {
+      "id": "c16-ev-cfr-3",
+      "sourceId": "ea014-c16-cfr",
+      "claimId": "c16-limitation",
+      "originId": "cfr-2026-12-17-g20-miami-breakdown",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "CFR AI fellow assessment",
+      "quote": "Vinh Nguyen\n, senior fellow for AI, said there was consensus among G20 members on adopting the technology—as well as addressing related cybersecurity risks—but “not on verifying or making it safe.”",
+      "url": "https://www.cfr.org/articles/an-expert-breakdown-of-the-2026-g20-summit-in-miami",
+      "artifact": "governance/evidence/ea014-20261221/sources/c16-cfr-doral.txt",
+      "sha256": "f5c6d7d62d5149d5f6bb241cbb159f28b006337fd4a70f9234c3a1110e36bff7"
+    },
+    {
+      "id": "c16-ev-st-1",
+      "sourceId": "ea014-c16-straitstimes",
+      "claimId": "c16-fact",
+      "originId": "bloomberg-2026-12-15-g20-draft-si",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Footnote quote",
+      "quote": "The footnote says the wording is used “out of respect for the US presidency”. The draft statement, seen by Bloomberg News, notes that others refer to the technology as “Artificial Intelligence”.",
+      "url": "https://www.straitstimes.com/world/g20-draft-adopts-trumps-super-intelligence-label-out-of-respect",
+      "artifact": "governance/evidence/ea014-20261221/sources/c16-straitstimes-doral.txt",
+      "sha256": "79903c7aeaec0cbf26c6a466f39fcc2489e7218635ec14ba89bbefced731916b"
+    }
+  ]
+}

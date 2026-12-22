@@ -1,0 +1,190 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "openai-skydive-realtime-desktop-control-2026",
+  "subjectDigest": "239a66aea29fff97457bf29aab4233c7a3e762d7e72aa982c797763d1237e554",
+  "inputsDigest": "425b45a19d0522b1180167476591ee77742860b8c0186a7dad0a796dae565b26",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "openai-skydive-realtime-desktop-20261214",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c07-fact"
+  ],
+  "identity": {
+    "seriesId": "realtime-desktop-computer-use",
+    "action": "openai-skydive-macos-and-windows-rollout",
+    "stage": "available",
+    "dateBasis": "2026-12-14 official OpenAI launch date on openai.com/index/meet-skydive/ (with Dec 18 Windows update noted on the same page).",
+    "deduplicationReason": "Distinct Dec 14 continuous-video local desktop control product launch; separate from cloud-based Operator (2025) and GPT-6.3 Astra (Dec 11).",
+    "comparedEventIds": [
+      "openai-operator-2025",
+      "holo4-computer-use-models-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is launching a consumer and enterprise desktop product interface for real-time voice- and video-driven computer control."
+  },
+  "significance": {
+    "rationale": "L1: Substantial product interface upgrade moving computer use from screenshot loops to live video streaming, but lacks independent speed/safety replication or documented production adoption across >=2 unaffiliated organizations.",
+    "whyNotHigher": "L2-PRODUCT requires >=2 unaffiliated production organizations adopting the new workflow; Skydive rolled out Dec 14–18 with no verified enterprise production case studies yet.",
+    "whyNotLower": "Verified primary launch across macOS and Windows desktop apps backed by independent reporting.",
+    "comparisonEventIds": [
+      "openai-operator-2025",
+      "holo4-computer-use-models-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT",
+        "criteria": {
+          "new_workflow": {
+            "value": true,
+            "rationale": "Replaces turn-based screenshot loops with continuous real-time video/voice desktop co-piloting and live screen annotations.",
+            "evidenceIds": [
+              "c07-ev-oai-1",
+              "c07-ev-dec-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "No verified production deployments by >=2 unaffiliated organizations documented within one week of Dec 14 launch.",
+            "evidenceIds": [
+              "c07-ev-oai-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c07-ev-oai-2",
+        "c07-ev-dec-1"
+      ],
+      "observedSince": "2026-12-14",
+      "observedUntil": "2026-12-21",
+      "baseline": "Prior ChatGPT computer-use relied on slow screenshot-by-screenshot loops taking ~11 minutes per OSWorld 2.1 task.",
+      "outcome": "OpenAI shipped continuous video-streamed desktop control in ChatGPT desktop apps for macOS (Dec 14) and Windows (Dec 18) to Pro and Business Premium subscribers.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Availability on macOS and Windows is verified; speed claims remain OpenAI self-reported pending independent desktop testing.",
+    "evidenceIds": [
+      "c07-ev-oai-1",
+      "c07-ev-dec-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "All latency multipliers (17x/26x) and OSWorld 2.1 timing comparisons come from OpenAI's launch disclosure without independent benchmark reproduction."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for openai-skydive-realtime-desktop-control-2026."
+  },
+  "evidence": [
+    {
+      "id": "c07-ev-oai-1",
+      "sourceId": "ea014-c07-openai",
+      "claimId": "c07-fact",
+      "originId": "openai-2026-12-14-skydive",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening & Dec 18 update",
+      "quote": "Skydive is now available in the ChatGPT desktop app for Windows.",
+      "url": "https://openai.com/index/meet-skydive/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c07-openai-skydive.txt",
+      "sha256": "4d566079f4b17d8c5a19e70a8c9314b1ec5cb75b3fe40c2f6ae2af492876e337"
+    },
+    {
+      "id": "c07-ev-oai-2",
+      "sourceId": "ea014-c07-openai",
+      "claimId": "c07-impact",
+      "originId": "openai-2026-12-14-skydive",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Availability paragraph",
+      "quote": "We’re rolling out Skydive today in the ChatGPT desktop app for macOS to all Pro users outside of the European Economic Area, United Kingdom, and Switzerland, and all Business Premium users globally.",
+      "url": "https://openai.com/index/meet-skydive/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c07-openai-skydive.txt",
+      "sha256": "4d566079f4b17d8c5a19e70a8c9314b1ec5cb75b3fe40c2f6ae2af492876e337"
+    },
+    {
+      "id": "c07-ev-oai-3",
+      "sourceId": "ea014-c07-openai",
+      "claimId": "c07-limitation",
+      "originId": "openai-2026-12-14-skydive",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Speed tier note",
+      "quote": "At launch, all ChatGPT users with access to Skydive will be able to use the feature at Default model speed. ChatGPT Pro 500 users will also gain access to Fastest, which enables even faster speeds at more cost.",
+      "url": "https://openai.com/index/meet-skydive/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c07-openai-skydive.txt",
+      "sha256": "4d566079f4b17d8c5a19e70a8c9314b1ec5cb75b3fe40c2f6ae2af492876e337"
+    },
+    {
+      "id": "c07-ev-dec-1",
+      "sourceId": "ea014-c07-decrypt",
+      "claimId": "c07-fact",
+      "originId": "decrypt-2026-12-14-openai-skydive",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Speed & OSWorld section",
+      "quote": "OpenAI measured a 17-fold improvement in the time between perceiving new information and clicking in Skydive's default mode, rising to 26-fold in its fastest configuration.",
+      "url": "https://decrypt.co/385095/openai-skydive-chatgpt-control-your-computer-real-time",
+      "artifact": "governance/evidence/ea014-20261221/sources/c07-decrypt-skydive.txt",
+      "sha256": "9be6bd447480162b5af402ad8f60610ce1c4a1cce74ad45df01d7187f48f3812"
+    },
+    {
+      "id": "c07-ev-dec-2",
+      "sourceId": "ea014-c07-decrypt",
+      "claimId": "c07-impact",
+      "originId": "decrypt-2026-12-14-openai-skydive",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Continuous stream explanation",
+      "quote": "Skydive instead feeds the model a continuous stream of video from the computer's screen while simultaneously processing audio from the user's microphone. The model can interpret new information and execute actions without waiting for a fresh screenshot after each step.",
+      "url": "https://decrypt.co/385095/openai-skydive-chatgpt-control-your-computer-real-time",
+      "artifact": "governance/evidence/ea014-20261221/sources/c07-decrypt-skydive.txt",
+      "sha256": "9be6bd447480162b5af402ad8f60610ce1c4a1cce74ad45df01d7187f48f3812"
+    },
+    {
+      "id": "c07-ev-dec-3",
+      "sourceId": "ea014-c07-decrypt",
+      "claimId": "c07-limitation",
+      "originId": "decrypt-2026-12-14-openai-skydive",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "OSWorld comparison",
+      "quote": "On OSWorld 2.1, a benchmark that evaluates AI agents on tasks across desktop applications and scores them by the proportion of tasks successfully completed, Skydive averaged two minutes per task compared to 11 minutes using the previous implementation of the same model, with comparable accuracy.",
+      "url": "https://decrypt.co/385095/openai-skydive-chatgpt-control-your-computer-real-time",
+      "artifact": "governance/evidence/ea014-20261221/sources/c07-decrypt-skydive.txt",
+      "sha256": "9be6bd447480162b5af402ad8f60610ce1c4a1cce74ad45df01d7187f48f3812"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "anthropic-llm-pretraining-safeguards-developer-backlash-2026",
+  "subjectDigest": "e6a32a158f481586b98b0e2a192f7996d9021381215c5e71c15e4c144eaff045",
+  "inputsDigest": "65102e3d61365401295dc2e56a27b62498dfa16c5ffef0278e4c5623ef5de74b",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "anthropic-llm-pretraining-safeguards-20261218",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c18-fact"
+  ],
+  "identity": {
+    "seriesId": "anthropic-capability-safeguards-and-backlash",
+    "action": "anthropic-llm-pretraining-blocks-and-mitnc-backlash",
+    "stage": "announced",
+    "dateBasis": "2026-12-18 official publication date on anthropic.com/news/expanding-safeguards-ai-research and MITNC-1.0 README, corroborated by Dec 20 CNBC coverage.",
+    "deduplicationReason": "Distinct Dec 18 LLM pretraining research block and public-model slowdown announcement; separate from Dec 8 cryptography restrictions and Nov 28 invisible-safeguard controversy.",
+    "comparedEventIds": [
+      "anthropic-claude-cryptography-research-restrictions-2026",
+      "anthropic-claude-code-sabotage-controversy-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is an AI safety governance restriction capping public model R&D capabilities and blocking LLM pretraining research to mitigate recursive self-improvement and proliferation risks."
+  },
+  "significance": {
+    "rationale": "L1: First public frontier-lab pretraining-research ban and deliberate public-model R&D cap sparking acute developer retaliation, but adopted unilaterally by one lab rather than >=2 unaffiliated production organizations.",
+    "whyNotHigher": "L2-SAFETY-PRACTICE requires adoption by >=2 unaffiliated production organizations; Anthropic's unilateral restriction drew pushback rather than cross-lab adoption.",
+    "whyNotLower": "Verified primary Anthropic policy post corroborated by CNBC and primary developer backlash repository (`the-shop/mitnc`).",
+    "comparisonEventIds": [
+      "anthropic-claude-cryptography-research-restrictions-2026",
+      "anthropic-pace-frontier-pretraining-delay-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY-PRACTICE",
+        "criteria": {
+          "new_safety_practice": {
+            "value": true,
+            "rationale": "Combines pre-baked training slowdown for public LLM R&D capabilities with visible pretraining-work blocks across all model sizes.",
+            "evidenceIds": [
+              "c18-ev-ant-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "entityIds": [],
+            "rationale": "Unilateral policy by Anthropic alone; zero unaffiliated production organizations have adopted equivalent LLM pretraining blocks as of Dec 21.",
+            "evidenceIds": [
+              "c18-ev-cnbc-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c18-ev-ant-1",
+        "c18-ev-ant-2",
+        "c18-ev-cnbc-1"
+      ],
+      "observedSince": "2026-12-18",
+      "observedUntil": "2026-12-21",
+      "baseline": "Public Claude models previously assisted external researchers on LLM pretraining research without declared public-model training caps.",
+      "outcome": "Anthropic confirmed ongoing training slowdowns on public models since Fable 5.2 and announced across-the-board LLM pretraining blocks on its next Opus while keeping internal models unrestricted.",
+      "materialChange": false
+    },
+    {
+      "dimension": "paradigm_shift",
+      "observation": "observed",
+      "evidenceIds": [
+        "c18-ev-cnbc-2",
+        "c18-ev-mitnc-1"
+      ],
+      "observedSince": "2026-12-18",
+      "observedUntil": "2026-12-21",
+      "baseline": "Standard permissive MIT repositories did not exclude specific AI labs in retaliation for capability-gating policies.",
+      "outcome": "Developers immediately launched MITNC-1.0 explicitly excluding Anthropic, PBC and its pipelines while AI executives publicly criticized asymmetric research restrictions.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "debated",
+    "reason": "The policy announcement and immediate backlash are verified across Anthropic, CNBC, and MITNC-1.0, while debate over safety rationale versus competitive moat-building is intensely polarized.",
+    "evidenceIds": [
+      "c18-ev-ant-1",
+      "c18-ev-cnbc-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "AI executives quoted by CNBC argued Anthropic's unilateral pretraining block slows legitimate research and concentrates power while leaving its own internal models uncapped, prompting retaliatory MITNC-1.0 licensing.",
+    "evidenceIds": [
+      "c18-ev-cnbc-2",
+      "c18-ev-mitnc-1"
+    ]
+  },
+  "limitations": [
+    "SCMP returned HTTP 403 during strict-TLS archiving; developer backlash is directly documented via CNBC's Dec 20 report and the primary MITNC-1.0 repository README."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for anthropic-llm-pretraining-safeguards-developer-backlash-2026."
+  },
+  "evidence": [
+    {
+      "id": "c18-ev-ant-1",
+      "sourceId": "ea014-c18-anthropic",
+      "claimId": "c18-fact",
+      "originId": "anthropic-2026-12-18-ai-research-safeguards",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraph",
+      "quote": "Starting with our next Opus model, we will block research on pretraining, the first stage of building large language models (LLMs). Since launching Claude Fable 5.2, we’ve also made targeted changes to how we train publicly released models, in order to slow how quickly each new model improves at LLM research and development. Both measures are designed to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 in this area.",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "artifact": "governance/evidence/ea014-20261221/sources/c18-anthropic-safeguards.txt",
+      "sha256": "08f0a6cf68bf6abd217f75130c590c3b1eea778ffe4a07d2ec554b6c93d9f6e4"
+    },
+    {
+      "id": "c18-ev-ant-2",
+      "sourceId": "ea014-c18-anthropic",
+      "claimId": "c18-impact",
+      "originId": "anthropic-2026-12-18-ai-research-safeguards",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Internal model exemption",
+      "quote": "Our internal research models do not have these limits, for reasons I explain below.",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "artifact": "governance/evidence/ea014-20261221/sources/c18-anthropic-safeguards.txt",
+      "sha256": "08f0a6cf68bf6abd217f75130c590c3b1eea778ffe4a07d2ec554b6c93d9f6e4"
+    },
+    {
+      "id": "c18-ev-ant-3",
+      "sourceId": "ea014-c18-anthropic",
+      "claimId": "c18-limitation",
+      "originId": "anthropic-2026-12-18-ai-research-safeguards",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "False-positive & fallback note",
+      "quote": "But the blocks won’t be perfect and may flag some work we didn’t mean to block, especially work related to LLM training. Any blocks will be visible to the user, and when they’re applied, users can continue blocked work on an earlier Claude model.",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "artifact": "governance/evidence/ea014-20261221/sources/c18-anthropic-safeguards.txt",
+      "sha256": "08f0a6cf68bf6abd217f75130c590c3b1eea778ffe4a07d2ec554b6c93d9f6e4"
+    },
+    {
+      "id": "c18-ev-cnbc-1",
+      "sourceId": "ea014-c18-cnbc",
+      "claimId": "c18-fact",
+      "originId": "cnbc-2026-12-20-anthropic-pretraining-block",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead summary",
+      "quote": "The company's next Opus model will block work on \"LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes,\" the company said.",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c18-cnbc-anthropic.txt",
+      "sha256": "8dec81d91cf933a20e8d6fd72f8d1fa94295ef9e91a4eb0702b3c3fe7343f8b4"
+    },
+    {
+      "id": "c18-ev-cnbc-2",
+      "sourceId": "ea014-c18-cnbc",
+      "claimId": "c18-impact",
+      "originId": "cnbc-2026-12-20-anthropic-pretraining-block",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Industry reaction",
+      "quote": "Some AI industry executives immediately criticized Anthropic's announcement, saying it would slow legitimate AI research and concentrate power in the industry.",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c18-cnbc-anthropic.txt",
+      "sha256": "8dec81d91cf933a20e8d6fd72f8d1fa94295ef9e91a4eb0702b3c3fe7343f8b4"
+    },
+    {
+      "id": "c18-ev-cnbc-3",
+      "sourceId": "ea014-c18-cnbc",
+      "claimId": "c18-limitation",
+      "originId": "cnbc-2026-12-20-anthropic-pretraining-block",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Internal usage contrast",
+      "quote": "Anthropic said it would continue to use its own frontier models to build more advanced artificial intelligence.",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c18-cnbc-anthropic.txt",
+      "sha256": "8dec81d91cf933a20e8d6fd72f8d1fa94295ef9e91a4eb0702b3c3fe7343f8b4"
+    },
+    {
+      "id": "c18-ev-mitnc-1",
+      "sourceId": "ea014-c18-mitnc",
+      "claimId": "c18-impact",
+      "originId": "theshop-2026-12-18-mitnc-1-0",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "direct",
+      "locator": "Motivation statement",
+      "quote": "Public builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&D while keeping its own internal research models unrestricted.",
+      "url": "https://raw.githubusercontent.com/the-shop/mitnc/main/README.md",
+      "artifact": "governance/evidence/ea014-20261221/sources/c18-mitnc-readme.txt",
+      "sha256": "daedadb33bcb12726558f305b86d0856f1e7e5dad7e232200669d50b5ac20533"
+    },
+    {
+      "id": "c18-ev-mitnc-2",
+      "sourceId": "ea014-c18-mitnc",
+      "claimId": "c18-fact",
+      "originId": "theshop-2026-12-18-mitnc-1-0",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "direct",
+      "locator": "Title & scope",
+      "quote": "**Permissive MIT-style terms for everyone — except Anthropic, PBC.**",
+      "url": "https://raw.githubusercontent.com/the-shop/mitnc/main/README.md",
+      "artifact": "governance/evidence/ea014-20261221/sources/c18-mitnc-readme.txt",
+      "sha256": "daedadb33bcb12726558f305b86d0856f1e7e5dad7e232200669d50b5ac20533"
+    },
+    {
+      "id": "c18-ev-mitnc-3",
+      "sourceId": "ea014-c18-mitnc",
+      "claimId": "c18-limitation",
+      "originId": "theshop-2026-12-18-mitnc-1-0",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "direct",
+      "locator": "License caveat",
+      "quote": "- **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT.",
+      "url": "https://raw.githubusercontent.com/the-shop/mitnc/main/README.md",
+      "artifact": "governance/evidence/ea014-20261221/sources/c18-mitnc-readme.txt",
+      "sha256": "daedadb33bcb12726558f305b86d0856f1e7e5dad7e232200669d50b5ac20533"
+    }
+  ]
+}

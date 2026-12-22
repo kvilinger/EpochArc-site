@@ -1,0 +1,258 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "allstate-sec-8k-ai-driven-cyberattacks-outages-2026",
+  "subjectDigest": "3b6048e1450aa8ac94924a18e98d09347273da059206d0e0deb6b51bb622fff2",
+  "inputsDigest": "ae74fdbc2fa81aa508ef85078bcfe4b343fc626d09cfdfa41f0116738a396286",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "allstate-sec-8k-ai-cyberattacks-20261215",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c21a-fact"
+  ],
+  "identity": {
+    "seriesId": "enterprise-ai-driven-cyberattack-disclosures",
+    "action": "allstate-sec-8k-ai-cyberattack-outage-disclosure",
+    "stage": "disclosed",
+    "dateBasis": "2026-12-15 SEC EDGAR Form 8-K signature/filing date and Allstate Service Update publication date.",
+    "deduplicationReason": "Distinct Dec 15 Fortune 500 SEC Form 8-K disclosure of Nov–Dec AI-driven cyberattacks and rolling outages; separate from Nov 26 European public-sector attacks.",
+    "comparedEventIds": [
+      "switzerland-italy-ai-agent-cyberattacks-2026",
+      "openai-australia-medicare-agent-incident-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is a regulatory cybersecurity incident disclosure documenting real-world AI-driven cyberattacks disrupting a major financial institution."
+  },
+  "significance": {
+    "rationale": "L1: High-impact real-world corporate disruption attributed to AI-driven cyberattacks in an SEC Form 8-K, but forensic investigation is still internal/ongoing with no published independent technical investigation yet.",
+    "whyNotHigher": "L2-SAFETY requires an independent investigation verifying the technical attribution; Allstate's external forensic review is ongoing and its AI attribution is currently company-stated.",
+    "whyNotLower": "Verified official SEC EDGAR Form 8-K filing and CEO update corroborated by TechCrunch and Cybersecurity Dive.",
+    "comparisonEventIds": [
+      "switzerland-italy-ai-agent-cyberattacks-2026",
+      "openrouter-inference-provider-incidents-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY",
+        "criteria": {
+          "documented_incident": {
+            "value": true,
+            "rationale": "Documented via official SEC Form 8-K (Item 8.01) and Dec 15 customer service update.",
+            "evidenceIds": [
+              "c21a-ev-sec-1"
+            ]
+          },
+          "external_remedial_action": {
+            "value": true,
+            "rationale": "Allstate engaged external forensic experts, notified law enforcement, responded to regulators, reversed late fees, and offered agent outage payments.",
+            "evidenceIds": [
+              "c21a-ev-sec-1",
+              "c21a-ev-tc-2"
+            ]
+          },
+          "independent_investigation": {
+            "value": false,
+            "rationale": "No independent technical forensic report verifying the AI attack vectors has been published as of Dec 21.",
+            "evidenceIds": [
+              "c21a-ev-sec-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "risk_creation",
+      "observation": "observed",
+      "evidenceIds": [
+        "c21a-ev-sec-1",
+        "c21a-ev-all-1",
+        "c21a-ev-tc-1",
+        "c21a-ev-csd-1"
+      ],
+      "observedSince": "2026-12-15",
+      "observedUntil": "2026-12-21",
+      "baseline": "Allstate's core customer, sales, and agent portals operated continuously prior to November 18.",
+      "outcome": "Disclosed Dec 15 that almost continuous AI-driven cyberattacks forced multi-week rolling application shutdowns, policy reinstatements, and agency financial assistance across a major U.S. insurer.",
+      "materialChange": true
+    }
+  ],
+  "consensus": {
+    "level": "debated",
+    "reason": "The multi-week outages and SEC Form 8-K disclosure are verified; technical details of the AI attack tools and materiality of agent losses remain disputed/under investigation.",
+    "evidenceIds": [
+      "c21a-ev-sec-1",
+      "c21a-ev-tc-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Agents and analysts cited by TechCrunch and Cybersecurity Dive criticized Allstate's delayed public disclosure during outages and questioned its claim of no material impact despite agent financial payouts.",
+    "evidenceIds": [
+      "c21a-ev-tc-2",
+      "c21a-ev-csd-2"
+    ]
+  },
+  "limitations": [
+    "Allstate's attribution to 'artificial intelligence-driven cyberattacks' is company-stated ('now believes') while external forensic investigation remains ongoing; no technical indicators of compromise are published yet."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for allstate-sec-8k-ai-driven-cyberattacks-outages-2026."
+  },
+  "evidence": [
+    {
+      "id": "c21a-ev-sec-1",
+      "sourceId": "ea014-c21a-sec-8k",
+      "claimId": "c21a-fact",
+      "originId": "allstate-2026-12-15-sec-8k",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Item 8.01 opening",
+      "quote": "Beginning November 18, 2026, The Allstate Corporation (the “Company” or “Allstate”) identified periods of suspicious activity in its technology environment, which the Company now believes were artificial intelligence-driven cyberattacks.",
+      "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21a-sec-8k.txt",
+      "sha256": "ef4e9cc88a3f83d31ed61cf160498accb2d5fd5a5687a7b762f6079db7fc8953"
+    },
+    {
+      "id": "c21a-ev-sec-2",
+      "sourceId": "ea014-c21a-sec-8k",
+      "claimId": "c21a-limitation",
+      "originId": "allstate-2026-12-15-sec-8k",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Item 8.01 ongoing status",
+      "quote": "The Company’s investigation is ongoing, and the full scope, nature and impact of the incident are not yet known. Based on information currently available, the Company does not believe the incident has had, or is reasonably likely to have, a material impact on its financial condition or results of operations.",
+      "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21a-sec-8k.txt",
+      "sha256": "ef4e9cc88a3f83d31ed61cf160498accb2d5fd5a5687a7b762f6079db7fc8953"
+    },
+    {
+      "id": "c21a-ev-sec-3",
+      "sourceId": "ea014-c21a-sec-8k",
+      "claimId": "c21a-impact",
+      "originId": "allstate-2026-12-15-sec-8k",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Operational disruption",
+      "quote": "As part of its response process, the Company took applications offline and suspended access to certain systems. These measures temporarily disrupted customer service, agent support and new business sales functions.",
+      "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21a-sec-8k.txt",
+      "sha256": "ef4e9cc88a3f83d31ed61cf160498accb2d5fd5a5687a7b762f6079db7fc8953"
+    },
+    {
+      "id": "c21a-ev-all-1",
+      "sourceId": "ea014-c21a-allstate-update",
+      "claimId": "c21a-fact",
+      "originId": "allstate-2026-12-15-sec-8k",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "CEO customer letter",
+      "quote": "Over the last several weeks, Allstate has been attacked almost continuously by artificial intelligence tools designed to break into or disable technology systems. We have aggressively defended against these AI-driven cyberattacks and strengthened cyber defenses. Unfortunately, this required rolling outages of operating systems, some of which support customer service.",
+      "url": "https://www.allstate.com/serviceupdate",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21a-allstate-update.txt",
+      "sha256": "f69c7fcaee860ac0e636d63ed9a610f560aeaa2cb25e4ad95255263ae89e8ace"
+    },
+    {
+      "id": "c21a-ev-tc-1",
+      "sourceId": "ea014-c21a-techcrunch",
+      "claimId": "c21a-fact",
+      "originId": "techcrunch-2026-12-15-allstate-ai-cyberattack",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Opening report",
+      "quote": "The outages came to the public’s attention just ahead of the Thanksgiving holiday in the U.S., as the Allstate website was no longer able to serve its customers.",
+      "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21a-techcrunch-allstate.txt",
+      "sha256": "44b18ed57cb88db5894f56bb581700a2c5c7c1c740d747d93e0a30e55dd25d22"
+    },
+    {
+      "id": "c21a-ev-tc-2",
+      "sourceId": "ea014-c21a-techcrunch",
+      "claimId": "c21a-impact",
+      "originId": "techcrunch-2026-12-15-allstate-ai-cyberattack",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Agent compensation",
+      "quote": "This ranges from a minimum of $500 per agent to a maximum of $15,000, with it averaging out to around $2,000 per agent.",
+      "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21a-techcrunch-allstate.txt",
+      "sha256": "44b18ed57cb88db5894f56bb581700a2c5c7c1c740d747d93e0a30e55dd25d22"
+    },
+    {
+      "id": "c21a-ev-tc-3",
+      "sourceId": "ea014-c21a-techcrunch",
+      "claimId": "c21a-limitation",
+      "originId": "techcrunch-2026-12-15-allstate-ai-cyberattack",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "SEC timing criticism",
+      "quote": "Allstate didn’t file anything with the SEC until now and, despite its promised payouts, still says the impacts are immaterial.",
+      "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21a-techcrunch-allstate.txt",
+      "sha256": "44b18ed57cb88db5894f56bb581700a2c5c7c1c740d747d93e0a30e55dd25d22"
+    },
+    {
+      "id": "c21a-ev-csd-1",
+      "sourceId": "ea014-c21a-cybersecuritydive",
+      "claimId": "c21a-fact",
+      "originId": "cybersecuritydive-2026-12-16-allstate-insurance-wave",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Insurance wave context",
+      "quote": "Three major insurance companies — Allstate, MetLife and Athene — were impacted by significant attacks in recent weeks. All three companies disclosed the attacks in regulatory filings within a 24-hour period this week, and some noted AI tools played a role.",
+      "url": "https://www.cybersecuritydive.com/news/allstate-metlife-athene-impacted-attacks-insurance/886048/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21a-cybersecuritydive-allstate.txt",
+      "sha256": "a79f73c0a14ef60aa2f63d77880db2097d55bc7e50a790b2384ee5de11fba847"
+    },
+    {
+      "id": "c21a-ev-csd-2",
+      "sourceId": "ea014-c21a-cybersecuritydive",
+      "claimId": "c21a-limitation",
+      "originId": "cybersecuritydive-2026-12-16-allstate-insurance-wave",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Transparency critique",
+      "quote": "Analysts said Allstate’s delayed public response highlights lessons about transparency and building trust.",
+      "url": "https://www.cybersecuritydive.com/news/allstate-metlife-athene-impacted-attacks-insurance/886048/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21a-cybersecuritydive-allstate.txt",
+      "sha256": "a79f73c0a14ef60aa2f63d77880db2097d55bc7e50a790b2384ee5de11fba847"
+    },
+    {
+      "id": "c21a-ev-csd-3",
+      "sourceId": "ea014-c21a-cybersecuritydive",
+      "claimId": "c21a-impact",
+      "originId": "cybersecuritydive-2026-12-16-allstate-insurance-wave",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Outage confusion",
+      "quote": "The attack led to a multiday outage that caused widespread confusion among policyholders and insurance brokers who were not immediately aware of it.",
+      "url": "https://www.cybersecuritydive.com/news/allstate-metlife-athene-impacted-attacks-insurance/886048/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c21a-cybersecuritydive-allstate.txt",
+      "sha256": "a79f73c0a14ef60aa2f63d77880db2097d55bc7e50a790b2384ee5de11fba847"
+    }
+  ]
+}

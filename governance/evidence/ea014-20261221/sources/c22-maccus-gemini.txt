@@ -1,0 +1,177 @@
+SOURCE_URL: https://maccus.fr/en/gemini-chat-titles-leak/
+TITLE: Gemini let anyone watch strangers' chat titles live without logging in - MACCUS
+HTTP_STATUS: 200
+
+Gemini let anyone watch strangers' chat titles live without logging in - MACCUS
+Skip to content
+100,000
+readers a month
+·
+As seen in Techmeme and Tagesspiegel
+English
+Français
+English
+Español
+Português
+Menu
+Menu
+News
+AI
+Tutorials
+Resources
+Newsletter
+Agency
+English
+Français
+English
+Español
+Português
+As seen in Techmeme and Tagesspiegel
+Home
+›
+News
+›
+Security
+News
+Security
+Gemini let anyone watch strangers’ chat titles live without logging in
+A Gemini notification feed sent other users' chat titles to signed-out strangers until Google fixed it and awarded the finder $31,337.
+Marc Winer
+Published December 21, 2026, 1:33 AM
+6 min read
+December 21, 2026
+by
+Marc Winer
+Google’s Gemini streamed the titles of strangers’ chats live to anyone who asked, no Google account needed, Vienna-based security researcher Paul Koeck disclosed in
+a write-up
+on December 19, 2026. Google marked the flaw fixed in November and awarded him $31,337.
+Gemini writes each title from a user’s prompt. Those titles reached Koeck’s signed-out browser while Gemini was still working on the request. A stable ID came with every title and tied several chats to one person, but not to a name.
+Read also
+Notta shuts down its entire AI note-taking service after a cyberattack
+The feed carried no full prompts and none of Gemini’s replies, so nobody could pull up a whole conversation from it. A script counted the incoming events, Koeck says, and he read nobody else’s titles or chats.
+One missing filter
+Koeck found the leak on gemini.google.com while running what he called “pretty standard IDOR checks,” probing whether an ID opens other people’s data. Some Gemini tasks take a while, so a Google service called Punctual sends the browser an update when they finish.
+Newsletter
+The brief, by Marc Winer
+AI, tech and marketing news in one email.
+Email address
+Leave this field empty
+Sign up
+MACCUS SRL uses your address only to send this newsletter. You can unsubscribe at any time.
+Privacy policy
+Join
+r/TechByTheNumbers
+on Reddit: technology and science, one number at a time, each with its primary source.
+The browser registers a “watch” on the changes it wants, and Punctual streams them back. Every change carries a path, and a watch can match just its first part. The part his browser asked for included his own user ID. He left that filter out and expected an error.
+“The watch opened just fine. Then updates started coming in for chats that weren’t mine,” he wrote. He then tried it signed out, with “no cookies, no OAuth token.” The result: “Same feed.”
+His proof of concept took four HTTP requests: open a Punctual session, open a channel, register the watch, read the stream. The session token and channel ID he picked up along the way did not sign him in. They only linked one request to the next.
+Punctual did check access. When a signed-out browser asked for private objects, it answered “[16] UNAUTHENTICATED” and streamed nothing. But the owner of Gemini’s per-user notifications was set to “is_public” in Punctual, so the user ID in the path locked nothing. “My user ID was part of the path Punctual used to match events. It didn’t make those events private,” Koeck wrote.
+His control tests ruled out the service simply echoing his input. A watch on a misspelled topic and one on a made-up user ID were both accepted and brought back nothing, while the Gemini feed returned “chat titles and IDs across accounts.”
+Titles in the path
+Koeck expected a task update to name the chat that changed, with a conversation ID, a turn ID and a status. The updates had all of that, plus timestamps. Their paths also held the title Gemini had written from the prompt, even while the task was still marked in progress.
+The watch did not have to be aimed at anyone in particular, and the write-up is blunt about what that meant:
+“And this worked across accounts. Anyone whose chat generated a title-bearing update on that Gemini feed could show up in the same subscription. I didn’t have to pick someone first or get them to click anything.”
+The first value in each path was what Koeck calls “a stable pseudonymous identifier.” To show what it adds, he invented three titles for a fictional user: “Vienna to Zurich by Train,” “Zurich Salary After Tax” and “Notice Period in Austria.” Alone, the first suggests a vacation, he notes. With the other two, the question becomes whether that person is coming back.
+Fixed in November
+Koeck reported the leak to Google on September 7. Google accepted the report three days later and filed a bug with the product team, then marked the issue fixed on November 19.
+On November 28 he ran his original test again, still signed out. Punctual accepted the watch, but no conversation events came through, and “the other Gemini topics I’d reported stayed quiet too.” Google’s Vulnerability Reward Program confirmed the reward on December 3, and on December 12 he told Google he planned to publish.
+That retest has a limit, and Koeck spells it out: “I don’t know what Google changed internally.” From a signed-out browser, an update that reaches only the chat’s owner looks exactly like one that reaches no one. “You need to see the owner get the update to know you’ve actually tested the access check.”
+The write-up reached the front page of
+Hacker News
+on December 20, and the thread there argued mostly about the reward. Several commenters called it low for a privacy bug the write-up labels critical, while others answered that only titles had leaked, with no name attached. The amount is itself a hacker joke: 31337 reads as “eleet,” slang for elite.
+What it means
+Chat titles exist to give a conversation away at a glance, which is what made this feed revealing. “But think about why Gemini gives your chats titles in the first place,” Koeck wrote. “You’re supposed to be able to tell what you talked about without opening them.”
+Linked by a stable ID, those labels let a listener piece together one person’s questions over time. Gemini keeps the chats behind them for 18 months by default, its
+privacy hub
+says. Google
+still saves new chats for around two months with Gemini History turned off
+.
+The flaw was an access-control slip of the plainest kind. Punctual’s check existed and worked, but the Gemini notifications it should have guarded were marked public. Koeck draws his own lesson from it: “I went into this wondering who could open a Gemini chat. Next time, I’m checking who gets told it changed.”
+Leaks between users, like this one, are a known hazard in AI software: the open-source vLLM server has
+disclosed flaws that let one user’s data reach another
+. The write-up also landed three days after Google
+introduced Gemini Titanium, a cyber-defense model it offers only to vetted partners
+, while an outside researcher found the hole in its own chat app.
+Google marked the hole fixed about ten weeks after Koeck reported it, and so far the only outside evidence that it is closed is his signed-out retest. It is not known how many people had a title go through the feed, how long it was open before September, or what the other Gemini topics in his report carried.
+Sources
+How I Got a Live Feed of Everyone’s Gemini Chat Titles
+, Paul Koeck, paul.koeck.dev, December 19
+I got a live feed of everyone’s Gemini chat titles
+, Hacker News, December 20
+Gemini Apps Privacy Hub
+, Google, updated December 14
+Advancing frontier cyber defense with Gemini Titanium
+, Google, December 16
+Cross-User Data Leak Vulnerability (GHSA-7m6h-x95x-82q5)
+, vLLM (GitHub), August 11
+Cross-user token data leakage in async scheduling + Pipeline Parallelism (GHSA-v97p-wpxp-px84)
+, vLLM (GitHub), November 9
+Join
+r/TechByTheNumbers
+on Reddit: technology and science, one number at a time, each with its primary source.
+More in this section
+Notta shuts down its entire AI note-taking service after a cyberattack
+December 21, 2026
+Hackers use AI to breach Kansas unemployment and halt benefits before Christmas
+December 21, 2026
+OpenAI shuts down every copy of an AI after its agents stage a virtual wedding
+December 21, 2026
+Spain’s tax agency and railway hit as over 20 hacks and leaks surface in a week
+December 20, 2026
+Top stories today
+1
+Science and health
+OpenAI says its AI solved a $1 million Millennium Prize Problem
+2
+Security
+Notta shuts down its entire AI note-taking service after a cyberattack
+3
+AI
+DeepSeek V4.1 Flash 1214 tops OpenRouter with 110 trillion tokens in its first week
+Author
+Marc Winer
+Founder of MACCUS, publisher of maccus.fr
+Marc Winer, born in 1997, is French American and lives in Tournai, Belgium, where he founded MACCUS. He covers AI, SEO and marketing news for maccus.fr. He created marcwiner.com, a French-language Asian food site that gets more than 13 million visits a year and is translated into 23 languages. TV Tokyo filmed him for a segment on okonomiyaki. His app, HitchHive, helps people in the same city meet up for activities. It had more than 20,000 users as of September 2026. He graduated from UCLouvain and from IE Business School in Madrid.
+LinkedIn
+Instagram
+marcwiner.com, 13 million visits a year
+HitchHive
+TV Tokyo segment (in Japanese)
+About MACCUS
+All articles by Marc Winer
+maccus.fr news earns its revenue from the advertising shown on its articles. The articles carry no sales pitch for MACCUS services.
+Editorial policy
+Categories
+Security
+,
+Blog
+,
+News
+Leave a Comment
+Cancel reply
+Comment
+Name
+Email
+Website
+Save my name, email, and website in this browser for the next time I comment.
+AI, tech and marketing news
+Sections
+News
+AI
+Tutorials
+Resources
+About
+Editorial policy
+Report an error
+Marc Winer
+Newsletter
+maccus.fr is published by
+MACCUS SRL
+, Tournai, Belgium. VAT BE 1005.438.850.
+© 2026 MACCUS SRL
+Legal notices
+Privacy policy
+Français
+English
+Español
+Português

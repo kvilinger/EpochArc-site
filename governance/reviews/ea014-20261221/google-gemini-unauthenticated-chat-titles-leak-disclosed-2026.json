@@ -1,0 +1,197 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-gemini-unauthenticated-chat-titles-leak-disclosed-2026",
+  "subjectDigest": "dff56fca560fcb1cc539a7755ad6663584a0c2a0636ce99adb49052ab09598df",
+  "inputsDigest": "3630ae501ef77ad9fb37167310da20d5ce1c8bbe6bbbe100aaf0afac91724b59",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "paulkoeck-google-gemini-chat-titles-leak-20261219",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c22-fact"
+  ],
+  "identity": {
+    "seriesId": "consumer-ai-platform-privacy-vulnerabilities",
+    "action": "paulkoeck-google-gemini-chat-titles-leak-disclosure",
+    "stage": "disclosed",
+    "dateBasis": "2026-12-19 public disclosure date on paul.koeck.dev/writeups/gemini-chat-titles (event defined as disclosure of the Nov-patched vulnerability).",
+    "deduplicationReason": "Distinct Dec 19 disclosure of unauthenticated Gemini Punctual chat-title streaming flaw; no prior Gemini chat-title leak event exists.",
+    "comparedEventIds": [
+      "meta-muse-macos-vulnerability-2026",
+      "zai-zcode-workspace-upload-incident-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is responsible public disclosure of a high-severity consumer AI platform privacy vulnerability patched under Google's VRP."
+  },
+  "significance": {
+    "rationale": "L1: High-severity unauthenticated cross-account privacy vulnerability ($31,337 Google VRP payout), patched cleanly before public disclosure with no evidence of malicious in-the-wild exploitation or regulatory enforcement.",
+    "whyNotHigher": "L2-SAFETY requires documented real-world harm or external regulatory/multi-org remedial intervention; this was responsibly disclosed and patched internally before public release.",
+    "whyNotLower": "Verified primary researcher write-up with reproducible technical analysis corroborated by MACCUS.",
+    "comparisonEventIds": [
+      "meta-muse-macos-vulnerability-2026",
+      "zai-zcode-workspace-upload-incident-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY",
+        "criteria": {
+          "documented_incident": {
+            "value": true,
+            "rationale": "Researcher demonstrated live cross-account unauthenticated Gemini chat-title streaming and received a $31,337 VRP reward.",
+            "evidenceIds": [
+              "c22-ev-pk-1",
+              "c22-ev-mac-1"
+            ]
+          },
+          "external_remedial_action": {
+            "value": false,
+            "rationale": "Fixed silently server-side by Google under VRP with no reported in-the-wild abuse or external regulatory order.",
+            "evidenceIds": [
+              "c22-ev-mac-2"
+            ]
+          },
+          "independent_investigation": {
+            "value": true,
+            "rationale": "Independently discovered, reproduced with control tests, and post-fix verified by external security researcher Paul Koeck.",
+            "evidenceIds": [
+              "c22-ev-pk-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "risk_creation",
+      "observation": "observed",
+      "evidenceIds": [
+        "c22-ev-pk-1",
+        "c22-ev-mac-1"
+      ],
+      "observedSince": "2026-12-19",
+      "observedUntil": "2026-12-21",
+      "baseline": "Gemini per-user task updates were expected to remain authenticated and isolated per Google account.",
+      "outcome": "Public disclosure on Dec 19 confirmed that prior to Google's Nov 19 fix, signed-out clients could stream strangers' live Gemini chat titles and linkable pseudonymous IDs.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "The vulnerability mechanics, November patch, and $31,337 bounty are confirmed by the researcher's technical write-up and independent reporting.",
+    "evidenceIds": [
+      "c22-ev-pk-1",
+      "c22-ev-mac-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "CybersecurityNews returned HTTP 520 during strict-TLS archiving; verified via primary researcher disclosure (`paul.koeck.dev`) and MACCUS. No public Google security advisory or in-the-wild abuse tally was released."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for google-gemini-unauthenticated-chat-titles-leak-disclosed-2026."
+  },
+  "evidence": [
+    {
+      "id": "c22-ev-pk-1",
+      "sourceId": "ea014-c22-paulkoeck",
+      "claimId": "c22-fact",
+      "originId": "paulkoeck-2026-12-19-gemini-chat-titles",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Opening summary",
+      "quote": "If Gemini sent a title update for your chat over this feed, it could show up in my browser. I didn’t need your user ID, a link to your chat, or even a Google account.",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "artifact": "governance/evidence/ea014-20261221/sources/c22-paulkoeck-gemini.txt",
+      "sha256": "5efe1acbc558865536f24c286b3543dd365cdb84d2384776e1c0ca35d9d76a6f"
+    },
+    {
+      "id": "c22-ev-pk-2",
+      "sourceId": "ea014-c22-paulkoeck",
+      "claimId": "c22-impact",
+      "originId": "paulkoeck-2026-12-19-gemini-chat-titles",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Access-check explanation",
+      "quote": "My user ID was part of the path Punctual used to match events. It didn’t make those events private.",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "artifact": "governance/evidence/ea014-20261221/sources/c22-paulkoeck-gemini.txt",
+      "sha256": "5efe1acbc558865536f24c286b3543dd365cdb84d2384776e1c0ca35d9d76a6f"
+    },
+    {
+      "id": "c22-ev-pk-3",
+      "sourceId": "ea014-c22-paulkoeck",
+      "claimId": "c22-limitation",
+      "originId": "paulkoeck-2026-12-19-gemini-chat-titles",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Ethical testing note",
+      "quote": "I used a script to count incoming events. I didn’t read through anyone else’s titles or open their chats.",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "artifact": "governance/evidence/ea014-20261221/sources/c22-paulkoeck-gemini.txt",
+      "sha256": "5efe1acbc558865536f24c286b3543dd365cdb84d2384776e1c0ca35d9d76a6f"
+    },
+    {
+      "id": "c22-ev-mac-1",
+      "sourceId": "ea014-c22-maccus",
+      "claimId": "c22-fact",
+      "originId": "maccus-2026-12-21-gemini-chat-titles",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Google’s Gemini streamed the titles of strangers’ chats live to anyone who asked, no Google account needed, Vienna-based security researcher Paul Koeck disclosed in\na write-up\non December 19, 2026. Google marked the flaw fixed in November and awarded him $31,337.",
+      "url": "https://maccus.fr/en/gemini-chat-titles-leak/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c22-maccus-gemini.txt",
+      "sha256": "a34182b2dff1fa6b91287c050c2560927d7cd7766e9a50d07387b597eb119453"
+    },
+    {
+      "id": "c22-ev-mac-2",
+      "sourceId": "ea014-c22-maccus",
+      "claimId": "c22-limitation",
+      "originId": "maccus-2026-12-21-gemini-chat-titles",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Exposure boundary",
+      "quote": "The feed carried no full prompts and none of Gemini’s replies, so nobody could pull up a whole conversation from it.",
+      "url": "https://maccus.fr/en/gemini-chat-titles-leak/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c22-maccus-gemini.txt",
+      "sha256": "a34182b2dff1fa6b91287c050c2560927d7cd7766e9a50d07387b597eb119453"
+    },
+    {
+      "id": "c22-ev-mac-3",
+      "sourceId": "ea014-c22-maccus",
+      "claimId": "c22-impact",
+      "originId": "maccus-2026-12-21-gemini-chat-titles",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Bounty & linkability",
+      "quote": "A Gemini notification feed sent other users' chat titles to signed-out strangers until Google fixed it and awarded the finder $31,337.",
+      "url": "https://maccus.fr/en/gemini-chat-titles-leak/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c22-maccus-gemini.txt",
+      "sha256": "a34182b2dff1fa6b91287c050c2560927d7cd7766e9a50d07387b597eb119453"
+    }
+  ]
+}

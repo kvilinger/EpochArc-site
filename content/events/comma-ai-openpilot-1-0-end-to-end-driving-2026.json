@@ -1,0 +1,139 @@
+{
+  "id": "comma-ai-openpilot-1-0-end-to-end-driving-2026",
+  "slug": "comma-ai-openpilot-1-0-end-to-end-driving-2026",
+  "title": {
+    "en": "comma.ai Ships openpilot 1.0, Exiting 10-Year Beta with World-Model RL End-to-End Driving",
+    "zhHans": "comma.ai 发布 openpilot 1.0 正式版，历时十年结束测试并默认启用世界模型强化学习端到端驾驶"
+  },
+  "searchSummary": {
+    "en": "On Dec 15, comma.ai released openpilot 1.0 across 335 supported car models, enabling end-to-end steering, throttle, and braking ('autospeed') by default via two models—Springbok (eGPU) and distilled Scarab (on-device)—trained with RL inside a world-model simulator.",
+    "zhHans": "12 月 15 日，comma.ai 正式发布支持 335 款车型的开源驾驶系统 openpilot 1.0，默认启用集成转向、加速与制动的端到端驾驶策略，提供面向外接显卡坞的 Springbok 与端侧蒸馏版 Scarab 两款经世界模型强化学习后训练的模型。"
+  },
+  "summary": {
+    "en": "On December 15, 2026, ten years after launching openpilot 0.1 alpha, comma.ai released openpilot 1.0, moving its end-to-end longitudinal control ('autospeed', formerly Experimental Mode) out of beta to be enabled by default alongside steering across 335 supported vehicles from 26 brands. The release ships two models trained via pre-training on labeled driving video followed by reinforcement learning post-training inside a learned world-model simulator built from 10 million driving segments: the full-size Springbok model for vehicles equipped with comma's Chestnut eGPU dock, and the distilled Scarab model running directly on-device. openpilot 1.0 also fuses neural predictions with radar measurements and adds always-on vision-based sleep detection that runs even when driver assistance is disengaged.",
+    "zhHans": "2026 年 12 月 15 日，在 openpilot 0.1 alpha 发布十年后，comma.ai 正式推出开源驾驶辅助系统 openpilot 1.0，将原称“实验模式”的端到端纵向控制（autospeed）移出测试阶段并与转向控制一同默认启用，覆盖 26 个品牌共 335 款支持车型。该版本采用“预训练＋世界模型仿真强化学习后训练”的两阶段现代训练栈（世界模型基于 1,000 万段人类驾驶数据训练），同步提供两款模型：面向 Chestnut eGPU 扩展坞的全尺寸模型 Springbok，以及经蒸馏可直接端侧运行的 Scarab。openpilot 1.0 还融合了神经网络预测与雷达测距，并新增即使未开启辅助驾驶也常驻运行的视觉疲劳/睡眠检测预警。"
+  },
+  "narrative": {
+    "en": "openpilot 1.0 marks a major open-source embodied-AI milestone by uniting steering, gas, and braking under a single learned driving policy trained with world-model RL—the same pretraining-plus-RL paradigm driving frontier language models—without hand-coded rules for red lights or curves. comma.ai reports state-of-the-art scores on NVIDIA's driving benchmark relative to open-source driving models such as NVIDIA Alpamayo and Qwen-Drive, though independent benchmark replications and long-term real-world disengagement telemetry for 1.0 are not yet published. Driver attention remains mandatory, as openpilot 1.0 operates as a supervised Level 2 driver-assistance system rather than unsupervised autonomy.",
+    "zhHans": "openpilot 1.0 是开源具身智能领域的重要里程碑：首次将转向、油门与制动统一至单一端到端学习策略，并将前沿大模型常用的“预训练＋世界模型仿真强化学习”范式落地到消费级改装驾驶辅助设备，无需针对红灯停靠或弯道减速编写手工规则。comma.ai 称该系统在英伟达驾驶基准上领先 NVIDIA Alpamayo 与 Qwen-Drive 等开源驾驶模型，但 1.0 版本的独立第三方基准复测及长期真实道路接管率统计尚未公开。系统仍属需要驾驶员全程监督的 Level 2 辅助驾驶，而非无人监管自动驾驶。"
+  },
+  "date": "2026-12-15",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "openpilot 1.0 makes world-model RL end-to-end steering and speed control default and open-source across 335 consumer car models from 26 brands.",
+        "zhHans": "openpilot 1.0 将经世界模型强化学习训练的端到端转向与控速能力以开源形式默认推向 26 个品牌 335 款消费级车型。"
+      },
+      "affectedGroups": [
+        "consumers",
+        "developers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c05-comma-blog",
+        "ea014-c05-comma-notes",
+        "ea014-c05-gigazine"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c05-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c05-comma-notes",
+        "ea014-c05-gigazine"
+      ],
+      "text": {
+        "en": "On December 15, 2026, comma.ai shipped openpilot 1.0 for 335 supported vehicles across 26 brands, enabling end-to-end steering, gas, and braking ('autospeed') by default via its RL-post-trained Springbok (eGPU) and distilled Scarab (on-device) models plus always-on driver sleep detection.",
+        "zhHans": "2026 年 12 月 15 日，comma.ai 面向 26 个品牌 335 款车型发布 openpilot 1.0，默认启用集成转向、加速与制动的端到端控制，并推出经世界模型强化学习后训练的 Springbok（eGPU）与 Scarab（端侧）模型及常驻睡眠检测。"
+      }
+    },
+    {
+      "id": "c05-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c05-comma-blog",
+        "ea014-c05-gigazine"
+      ],
+      "text": {
+        "en": "The 1.0 release transitions full end-to-end steering and speed control out of experimental beta into default open-source consumer availability across 335 existing vehicle models.",
+        "zhHans": "1.0 正式版将完整的端到端转向与速度控制移出实验测试，转化为面向 335 款现有车型的默认开源消费级可用能力。"
+      }
+    },
+    {
+      "id": "c05-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c05-comma-blog",
+        "ea014-c05-gigazine"
+      ],
+      "text": {
+        "en": "openpilot 1.0 remains a driver-supervised assistance system requiring an attentive human driver, and its benchmark comparisons against NVIDIA Alpamayo and Qwen-Drive are vendor-reported without independent large-scale road-safety audits.",
+        "zhHans": "openpilot 1.0 仍须人类驾驶员全程监督，其相对 NVIDIA Alpamayo 与 Qwen-Drive 的基准对比由厂商自报，尚缺独立大规模道路安全评测。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea014-c05-comma-notes",
+      "supports": [
+        "c05-fact",
+        "c05-impact"
+      ]
+    },
+    {
+      "sourceId": "ea014-c05-gigazine",
+      "supports": [
+        "c05-fact",
+        "c05-impact",
+        "c05-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea014-c05-comma-blog",
+      "supports": [
+        "c05-impact",
+        "c05-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "gemini-robotics-er2-2026",
+    "meta-muse-spark-open-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "reviewedAt": "2026-12-21",
+    "lastSourceCheckAt": "2026-12-21",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea014-20261221/comma-ai-openpilot-1-0-end-to-end-driving-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-21",
+        "changeType": "created",
+        "summary": "EA-014 v2.4 staging event created and independently audited by antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2"
+      }
+    ],
+    "publishedAt": "2026-12-21"
+  }
+}

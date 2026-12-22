@@ -1,0 +1,243 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-ftc-1b-coppa-settlement-school-search-ai-2026",
+  "subjectDigest": "4455557ff7f21d3ac9e057e3e709250bca03cfea1149a56678dcc65a00bc0bc1",
+  "inputsDigest": "8ef824d313094c793ed6cb39e78e53105b80f8bf886fbeb25a96e854007b6841",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "google-ftc-1b-coppa-settlement-20261216",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c13-fact"
+  ],
+  "identity": {
+    "seriesId": "google-school-search-ai-governance",
+    "action": "google-ftc-1b-coppa-proposed-settlement-and-web-mode-reversal",
+    "stage": "proposed",
+    "dateBasis": "2026-12-16 FTC N.D. Cal. filing and simultaneous Google Education blog announcement, corroborated by TechCrunch, K-12 Dive, and Dec 18 Hunton Andrews Kurth legal analysis.",
+    "deduplicationReason": "Distinct Dec 16 federal FTC enforcement settlement and Google policy reversal resolving the Dec 10 school-district standoff event.",
+    "comparedEventIds": [
+      "us-school-districts-google-search-ai-standoff-2026",
+      "eu-ai-act-nudification-ban-watermark-effective-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is a federal FTC COPPA enforcement complaint and $1 billion proposed stipulated consent order filed in federal court."
+  },
+  "significance": {
+    "rationale": "L1 (disciplined): Landmark $1B FTC COPPA settlement and immediate Google policy reversal backed by independent law-firm analysis (Hunton Andrews Kurth), kept at L1 pending federal district court entry of the proposed order and broader non-party applicability.",
+    "whyNotHigher": "L2-GOVERNANCE requires a binding/precedential action applying beyond named parties; as of Dec 21 the stipulated order is 'subject to court approval' in N.D. Cal. and directly binds only named respondent Google.",
+    "whyNotLower": "Primary Google announcement corroborated by independent law-firm analysis (Hunton Andrews Kurth) and multiple independent outlets confirming the largest COPPA penalty in U.S. history.",
+    "comparisonEventIds": [
+      "us-school-districts-google-search-ai-standoff-2026",
+      "uk-court-of-appeal-getty-stability-ai-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "Filed Dec 16 as a proposed stipulated consent order in N.D. Cal.; Hunton Andrews Kurth confirms 'The proposed order is subject to court approval.'",
+            "evidenceIds": [
+              "c13-ev-hun-2"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": false,
+            "rationale": "While operationally impacting K-12 schools and families globally and signaling FTC COPPA priorities, a bilateral consent decree legally binds only named defendant Google.",
+            "evidenceIds": [
+              "c13-ev-hun-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": true,
+            "rationale": "Hunton Andrews Kurth LLP published independent privacy-law analysis on December 18 detailing the COPPA Rule material-change theory and five-year order terms.",
+            "evidenceIds": [
+              "c13-ev-hun-1",
+              "c13-ev-hun-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c13-ev-goo-1",
+        "c13-ev-hun-3",
+        "c13-ev-k12-1"
+      ],
+      "observedSince": "2026-12-16",
+      "observedUntil": "2026-12-21",
+      "baseline": "In November 2026 Google told K-12 schools they could not turn off AI Overviews/AI Mode without losing access to Google Search.",
+      "outcome": "On December 16 Google publicly conceded and committed globally to ship an AI-free Search Web experience for K-12 schools and Family Link parents in coming months (while the $1B civil penalty awaits federal court approval and is not scored yet).",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "The $1B settlement terms and Google's Dec 16 policy reversal are corroborated across Google, Hunton Andrews Kurth, TechCrunch, and K-12 Dive, while judicial entry and rollout timing remain pending.",
+    "evidenceIds": [
+      "c13-ev-goo-1",
+      "c13-ev-hun-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "FTC allegations that Google deceptively forced Gemini onto children under 13 despite internal warnings clashed with Google's prior claim that Search and AI were too deeply integrated to decouple.",
+    "evidenceIds": [
+      "c13-ev-k12-2",
+      "c13-ev-tc-1"
+    ]
+  },
+  "limitations": [
+    "Direct ftc.gov press-release and case-page URLs returned HTTP 404 and Reuters returned HTTP 401 during strict-TLS archiving; full legal terms are verified directly via Google's official Dec 16 announcement, Hunton Andrews Kurth LLP's Dec 18 legal analysis, K-12 Dive, and TechCrunch."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for google-ftc-1b-coppa-settlement-school-search-ai-2026."
+  },
+  "evidence": [
+    {
+      "id": "c13-ev-goo-1",
+      "sourceId": "ea014-c13-google-blog",
+      "claimId": "c13-impact",
+      "originId": "google-2026-12-16-school-ai-controls",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Policy reversal paragraph",
+      "quote": "In the coming months, K-12 school administrators globally can choose a version of Search that does not have AI Overviews, AI Mode, or Lens, but that includes the Web, Images, Videos, News, and Books tabs. Parents will also be able to do the same at home for their kids’ accounts through Family Link.",
+      "url": "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c13-google-blog-controls.txt",
+      "sha256": "52a4a334cc35edb418054910fbba5fc57b941a0a9a9010adb799046dfc3ddb6f"
+    },
+    {
+      "id": "c13-ev-goo-2",
+      "sourceId": "ea014-c13-google-blog",
+      "claimId": "c13-fact",
+      "originId": "google-2026-12-16-school-ai-controls",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening statement",
+      "quote": "Today, based on their feedback, and following an agreement with the Federal Trade Commission (FTC), we’re giving schools and families more control.",
+      "url": "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c13-google-blog-controls.txt",
+      "sha256": "52a4a334cc35edb418054910fbba5fc57b941a0a9a9010adb799046dfc3ddb6f"
+    },
+    {
+      "id": "c13-ev-goo-3",
+      "sourceId": "ea014-c13-google-blog",
+      "claimId": "c13-limitation",
+      "originId": "google-2026-12-16-school-ai-controls",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Rollout timeline",
+      "quote": "As part of our agreement with the FTC, we will continue to provide controls and notices for parents and schools when students use Gemini and Search inside and outside of the classroom. And as we’ve previously announced, Gemini will be off by default for schools.",
+      "url": "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c13-google-blog-controls.txt",
+      "sha256": "52a4a334cc35edb418054910fbba5fc57b941a0a9a9010adb799046dfc3ddb6f"
+    },
+    {
+      "id": "c13-ev-hun-1",
+      "sourceId": "ea014-c13-hunton",
+      "claimId": "c13-fact",
+      "originId": "hunton-2026-12-18-ftc-google-coppa",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Opening legal summary",
+      "quote": "The proposed order would require Google to pay a $1 billion civil penalty, the largest ever for a COPPA Rule violation, and give parents and schools a way to provide children with access to Google search without Gemini-powered chat features.",
+      "url": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/ftc-announces-record-childrens-privacy-settlement-over-googles-gemini-ai-chatbot",
+      "artifact": "governance/evidence/ea014-20261221/sources/c13-hunton-legal.txt",
+      "sha256": "6c657bcfb873a973b56458b11af291827aa0ab3d9c7313e992d338cbb00f3323"
+    },
+    {
+      "id": "c13-ev-hun-2",
+      "sourceId": "ea014-c13-hunton",
+      "claimId": "c13-limitation",
+      "originId": "hunton-2026-12-18-ftc-google-coppa",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Court filing status",
+      "quote": "The FTC filed the complaint and proposed order in the U.S. District Court for the Northern District of California. The proposed order is subject to court approval.",
+      "url": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/ftc-announces-record-childrens-privacy-settlement-over-googles-gemini-ai-chatbot",
+      "artifact": "governance/evidence/ea014-20261221/sources/c13-hunton-legal.txt",
+      "sha256": "6c657bcfb873a973b56458b11af291827aa0ab3d9c7313e992d338cbb00f3323"
+    },
+    {
+      "id": "c13-ev-hun-3",
+      "sourceId": "ea014-c13-hunton",
+      "claimId": "c13-impact",
+      "originId": "hunton-2026-12-18-ftc-google-coppa",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Proposed Order terms",
+      "quote": "For five years, prohibit Google from enabling Gemini for child accounts created after the order’s compliance date without affirmative consent from a parent or school administrator.",
+      "url": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/ftc-announces-record-childrens-privacy-settlement-over-googles-gemini-ai-chatbot",
+      "artifact": "governance/evidence/ea014-20261221/sources/c13-hunton-legal.txt",
+      "sha256": "6c657bcfb873a973b56458b11af291827aa0ab3d9c7313e992d338cbb00f3323"
+    },
+    {
+      "id": "c13-ev-k12-1",
+      "sourceId": "ea014-c13-k12dive",
+      "claimId": "c13-impact",
+      "originId": "k12dive-2026-12-16-google-ftc-1b",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "FTC Bureau director quote",
+      "quote": "“Parents, not technology companies, get to decide when and how their children interact with powerful new technologies,” Mufarrige said. “Today’s historic settlement highlights the high price companies will pay when they try to take control away from parents about their children’s online interactions.”",
+      "url": "https://www.k12dive.com/news/schools-and-parents-can-turn-off-ai-in-google-search-under-1b-settlement/886084/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c13-k12dive-ftc.txt",
+      "sha256": "7ac50c62bbde0995e16f9a1adbedf6f8e29f4ce876b773efc8fffe3825c6be86"
+    },
+    {
+      "id": "c13-ev-k12-2",
+      "sourceId": "ea014-c13-k12dive",
+      "claimId": "c13-fact",
+      "originId": "k12dive-2026-12-16-google-ftc-1b",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Internal testing finding",
+      "quote": "Google’s own internal testing found that its version of Gemini being rolled out to children under 13 would make it possible for those users to gain access to information about certain topics like vaping and sexual encounters, the FTC’s complaint said.",
+      "url": "https://www.k12dive.com/news/schools-and-parents-can-turn-off-ai-in-google-search-under-1b-settlement/886084/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c13-k12dive-ftc.txt",
+      "sha256": "7ac50c62bbde0995e16f9a1adbedf6f8e29f4ce876b773efc8fffe3825c6be86"
+    },
+    {
+      "id": "c13-ev-tc-1",
+      "sourceId": "ea014-c13-techcrunch",
+      "claimId": "c13-fact",
+      "originId": "techcrunch-2026-12-16-google-ftc-1b",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Record comparison & reversal",
+      "quote": "Previously, TikTok’s $400 million settlement with the FTC had been the largest.",
+      "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c13-techcrunch-ftc.txt",
+      "sha256": "40e50ea67d7833201b9a3dbb8c7b39e2079dc4e6a7715990d2f4eca02357025b"
+    }
+  ]
+}

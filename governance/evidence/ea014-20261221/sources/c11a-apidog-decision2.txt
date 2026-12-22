@@ -1,0 +1,303 @@
+SOURCE_URL: https://apidog.com/blog/gemini-decision-2/
+TITLE: Gemini Decision 2: What's New, Pricing and How to Use It for Free
+HTTP_STATUS: 200
+
+Features
+Solutions
+Resources
+Download
+Pricing
+Enterprise
+Request a Demo
+Launch App
+Viewpoint
+Tutorials
+Effective Strategies
+Product Updates
+Software Reviews
+All
+Blog
+Viewpoint
+Gemini Decision 2: What's New, Pricing and How to Use It for Free
+Gemini Decision 2 costs $0.10 per 1M input tokens with $0 output and has a no-cost tier in Google AI Studio. See what changed from Decision 1, the free limits and how to re-tune thresholds when you migrate.
+Medy Evrard
+16 December 2026
+Apidog for Enterprise
+On-Premises Deploy
+SSO & RBAC
+SOC 2 Compliant
+Explore Apidog Enterprise
+Gemini Decision 2 is Google’s second decision model, released on December 15, 2026. It scores text, images, audio, video and PDFs against your yes/no, multiple-choice and rubric questions and returns probabilities, not prose. It costs $0.10 per 1M input tokens with $0 for output, the same price as Decision 1, and Google AI Studio has a no-cost tier. You switch by changing the model id to
+gemini-decision-2
+, but your thresholds need re-tuning.
+Gemini Decision 2 pricing and what changed from Decision 1
+Gemini Decision 2 is a decision model on the Gemini Decisions API. You send one shared input plus typed questions, and it answers every question in a single pass with calibrated probabilities. It generates no text, so there are zero output tokens to bill.
+Here is what moved, from Google’s launch post and model pages:
+Item
+Gemini Decision 1
+Gemini Decision 2
+Model id
+gemini-decision-1
+gemini-decision-2
+Input price
+$0.10 per 1M tokens
+$0.10 per 1M tokens
+Output price
+$0
+$0
+Context window
+262,144 tokens
+262,144 tokens
+noul
+probability range
+0.01 to 0.99
+0 to 1
+score
+confidence
+Highest level probability
+Spread-aware, 0 to 1
+AA Decision Index
+66
+79
+Free tier
+200 RPM, 50K TPM, 10K RPD
+200 RPM, 50K TPM, 10K RPD
+Google reports an end-to-end latency of 120 to 170 ms for Decision 2. Those are Google’s numbers, not mine. Batch, Flex, Priority and context caching aren’t supported on either model, so repeated input counts in full every time.
+The billing line matters most. Shared input is billed once per request however many questions you ask, and each question only adds its own instructions and criteria. That’s why one request can carry up to 1,000 questions.
+Google’s benchmark table puts Decision 2 at 79 on the Artificial Analysis Decision Index against 66 for Decision 1 and 76 for the next model listed. Read the rows, though: Decision 2 doesn’t lead everywhere. RewardBench 2 and When2Call go to Liquid d1.3-ultra, and Amazon ESCI goes to Perplexity Decider v1.3.
+Source: Google
+How to use Gemini Decision 2 for free
+You can use Gemini Decision 2 for free through the no-cost tier in Google AI Studio. It’s the only $0 route I verified, and I checked it on December 16, 2026. The rate-limits page lists the Free tier at 200 requests per minute, 50,000 tokens per minute and 10,000 requests per day. Google’s rate-limit page asks you to set up billing only when you move to a paid tier, so a card isn’t needed to start.
+Route
+Cost
+Limits (checked 2026-12-16)
+AI Studio API key, Free tier
+$0
+200 RPM, 50K TPM, 10K RPD
+Paid Tier 1
+$0.10 per 1M input tokens
+4,500 RPM, 3M TPM, 150K RPD
+There’s a trade: Google’s pricing table marks free-tier content as “Used to improve our products”, and paid content as not used. Keep customer data off a free key.
+To start:
+Open
+Google AI Studio
+and create an API key.
+Install the SDK with
+pip install -U google-genai
+. Google’s docs ask for SDK 3.2 or later.
+Send the request below, which is Google’s own quickstart.
+from google import genai
+client = genai.Client(http_options={"api_version": "v1beta"})
+result = client.decisions.create(
+model="gemini-decision-2",
+input="The blue mug I ordered on Monday arrived cracked on Wednesday.",
+questions={
+"is_damaged": {
+"type": "noul",
+"instructions": "Did the item arrive damaged?",
+},
+},
+)
+answer = result.answers["is_damaged"]
+print(f"P(yes)={answer.noul:.2f} confidence={answer.confidence:.2f}")
+The same call over REST:
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-H "Content-Type: application/json" \
+-d '{
+"model": "gemini-decision-2",
+"input": "The blue mug I ordered on Monday arrived cracked on Wednesday.",
+"questions": {
+"is_damaged": {"type": "noul", "instructions": "Did the item arrive damaged?"}
+}
+}'
+Google’s docs show this response. I didn’t run it, so treat it as documentation, not a measurement:
+{
+"answers": {
+"is_damaged": { "type": "noul", "noul": 0.99, "confidence": 0.99 }
+},
+"usage": {
+"total_input_tokens": 100,
+"input_tokens_by_modality": [{ "modality": "text", "tokens": 100 }],
+"total_output_tokens": 0,
+"total_tokens": 100
+}
+}
+Do the budget math before you rely on the free tier. A 5,000-token input hits 50,000 TPM after 10 requests in a minute, long before the 200 RPM cap. On a paid key, a 10,000-token request costs $0.001, so 1,000 of them cost $1.00. Our earlier posts cover the details for Decision 1:
+the free tier
+and
+the full API walkthrough
+.
+Google’s launch demo of a contract check shows what one
+noul
+question looks like in practice:
+Source: Google
+Migrate from Gemini Decision 1 without breaking thresholds
+Moving from Decision 1 to Decision 2 isn’t a drop-in swap for code that thresholds probabilities. Google’s migration guide names two changes to make.
+Remove [0.01, 0.99] client checks.
+Decision 2
+noul
+probabilities cover the full 0 to 1 range, including values below 0.01 and above 0.99. A guard that rejects 1.0 as impossible will start firing.
+Recalibrate thresholds.
+Decision 2 assigns different probabilities, and
+score
+confidence is now spread-aware instead of
+max(probabilities.values())
+. Re-tune cutoffs per question type on labeled examples from your own traffic, weighing false positives against false negatives.
+For
+score
+answers, Google’s docs say to read the top level with
+max(score_answer.probabilities.values())
+if you need the old behavior.
+A routing rule like
+if answer.confidence >= 0.7
+is where this bites. On a 0 to 5 scale, Decision 1 gave a 50/50 split between levels 2 and 3 the same 0.5 confidence as a split between 0 and 5. Decision 2’s spread-aware confidence is built to treat the first split as more certain, so the same 0.7 gate can now let different items through.
+The safe path is to replay one labeled set on both models and compare. That’s a repeatable job, so hand it to a coding agent.
+Test Gemini Decision 2 with Apidog CLI
+Let your coding agent do the replay with
+Apidog CLI
+. It saves the request as a test scenario, runs it, and can rerun it whenever a model id changes. Set up once:
+npm install -g apidog-cli@latest
+apidog auth login --with-token <YOUR_APIDOG_TOKEN>
+apidog skill install
+Then give Claude Code, Codex or OpenCode one prompt:
+In Apidog project <projectId>, create a test scenario "Decision 2 migration check".
+Add two steps that POST the same labeled input to
+https://generativelanguage.googleapis.com/v1beta/decisions, one with model
+gemini-decision-1 and one with gemini-decision-2, each asking one noul question.
+Send the key as the x-goog-api-key header from the variable GEMINI_API_KEY.
+Assert HTTP 200 and that answers.is_damaged.noul is between 0 and 1. Run it and
+show both probabilities side by side. Never print the key.
+The agent reads the payload shape from the CLI instead of guessing it, validates, writes and runs:
+apidog cli-schema get test-scenario-update
+apidog cli-schema validate test-scenario-update --file steps.json
+apidog test-scenario create --project <projectId> --name "Decision 2 migration check" --folder-id 0 --priority 1
+apidog test-scenario update <scenarioId> --project <projectId> --file steps.json
+apidog run --test-scenario <scenarioId> --project <projectId> -e <environmentId> --env-var "GEMINI_API_KEY=$GEMINI_API_KEY" -r cli,json
+I built the same scenario in a sandbox project and ran it without a key. From this Mac Google answered 403
+PERMISSION_DENIED
+on both model ids, which is a location result, not a general rule. It proves the route and request shape reach Google, not that a decision came back. With your key, the assertions flip to 200.
+The same
+apidog run ... -r junit
+drops into CI, see the
+Apidog run command reference
+and
+Apidog CLI in Claude Code
+. Once several people run checks like this,
+Sharkly
+lets you hand each one to a coding agent as a task on a shared board, running on your own computers with your own Claude Code, Codex or Gemini CLI plan, and review what each agent ships before it merges. It’s free to start.
+When to use a normal Gemini model instead
+Pick a decision model when your code branches on a closed answer: routing, policy checks, rubric scoring, reranking. Google’s docs also list what it can’t do:
+It can’t write text or return your own JSON schema. Use structured output on a regular Gemini model for extracted values.
+Question instructions are text only, so you can’t put an image inside a question.
+It doesn’t take
+gs://
+URIs. Pass a Files API URI, a public YouTube URL, an HTTPS URL or base64 bytes.
+It takes no conversation history, so serialize multi-turn context as text.
+Blocked input returns HTTP 400 with a
+safety
+or
+content_blocked
+style code.
+If you need an explanation next to the verdict, run a generative model for the reasoning and the decision model for the gate. For OpenAI’s equivalent, read the
+OpenAI Decisions API explainer
+and the
+Gemini vs OpenAI comparison
+.
+FAQ
+What is Gemini Decision 2?
+It’s Google’s decision model for the Gemini Decisions API, released on December 15, 2026. It evaluates typed questions over text, image, audio, video and PDF input and returns calibrated probabilities with zero output tokens.
+How much does Gemini Decision 2 cost?
+$0.10 per 1M input tokens and $0 for output, the same as Gemini Decision 1. Shared input is billed once per request, however many questions you ask.
+Is Gemini Decision 2 free?
+Yes, within the Free tier in Google AI Studio: 200 requests per minute, 50,000 tokens per minute and 10,000 requests per day, checked on December 16, 2026. Free-tier content can be used to improve Google’s products.
+Can I just change the model id from gemini-decision-1?
+You can, but it isn’t a drop-in swap. Remove any [0.01, 0.99] clamp on
+noul
+and re-tune thresholds, because Decision 2 gives different probabilities and a spread-aware
+score
+confidence.
+How many questions fit in one request?
+Between 1 and 1,000, bounded by the 262,144-token context window shared by the input and all questions.
+Does Gemini Decision 2 support the Batch API?
+No. Batch, Flex, Priority and context caching aren’t supported, so repeated input counts in full on every request.
+In this article
+Gemini Decision 2 pricing and what changed from Decision 1
+How to use Gemini Decision 2 for free
+Migrate from Gemini Decision 1 without breaking thresholds
+Test Gemini Decision 2 with Apidog CLI
+When to use a normal Gemini model instead
+FAQ
+Apidog: A Real Design-first API Development Platform
+API Design
+API Documentation
+API Debugging
+Automated Testing
+API Mocking
+More
+Get Started for Free
+Enterprise
+On-Premises or SaaS or EU-hosted
+SSO, RBAC & audit logs
+SOC 2, GDPR, ISO 27001
+Explore Apidog Enterprise
+Explore more
+Standardizing Media Assets in Dev Workflows with Convertio’s MP4 Converter
+Compare two MP4 exports of a checkout bug, see what faststart changes, and test HTTP range requests with Apidog CLI before sharing a recording.
+21 December 2026
+Gemini Helium Pricing: Input, Cached, Output, and Thinking Token Costs
+Checking Gemini Helium pricing? See exact input, cached, output, and thinking token rates, real workload bills, and how to cut API spend.
+21 December 2026
+JWT Authentication API Gateway Spring Boot: Validate Tokens at the Edge
+Want JWT authentication at your Spring Boot API gateway? Learn to validate tokens, pass identity downstream and test failure cases.
+18 December 2026
+Practice API Design-first in Apidog
+Discover an easier way to build and use APIs
+Sign up for free
+Download
+All-in-One API Platform: Design, Debug, Mock, Test, and Document
+PRODUCTS
+Download Apidog
+Pricing
+Apidog IDEA plugin
+Apidog Europe
+API
+Changelog
+Wall of love
+RESOURCES
+Help Docs
+Getting Started
+API Academy
+Video Tutorials
+Blog
+Newsletter
+Articles
+SUPPORT
+About us
+Request a Demo
+Migration
+Contact us
+Term of use
+Security and compliance
+Service status
+COMPARE
+API Testing Tools
+API Design Tools
+API Clients
+API Documentation Tools
+API Mocking Tools
+MCP Testing Tools
+COMPETITORS
+vs Competitors
+vs Postman
+vs Bruno
+vs Insomnia
+vs Stoplight
+vs Smartbear RapidAPI
+vs Readme
+vs Hoppscotch
+vs Mintlify
+©
+2026
+Apidog, Inc.
+Gemini Decision 2: What's New, Pricing and How to Use It for Free

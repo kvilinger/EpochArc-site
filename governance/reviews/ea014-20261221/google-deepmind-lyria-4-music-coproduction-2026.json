@@ -1,0 +1,190 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-deepmind-lyria-4-music-coproduction-2026",
+  "subjectDigest": "64a2580e02682f6b91044045c4ab1a319523173850a17bff06ade4836b9ef341",
+  "inputsDigest": "e0eae086926794d8c08ea42d889caff4de3b70c5a43fc0bf0390644c8c8a18a5",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "google-deepmind-lyria-4-20261215",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c11b-fact"
+  ],
+  "identity": {
+    "seriesId": "google-lyria-music-models",
+    "action": "google-deepmind-lyria-4-coproduction-launch",
+    "stage": "available",
+    "dateBasis": "2026-12-15 official launch date on blog.google and 9to5Google.",
+    "deduplicationReason": "Distinct Dec 15 Lyria 4 launch introducing structured song planning and stem/section editing; no prior Lyria 4 event exists.",
+    "comparedEventIds": [
+      "google-deepmind-nano-banana-3-2026",
+      "google-gemini-omni-12-flash-ga-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is launching an iterative AI music co-production model and redesigned creator interface."
+  },
+  "significance": {
+    "rationale": "L1: Clear workflow advance from one-shot music generation to structured stem/section editing, but lacks >=2 unaffiliated commercial music studio production adoptions or 1M verified active users as of Dec 21.",
+    "whyNotHigher": "L2-PRODUCT requires >=2 unaffiliated production organizations confirmed using the new workflow; launch is six days old with staged Gemini app rollout.",
+    "whyNotLower": "Verified primary DeepMind launch across Flow Music, AI Studio, and Gemini API corroborated by 9to5Google.",
+    "comparisonEventIds": [
+      "google-deepmind-nano-banana-3-2026",
+      "google-gemini-omni-12-flash-ga-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT",
+        "criteria": {
+          "new_workflow": {
+            "value": true,
+            "rationale": "Moves generative music from one-shot text prompts to timestamped planning, audio anchoring, and localized stem/section editing.",
+            "evidenceIds": [
+              "c11b-ev-goo-1",
+              "c11b-ev-9to5-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "No >=2 unaffiliated commercial labels or studios confirmed in routine production as of Dec 21.",
+            "evidenceIds": [
+              "c11b-ev-9to5-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c11b-ev-goo-1",
+        "c11b-ev-9to5-1"
+      ],
+      "observedSince": "2026-12-15",
+      "observedUntil": "2026-12-21",
+      "baseline": "Earlier AI music generators required full-track regeneration when adjusting a single section or instrument.",
+      "outcome": "Google rolled out Lyria 4 across Flow Music, AI Studio, and the Gemini API with timestamped section editing, stem swapping, and audio-reference anchoring.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Product launch and capabilities are verified across Google and 9to5Google; studio adoption and quality evaluations are still emerging.",
+    "evidenceIds": [
+      "c11b-ev-goo-1",
+      "c11b-ev-9to5-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Gemini app rollout is initially gated to Google AI Ultra with editing features arriving later; independent audio-engineer evaluations of stem edit fidelity are not yet published."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for google-deepmind-lyria-4-music-coproduction-2026."
+  },
+  "evidence": [
+    {
+      "id": "c11b-ev-goo-1",
+      "sourceId": "ea014-c11b-google",
+      "claimId": "c11b-fact",
+      "originId": "google-2026-12-15-lyria-4",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Core capability overview",
+      "quote": "Lyria 4 changes that. It plans a song before it generates, builds around your own recordings, and lets you change a single section or instrument while keeping everything that already works.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c11b-google-lyria4.txt",
+      "sha256": "3356d93e46608e5633524146f7a7f4c2d6e3908a9855920f15b9a50a175f54e6"
+    },
+    {
+      "id": "c11b-ev-goo-2",
+      "sourceId": "ea014-c11b-google",
+      "claimId": "c11b-impact",
+      "originId": "google-2026-12-15-lyria-4",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Structured outline section",
+      "quote": "Before creating a single note, Lyria 4 uses that understanding to help map out a structured song outline: sections from intro and build-up to verse, chorus, bridge, and outro, alongside BPM, instrumentation, styling, and lyrics for tracks from 45 seconds up to five minutes.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c11b-google-lyria4.txt",
+      "sha256": "3356d93e46608e5633524146f7a7f4c2d6e3908a9855920f15b9a50a175f54e6"
+    },
+    {
+      "id": "c11b-ev-goo-3",
+      "sourceId": "ea014-c11b-google",
+      "claimId": "c11b-limitation",
+      "originId": "google-2026-12-15-lyria-4",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Availability note",
+      "quote": "Starting today, it's rolling out in\nGoogle Flow Music\n, the\nGemini API\n,\nGoogle AI Studio\n, and the Gemini app for eligible Google AI Ultra subscribers (broader access and feature availability coming).",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c11b-google-lyria4.txt",
+      "sha256": "3356d93e46608e5633524146f7a7f4c2d6e3908a9855920f15b9a50a175f54e6"
+    },
+    {
+      "id": "c11b-ev-9to5-1",
+      "sourceId": "ea014-c11b-9to5google",
+      "claimId": "c11b-impact",
+      "originId": "9to5google-2026-12-15-lyria-4",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Stem editing quote",
+      "quote": "“With prompt-controlled stem editing, you can extract, swap, or re-orchestrate instruments around vocals or melodies, or create covers that preserve exact vocals while replacing the backing arrangement.”",
+      "url": "https://9to5google.com/2026/12/15/lyria-4-music/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c11b-9to5google-lyria4.txt",
+      "sha256": "6717f6d57d05c85ae7cbd360991bfe9a177ca02e8bd1dd3cac2ca0fe9ac4eb21"
+    },
+    {
+      "id": "c11b-ev-9to5-2",
+      "sourceId": "ea014-c11b-9to5google",
+      "claimId": "c11b-limitation",
+      "originId": "9to5google-2026-12-15-lyria-4",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Rollout details",
+      "quote": "In the Gemini app, Google AI Ultra is required, with this early Lyria 4 preview offering upgraded musicality and audio uploads. Editing capabilities will be available in the coming months, along with broader tier access.",
+      "url": "https://9to5google.com/2026/12/15/lyria-4-music/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c11b-9to5google-lyria4.txt",
+      "sha256": "6717f6d57d05c85ae7cbd360991bfe9a177ca02e8bd1dd3cac2ca0fe9ac4eb21"
+    },
+    {
+      "id": "c11b-ev-9to5-3",
+      "sourceId": "ea014-c11b-9to5google",
+      "claimId": "c11b-fact",
+      "originId": "9to5google-2026-12-15-lyria-4",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lyric translation",
+      "quote": "Another new Lyria 4 feature is lyric translation for a chorus or full song “while keeping the singer’s vocal timbre, melody, and rhythmic cadence intact.”",
+      "url": "https://9to5google.com/2026/12/15/lyria-4-music/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c11b-9to5google-lyria4.txt",
+      "sha256": "6717f6d57d05c85ae7cbd360991bfe9a177ca02e8bd1dd3cac2ca0fe9ac4eb21"
+    }
+  ]
+}

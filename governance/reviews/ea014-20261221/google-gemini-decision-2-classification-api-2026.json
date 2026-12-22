@@ -1,0 +1,204 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-gemini-decision-2-classification-api-2026",
+  "subjectDigest": "b0478f2ccf7263805bc133605df9995037ab06daedc3aa3933b716157999d7a5",
+  "inputsDigest": "721662ff8f19df2db7e444cc8bb5eacb5c4daa3ef37c7dae4017abdab8fa0652",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "google-gemini-decision-2-20261215",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c11a-fact"
+  ],
+  "identity": {
+    "seriesId": "google-gemini-decision-models",
+    "action": "google-gemini-decision-2-launch",
+    "stage": "available",
+    "dateBasis": "2026-12-15 official launch date on blog.google, corroborated by Dec 16 Apidog and Impress Watch coverage.",
+    "deduplicationReason": "Distinct second-generation Dec 15 model upgrade (+13 AA Decision Index points, faster latency) following Nov 11 initial Gemini Decisions API debut.",
+    "comparedEventIds": [
+      "google-gemini-decisions-api-2026",
+      "google-gemini-4-hydrogen-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is launching a second-generation specialized probabilistic decision API model for developers and enterprises."
+  },
+  "significance": {
+    "rationale": "L1: Major second-generation upgrade to Google's non-generative decision API with >30B cumulative API decisions reported, but cumulative figure mixes internal Google workloads (YouTube/Shopping) with external users without >=2 named unaffiliated production deployments of Decision 2.",
+    "whyNotHigher": "L2-PRODUCT requires >=2 unaffiliated production organizations verified on the new release; the 30B figure covers Decision 1 across Google plus unspecified external developers.",
+    "whyNotLower": "Verified primary launch corroborated by Apidog's documentation walkthrough and Japanese tech-press coverage.",
+    "comparisonEventIds": [
+      "google-gemini-decisions-api-2026",
+      "google-gemini-4-hydrogen-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT",
+        "criteria": {
+          "new_workflow": {
+            "value": false,
+            "rationale": "Upgrades accuracy and latency of the single-pass Decisions API workflow introduced in November 2026.",
+            "evidenceIds": [
+              "c11a-ev-goo-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "No >=2 named unaffiliated enterprise production deployments of Decision 2 are independently documented as of Dec 21.",
+            "evidenceIds": [
+              "c11a-ev-api-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "economic_disruption",
+      "observation": "observed",
+      "evidenceIds": [
+        "c11a-ev-goo-1",
+        "c11a-ev-api-1",
+        "c11a-ev-imp-1"
+      ],
+      "observedSince": "2026-12-15",
+      "observedUntil": "2026-12-21",
+      "baseline": "Gemini Decision 1 scored 66 on the AA Decision Index at 150–250 ms latency.",
+      "outcome": "Gemini Decision 2 launched at the same $0.10/1M input and $0 output pricing, reaching 79 (+13) and 120–170 ms reported latency alongside Google AI Studio's free tier.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Availability, pricing, and benchmark details are corroborated across Google, Apidog's Dec 16 documentation walkthrough, and Impress Watch.",
+    "evidenceIds": [
+      "c11a-ev-goo-1",
+      "c11a-ev-api-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Latency (120–170 ms) and the 30B cumulative API decisions figure (combining internal Google products and external developers) are Google-reported; Apidog's walkthrough explicitly noted it did not run live benchmark requests, and free-tier inputs are used to improve Google products."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for google-gemini-decision-2-classification-api-2026."
+  },
+  "evidence": [
+    {
+      "id": "c11a-ev-goo-1",
+      "sourceId": "ea014-c11a-google",
+      "claimId": "c11a-fact",
+      "originId": "google-2026-12-15-gemini-decision-2",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Benchmark & usage paragraphs",
+      "quote": "Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79. It also lowers end-to-end API latency to 120-170 ms.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c11a-google-decision2.txt",
+      "sha256": "688d9c65aa9fe887538a482dadbe42910efe433b32cb8b9eb00177272196f916"
+    },
+    {
+      "id": "c11a-ev-goo-2",
+      "sourceId": "ea014-c11a-google",
+      "claimId": "c11a-impact",
+      "originId": "google-2026-12-15-gemini-decision-2",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Pricing & volume",
+      "quote": "Since we launched the Gemini Decisions API last month, teams across Google and external developers have scored more than 30 billion decisions through the API.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c11a-google-decision2.txt",
+      "sha256": "688d9c65aa9fe887538a482dadbe42910efe433b32cb8b9eb00177272196f916"
+    },
+    {
+      "id": "c11a-ev-api-1",
+      "sourceId": "ea014-c11a-apidog",
+      "claimId": "c11a-impact",
+      "originId": "apidog-2026-12-16-gemini-decision-2",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Billing & free tier check",
+      "quote": "Shared input is billed once per request however many questions you ask, and each question only adds its own instructions and criteria. That’s why one request can carry up to 1,000 questions.",
+      "url": "https://apidog.com/blog/gemini-decision-2/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c11a-apidog-decision2.txt",
+      "sha256": "443be270b7062e14e8c9e107ad9649bb7b2baf11ce25e0d18f78ca86ab8e2313"
+    },
+    {
+      "id": "c11a-ev-api-2",
+      "sourceId": "ea014-c11a-apidog",
+      "claimId": "c11a-fact",
+      "originId": "apidog-2026-12-16-gemini-decision-2",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Free tier verification",
+      "quote": "You can use Gemini Decision 2 for free through the no-cost tier in Google AI Studio. It’s the only $0 route I verified, and I checked it on December 16, 2026.",
+      "url": "https://apidog.com/blog/gemini-decision-2/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c11a-apidog-decision2.txt",
+      "sha256": "443be270b7062e14e8c9e107ad9649bb7b2baf11ce25e0d18f78ca86ab8e2313"
+    },
+    {
+      "id": "c11a-ev-api-3",
+      "sourceId": "ea014-c11a-apidog",
+      "claimId": "c11a-limitation",
+      "originId": "apidog-2026-12-16-gemini-decision-2",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Sub-benchmark check",
+      "quote": "Read the rows, though: Decision 2 doesn’t lead everywhere. RewardBench 2 and When2Call go to Liquid d1.3-ultra, and Amazon ESCI goes to Perplexity Decider v1.3.",
+      "url": "https://apidog.com/blog/gemini-decision-2/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c11a-apidog-decision2.txt",
+      "sha256": "443be270b7062e14e8c9e107ad9649bb7b2baf11ce25e0d18f78ca86ab8e2313"
+    },
+    {
+      "id": "c11a-ev-imp-1",
+      "sourceId": "ea014-c11a-impress",
+      "claimId": "c11a-fact",
+      "originId": "impress-2026-12-16-gemini-decision-2",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Release summary",
+      "quote": "米Googleは12月15日（現地時間）、新しい判断特化モデル「Gemini Decision 2」（gemini-decision-2）を発表した。",
+      "url": "https://forest.watch.impress.co.jp/docs/news/2165242.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c11a-impress-decision2.txt",
+      "sha256": "eff4243dc7a02f1063a6735ecc1f0195cdb4c5a00b59f25ba8cc20f8e7ffea49"
+    },
+    {
+      "id": "c11a-ev-imp-2",
+      "sourceId": "ea014-c11a-impress",
+      "claimId": "c11a-limitation",
+      "originId": "impress-2026-12-16-gemini-decision-2",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Migration note",
+      "quote": "はい・いいえの確率が取り得る範囲や、採点時の確信度（confidence）の算出方法が変わるため、判定のしきい値を使っている場合は",
+      "url": "https://forest.watch.impress.co.jp/docs/news/2165242.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c11a-impress-decision2.txt",
+      "sha256": "eff4243dc7a02f1063a6735ecc1f0195cdb4c5a00b59f25ba8cc20f8e7ffea49"
+    }
+  ]
+}

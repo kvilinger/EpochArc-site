@@ -1,0 +1,189 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "openai-gpt-live-1-2-full-duplex-video-2026",
+  "subjectDigest": "fffa22a8a2b03d6ba4dd88f5ad50299f76836dbf7ca5fe8ad294f6a388d9912b",
+  "inputsDigest": "d69464927867db4b97c1a40f218aea74c259bdeb761504a1a4a5492648468efe",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "openai-gpt-live-1-2-20261218",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c12a-fact"
+  ],
+  "identity": {
+    "seriesId": "openai-gpt-live-models",
+    "action": "openai-gpt-live-1-2-full-duplex-video-launch",
+    "stage": "available",
+    "dateBasis": "2026-12-18 official launch date on openai.com/index/introducing-gpt-live-1-2/ corroborated by GIGAZINE.",
+    "deduplicationReason": "Distinct Dec 18 upgrade extending GPT-Live from audio-only full duplex to native full-duplex live video and phone screen sharing; separate from Sep 10 GPT-Live 1 API launch.",
+    "comparedEventIds": [
+      "openai-gpt-live-1-api-2026",
+      "google-gemini-4-live-translate-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is launching an upgraded consumer and developer full-duplex audio-video product model across ChatGPT and the OpenAI API."
+  },
+  "significance": {
+    "rationale": "L1: Major default rollout bringing full-duplex live video to paid ChatGPT tiers and the API, but verified active video-session scale (>=1M users) or >=2 unaffiliated enterprise production deployments are not yet documented.",
+    "whyNotHigher": "L2-PRODUCT / L2-PRODUCT-SCALE require >=2 unaffiliated production orgs or >=1M verified active users on the new workflow; default rollout just started Dec 18 without disclosed active video-user counts.",
+    "whyNotLower": "Verified immediate default rollout across ChatGPT mobile tiers and API plus independent Artificial Analysis τ-Voice 2.0 #1 score.",
+    "comparisonEventIds": [
+      "openai-gpt-live-1-api-2026",
+      "google-gemini-4-live-translate-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-SCALE",
+        "criteria": {
+          "new_workflow": {
+            "value": true,
+            "rationale": "Extends full-duplex audio conversation to simultaneous live camera and phone screen perception.",
+            "evidenceIds": [
+              "c12a-ev-oai-1"
+            ]
+          },
+          "verified_active_users": {
+            "value": null,
+            "rationale": "OpenAI did not publish verified active-user counts for GPT-Live-1.2 video sessions as of Dec 21.",
+            "evidenceIds": [
+              "c12a-ev-oai-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c12a-ev-oai-2",
+        "c12a-ev-gig-1"
+      ],
+      "observedSince": "2026-12-18",
+      "observedUntil": "2026-12-21",
+      "baseline": "Earlier GPT-Live models supported full-duplex audio without native simultaneous live video and phone screen sharing.",
+      "outcome": "GPT-Live-1.2 shipped Dec 18 as the default ChatGPT voice model for paid tiers and via the OpenAI API with live video/screen sharing, alongside Quip for Free/Go.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Rollout details and Artificial Analysis τ-Voice 2.0 benchmark score are confirmed; real-world live-video reliability remains early.",
+    "evidenceIds": [
+      "c12a-ev-oai-1",
+      "c12a-ev-gig-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Independent press source archived in Japanese (GIGAZINE quoting Artificial Analysis's public benchmark post); OpenAI acknowledges live-video motion and small-text error modes."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for openai-gpt-live-1-2-full-duplex-video-2026."
+  },
+  "evidence": [
+    {
+      "id": "c12a-ev-oai-1",
+      "sourceId": "ea014-c12a-openai",
+      "claimId": "c12a-fact",
+      "originId": "openai-2026-12-18-gpt-live-1-2",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraph",
+      "quote": "We’re introducing GPT‑Live‑1.2, our smartest and most natural-sounding voice model yet, with native support for full-duplex video.",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c12a-openai-gpt-live12.txt",
+      "sha256": "c76582acf6df41b0be5d39c5099b0cb9e5e3a0fd46c5501f2a7015ae5c54f96e"
+    },
+    {
+      "id": "c12a-ev-oai-2",
+      "sourceId": "ea014-c12a-openai",
+      "claimId": "c12a-impact",
+      "originId": "openai-2026-12-18-gpt-live-1-2",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Rollout paragraph",
+      "quote": "GPT‑Live‑1.2 is now the default voice model for Plus, Pro, Business, and Enterprise users in ChatGPT, and includes live video and screen sharing on iOS and Android.",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c12a-openai-gpt-live12.txt",
+      "sha256": "c76582acf6df41b0be5d39c5099b0cb9e5e3a0fd46c5501f2a7015ae5c54f96e"
+    },
+    {
+      "id": "c12a-ev-oai-3",
+      "sourceId": "ea014-c12a-openai",
+      "claimId": "c12a-limitation",
+      "originId": "openai-2026-12-18-gpt-live-1-2",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Quip tier note",
+      "quote": "GPT‑Live‑1.2 Quip is the default voice model for Free and Go users in ChatGPT.",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c12a-openai-gpt-live12.txt",
+      "sha256": "c76582acf6df41b0be5d39c5099b0cb9e5e3a0fd46c5501f2a7015ae5c54f96e"
+    },
+    {
+      "id": "c12a-ev-gig-1",
+      "sourceId": "ea014-c12a-gigazine",
+      "claimId": "c12a-fact",
+      "originId": "gigazine-2026-12-21-gpt-live-1-2",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Artificial Analysis benchmark quote",
+      "quote": "OpenAI's GPT-Live-1.2 (Astra, high) ranks #1 on 𝜏-Voice 2.0 at 89.1%, up from 80.4% for GPT-Live-1 (Astra, medium)",
+      "url": "https://gigazine.net/news/20261221-gpt-live-1-2/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c12a-gigazine-gptlive12.txt",
+      "sha256": "52e143db7eec56cbf45ceb07f9b80bd31ff76df42a985a1187c1ceb78b532d0b"
+    },
+    {
+      "id": "c12a-ev-gig-2",
+      "sourceId": "ea014-c12a-gigazine",
+      "claimId": "c12a-impact",
+      "originId": "gigazine-2026-12-21-gpt-live-1-2",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "API rollout",
+      "quote": "開発者はOpenAI APIで全二重ビデオ機能を含むGPT‑Live‑1.2を利用できます。",
+      "url": "https://gigazine.net/news/20261221-gpt-live-1-2/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c12a-gigazine-gptlive12.txt",
+      "sha256": "52e143db7eec56cbf45ceb07f9b80bd31ff76df42a985a1187c1ceb78b532d0b"
+    },
+    {
+      "id": "c12a-ev-gig-3",
+      "sourceId": "ea014-c12a-gigazine",
+      "claimId": "c12a-limitation",
+      "originId": "gigazine-2026-12-21-gpt-live-1-2",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Limitations paragraph",
+      "quote": "ライブ映像の使用中、モデルが素早い動きを見逃したり、小さな文字を読み間違えたり、実際には飛ばした手順を完了したと伝えたりすることがあるとのこと。",
+      "url": "https://gigazine.net/news/20261221-gpt-live-1-2/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c12a-gigazine-gptlive12.txt",
+      "sha256": "52e143db7eec56cbf45ceb07f9b80bd31ff76df42a985a1187c1ceb78b532d0b"
+    }
+  ]
+}

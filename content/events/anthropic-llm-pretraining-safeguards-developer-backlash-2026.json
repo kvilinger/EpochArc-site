@@ -1,0 +1,164 @@
+{
+  "id": "anthropic-llm-pretraining-safeguards-developer-backlash-2026",
+  "slug": "anthropic-llm-pretraining-safeguards-developer-backlash-2026",
+  "title": {
+    "en": "Anthropic Announces LLM Pretraining Research Blocks on Future Claude Opus Models and Public-Model Capability Slowdown, Sparking Developer Backlash and MITNC-1.0 License",
+    "zhHans": "Anthropic 宣布下代 Opus 将屏蔽大模型预训练研究并已放缓公开发布模型 AI 研发能力，引发开发者强烈反弹与 MITNC-1.0 抵制许可"
+  },
+  "searchSummary": {
+    "en": "On Dec 18, Anthropic disclosed it has slowed public Claude models' LLM R&D gains since Fable 5.2 and will block LLM pretraining work across all model sizes starting with its next Opus—while keeping internal models unrestricted—triggering industry criticism and the viral MITNC-1.0 'No Claude' license.",
+    "zhHans": "12 月 18 日，Anthropic 披露自 Fable 5.2 起已放缓公开发布模型的 LLM 研发能力演进，并将从下代 Opus 起全面拦截各规模大模型预训练请求，但保留内部研究模型不受限；此举迅速引发业界批评及将 Anthropic 排除在外的 MITNC-1.0 抵制许可。"
+  },
+  "summary": {
+    "en": "On December 18, 2026, Anthropic co-founder and Responsible Scaling Officer Sam McCandlish announced expanded safeguards on using Claude for AI research: starting with its next flagship Opus model, Claude will visibly block external user work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling across all model sizes (falling back to earlier models), while Anthropic also disclosed it has already modified public model training since Claude Fable 5.2 to cap LLM R&D gains near Claude Opus 5.5 levels. Citing the risk that AI-discovered algorithmic 'compute multipliers' could spread dangerous unsafeguarded models, trigger an uncontrollable intelligence explosion, or help Chinese labs narrow the U.S. lead, McCandlish confirmed that Anthropic's own internal research models remain exempt from these caps. The asymmetric policy triggered immediate backlash from AI executives reported by CNBC on December 20—who accused Anthropic of slowing legitimate research and concentrating industry power—and prompted developers to launch the MITNC-1.0 ('MIT + No Claude') source-available license explicitly barring Anthropic, its crawlers, and its training pipelines from using licensed repositories.",
+    "zhHans": "2026 年 12 月 18 日，Anthropic 联合创始人兼负责任扩展官 Sam McCandlish 宣布扩大 Claude 在 AI 研究领域的安全限制：从下一代 Opus 旗舰模型起，系统将对外部用户公开拦截涉及所有参数规模的大语言模型预训练数据、分词器、模型架构、优化器及缩放定律的相关请求（并自动回退至早期模型）；同时公司披露自 Claude Fable 5.2 以来已在训练环节实施定向调整，刻意放缓公开发布模型在 LLM 研发方向的能力增长，将其限制在接近 Claude Opus 5.5 的水平。McCandlish 称限制旨在防止 AI 自主发现的算法“算力乘数”催生失控智能爆炸、扩散无护栏危险模型或助推中国实验室缩小差距，并确认 Anthropic 自身内部研究模型不受上述限制。此项内外有别的政策立即招致剧烈反弹：CNBC 于 12 月 20 日报道多名 AI 业界高管指责此举阻碍正当科研并强化巨头垄断，开源开发者社区亦于 12 月 18 日推出专门排除 Anthropic 及其爬虫与训练管线的 MITNC-1.0（MIT + No Claude）协议。"
+  },
+  "narrative": {
+    "en": "Following Anthropic's December 8 cryptography-research blocks and earlier June controversy over an invisible capability-weakening safeguard (which McCandlish explicitly acknowledged was 'the wrong choice'), the December 18 announcement marks the first time a major frontier AI lab has openly imposed across-the-board public blocks on LLM pretraining research and pre-baked capability caps into public weights while retaining uncapped internal models. While Anthropic argued non-LLM machine learning (such as financial, recommendation, and fraud models) is not targeted and RL/kernel work remains mostly unblocked for now, critics framed the policy as regulatory-style moat building disguised as safety. The immediate creation of `the-shop/mitnc` (`MITNC-1.0`)—which reserves EU DSM text-and-data-mining rights and bars Anthropic from training or evaluating on adopting codebases—demonstrates how unilateral frontier-lab capability gating can provoke retaliatory licensing fractures across the open-source ecosystem.",
+    "zhHans": "继 12 月 8 日推出密码学研究拦截及此前 6 月因“静默降智护栏”引发信任危机（McCandlish 本次坦承静默触发是“错误选择”）之后，12 月 18 日的新政标志着主要前沿实验室首次公开对所有规模的 LLM 预训练研究施加普适拦截，并在公开发布权重中预先压低研发能力上限、同时保留内部模型不受限。尽管 Anthropic 强调金融、推荐及反欺诈等非 LLM 机器学习不在目标之列且当前暂不广泛拦截强化学习与算子开发，批评者仍直指此举是以安全之名构筑商业护城河。开发者社区迅速推出 `MITNC-1.0` 协议（明确排除 Anthropic 及其内部模型并保留欧盟文本数据挖掘权利），折射出前沿实验室单方面设限正引发开源生态的报复性许可割裂。"
+  },
+  "date": "2026-12-18",
+  "datePrecision": "day",
+  "categories": [
+    "safety"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 3,
+  "consensusLevel": "debated",
+  "controversy": true,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": -1,
+      "direction": "negative",
+      "description": {
+        "en": "Anthropic confirmed it has already altered public Claude training since Fable 5.2 to cap LLM R&D improvements near Opus 5.5 levels and will visibly block external LLM pretraining assistance on its next Opus model while keeping internal research models uncapped.",
+        "zhHans": "Anthropic 证实自 Fable 5.2 起已在训练端将公开发布模型的 LLM 研发能力限制在接近 Opus 5.5 水平，并宣布下代 Opus 将公开屏蔽外部用户的各规模 LLM 预训练辅助，而自身内部研究模型保持无限制。"
+      },
+      "affectedGroups": [
+        "researchers",
+        "developers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c18-anthropic",
+        "ea014-c18-cnbc"
+      ]
+    },
+    {
+      "dimension": "paradigm_shift",
+      "severity": -1,
+      "direction": "negative",
+      "description": {
+        "en": "The asymmetric public-vs.-internal capability restriction triggered immediate industry criticism and retaliatory source-available licensing (MITNC-1.0) explicitly excluding Anthropic crawlers and training pipelines.",
+        "zhHans": "内外不对称的能力限制迅速激起业界批评及针对性排除 Anthropic 爬虫与训练管线的 MITNC-1.0 报复性软件许可风潮。"
+      },
+      "affectedGroups": [
+        "developers",
+        "researchers",
+        "businesses"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c18-cnbc",
+        "ea014-c18-mitnc"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c18-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c18-anthropic",
+        "ea014-c18-cnbc",
+        "ea014-c18-mitnc"
+      ],
+      "text": {
+        "en": "On December 18, 2026, Anthropic announced that its next Opus model will visibly block LLM pretraining research (data, tokenizers, architectures, optimizers, scaling at all model sizes) and disclosed it has slowed public-model LLM R&D improvements since Fable 5.2 while keeping internal models uncapped, prompting executive criticism reported by CNBC and the launch of the anti-Anthropic MITNC-1.0 license.",
+        "zhHans": "2026 年 12 月 18 日，Anthropic 宣布下一代 Opus 模型将公开拦截所有规模的 LLM 预训练研究（含数据、分词器、架构、优化器与缩放定律），并披露自 Fable 5.2 起已放缓公开发布模型的 LLM 研发能力而内部模型不受限；CNBC 报道了业界高管的强烈批评，开发者社区亦迅速发布排除 Anthropic 的 MITNC-1.0 协议。"
+      }
+    },
+    {
+      "id": "c18-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c18-anthropic",
+        "ea014-c18-cnbc",
+        "ea014-c18-mitnc"
+      ],
+      "text": {
+        "en": "The training slowdown already affects public Claude models released since Fable 5.2, while the announcement immediately catalyzed retaliatory anti-Anthropic licensing (MITNC-1.0) and industry criticism over asymmetric frontier access.",
+        "zhHans": "公开发布模型的训练减速自 Fable 5.2 起已生效，而全面拦截预训练研究的声明随即催生了 MITNC-1.0 反制许可并激化关于不对称能力垄断的业界争论。"
+      }
+    },
+    {
+      "id": "c18-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c18-anthropic",
+        "ea014-c18-cnbc",
+        "ea014-c18-mitnc"
+      ],
+      "text": {
+        "en": "The active LLM pretraining block takes effect on Anthropic's future next Opus model (with fallback to earlier Claude models), Anthropic admits false-positive blocks may hit unintended work, and critics argue exempting internal research models concentrates power while MITNC-1.0 is source-available rather than OSI Open Source.",
+        "zhHans": "主动预训练拦截将从尚未发布的下一代 Opus 起生效（被拦截任务可回退旧模型），Anthropic 承认护栏可能误伤无关工作；批评者指责内部模型豁免构成权力集中，且 MITNC-1.0 属源码可用协议而非 OSI 开源许可。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea014-c18-anthropic",
+      "supports": [
+        "c18-fact",
+        "c18-impact",
+        "c18-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea014-c18-cnbc",
+      "supports": [
+        "c18-fact",
+        "c18-impact",
+        "c18-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea014-c18-mitnc",
+      "supports": [
+        "c18-fact",
+        "c18-impact",
+        "c18-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "anthropic-claude-cryptography-research-restrictions-2026",
+    "anthropic-claude-code-sabotage-controversy-2026",
+    "anthropic-pace-frontier-pretraining-delay-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "reviewedAt": "2026-12-21",
+    "lastSourceCheckAt": "2026-12-21",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea014-20261221/anthropic-llm-pretraining-safeguards-developer-backlash-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-21",
+        "changeType": "created",
+        "summary": "EA-014 v2.4 staging event created and independently audited by antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2"
+      }
+    ],
+    "publishedAt": "2026-12-21"
+  }
+}

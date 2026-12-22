@@ -1,0 +1,201 @@
+SOURCE_URL: https://venturebeat.com/technology/metas-muse-glimmer-1-5-brings-offline-ai-coding-agents-to-a-32gb-macbook-pro-and-high-end-windows-pcs
+TITLE: Meta’s Muse Glimmer 1.5 brings offline AI coding agents to a 32GB MacBook Pro and high-end Windows PCs | VentureBeat
+HTTP_STATUS: 200
+
+Meta’s Muse Glimmer 1.5 brings offline AI coding agents to a 32GB MacBook Pro and high-end Windows PCs | VentureBeat
+The Independent
+Voice on AI
+Orchestration
+Infrastructure
+Data
+Security
+Technology
+More
+Newsletters
+Meta’s Muse Glimmer 1.5 brings offline AI coding agents to a 32GB MacBook Pro and high-end Windows PCs
+Meta says its new open-weight model can fit a million tokens of context into 32GB of memory. For businesses, the bigger question is how much work it can finish before an employee has to step in.
+Carl Franzen
+2:06 pm, PT, December 20, 2026
+Credit: VentureBeat made with OpenAI ChatGPT-Images-2.6
+One of the more revealing details in Meta’s demonstration of its latest AI model is up in the menu bar of a MacBook Pro. The Wi-Fi is off.
+On the laptop, an AI agent is building an interactive application that lets people experiment with neural networks in Apple’s Safari browser. The computer has everything it needs to generate the code, including a copy of the AI model itself.
+With
+Muse Glimmer 1.5
+, released Friday, December 18, Meta is making a pitch to businesses that have spent the past few years figuring out how much to budget for cloud AI services. Some of the computing power they need to put AI agents to work may already be sitting on employees’ desks.
+Meta says a compressed version of its new model can keep up to 1 million tokens of information in memory on a machine with 32GB of RAM. That puts an
+Apple 14-inch MacBook Pro with the standard M5 chip
+, configured with 32GB of unified memory, within the company’s stated requirements.
+There’s an important distinction for anyone considering a purchase. Meta filmed its offline demonstration on a faster
+MacBook Pro with an M5 Max chip and 64GB of memory
+. The company hasn’t shown how quickly the 32GB M5 configuration could complete the same assignment with a million tokens loaded.
+Windows users have an option, too.
+Dell’s Alienware Area-51 desktop
+ships in a Windows 11 configuration with an Nvidia GeForce RTX 5090, one of the graphics processors Meta tested. The card alone has 32GB of dedicated video memory.
+For employers, the appeal goes well beyond getting work done on a flight. A developer could have an agent inspect proprietary software, propose a fix and run tests without sending the code to an outside AI provider or running up a bill for each attempt.
+Perhaps even more impressively, despite its relatively diminutive size, Muse Glimmer 1.5 has already established itself as the
+most intelligent open-weight AI model
+at
+fewer than 40 billion parameters
+, according to
+independent testing by AI benchmarking firm Artificial Analysis
+.
+In fact, Meta’s new model outperforms several rivals more than 30 times its size on measures of overall intelligence, and effectively matches the coding capabilities of the world’s highest-ranked open-weight AI model, China’s Kimi K3.1 Pro, on one particularly demanding software engineering evaluation — despite containing roughly 93 times fewer parameters.
+That puts a remarkable degree of AI capability within reach of businesses and individual developers who may have neither the budget nor the inclination to operate their own data centers or pay ongoing fees to commercial AI providers.
+Four months later, the same-sized AI takes on more demanding work
+Meta introduced the
+first Muse Glimmer
+in August.
+The updated Muse Glimmer 1.5 version retains its predecessor’s basic design and 30 billion parameters, the numerical values a model learns during training. It can interpret images and video alongside text, so a developer could supply a screenshot of a broken interface along with the code that produced it.
+The biggest change shows up in tests of how well the model can carry out a series of actions.
+Consider what happens when an AI coding assistant gets a proposed fix wrong. An agent with access to a local development environment can run a test, read the error message, locate another file that might explain the failure and try again. How well it handles those setbacks helps determine whether a developer can safely move on to another assignment.
+On AutomationBench, a test of an agent’s ability to automate tasks, Meta reports a jump from 6.8 for the original Glimmer to 65.0 for its successor. On the software engineering evaluation DeepSWE, the score rose from 4.4 to 74.1.
+That’s a striking improvement in four months, though Meta gave the new model a higher reasoning setting, allowing it to devote more effort to each problem.
+How Glimmer compares with Alibaba’s Qwen models and Inkling 2 Mini
+To put Glimmer’s performance into broader perspective, the model earned a score of 31 on the latest edition of the
+Artificial Analysis Intelligence Index v5.1
+, a composite measure of AI capabilities spanning software engineering, scientific reasoning, factual knowledge and the ability to autonomously complete complex assignments.
+That places it seven points ahead of its nearest open-weight competitor under 40 billion parameters, Alibaba’s Qwen4-35B-A3B, and comfortably ahead of two substantially larger models, Chinese electronics giant Xiaomi’s 1.02-trillion-parameter MiMo-V2.6-Pro (27) and French AI startup Mistral’s 1.05-trillion-parameter Mistral Large 4 (24).
+Several larger open-weight models retain an advantage in overall intelligence, however, as the following comparison illustrates.
+Two of the closest alternatives come from Alibaba. Its
+Qwen3.8-27B
+has 27 billion parameters and handles 262,144 tokens by default, with an option to extend that to 1 million.
+Qwen4-35B-A3B
+supports 1,048,576 tokens out of the box.
+Qwen4 takes an especially interesting approach for companies trying to stretch their computing budgets. It selects a subset of specialized components for each step, activating roughly 3 billion of its 35 billion core parameters at a time. Alibaba separately lists an additional 20 billion parameters for looking up recurring sequences and 2 billion for predicting multiple tokens.
+Glimmer uses a dense architecture, drawing on the full language model at each step. Qwen4’s more selective design could give it an advantage in the amount of computation required to generate each token. Glimmer could make up ground if it reaches a correct answer in fewer steps.
+Here’s how the models performed in
+the evaluations Meta published
+.
+Evaluation
+Glimmer 1.5
+Glimmer 1.0
+Inkling 2 Mini
+Qwen3.8-27B
+Qwen4-35B-A3B
+DeepSWE v1.1
+74.1
+4.4
+48.2
+49.1
+63.0
+Terminal-Bench 4.1-AA
+34.9
+0.5
+5.6
+5.6
+21.2
+AutomationBench-AA
+65.0
+6.8
+41.8
+48.2
+57.9
+Agents’ Last Exam v1.1
+39.7
+13.2
+20.7
+24.8
+28.9
+Terminal-Bench-Science 0.1-AA
+18.1
+0.0
+1.4
+0.5
+5.2
+GDP.pdf-AA
+26.8
+10.0
+16.8
+16.4
+15.6
+AA-Briefcase v1.1 (Elo)
+1,547
+480
+1,263
+1,391
+1,485
+Higher scores are better. Meta lists extra-high reasoning for all models except Glimmer 1.0, which used high. AA-Briefcase uses a relative rating. VentureBeat has not independently reproduced these results.
+Qwen4 comes closest to Glimmer 1.5 on five of the seven tests. Meta’s lead ranges from 7.1 percentage points on AutomationBench to 13.7 points on Terminal-Bench, which asks agents to complete assignments through a computer’s command line.
+That last result also illustrates why businesses should be wary of handing over too much responsibility. Even the leader scored just 34.9 on that test. And the comparison tells us little about how often an enterprise could substitute Glimmer for the most capable cloud models from Anthropic, Google or OpenAI.
+What 32GB buys you on a Mac versus a Windows PC
+Meta offers two compressed editions, INT4 and NVFP4. Both use four bits to store individual model weights, reducing the memory needed to load the model. Meta also compresses the working memory that keeps track of information the AI has already processed. That second step is central to its million-token claim.
+On the MacBook Pro, the processor and graphics cores share a pool of memory with macOS and other applications. On the Alienware, the RTX 5090 has its own pool. A Windows laptop advertised with 32GB of system RAM could have considerably less memory available on its graphics card.
+Meta’s figures also distinguish between loading the model and leaving room for a lengthy assignment.
+Hardware
+What Meta’s data supports
+14-inch MacBook Pro, M5, 32GB
+Meets Meta’s stated memory threshold for 1 million tokens with four-bit cache compression
+MacBook Pro, M5 Max, 64GB
+Configuration Meta used for its offline coding demonstration
+Alienware Area-51, desktop RTX 5090, 32GB of video memory
+Meta measured performance on this GPU. Dell’s complete system is an illustrative configuration
+Desktop RTX 4090 or Radeon RX 7900 XTX, 24GB of video memory
+Can hold the compressed weights, with additional memory needed for context
+Glimmer shares the 24GB category with Inkling 2 Mini and Qwen4 in Meta’s comparison, which excludes certain lookup tables. The smallest configuration Meta lists for Mistral 5 Nano is an 80GB Nvidia H100. For DeepSeek V4.1 Flash and Meta’s own Muse Spark Open, the first qualifying configuration in its table contains eight H200 accelerators.
+Those are the configurations Meta compared. Other setups may trade speed for lower hardware requirements by moving parts of a model into system memory or storage.
+A more immediate concern for laptop users is how long they’ll wait for an answer. Meta’s published speed charts stop at 128,000 tokens, roughly an eighth of the advertised maximum. Anyone planning to feed Glimmer an entire software repository should measure how long it takes to read the material before generating its first response.
+How to run Muse Glimmer 1.5 on a Mac or Windows PC
+Meta distributes the model through
+its developer portal
+and
+Hugging Face
+. The
+model card
+specifies the permissive
+Apache 2.0 license
+, which allows commercial use, modification and redistribution subject to its terms.
+On Apple Silicon or a Linux workstation
+Meta’s new
+muse-inference software
+supports Apple Silicon running macOS 26.2 or later and Linux machines with compatible Nvidia or AMD graphics processors. It requires Python 3.11 or newer.
+For Mac users and Linux users with a supported Nvidia setup, Meta provides the following commands. With the Python package manager uv installed and a compatible Python environment active, open a terminal and run:
+uv pip install muse-inference
+muse-inference pull glimmer
+muse-inference serve
+The commands install the software, download the model and start a local server that applications can use. To launch the Pi coding agent with the model, developers who have Pi installed can replace the last command with:
+muse-inference serve pi
+AMD users should follow Meta’s separate Linux installation instructions for ROCm.
+On Windows 11 with an Nvidia graphics card
+Meta’s own installer lists macOS and Linux. For a Windows machine such as the Alienware Area-51, developers can use a different application to run the same model.
+Download a current
+Windows CUDA build of llama.cpp
+, which uses Nvidia’s graphics hardware. The project provides
+Windows setup instructions
+.
+Download the four-bit Q4_K model from
+Meta’s Glimmer 1.5 GGUF repository
+. GGUF is the file format llama.cpp uses. For image input, also download the accompanying vision file labeled mmproj.
+Start llama-server.exe with the downloaded model file and connect a local chat or coding application to the server. Start with a modest context window and check memory consumption before expanding it.
+The Windows route uses a different software implementation, so enterprises should test its speed and memory use separately. VentureBeat has not tested either installation or verified million-token operation on the Dell.
+Once the files and applications are in place, the model can generate answers offline. An agent still needs a connection to look up a live customer record, download a missing software dependency or post a change to a remote repository.
+The cost of a completed assignment matters more than the price of a token
+For a company already issuing high-end laptops to developers, the economics of local AI look particularly attractive when an agent needs multiple attempts to finish a job.
+With a metered cloud service, the company may pay each time the agent reads a test result, revisits a file or generates another proposed fix. With a downloaded copy of Glimmer, Meta collects no per-token fee. The employer pays for the equipment, electricity and support.
+Meta says the new model also generates shorter reasoning sequences and calls tools less often. It cites a score of 34 on version 5.0.2 of the Artificial Analysis Intelligence Index, using 88.65 million output tokens across the evaluation suite.
+An engineering manager could get a more useful estimate of potential savings by taking a sample of recently resolved software issues and asking both Glimmer and the team’s existing cloud agent to tackle them. Give each the same starting files and tests, then record how many fixes pass review, how long each takes and how many minutes an engineer spends correcting the work.
+A few extra minutes of an experienced developer’s time could wipe out the savings on cloud fees. Conversely, an agent that reliably handles recurring maintenance jobs on hardware the company already owns could be worth deploying even if it struggles with more ambitious assignments.
+The strongest case for local AI may be the work companies keep out of the cloud
+In another demonstration, Meta gives Glimmer 271 rows of financial data and has it build an interactive dashboard that lets users explore the consequences of canceling subscriptions.
+Imagine a finance department doing the same with a confidential list of supplier contracts ahead of a merger. The ability to experiment with that information on a company-controlled machine could matter more than the price of processing it.
+The same logic extends to a technician working in a facility with unreliable connectivity. With the relevant manuals stored on a laptop, the technician could ask Glimmer to compare a photograph of a damaged part with diagrams in the documentation.
+Both examples depend on how the company configures the agent. A locally running model can still direct a connected application to send information elsewhere. IT teams will need to decide which folders an agent can read, which services it can contact and which actions require an employee’s approval.
+For software vendors, Apache 2.0 opens up another possibility. They can build AI features into desktop products and let customers supply the computing power, avoiding an ongoing obligation to pay a model provider every time someone uses a feature.
+That may be the most consequential part of Meta’s release for enterprise buyers. A business can keep its cloud AI subscriptions, hand a recurring assignment to a local model and see whether anyone needs to send that work back to the cloud. Each time the answer is no, the company gains a little more control over its AI bill.
+Carl Franzen
+Executive Editor
+Carl Franzen is executive editor of VentureBeat with more than 16 years of experience in tech journalism. He's led newsrooms and launched award-winning digital publications at The Atlantic, The Verge, Popular Science, Xerox, Lyft and multiple startups. He is based in NYC. Photo by Michael O'Donnell Photography. Visit his personal website: carlfranzen.net
+All Posts
+More
+Press Releases
+About Us
+Contact Us
+Advertise
+Share a News Tip
+Contribute
+Cookie Policy
+Privacy Policy
+Terms of Service
+Consent Preferences
+Do Not Sell or Share My Personal Information
+Limit the Use Of My Sensitive Personal Information
+© 2026 VentureBeat. All rights reserved.

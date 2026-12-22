@@ -1,0 +1,173 @@
+{
+  "id": "mit-sutherland-verifies-alpoge-claude-lean4-proofs-2026",
+  "slug": "mit-sutherland-verifies-alpoge-claude-lean4-proofs-2026",
+  "title": {
+    "en": "MIT's Andrew Sutherland Independently Verifies 41 Alpöge–Anon–Claude Lean 4 Statements and 60 Further Theorems Across Eight Proof Checks",
+    "zhHans": "MIT 学者 Andrew Sutherland 独立完成 Alpöge–Anon–Claude 41 条声明与 60 条附加定理的八项多内核 Lean 4 检验"
+  },
+  "searchSummary": {
+    "en": "By Dec 16, MIT mathematician Andrew Sutherland independently checked 15 Lean 4 projects (100,327 modules, 14.58M lines counted project-by-project) from Alpöge–Anon–Claude across eight proof checks spanning five kernels and comparators, passing all 448 checks on 41 published statements and 480 checks on 60 further theorems while noting semantic formalization and obfuscation caveats.",
+    "zhHans": "截至 12 月 16 日，MIT 数学家 Andrew Sutherland 独立完成 Alpöge–Anon–Claude 15 个 Lean 4 项目（按项目累加共 100,327 个模块、约 1,458 万行代码）的八项检验（涵盖五款内核与比对检验器），41 条声明的 448 项检验与 60 条附加定理的 480 项检验全部通过，同时明示形式化语义边界与代码混淆争议。"
+  },
+  "summary": {
+    "en": "On December 16, 2026, MIT mathematician Andrew Sutherland completed an independent multi-kernel audit of 15 Lean 4 projects totaling 100,327 modules and 14,579,190 lines of code on top of Mathlib (counted project-by-project, as many files recur across projects), derived from 14 obfuscated proof tarballs sent on December 12 by Anthropic mathematician Levent Alpöge to back 41 arithmetic geometry and number-theory statements announced on December 7 (covering formal statements of abc, extended Riemann hypothesis, Vojta, Bombieri–Lang, Serre uniformity, and Zilber–Pink). Every target passed all eight proof checks spanning two comparison checkers, five kernels, and lake comparator—448 checks across the 41 published statements, 480 checks across 60 additional theorems extracted from the source, and 50 whole-closure replays by Lean's kernel and lean4lean—depending strictly on Lean's three standard axioms (propext, Classical.choice, Quot.sound). Sutherland published a readable edition and interactive explorer on GitHub while cautioning that kernel checks prove only Lean acceptance of the formal statements rather than whether those formalizations capture the intended mathematical conjectures.",
+    "zhHans": "2026 年 12 月 16 日，麻省理工学院数学家 Andrew Sutherland 完成了对 15 个 Lean 4 项目（按项目累加计共 100,327 个模块、14,579,190 行基于 Mathlib 的代码，部分文件在多项目间复用）的独立多内核校验。这批代码源自 Anthropic 数学家 Levent Alpöge 于 12 月 12 日寄出的 14 份混淆压缩包，对应其 12 月 7 日公布的 41 条算术几何与数论声明（涵盖 abc 猜想、扩展黎曼猜想、Vojta 猜想、Bombieri–Lang 猜想、Serre 一致性及 Zilber–Pink 等形式化命题）。全部目标通过涵盖两项比对检验器、五款内核与 lake comparator 的八项校验——包括 41 条公开声明的 448 项检验、从源码额外提取的 60 条定理的 480 项检验，以及 Lean 内核与 lean4lean 的 50 次全闭包重放——且全部仅依赖 Lean 三条标准公理（propext、Classical.choice、Quot.sound）。Sutherland 在 GitHub 发布了可读版本与交互式依赖浏览器，同时明确提示内核校验仅确认 Lean 接受这些形式化命题的证明，并不等同于裁定这些形式化定义准确表达了预期的经典数学猜想。"
+  },
+  "narrative": {
+    "en": "When Levent Alpöge first posted 41 number-theory statements on December 7 with placeholder proofs, independent verification was impossible. After receiving 14 proof archives on December 12 in which every module and identifier had been replaced by random alphanumeric codes across 282,317 symbols, Sutherland rebuilt all 15 projects in a sandbox (using Claude Code to orchestrate the checking pipeline and making 12 minor edits without altering any statement so all independent checkers completed). Each export was verified by eight checks—two comparison checkers (con-leche --compare and con-ron --compare), five kernels (Lean v4.36.0 default, Lean paranoid, nanoda, bundled con-leche, and bundled con-ron), and lake comparator—plus 50 whole-closure replays under Lean v4.34.1 and lean4lean; three further theorems hit a multi-threaded worker-stack overflow in nanoda and passed when rerun single-threaded. Eleven short bridge files taking further theorems as hypotheses (relating statements without re-checking proofs) also linked them to 14 formalized declarations, 2 negations, and 8 partial results in Google DeepMind's Formal Conjectures repository. The release nonetheless drew intense mathematical controversy: an open letter criticized the scrambled code release, Sutherland noted on December 18 that 111,528 of 323,458 machine-renamed declarations collide across namespaces—pointing readers to Anthropic colleague Luke Sernau's shorter rewritten repository (`lsernau/abc-lean`) as superseding his machine-renamed edition—and on December 19 Alpöge apologized publicly for the obfuscation, citing collisions with Claude's December 8 cryptography safeguards while acknowledging that a core mathematical idea ('The Definition') remained withheld over cryptography concerns.",
+    "zhHans": "Levent Alpöge 于 12 月 7 日最初公布 41 条数论声明时仅附带占位符证明，外界无从核验。12 月 12 日收到 14 份所有模块与标识符均被随机编码（涉及 282,317 个符号）替换的原始证明压缩包后，Sutherland 在沙盒环境中从源码重建全部 15 个项目（借助 Claude Code 编排校验流程，并在不改变任何命题的前提下实施 12 处微调以适配所有独立检验器）。每份导出结果依次通过八项检验——包括两项比对检验器（con-leche --compare 与 con-ron --compare）、五款内核（Lean v4.36.0 默认内核与严格内核、nanoda、内置版 con-leche 与 con-ron）及 lake comparator——并完成 Lean v4.34.1 与 lean4lean 的 50 次全闭包重放；其中 3 条附加定理因 nanoda 多线程栈溢出改为单线程复测后通过。另有 11 份以附加定理作为假设的短桥接文件（仅建立命题推导关系而不重复检验原证明）对应关联到 Google DeepMind Formal Conjectures 仓库中 14 条形式化声明、2 条否定命题及 8 项部分结果。然而此次发布引发了数学界激烈争议：有公开信批评混淆代码释放方式，Sutherland 于 12 月 18 日注明在 323,458 条机器重命名声明中有 111,528 条存在跨命名空间重名，并指出 Anthropic 同事 Luke Sernau 重写的精简仓库（`lsernau/abc-lean`）已取代其机器重命名版作为阅读基准；Alpöge 随后于 12 月 19 日公开就混淆代码致歉，称受 Claude 12 月 8 日密码学护栏拒答影响，并证实与 abc 证明相关的核心思路“The Definition”因密码学安全顾虑仍未公开。"
+  },
+  "date": "2026-12-16",
+  "datePrecision": "day",
+  "categories": [
+    "capability"
+  ],
+  "status": "published",
+  "significance": 2,
+  "impactIndex": 3,
+  "consensusLevel": "debated",
+  "controversy": true,
+  "impacts": [
+    {
+      "dimension": "capability_leap",
+      "severity": 2,
+      "direction": "positive",
+      "description": {
+        "en": "Independent multi-kernel eight-check verification confirmed that 14.58 million lines of AI-assisted Lean 4 code across 100,327 project-counted modules prove all 41 published arithmetic-geometry statements and 60 additional theorems using only standard Lean axioms.",
+        "zhHans": "独立多内核八项检验确认，跨 100,327 个按项目累加模块、约 1,458 万行 AI 辅助生成的 Lean 4 代码仅凭标准公理即证明了全部 41 条公开算术几何声明及 60 条附加定理。"
+      },
+      "affectedGroups": [
+        "researchers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c01-mit-index",
+        "ea014-c01-mit-further",
+        "ea014-c01-aiweekly"
+      ]
+    },
+    {
+      "dimension": "paradigm_shift",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Multi-kernel sandboxed verification and automated de-obfuscation pipelines established an auditable community baseline for scrutinizing multi-million-line machine-generated mathematical proofs, while exposing unresolved tensions over semantic fidelity and safety-driven code withholding.",
+        "zhHans": "多内核沙盒校验与自动化反混淆管线为审查千万行级机器生成数学证明确立了可审计基准，同时也暴露出形式化语义保真与安全护栏导致关键思路留白之间的深层张力。"
+      },
+      "affectedGroups": [
+        "researchers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c01-github-readme",
+        "ea014-c01-aiweekly",
+        "ea014-c01-clashreport"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c01-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c01-mit-index",
+        "ea014-c01-aiweekly"
+      ],
+      "text": {
+        "en": "By December 16, 2026, MIT mathematician Andrew Sutherland independently verified all 41 published Alpöge–Anonymous–Claude Lean 4 statements (448 checks across eight proof checks spanning five kernels and comparators, plus 50 whole-closure replays) and 60 further standalone theorems (480 checks) spanning 15 projects, 100,327 project-counted modules, and 14,579,190 lines of Lean code relying strictly on Lean's three standard axioms.",
+        "zhHans": "截至 2026 年 12 月 16 日，MIT 数学家 Andrew Sutherland 独立完成对 Alpöge–Anonymous–Claude 15 个项目（按项目累加计 100,327 个模块、14,579,190 行 Lean 4 代码）的校验，全部 41 条公开声明（涵盖五款内核与比对检验器的 448 项检验及 50 次全闭包重放）与 60 条附加定理（480 项检验）均在仅依赖三条标准公理条件下通过。"
+      }
+    },
+    {
+      "id": "c01-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c01-mit-further",
+        "ea014-c01-github-readme",
+        "ea014-c01-aiweekly"
+      ],
+      "text": {
+        "en": "Independent multi-kernel verification and a public readable GitHub edition converted previously unverified AI-assisted number-theory claims into machine-checked Lean 4 proofs spanning over 100 theorems, raising verification standards for machine-generated mathematics.",
+        "zhHans": "独立多内核验证与公开可读版 GitHub 仓库将此前无法核验的 AI 辅助数论宣称转化为覆盖逾百条定理的机器可检 Lean 4 证明，抬升了机器生成数学成果的核验门槛。"
+      }
+    },
+    {
+      "id": "c01-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c01-mit-index",
+        "ea014-c01-github-readme",
+        "ea014-c01-clashreport"
+      ],
+      "text": {
+        "en": "Sutherland explicitly warned that Lean kernel checks do not settle whether the formal statements capture the intended mathematical conjectures; the original December 12 archives obfuscated 282,317 identifiers (causing 111,528 cross-namespace label collisions in the machine-renamed edition), drew an open letter from mathematicians and a December 19 apology from Alpöge, and withheld a key mathematical idea ('The Definition') over cryptography concerns.",
+        "zhHans": "Sutherland 明确指出 Lean 内核检验并不解决“形式化命题是否准确表达预期数学猜想”的语义问题；12 月 12 日原始压缩包混淆了 282,317 个标识符（机器重命名版中仍有 111,528 条存在跨命名空间重名），引发数学界公开信批评及 Alpöge 于 12 月 19 日致歉，且核心思路“The Definition”仍因密码学顾虑未予公开。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea014-c01-mit-index",
+      "supports": [
+        "c01-fact",
+        "c01-limitation",
+        "c01-impact"
+      ]
+    },
+    {
+      "sourceId": "ea014-c01-aiweekly",
+      "supports": [
+        "c01-fact",
+        "c01-impact"
+      ]
+    },
+    {
+      "sourceId": "ea014-c01-mit-further",
+      "supports": [
+        "c01-impact"
+      ]
+    },
+    {
+      "sourceId": "ea014-c01-github-readme",
+      "supports": [
+        "c01-impact",
+        "c01-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea014-c01-clashreport",
+      "supports": [
+        "c01-limitation",
+        "c01-impact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "alpoge-claude-riemann-hypothesis-proof-2026",
+    "openai-extended-riemann-hypothesis-lean4-2026",
+    "anthropic-claude-cryptography-research-restrictions-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "reviewedAt": "2026-12-21",
+    "lastSourceCheckAt": "2026-12-21",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea014-20261221/mit-sutherland-verifies-alpoge-claude-lean4-proofs-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-21",
+        "changeType": "created",
+        "summary": "EA-014 v2.4 staging event created and independently audited by antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2"
+      }
+    ],
+    "publishedAt": "2026-12-21"
+  }
+}

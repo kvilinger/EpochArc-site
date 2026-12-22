@@ -1,0 +1,164 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "anthropic-rattle-verified-language-antt-2026",
+  "subjectDigest": "cf4b97595efd124fe43e89e5eac174edbf680198caf95667b8f1fa95fb0fd8d7",
+  "inputsDigest": "aab1236321db44cd360416cc62c744a8f193fc13df307ac0415b7fb0acc9a06c",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "anthropic-rattle-verified-language-20261218",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c04-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-formal-code-verification",
+    "action": "anthropic-rattle-antt-research-preview-and-parser-bug-audit",
+    "stage": "preview",
+    "dateBasis": "2026-12-18 release date corroborated by modulovalue's Dec 19 blog ('Anthropic released it yesterday as a research preview').",
+    "deduplicationReason": "Distinct Dec 18 Anthropic Rattle/AnTT repository preview, separate from Google's Dec 9 Anneal Rust verifier.",
+    "comparedEventIds": [
+      "google-anneal-rust-lean4-verifier-2026",
+      "alpoge-claude-riemann-hypothesis-proof-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is releasing a formally verified dependently typed language and proof assistant designed for LLM-assisted program verification."
+  },
+  "significance": {
+    "rationale": "L1 (0-impact): Explicitly unmaintained, security-unaudited research preview with no production adoption and immediate parser specification bugs.",
+    "whyNotHigher": "L2-METHOD requires >=2 unaffiliated follow-on works adopting the framework; Rattle is marked 'Not maintained and not accepting contributions'.",
+    "whyNotLower": "Primary Anthropic GitHub release paired with rapid independent technical verification of specification-level parser flaws.",
+    "comparisonEventIds": [
+      "google-anneal-rust-lean4-verifier-2026",
+      "alpoge-claude-riemann-hypothesis-proof-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-METHOD",
+        "criteria": {
+          "new_method_or_framework": {
+            "value": true,
+            "rationale": "Combines a Rust-like dependently typed language, custom AnTT proof assistant, and verified MIR-to-x86 compiler backend.",
+            "evidenceIds": [
+              "c04-ev-ant-1"
+            ]
+          },
+          "independent_follow_on_works": {
+            "value": 0,
+            "rationale": "Unmaintained research preview published Dec 18; no unaffiliated follow-on systems built on Rattle exist as of Dec 21.",
+            "evidenceIds": [
+              "c04-ev-ant-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "debated",
+    "reason": "Both the Rattle research preview release and the three parser specification bugs are independently confirmed, with clear consensus that it is not production-ready.",
+    "evidenceIds": [
+      "c04-ev-ant-1",
+      "c04-ev-mod-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "modulovalue highlighted the specification-versus-intent gap in Anthropic's verified Rattle parser, demonstrating three reproducible cases where valid-looking syntax is rejected due to how the executable grammar was written.",
+    "evidenceIds": [
+      "c04-ev-mod-1",
+      "c04-ev-mod-2"
+    ]
+  },
+  "limitations": [
+    "Anthropic explicitly marks the repository unmaintained and security-unaudited; zlib 1.5x vs libdeflate claim is an unverified preliminary benchmark in Anthropic's README."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for anthropic-rattle-verified-language-antt-2026."
+  },
+  "evidence": [
+    {
+      "id": "c04-ev-ant-1",
+      "sourceId": "ea014-c04-anthropic-rattle",
+      "claimId": "c04-fact",
+      "originId": "anthropic-2026-12-18-rattle-repo",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Goals section",
+      "quote": "- **Correctness**: Rattle enables end-to-end verification of general-purpose programs, all the way down to their executable's bytes running on the target processor. It includes memory safety by default but scales up to functional correctness proofs of large systems, and it clearly states its assumptions on its environment.",
+      "url": "https://raw.githubusercontent.com/anthropics/rattle/main/README.md",
+      "artifact": "governance/evidence/ea014-20261221/sources/c04-anthropic-rattle-readme.txt",
+      "sha256": "0621182c747b02da88a69765e8b2488d2be8478df8ed6c44dfb94abbce9e005c"
+    },
+    {
+      "id": "c04-ev-ant-2",
+      "sourceId": "ea014-c04-anthropic-rattle",
+      "claimId": "c04-limitation",
+      "originId": "anthropic-2026-12-18-rattle-repo",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Top disclaimer",
+      "quote": "Research preview. Not maintained and not accepting contributions.",
+      "url": "https://raw.githubusercontent.com/anthropics/rattle/main/README.md",
+      "artifact": "governance/evidence/ea014-20261221/sources/c04-anthropic-rattle-readme.txt",
+      "sha256": "0621182c747b02da88a69765e8b2488d2be8478df8ed6c44dfb94abbce9e005c"
+    },
+    {
+      "id": "c04-ev-ant-3",
+      "sourceId": "ea014-c04-anthropic-rattle",
+      "claimId": "c04-limitation",
+      "originId": "anthropic-2026-12-18-rattle-repo",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Security disclaimer",
+      "quote": "> Rattle is not security audited, so it should not be used for deployment or verification of untrusted or malicious code.",
+      "url": "https://raw.githubusercontent.com/anthropics/rattle/main/README.md",
+      "artifact": "governance/evidence/ea014-20261221/sources/c04-anthropic-rattle-readme.txt",
+      "sha256": "0621182c747b02da88a69765e8b2488d2be8478df8ed6c44dfb94abbce9e005c"
+    },
+    {
+      "id": "c04-ev-mod-1",
+      "sourceId": "ea014-c04-modulovalue",
+      "claimId": "c04-fact",
+      "originId": "modulovalue-2026-12-19-rattle-parser-bugs",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Opening paragraph",
+      "quote": "I found three bugs in the syntax of\nRattle\n, a new Rust-like language from Anthropic whose parser is formally verified. Anthropic released it yesterday as a research preview, together with AnTT, the proof assistant its contracts and proofs are written in.",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c04-modulovalue-rattle-bugs.txt",
+      "sha256": "3f0a36a1de5829e57243cc33f59aa2f3afa6977f742f340be474b2a816aa38db"
+    },
+    {
+      "id": "c04-ev-mod-2",
+      "sourceId": "ea014-c04-modulovalue",
+      "claimId": "c04-limitation",
+      "originId": "modulovalue-2026-12-19-rattle-parser-bugs",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Conclusion",
+      "quote": "Formal verification proves that a parser does what its specification says. It can't prove that the specification says what its authors meant.",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c04-modulovalue-rattle-bugs.txt",
+      "sha256": "3f0a36a1de5829e57243cc33f59aa2f3afa6977f742f340be474b2a816aa38db"
+    }
+  ]
+}

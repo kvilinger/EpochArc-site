@@ -1,0 +1,249 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "mit-sutherland-verifies-alpoge-claude-lean4-proofs-2026",
+  "subjectDigest": "d992e2d179dbdbc29f163959556c6031ae6e96e789da977d2fb34b8b64770e9f",
+  "inputsDigest": "6b409eddc5e91ab4961bf8d885c15c5e0d500b433f6b923c72a7f06294340d9a",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "mit-sutherland-verifies-alpoge-claude-lean4-20261216",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c01-fact"
+  ],
+  "primaryUnavailableReason": "Levent Alpöge distributed the 14 obfuscated December 12 proof tarballs privately to Andrew Sutherland and posted his December 7 announcement and December 19 apology on X (login-walled and not bypassed); MIT mathematician Andrew Sutherland's Tier 1 verification pages and public GitHub repository are directly archived as independent multi-kernel verification.",
+  "identity": {
+    "seriesId": "ai-formal-mathematics-proofs",
+    "action": "mit-sutherland-multi-kernel-verification-alpoge-41-and-60-theorems",
+    "stage": "completed",
+    "dateBasis": "2026-12-16 completion timestamp ('Page last updated 2026-12-16 16:08 UTC. All checks have finished.') on Andrew Sutherland's MIT verification index covering both the 41 published statements and 60 further theorems.",
+    "deduplicationReason": "Resolves prior EA-013 hold on Dec 7 unverified X claims with independent Dec 14–16 MIT multi-kernel eight-check verification of 101 Lean 4 formal theorems across 14.58M lines; distinct from Nov 20 RH/GRH release and Dec 12 OpenAI ERH release.",
+    "comparedEventIds": [
+      "alpoge-claude-riemann-hypothesis-proof-2026",
+      "openai-extended-riemann-hypothesis-lean4-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is an independent multi-kernel verification milestone confirming AI-assisted Lean 4 formal proofs across 101 arithmetic geometry and number-theory theorems."
+  },
+  "significance": {
+    "rationale": "Satisfies all three L2-CAPABILITY criteria: verifies 101 formal Lean 4 theorems across 100,327 project-counted modules and 14.58M lines spanning abc, ERH, Vojta, Bombieri-Lang, Serre uniformity, and Zilber-Pink using strictly standard axioms; directly comparable against Mathlib, DeepMind Formal Conjectures, and prior Nov/Dec formal proofs; and independently verified in a sandbox across eight proof checks (two comparison checkers, five kernels, and lake comparator) plus 50 whole-closure replays by unaffiliated MIT mathematician Andrew Sutherland.",
+    "whyNotHigher": "L3 requires >=365 days of cross-category structural impact; human mathematical auditing of whether the custom formal statements match the intended informal conjectures remains unsettled and 'The Definition' remains withheld.",
+    "whyNotLower": "Independent multi-kernel eight-check sandbox verification of 101 formal theorems across 14.58M lines of Lean 4 by an unaffiliated MIT mathematician meets the L2-CAPABILITY independent-referee standard in direct parallel to openai-extended-riemann-hypothesis-lean4-2026.",
+    "comparisonEventIds": [
+      "alpoge-claude-riemann-hypothesis-proof-2026",
+      "openai-extended-riemann-hypothesis-lean4-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-CAPABILITY",
+        "criteria": {
+          "previously_infeasible_task": {
+            "value": true,
+            "rationale": "Machine-checked Lean 4 proofs spanning 41 published arithmetic-geometry statements plus 60 further standalone theorems across 15 projects (100,327 project-counted modules, 14,579,190 lines) relying solely on Lean's three standard axioms.",
+            "evidenceIds": [
+              "c01-ev-mit-1",
+              "c01-ev-mit-2"
+            ]
+          },
+          "comparable_baseline": {
+            "value": true,
+            "rationale": "Built strictly on pinned Lean v4.34.1 and Mathlib commit d13f23b7, directly resolving the Dec 7 placeholder release and relating further theorems via 11 bridge files to 14 formalized statements, 2 negations, and 8 partial results in DeepMind's Formal Conjectures repository.",
+            "evidenceIds": [
+              "c01-ev-mit-1",
+              "c01-ev-gh-1"
+            ]
+          },
+          "independent_replication": {
+            "value": true,
+            "rationale": "Unaffiliated MIT mathematician Andrew Sutherland independently rebuilt all 15 projects in a sandbox and ran all eight proof checks spanning five kernels and comparators (448 + 480 checks) plus 50 whole-closure replays by Lean's kernel and lean4lean.",
+            "evidenceIds": [
+              "c01-ev-mit-1",
+              "c01-ev-mit-2",
+              "c01-ev-aiw-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "capability_leap",
+      "observation": "observed",
+      "evidenceIds": [
+        "c01-ev-mit-1",
+        "c01-ev-mit-2",
+        "c01-ev-aiw-1"
+      ],
+      "observedSince": "2026-12-16",
+      "observedUntil": "2026-12-21",
+      "baseline": "Alpöge's December 7 release contained only unverified placeholder statements, and prior verified AI Lean proofs covered individual theorem families rather than 101 simultaneous arithmetic-geometry targets.",
+      "outcome": "All 41 published statements (448 checks) and 60 further theorems (480 checks) plus 50 whole-closure replays passed independent multi-kernel eight-check verification on December 16 relying solely on Lean's three standard axioms.",
+      "materialChange": true
+    },
+    {
+      "dimension": "paradigm_shift",
+      "observation": "observed",
+      "evidenceIds": [
+        "c01-ev-gh-1",
+        "c01-ev-aiw-2",
+        "c01-ev-clash-1"
+      ],
+      "observedSince": "2026-12-16",
+      "observedUntil": "2026-12-21",
+      "baseline": "Large machine-generated proof drops lacked standardized multi-kernel audit trails and automated readable editions.",
+      "outcome": "Independent multi-kernel checking, readable repository reconstruction, and interactive dependency exploration became the de facto verification bar while surfacing acute community disputes over obfuscation and withheld proof ideas.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "debated",
+    "reason": "Mechanical kernel acceptance of all 41 published statements and 60 further theorems is verified across eight checks spanning five kernels and comparators by MIT's Andrew Sutherland, while mathematicians actively debate semantic fidelity of the formal statements, code obfuscation, and withheld cryptographic-adjacent ideas.",
+    "evidenceIds": [
+      "c01-ev-mit-1",
+      "c01-ev-aiw-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Sutherland explicitly cautioned that Lean acceptance does not settle whether the formal statements capture intended conjectures; mathematicians issued an open letter over obfuscated identifiers and Alpöge apologized on Dec 19 while continuing to withhold 'The Definition'.",
+    "evidenceIds": [
+      "c01-ev-mit-3",
+      "c01-ev-gh-2",
+      "c01-ev-clash-1"
+    ]
+  },
+  "limitations": [
+    "Sutherland's mechanical audit ran with Claude Code orchestrating sandboxed builds and made 12 minor edits without changing statements; it certifies Lean kernel acceptance of the formal statements rather than human mathematical endorsement of every custom definition.",
+    "Three further theorems hit a multi-threaded stack overflow in nanoda and required single-threaded reruns; two conditional Artin L-function forms requiring ~1,500 lines of definitions were verified in unconditional form instead."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for mit-sutherland-verifies-alpoge-claude-lean4-proofs-2026."
+  },
+  "evidence": [
+    {
+      "id": "c01-ev-mit-1",
+      "sourceId": "ea014-c01-mit-index",
+      "claimId": "c01-fact",
+      "originId": "mit-sutherland-2026-12-16-alpoge-verify",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Summary paragraph",
+      "quote": "Each project was built from the repository’s files in a sandbox, without errors, and for every proof file the challenge built from the published statement was checked against the solution by two comparison checkers and the solution rechecked by five kernels and\nlake comparator\n(\nthe eight checks\n): all 448 of these checks pass, and so do all 50 whole-closure replays by Lean’s kernel and lean4lean.",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c01-mit-alpoge-index.txt",
+      "sha256": "c6cc9f078eb0fa3a42010b1e45b97b0629b9b04c9fb0591b203953a584b47427"
+    },
+    {
+      "id": "c01-ev-mit-2",
+      "sourceId": "ea014-c01-mit-further",
+      "claimId": "c01-impact",
+      "originId": "mit-sutherland-2026-12-16-alpoge-verify",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Verification overview",
+      "quote": "Andrew Sutherland (MIT), checks run with Claude Code. Page last updated 2026-12-16 15:38 UTC. All checks have finished.",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c01-mit-alpoge-further.txt",
+      "sha256": "0262aa32024ef264b7ad5a5a288d40f509ec087a863648de329fec7bac33891a"
+    },
+    {
+      "id": "c01-ev-mit-3",
+      "sourceId": "ea014-c01-mit-index",
+      "claimId": "c01-limitation",
+      "originId": "mit-sutherland-2026-12-16-alpoge-verify",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Scope caveat",
+      "quote": "These checks show that Lean accepts proofs of the published statements. Whether those statements say what is intended is a separate question, not settled here.",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c01-mit-alpoge-index.txt",
+      "sha256": "c6cc9f078eb0fa3a42010b1e45b97b0629b9b04c9fb0591b203953a584b47427"
+    },
+    {
+      "id": "c01-ev-gh-1",
+      "sourceId": "ea014-c01-github-readme",
+      "claimId": "c01-impact",
+      "originId": "mit-sutherland-2026-12-16-alpoge-verify",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Opening overview",
+      "quote": "Every project was built, and every proof checked by several independent checkers, from this repository's files;",
+      "url": "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/main/README.md",
+      "artifact": "governance/evidence/ea014-20261221/sources/c01-github-sutherland-readme.txt",
+      "sha256": "f95157a2b33e7424fcc568a476bf2e71bd964a80be2f33d8b00ec59e493df452"
+    },
+    {
+      "id": "c01-ev-gh-2",
+      "sourceId": "ea014-c01-github-readme",
+      "claimId": "c01-limitation",
+      "originId": "mit-sutherland-2026-12-16-alpoge-verify",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "About the names (18 December 2026)",
+      "quote": "Of the 323,458 declarations that carry the dictionary's word in the files the proofs import, 111,528 share it with a declaration in another namespace whose statement differs from theirs in more than the names that occur in it.",
+      "url": "https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/main/README.md",
+      "artifact": "governance/evidence/ea014-20261221/sources/c01-github-sutherland-readme.txt",
+      "sha256": "f95157a2b33e7424fcc568a476bf2e71bd964a80be2f33d8b00ec59e493df452"
+    },
+    {
+      "id": "c01-ev-aiw-1",
+      "sourceId": "ea014-c01-aiweekly",
+      "claimId": "c01-fact",
+      "originId": "aiweekly-2026-12-17-sutherland-60-theorems",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead bullets",
+      "quote": "Andrew Sutherland's December 16 MIT page reports 60 further Alpöge-Anonymous-Claude theorems verified across eight independent kernels, with all 480 checks passing.",
+      "url": "https://aiweekly.co/alerts/sutherland-verifies-60-more-alpge-claude-theorems-in-lean",
+      "artifact": "governance/evidence/ea014-20261221/sources/c01-aiweekly-alpoge.txt",
+      "sha256": "a37f723c5ecececbca3bfed0c46ce87354b361fba3306349001f60aed5be521d"
+    },
+    {
+      "id": "c01-ev-aiw-2",
+      "sourceId": "ea014-c01-aiweekly",
+      "claimId": "c01-impact",
+      "originId": "aiweekly-2026-12-17-sutherland-60-theorems",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Significance summary",
+      "quote": "Eight independent kernels running on sixty AI-assisted theorems in one researcher's pass raises the publication bar for machine-generated mathematics without a comparable paper trail.",
+      "url": "https://aiweekly.co/alerts/sutherland-verifies-60-more-alpge-claude-theorems-in-lean",
+      "artifact": "governance/evidence/ea014-20261221/sources/c01-aiweekly-alpoge.txt",
+      "sha256": "a37f723c5ecececbca3bfed0c46ce87354b361fba3306349001f60aed5be521d"
+    },
+    {
+      "id": "c01-ev-clash-1",
+      "sourceId": "ea014-c01-clashreport",
+      "claimId": "c01-limitation",
+      "originId": "clashreport-2026-12-19-alpoge-apology",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead summary",
+      "quote": "Anthropic mathematician Levent Alpöge has apologized for sending out scrambled Lean code, saying Claude’s safeguards made it hard to clean up. He also said a key idea, “The Definition,” was withheld over cryptography concerns.",
+      "url": "https://clashreport.com/world/articles/alpoge-apologizes-for-scrambled-ai-proofs-citing-claude-s-own-safeguards-lxlyx175ztc",
+      "artifact": "governance/evidence/ea014-20261221/sources/c01-clashreport-alpoge.txt",
+      "sha256": "acae8581deb928b8ac90e022d3b5505d0c6df76c1bd9e4e511de4f4f0fd0d075"
+    }
+  ]
+}

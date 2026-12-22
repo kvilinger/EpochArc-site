@@ -1,0 +1,157 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-deepmind-mit-futuretech-ai-in-science-study-2026",
+  "subjectDigest": "26e96653ede99a967728e3c735cd24d142b7381b6395b200143253c7e989cf72",
+  "inputsDigest": "75dcb861d401ec9a26baa041bbc58d3cee859cac6c717e0167fe083701134924",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "google-mit-futuretech-ai-in-science-20261215",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c26-fact"
+  ],
+  "identity": {
+    "seriesId": "empirical-ai-in-science-workforce-studies",
+    "action": "google-deepmind-mit-futuretech-ai-in-science-early-insights-report",
+    "stage": "disclosed",
+    "dateBasis": "2026-12-15 official publication date on blog.google and Unite.AI coverage.",
+    "deduplicationReason": "Distinct Dec 15 empirical study of 1M+ scientific AI interactions and 1,647 scientist surveys; separate from Dec 9 OpenRouter general API telemetry report.",
+    "comparedEventIds": [
+      "openrouter-state-of-ai-2026-agents-report-2026",
+      "metr-anthropic-rd-acceleration-assessment-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "society",
+    "reason": "Core action is publishing large-scale empirical survey and telemetry evidence on how scientists worldwide adopt AI in research workflows."
+  },
+  "significance": {
+    "rationale": "L1 (0-impact): Landmark empirical baseline across 1M+ scientific AI interactions and 1,647 scientists, but a vendor-anchored observational measurement report rather than a new intervention or multi-platform 90-day controlled behavioral shift.",
+    "whyNotHigher": "L2-SOCIETY requires measured behavior change across >=2 independent populations observed >=90 days; usage telemetry comes from a single vendor (Google) and wave-2 global survey ran Oct 28–Dec 7 (~40 days).",
+    "whyNotLower": "Joint primary study by Google, Google DeepMind, and MIT FutureTech corroborated with nuanced methodological critique by Unite.AI.",
+    "comparisonEventIds": [
+      "openrouter-state-of-ai-2026-agents-report-2026",
+      "metr-anthropic-rd-acceleration-assessment-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SOCIETY",
+        "criteria": {
+          "measured_behavior_change": {
+            "value": null,
+            "rationale": "Surveyed scientists reported ~7.8h/week time savings and 65.5% pursuing previously impractical questions, but findings come from self-reports and Google-platform telemetry without independent third-party replication.",
+            "evidenceIds": [
+              "c26-ev-uni-1",
+              "c26-ev-uni-2"
+            ]
+          },
+          "independent_populations": {
+            "value": null,
+            "rationale": "While the Google-led study surveyed 637 US/UK scientists (wave 1) and 1,010 scientists across 71 countries (wave 2), independent third-party replication across unaffiliated platform populations has not been conducted.",
+            "evidenceIds": [
+              "c26-ev-uni-1"
+            ]
+          },
+          "observed_days": {
+            "value": 40,
+            "observedSince": "2026-10-28",
+            "observedUntil": "2026-12-07",
+            "rationale": "Global wave-2 survey ran Oct 28–Dec 7, 2026 (40 days), below the 90-day L2-SOCIETY threshold, and telemetry reflects observational snapshots rather than a 90-day longitudinal change audit.",
+            "evidenceIds": [
+              "c26-ev-uni-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "The study's sample counts and findings are confirmed across Google and Unite.AI, with clear agreement that verification and wet-lab execution remain bottlenecks.",
+    "evidenceIds": [
+      "c26-ev-goo-1",
+      "c26-ev-uni-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded; Unite.AI highlighted methodological limits of binary breadth metrics and vendor telemetry.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Product interaction telemetry reflects only Google's own platforms (Gemini and Antigravity); time-savings figures rely on scientist self-reports rather than randomized productivity measurements."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for google-deepmind-mit-futuretech-ai-in-science-study-2026."
+  },
+  "evidence": [
+    {
+      "id": "c26-ev-goo-1",
+      "sourceId": "ea014-c26-google-science",
+      "claimId": "c26-fact",
+      "originId": "google-mit-2026-12-15-ai-in-science",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Header summary",
+      "quote": "Google, Google DeepMind, and MIT FutureTech analyzed over 1 million scientific AI interactions, 185,000 Google Antigravity agentic scientific workflows, over 22,000 specialized AI models and tools, and surveyed more than 1,600 scientists.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c26-blog-google-science.txt",
+      "sha256": "057733becc66bd20062b18ed247f997c5e27fc8b58edc12b8e6df2cab1dc9965"
+    },
+    {
+      "id": "c26-ev-goo-2",
+      "sourceId": "ea014-c26-google-science",
+      "claimId": "c26-limitation",
+      "originId": "google-mit-2026-12-15-ai-in-science",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Field adoption variance",
+      "quote": "Still, adoption varies across fields: More formal and computational fields like computer science and mathematics use AI in up to 8 of 10 research tasks compared to just 3 of 10 for some lab-based fields like pharmacology and toxicology.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c26-blog-google-science.txt",
+      "sha256": "057733becc66bd20062b18ed247f997c5e27fc8b58edc12b8e6df2cab1dc9965"
+    },
+    {
+      "id": "c26-ev-uni-1",
+      "sourceId": "ea014-c26-uniteai-science",
+      "claimId": "c26-fact",
+      "originId": "uniteai-2026-12-15-google-mit-science",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Exact dataset breakdown",
+      "quote": "The evidence includes 1,025,266 de-identified Gemini science interactions, 186,525 Google Antigravity agent workflows and an inventory of 22,778 specialized AI models and tools. The first survey wave covered 637 scientists in the US and UK in July and August 2026; the second surveyed 1,010 scientists across 71 countries from October 28, 2026, to December 7, 2026.",
+      "url": "https://www.unite.ai/google-led-study-reports-ai-time-savings-and-verification-bottlenecks/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c26-uniteai-science.txt",
+      "sha256": "6a112830d89fb8fae584dc74f08c8aba8943cc59ff09b5f6b8940f7738291154"
+    },
+    {
+      "id": "c26-ev-uni-2",
+      "sourceId": "ea014-c26-uniteai-science",
+      "claimId": "c26-limitation",
+      "originId": "uniteai-2026-12-15-google-mit-science",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Breadth vs depth caveat",
+      "quote": "These figures measure breadth, not depth of automation: a single troubleshooting request and a full computational workflow can both count, and the analysis does not establish how well AI performs each task.",
+      "url": "https://www.unite.ai/google-led-study-reports-ai-time-savings-and-verification-bottlenecks/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c26-uniteai-science.txt",
+      "sha256": "6a112830d89fb8fae584dc74f08c8aba8943cc59ff09b5f6b8940f7738291154"
+    }
+  ]
+}

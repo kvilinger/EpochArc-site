@@ -1,0 +1,142 @@
+{
+  "id": "meta-muse-glimmer-1-5-local-30b-model-2026",
+  "slug": "meta-muse-glimmer-1-5-local-30b-model-2026",
+  "title": {
+    "en": "Meta Releases Apache 2.0 Muse Glimmer 1.5 (30B), Enabling Offline 1M-Context Multimodal Coding Agents on 32GB Consumer Hardware",
+    "zhHans": "Meta 以 Apache 2.0 开源 300 亿参数多模态模型 Muse Glimmer 1.5，可在 32GB 消费级设备离线运行百万上下文编程代理"
+  },
+  "searchSummary": {
+    "en": "On Dec 18, Meta released Muse Glimmer 1.5—a 29.6B dense multimodal (text, image, video) Apache 2.0 model with 1M+ context and quantization-aware NVFP4/INT4 builds targeting 32GB Macs and 24–32GB consumer GPUs—ranking #1 among sub-40B open-weight models in independent Artificial Analysis testing.",
+    "zhHans": "12 月 18 日，Meta 以 Apache 2.0 许可发布 29.6B 稠密多模态模型 Muse Glimmer 1.5（支持文本、图像与视频及超百万上下文），提供面向 32GB Mac 与单卡消费级 GPU 的量化版及投机解码草稿头，并在 Artificial Analysis 独立评测中位列 40B 以下开放权重模型榜首。"
+  },
+  "summary": {
+    "en": "On December 18, 2026, Meta Superintelligence Labs released Muse Glimmer 1.5 under the permissive Apache 2.0 license on Hugging Face and Meta's developer portal. Retaining its predecessor's ~30B dense architecture (29.6B parameters including its 1.8B ViT-G/14 perception encoder), version 1.5 adds native video input alongside text and images, extends context support to 1M+ tokens via 4-bit KV-cache quantization, and ships quantization-aware distilled NVFP4 and INT4 checkpoints paired with DFlash-2 speculative drafters for vLLM, llama.cpp, ExecuTorch, and Ollama. VentureBeat reported on December 20 that independent testing by Artificial Analysis ranked Muse Glimmer 1.5 as the highest-scoring open-weight model under 40 billion parameters, matching much larger open-weight peers on software engineering evaluations while running offline on consumer laptops and desktops.",
+    "zhHans": "2026 年 12 月 18 日，Meta Superintelligence Labs 以宽松的 Apache 2.0 协议在 Hugging Face 与 Meta 开发者门户发布 Muse Glimmer 1.5。该模型延续前代约 300 亿参数稠密架构（含 1.8B ViT-G/14 视觉编码器在内共 29.6B 参数），新增原生视频输入支持，借助 4-bit KV 缓存量化将上下文扩展至 100 万以上 Token，并随附经量化感知蒸馏的 NVFP4 与 INT4 权重及 DFlash-2 投机解码草稿模型，支持 vLLM、llama.cpp、ExecuTorch 与 Ollama 本地运行。VentureBeat 于 12 月 20 日报道指出，Artificial Analysis 的独立评测将 Muse Glimmer 1.5 列为 400 亿参数以下智能度最高的开放权重模型，在离线消费级笔记本与台式机上即可运行复杂编码代理。"
+  },
+  "narrative": {
+    "en": "Muse Glimmer 1.5 represents a sharp jump in local-first agentic capability within a single-device memory envelope: Meta cited an Artificial Analysis Intelligence Index v5.0.2 score of 34 (up from 6 for Muse Glimmer 1.0) and a jump from 4.4 to 74.1 on DeepSWE v1.1, while VentureBeat noted a score of 31 on the newer Artificial Analysis Intelligence Index v5.1 (ahead of sub-40B peers such as Qwen4-35B-A3B). Its Apache 2.0 licensing allows unrestricted commercial local deployment without sending proprietary source code to external cloud providers. However, VentureBeat noted it had not independently reproduced Meta's benchmarks or tested 1M-token local execution, pointed out that Meta filmed its offline MacBook Pro demo on a 64GB M5 Max machine rather than demonstrating full 1M-token speed on a standard 32GB M5 laptop, and the Hugging Face model card notes temporary setup patches are required until upstream engines merge native support.",
+    "zhHans": "Muse Glimmer 1.5 在单机显存与内存边界内实现了端侧代理能力的大幅跃升：Meta 披露其 Artificial Analysis 智能指数 v5.0.2 从 1.0 版的 6 分升至 34 分、DeepSWE v1.1 由 4.4 升至 74.1，VentureBeat 同时报道其在更新的 Artificial Analysis 智能指数 v5.1 取得 31 分（领先 Qwen4-35B-A3B 等 40B 以下同级模型）。Apache 2.0 许可使其可直接用于商业私有化与离线开发，避免专有代码外传云端。不过 VentureBeat 明确声明未独立复现 Meta 跑分或实测百万上下文运行，并指出 Meta 断网演示机实际配备 64GB 内存与 M5 Max 芯片，官方尚未公布标准 32GB M5 笔记本在装满 100 万 Token 上下文时的真实速度；Hugging Face 模型卡亦注明在上游推理引擎合入原生支持前仍需临时适配步骤。"
+  },
+  "date": "2026-12-18",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 3,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Apache 2.0 weights and NVFP4/INT4 quantizations bring top-ranked sub-40B multimodal coding and 1M-context agentic inference offline to consumer 24–32GB GPUs and 32GB Macs.",
+        "zhHans": "Apache 2.0 权重与 NVFP4/INT4 量化版本将 40B 以下排名第一的多模态编码与百万上下文代理推理带至 24–32GB 消费级显卡及 32GB Mac 的离线本地环境。"
+      },
+      "affectedGroups": [
+        "developers",
+        "consumers",
+        "businesses"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c09-meta-dev",
+        "ea014-c09-hf",
+        "ea014-c09-venturebeat"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c09-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c09-meta-dev",
+        "ea014-c09-hf",
+        "ea014-c09-venturebeat"
+      ],
+      "text": {
+        "en": "On December 18, 2026, Meta released Apache 2.0 open weights for Muse Glimmer 1.5 (29.6B dense multimodal parameters with text, image, video, and 1M+ context), which independent Artificial Analysis testing cited by VentureBeat ranked as the most intelligent open-weight model under 40B parameters.",
+        "zhHans": "2026 年 12 月 18 日，Meta 以 Apache 2.0 协议发布 29.6B 稠密多模态模型 Muse Glimmer 1.5（支持文本、图像、视频及超百万上下文）；VentureBeat 援引 Artificial Analysis 独立评测称其为 40B 参数以下智能度最高的开放权重模型。"
+      }
+    },
+    {
+      "id": "c09-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c09-meta-dev",
+        "ea014-c09-venturebeat"
+      ],
+      "text": {
+        "en": "Quantized Apache 2.0 checkpoints allow developers and businesses to run offline multimodal coding agents on single-GPU PCs and 32GB Apple Silicon laptops without cloud API fees or data egress.",
+        "zhHans": "量化后的 Apache 2.0 权重使开发者与企业无需云端 API 费用或代码出境，即可在单卡 PC 与 32GB Apple Silicon 笔记本上离线运行多模态编程代理。"
+      }
+    },
+    {
+      "id": "c09-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c09-hf",
+        "ea014-c09-venturebeat"
+      ],
+      "text": {
+        "en": "Meta filmed its offline demo on a 64GB M5 Max MacBook Pro without demonstrating full 1M-token execution speed on a 32GB base M5 machine, and upstream inference engines still require temporary setup steps for native support.",
+        "zhHans": "Meta 断网演示采用 64GB 内存 M5 Max 机型，尚未展示标准 32GB M5 设备满载百万上下文的实际速率，且主流推理引擎原生合入前仍需临时配置。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea014-c09-meta-dev",
+      "supports": [
+        "c09-fact",
+        "c09-impact"
+      ]
+    },
+    {
+      "sourceId": "ea014-c09-hf",
+      "supports": [
+        "c09-fact",
+        "c09-limitation",
+        "c09-impact"
+      ]
+    },
+    {
+      "sourceId": "ea014-c09-venturebeat",
+      "supports": [
+        "c09-fact",
+        "c09-impact",
+        "c09-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "meta-muse-spark-open-2026",
+    "meta-muse-ember-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "reviewedAt": "2026-12-21",
+    "lastSourceCheckAt": "2026-12-21",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea014-20261221/meta-muse-glimmer-1-5-local-30b-model-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-21",
+        "changeType": "created",
+        "summary": "EA-014 v2.4 staging event created and independently audited by antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2"
+      }
+    ],
+    "publishedAt": "2026-12-21"
+  }
+}

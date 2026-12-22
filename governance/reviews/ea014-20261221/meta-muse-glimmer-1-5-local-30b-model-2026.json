@@ -1,0 +1,205 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "meta-muse-glimmer-1-5-local-30b-model-2026",
+  "subjectDigest": "75142e07f64834eb0028f8f8125769c79eeed3cf87e4fcc52a5bae757fbea0c4",
+  "inputsDigest": "58ab92a2c060a76bc22c5fb5951448cc27fe78ff4025fa01192f0dc13b97b6ff",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "meta-muse-glimmer-1-5-20261218",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c09-fact"
+  ],
+  "identity": {
+    "seriesId": "meta-muse-local-models",
+    "action": "meta-muse-glimmer-1-5-apache-2-release",
+    "stage": "available",
+    "dateBasis": "2026-12-18 official release date confirmed by Meta for Developers and VentureBeat coverage.",
+    "deduplicationReason": "Distinct Dec 18 Muse Glimmer 1.5 Apache 2.0 30B local multimodal upgrade; separate from earlier Muse Spark Open and Muse Ember releases.",
+    "comparedEventIds": [
+      "meta-muse-spark-open-2026",
+      "meta-muse-ember-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is releasing a local-deployment Apache 2.0 open-weight multimodal product model for consumer GPUs and Macs."
+  },
+  "significance": {
+    "rationale": "L1: Strong Apache 2.0 local multimodal release with independent Artificial Analysis leadership under 40B, but launched Dec 18 without >=2 unaffiliated production organization deployments verified yet.",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires >=2 unaffiliated production organizations adopting the release; too early as of Dec 21.",
+    "whyNotLower": "Verified Apache 2.0 weights on Hugging Face paired with independent Artificial Analysis ranking cited by VentureBeat.",
+    "comparisonEventIds": [
+      "meta-muse-spark-open-2026",
+      "meta-muse-ember-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Apache 2.0 30B 1M-context multimodal weights runnable offline on 32GB consumer laptops and single 24–32GB GPUs.",
+            "evidenceIds": [
+              "c09-ev-meta-1",
+              "c09-ev-vb-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "Released Dec 18; >=2 unaffiliated enterprise production deployments are not yet documented.",
+            "evidenceIds": [
+              "c09-ev-vb-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c09-ev-meta-1",
+        "c09-ev-hf-1",
+        "c09-ev-vb-1"
+      ],
+      "observedSince": "2026-12-18",
+      "observedUntil": "2026-12-21",
+      "baseline": "Prior sub-40B local open models trailed larger cloud models substantially on multi-step coding and 1M-context agentic tasks.",
+      "outcome": "Meta published Apache 2.0 Muse Glimmer 1.5 (29.6B) with NVFP4/INT4 quantizations, ranked #1 under 40B by Artificial Analysis for offline laptop/desktop agent execution.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Apache 2.0 release, local hardware targeting, and Artificial Analysis sub-40B ranking are independently corroborated; 32GB full-context latency remains untested publicly.",
+    "evidenceIds": [
+      "c09-ev-meta-1",
+      "c09-ev-vb-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Model card lists a 2026-02-28 knowledge cutoff and notes temporary getting-started workarounds until upstream inference engines add native support; 32GB 1M-token speed is unmeasured in Meta's public demo."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for meta-muse-glimmer-1-5-local-30b-model-2026."
+  },
+  "evidence": [
+    {
+      "id": "c09-ev-meta-1",
+      "sourceId": "ea014-c09-meta-dev",
+      "claimId": "c09-impact",
+      "originId": "meta-2026-12-18-muse-glimmer-1-5",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "License & deployment section",
+      "quote": "Download the weights under Apache 2.0, then fine-tune, quantize and deploy anywhere, from a supported GPU to a compatible Mac.",
+      "url": "https://dev.meta.ai/models/muse-glimmer",
+      "artifact": "governance/evidence/ea014-20261221/sources/c09-meta-muse-glimmer.txt",
+      "sha256": "d660682ea1b21d0155c5f80afa99c254a61cba9f7aeb2918b26af6ccfab96281"
+    },
+    {
+      "id": "c09-ev-meta-2",
+      "sourceId": "ea014-c09-meta-dev",
+      "claimId": "c09-fact",
+      "originId": "meta-2026-12-18-muse-glimmer-1-5",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Headline intro",
+      "quote": "Introducing Muse Glimmer 1.5, a 30-billion-parameter dense multimodal language model that delivers best-in-class, agentic and coding performance on a Mac or PC with a single consumer GPU",
+      "url": "https://dev.meta.ai/models/muse-glimmer",
+      "artifact": "governance/evidence/ea014-20261221/sources/c09-meta-muse-glimmer.txt",
+      "sha256": "d660682ea1b21d0155c5f80afa99c254a61cba9f7aeb2918b26af6ccfab96281"
+    },
+    {
+      "id": "c09-ev-hf-1",
+      "sourceId": "ea014-c09-hf",
+      "claimId": "c09-fact",
+      "originId": "meta-2026-12-18-muse-glimmer-1-5",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Model overview",
+      "quote": "Muse Glimmer 1.5  is a 30-billion-parameter causal language model with a dedicated perception encoder, designed for agentic workflows and coding, with an emphasis on efficient local deployment.",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+      "artifact": "governance/evidence/ea014-20261221/sources/c09-hf-muse-glimmer.txt",
+      "sha256": "37187f2333efa21146cc71618d35ece6ac5dd5b34d57c9879cb420ed39c98865"
+    },
+    {
+      "id": "c09-ev-hf-2",
+      "sourceId": "ea014-c09-hf",
+      "claimId": "c09-limitation",
+      "originId": "meta-2026-12-18-muse-glimmer-1-5",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Getting started note",
+      "quote": "Until native Muse Glimmer 1.5 support lands in upstream engines, see the",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+      "artifact": "governance/evidence/ea014-20261221/sources/c09-hf-muse-glimmer.txt",
+      "sha256": "37187f2333efa21146cc71618d35ece6ac5dd5b34d57c9879cb420ed39c98865"
+    },
+    {
+      "id": "c09-ev-vb-1",
+      "sourceId": "ea014-c09-venturebeat",
+      "claimId": "c09-fact",
+      "originId": "venturebeat-2026-12-20-muse-glimmer-1-5",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Benchmark comparison",
+      "quote": "In fact, Meta’s new model outperforms several rivals more than 30 times its size on measures of overall intelligence, and effectively matches the coding capabilities of the world’s highest-ranked open-weight AI model, China’s Kimi K3.1 Pro, on one particularly demanding software engineering evaluation — despite containing roughly 93 times fewer parameters.",
+      "url": "https://venturebeat.com/technology/metas-muse-glimmer-1-5-brings-offline-ai-coding-agents-to-a-32gb-macbook-pro-and-high-end-windows-pcs",
+      "artifact": "governance/evidence/ea014-20261221/sources/c09-venturebeat-muse.txt",
+      "sha256": "08d35b96416a1dc3d2218410fa337a7abb0d3c4ec865ac9f3b460a50479ed2e4"
+    },
+    {
+      "id": "c09-ev-vb-2",
+      "sourceId": "ea014-c09-venturebeat",
+      "claimId": "c09-limitation",
+      "originId": "venturebeat-2026-12-20-muse-glimmer-1-5",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Hardware caveat",
+      "quote": "The company hasn’t shown how quickly the 32GB M5 configuration could complete the same assignment with a million tokens loaded.",
+      "url": "https://venturebeat.com/technology/metas-muse-glimmer-1-5-brings-offline-ai-coding-agents-to-a-32gb-macbook-pro-and-high-end-windows-pcs",
+      "artifact": "governance/evidence/ea014-20261221/sources/c09-venturebeat-muse.txt",
+      "sha256": "08d35b96416a1dc3d2218410fa337a7abb0d3c4ec865ac9f3b460a50479ed2e4"
+    },
+    {
+      "id": "c09-ev-vb-3",
+      "sourceId": "ea014-c09-venturebeat",
+      "claimId": "c09-impact",
+      "originId": "venturebeat-2026-12-20-muse-glimmer-1-5",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Enterprise offline pitch",
+      "quote": "A developer could have an agent inspect proprietary software, propose a fix and run tests without sending the code to an outside AI provider or running up a bill for each attempt.",
+      "url": "https://venturebeat.com/technology/metas-muse-glimmer-1-5-brings-offline-ai-coding-agents-to-a-32gb-macbook-pro-and-high-end-windows-pcs",
+      "artifact": "governance/evidence/ea014-20261221/sources/c09-venturebeat-muse.txt",
+      "sha256": "08d35b96416a1dc3d2218410fa337a7abb0d3c4ec865ac9f3b460a50479ed2e4"
+    }
+  ]
+}

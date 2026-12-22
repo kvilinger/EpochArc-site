@@ -1,0 +1,171 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "openai-voyager-gpt-ada-frontier-access-2026",
+  "subjectDigest": "ec9249beef931c0c014aad41ab8ea975b9f155b04ec4224109390b905c40b48b",
+  "inputsDigest": "c73f8b90451b6eb721d4bb53092a0b14edcc39b6c990a5c19960d25a34a75ba6",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "openai-voyager-gpt-ada-20261221",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c03-fact"
+  ],
+  "identity": {
+    "seriesId": "openai-frontier-partner-models",
+    "action": "openai-voyager-program-and-gpt-ada-announcement",
+    "stage": "announced",
+    "dateBasis": "2026-12-21 publication date on openai.com/index/gpt-ada-physics/ and Unite.AI launch coverage.",
+    "deduplicationReason": "Distinct Dec 21 invite-only Voyager access program and GPT-Ada model debut, separate from Dec 11 general GPT-6.3 Astra release.",
+    "comparedEventIds": [
+      "openai-gpt-6-3-astra-2026",
+      "openai-scientific-results-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is unveiling an unreleased frontier model (GPT-Ada) and partner research program targeting chip architecture design, kernel optimization, and physics."
+  },
+  "significance": {
+    "rationale": "L1 (0-impact): Invite-only announcement of an unreleased model whose headline silicon, kernel, and physics claims are self-reported or un-peer-reviewed as of December 21.",
+    "whyNotHigher": "L2-CAPABILITY requires independent replication; GPT-Ada is gated to select partners with no independent benchmark replication or peer-reviewed physics confirmation.",
+    "whyNotLower": "Primary official OpenAI launch naming a new post-Astra frontier model tier with named enterprise partners and two accompanying physics preprints.",
+    "comparisonEventIds": [
+      "openai-gpt-6-3-astra-2026",
+      "openai-scientific-results-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-CAPABILITY",
+        "criteria": {
+          "previously_infeasible_task": {
+            "value": null,
+            "rationale": "64-bit out-of-order RISC-V RTL generation and M-theory/QFT preprints are promising but unverified externally.",
+            "evidenceIds": [
+              "c03-ev-oai-2",
+              "c03-ev-phys-1"
+            ]
+          },
+          "comparable_baseline": {
+            "value": true,
+            "rationale": "OpenAI compared GPT-Ada (5.0x reference core throughput) against GPT-6.3 Astra (2.1x) on the same RISC-V specification.",
+            "evidenceIds": [
+              "c03-ev-unite-1"
+            ]
+          },
+          "independent_replication": {
+            "value": false,
+            "rationale": "GPT-Ada is unreleased to the public and no independent replication of its silicon or physics claims exists as of Dec 21.",
+            "evidenceIds": [
+              "c03-ev-unite-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "debated",
+    "reason": "The announcement of Voyager and GPT-Ada is verified, while capability claims remain self-reported and commercial gating has sparked early industry pushback.",
+    "evidenceIds": [
+      "c03-ev-oai-1",
+      "c03-ev-unite-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Unite.AI reported that some potential corporate customers described lab-gated bespoke proposals for unreleased frontier models as coercive.",
+    "evidenceIds": [
+      "c03-ev-unite-2"
+    ]
+  },
+  "limitations": [
+    "All RISC-V RTL and GPU-kernel figures come solely from OpenAI's announcement without independent replication; the two physics preprints were posted Dec 21 without peer review."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for openai-voyager-gpt-ada-frontier-access-2026."
+  },
+  "evidence": [
+    {
+      "id": "c03-ev-oai-1",
+      "sourceId": "ea014-c03-openai-voyager",
+      "claimId": "c03-fact",
+      "originId": "openai-2026-12-21-voyager",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Program overview",
+      "quote": "We’re introducing OpenAI Voyager, a new program that brings companies and research organizations closer to the AI frontier. To help partners achieve transformative results on their most important projects, we’ll give them access to emerging AI capabilities and work alongside them to develop entirely new ones, including some that may be unique to each partnership.",
+      "url": "https://openai.com/index/voyager/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c03-openai-voyager.txt",
+      "sha256": "7a68b1a1537646c40fc0f271874dd5a00c8e3ef83178c37aa770c0e6b6a64fb9"
+    },
+    {
+      "id": "c03-ev-oai-2",
+      "sourceId": "ea014-c03-openai-voyager",
+      "claimId": "c03-limitation",
+      "originId": "openai-2026-12-21-voyager",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "RISC-V evaluation",
+      "quote": "We used electronic design automation (EDA) tools throughout the process to check the designs and estimate their performance. To verify that each core worked as intended, we compared behavior in simulation against Spike, a RISC‑V reference simulator. At maximum reasoning effort, 90% of designs from our model met all three criteria, outperforming the reference core on every held-out workload.",
+      "url": "https://openai.com/index/voyager/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c03-openai-voyager.txt",
+      "sha256": "7a68b1a1537646c40fc0f271874dd5a00c8e3ef83178c37aa770c0e6b6a64fb9"
+    },
+    {
+      "id": "c03-ev-phys-1",
+      "sourceId": "ea014-c03-openai-physics",
+      "claimId": "c03-fact",
+      "originId": "openai-2026-12-21-voyager",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraph",
+      "quote": "Accelerating scientific discovery is one of the most promising ways AI could benefit humanity. In two new preprints, physicists describe how they used GPT‑Ada, the first model available through the\nOpenAI Voyager\n⁠\nprogram, to make progress on problems that physicists have pursued for decades.",
+      "url": "https://openai.com/index/gpt-ada-physics/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c03-openai-gpt-ada-physics.txt",
+      "sha256": "19c2d899d136d8d8c9922cb11a2a01fb2bf7c499e08a8289010163c4169fe562"
+    },
+    {
+      "id": "c03-ev-unite-1",
+      "sourceId": "ea014-c03-uniteai",
+      "claimId": "c03-fact",
+      "originId": "uniteai-2026-12-21-openai-voyager",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Benchmark details",
+      "quote": "Passing designs achieved an average estimated throughput of 5.0 times the reference core, expressed in instructions per second, compared with 2.1 times for GPT-6.3 Astra.",
+      "url": "https://www.unite.ai/openai-launches-voyager-for-select-access-to-unreleased-models/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c03-uniteai-voyager.txt",
+      "sha256": "387f86a2b0156f4708bd1388f5fd87d55607bd3ec7dcd3a24177971ec4eb7e1b"
+    },
+    {
+      "id": "c03-ev-unite-2",
+      "sourceId": "ea014-c03-uniteai",
+      "claimId": "c03-limitation",
+      "originId": "uniteai-2026-12-21-openai-voyager",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Key takeaways",
+      "quote": "Potential customers called the proposals coercive because labs would decide who gets frontier intelligence and at what price.",
+      "url": "https://www.unite.ai/openai-launches-voyager-for-select-access-to-unreleased-models/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c03-uniteai-voyager.txt",
+      "sha256": "387f86a2b0156f4708bd1388f5fd87d55607bd3ec7dcd3a24177971ec4eb7e1b"
+    }
+  ]
+}

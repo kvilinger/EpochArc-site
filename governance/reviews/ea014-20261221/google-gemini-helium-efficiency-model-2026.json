@@ -1,0 +1,190 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-gemini-helium-efficiency-model-2026",
+  "subjectDigest": "4d6c862d777a17fceb8bb74536121e35af2cb4ebd86f3d9a13512840613bd3da",
+  "inputsDigest": "5b5c7345b2e9a04a445bf8445a5b04d3158c3d6975b3ef46e2625d728b88dfc5",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "google-gemini-helium-20261218",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c10-fact"
+  ],
+  "identity": {
+    "seriesId": "google-gemini-workhorse-models",
+    "action": "google-gemini-helium-launch-replacing-hydrogen",
+    "stage": "available",
+    "dateBasis": "2026-12-18 official publication date on blog.google, VentureBeat, and 9to5Google.",
+    "deduplicationReason": "Distinct Dec 18 Gemini Helium release superseding Nov 12 Gemini 4 Hydrogen with new simplified naming and minimal thinking tier.",
+    "comparedEventIds": [
+      "google-gemini-4-hydrogen-2026",
+      "google-gemini-4-neon-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is launching a new workhorse production API and consumer app model tier replacing Gemini Hydrogen."
+  },
+  "significance": {
+    "rationale": "L1: Rapid five-week efficiency upgrade to Google's high-volume execution tier with restored minimal thinking, but an iterative successor without >=2 unaffiliated enterprise production workflow transitions yet.",
+    "whyNotHigher": "L2-PRODUCT requires a new workflow deployed across >=2 unaffiliated organizations; Helium is a faster, more token-efficient successor within the existing Gemini stack.",
+    "whyNotLower": "Direct global rollout across Gemini API, AI Studio, Gemini app, and Search corroborated by Google, VentureBeat, and 9to5Google.",
+    "comparisonEventIds": [
+      "google-gemini-4-hydrogen-2026",
+      "google-gemini-4-neon-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT",
+        "criteria": {
+          "new_workflow": {
+            "value": false,
+            "rationale": "Optimizes token efficiency and latency for existing coding and subagent workflows rather than creating a new workflow class.",
+            "evidenceIds": [
+              "c10-ev-goo-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "Launched Dec 18; external enterprise migration counts are not yet documented.",
+            "evidenceIds": [
+              "c10-ev-vb-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "economic_disruption",
+      "observation": "observed",
+      "evidenceIds": [
+        "c10-ev-goo-1",
+        "c10-ev-vb-1",
+        "c10-ev-9to5-1"
+      ],
+      "observedSince": "2026-12-18",
+      "observedUntil": "2026-12-21",
+      "baseline": "Gemini 4 Hydrogen lacked a minimal thinking tier and used more output tokens at $1.50/$7.50 pricing.",
+      "outcome": "Gemini Helium shipped globally at $1.50/$7.50 matching Hydrogen's intelligence with >40% fewer output tokens and five thinking levels including minimal.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Rollout, pricing, and benchmark upgrades are confirmed across official and tech-press sources, with independent analysts noting xhigh verbosity trade-offs.",
+    "evidenceIds": [
+      "c10-ev-goo-1",
+      "c10-ev-vb-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Live coding cost reductions (20%–30%) and edit-revert drops (40%) are Google internal test metrics; independent analyst pricing caveats at xhigh tier remain active."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for google-gemini-helium-efficiency-model-2026."
+  },
+  "evidence": [
+    {
+      "id": "c10-ev-goo-1",
+      "sourceId": "ea014-c10-google",
+      "claimId": "c10-fact",
+      "originId": "google-2026-12-18-gemini-helium",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Comparison paragraph",
+      "quote": "Compared to Gemini Hydrogen, Helium delivers stronger performance with lower latency and cost. At its default thinking setting, it matches Hydrogen’s top intelligence score while using over 40% fewer output tokens.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-helium/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c10-google-gemini-helium.txt",
+      "sha256": "f449bf197eb2020f8714e02fd6531cf7b296bceb1866ed09b9c0023e4bdae9d1"
+    },
+    {
+      "id": "c10-ev-goo-2",
+      "sourceId": "ea014-c10-google",
+      "claimId": "c10-impact",
+      "originId": "google-2026-12-18-gemini-helium",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Pricing & rollout",
+      "quote": "Helium is priced at $1.50 per million input tokens and $7.50 per million output tokens, with a 1 million-token context window.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-helium/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c10-google-gemini-helium.txt",
+      "sha256": "f449bf197eb2020f8714e02fd6531cf7b296bceb1866ed09b9c0023e4bdae9d1"
+    },
+    {
+      "id": "c10-ev-goo-3",
+      "sourceId": "ea014-c10-google",
+      "claimId": "c10-limitation",
+      "originId": "google-2026-12-18-gemini-helium",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Internal live coding",
+      "quote": "And in our internal live coding tests, it lowers estimated costs by 20% to 30% at medium thinking and completes coding turns up to two times faster at xhigh.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-helium/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c10-google-gemini-helium.txt",
+      "sha256": "f449bf197eb2020f8714e02fd6531cf7b296bceb1866ed09b9c0023e4bdae9d1"
+    },
+    {
+      "id": "c10-ev-vb-1",
+      "sourceId": "ea014-c10-venturebeat",
+      "claimId": "c10-impact",
+      "originId": "venturebeat-2026-12-18-gemini-helium",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Minimal thinking tier",
+      "quote": "The most practical engineering change for developers is the reintroduction of a minimal thinking level via the Gemini API, which Google describes as near-off thinking.",
+      "url": "https://venturebeat.com/technology/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second",
+      "artifact": "governance/evidence/ea014-20261221/sources/c10-venturebeat-helium.txt",
+      "sha256": "4a4554992bf6246257f6735a4e1dbfc0dee43e0a7785b98739195a4dc132eae4"
+    },
+    {
+      "id": "c10-ev-vb-2",
+      "sourceId": "ea014-c10-venturebeat",
+      "claimId": "c10-limitation",
+      "originId": "venturebeat-2026-12-18-gemini-helium",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Cost caveat",
+      "quote": "reveals a nuanced trade-off: while Helium leads its immediate class in raw intelligence and speed per token, its verbosity at top reasoning tiers can still make it pricier-per-completed  task than OpenAI’s GPT-6.2 Sol.",
+      "url": "https://venturebeat.com/technology/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second",
+      "artifact": "governance/evidence/ea014-20261221/sources/c10-venturebeat-helium.txt",
+      "sha256": "4a4554992bf6246257f6735a4e1dbfc0dee43e0a7785b98739195a4dc132eae4"
+    },
+    {
+      "id": "c10-ev-9to5-1",
+      "sourceId": "ea014-c10-9to5google",
+      "claimId": "c10-fact",
+      "originId": "9to5google-2026-12-18-gemini-helium",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Benchmark note",
+      "quote": "v5.1, Helium scores 55 at its xhigh thinking level compared to Hydrogen’s 50.",
+      "url": "https://9to5google.com/2026/12/18/gemini-helium/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c10-9to5google-helium.txt",
+      "sha256": "c0d54428f2618a825c96cb6321770f2eac47dfbff29ac7a53743adf94d2de4f0"
+    }
+  ]
+}

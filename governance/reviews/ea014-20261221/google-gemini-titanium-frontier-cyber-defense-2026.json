@@ -1,0 +1,207 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-gemini-titanium-frontier-cyber-defense-2026",
+  "subjectDigest": "e1516df2487e7c497b2e1da1acc0fbf6fa885ad57cecdbc1ffb64d4c983d1343",
+  "inputsDigest": "5fe69a12dc526ee91d8868d5741f2bddea2919dd032d6ada8b54794f2df32e63",
+  "evidenceCutoff": "2026-12-21",
+  "runId": "latest-data-full-2026-12-21",
+  "candidateId": "google-gemini-titanium-cyber-20261216",
+  "runDigest": "919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-xhigh",
+  "reviewedBy": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "65a877af-8cb9-430c-b1f4-7845c62687f2",
+  "reviewerModel": "gemini-4-neon-xhigh",
+  "coreFactClaimIds": [
+    "c19-fact"
+  ],
+  "identity": {
+    "seriesId": "restricted-frontier-cyber-defense-models",
+    "action": "google-gemini-titanium-fairwind-beacon-launch",
+    "stage": "preview",
+    "dateBasis": "2026-12-16 official launch date on blog.google, corroborated by Impress Watch (Dec 17) and ScanNetSecurity (Dec 21).",
+    "deduplicationReason": "Distinct Dec 16 dedicated frontier cybersecurity model (Gemini Titanium) and Fairwind Beacon tier; separate from Nov 5 OpenAI GPT-6 Cyber and Nov 10 Gemini 4 Carbon.",
+    "comparedEventIds": [
+      "openai-gpt6-cyber-restricted-launch-2026",
+      "google-gemini-4-carbon-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is deploying a dual-use frontier cybersecurity defense model under a specialized vetted-access safety program (Fairwind Beacon)."
+  },
+  "significance": {
+    "rationale": "L1: Major restricted cyber-defense model rollout with compelling Chromium and Wiz results, but Chrome, Mandiant, and Wiz sit within Google's own ecosystem while external security vendors are currently documented in partner evaluation rather than >=2 confirmed unaffiliated production rollouts.",
+    "whyNotHigher": "L2-SAFETY-PRACTICE requires >=2 unaffiliated production organizations confirmed deploying the practice/model; Wiz is grouped inside Google's internal rollout alongside Chrome and Mandiant, while external Fairwind Beacon vendors (CrowdStrike, Palo Alto, Fortinet, Zscaler, etc.) are cited in testing/evaluation.",
+    "whyNotLower": "Verified primary DeepMind launch corroborated by Impress Watch and ScanNetSecurity.",
+    "comparisonEventIds": [
+      "openai-gpt6-cyber-restricted-launch-2026",
+      "uk-aisi-kimi-k31-pro-cyber-ranges-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY-PRACTICE",
+        "criteria": {
+          "new_safety_practice": {
+            "value": true,
+            "rationale": "Introduces Fairwind Beacon vetted-access tier for a dedicated 7-domain frontier cybersecurity defense model.",
+            "evidenceIds": [
+              "c19-ev-goo-1",
+              "c19-ev-net-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "entityIds": [],
+            "rationale": "Chrome, Mandiant, and Wiz sit inside Google's rollout; external Fairwind Beacon partners (CrowdStrike, Palo Alto Networks, Fortinet, Zscaler, etc.) are documented as testing/evaluation partners rather than >=2 confirmed unaffiliated production deployments as of Dec 21.",
+            "evidenceIds": [
+              "c19-ev-imp-1",
+              "c19-ev-net-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "risk_creation",
+      "observation": "observed",
+      "evidenceIds": [
+        "c19-ev-goo-2",
+        "c19-ev-imp-1",
+        "c19-ev-net-1"
+      ],
+      "observedSince": "2026-12-16",
+      "observedUntil": "2026-12-21",
+      "baseline": "General-purpose models missed cross-component Chromium C++ flaws and required 370+ agent-hours on Wiz's test environment without critical findings.",
+      "outcome": "Gemini Titanium uncovered 140 unknown Chromium flaws via CodeMender, yielded 100+ zero-day reports in 48 hours across five research teams, and enabled Wiz's production rollout under Fairwind Beacon gating.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "The restricted launch, Fairwind Beacon tier, and partner testing details are confirmed; external zero-day CVE publications remain pending coordinated disclosure.",
+    "evidenceIds": [
+      "c19-ev-goo-1",
+      "c19-ev-imp-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No active factual dispute recorded.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "VentureBeat returned HTTP 429 and DataCamp returned HTTP 403 during strict-TLS archiving; independent press corroboration is archived from Japanese outlets Impress Watch and ScanNetSecurity alongside Google's primary post."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for google-gemini-titanium-frontier-cyber-defense-2026."
+  },
+  "evidence": [
+    {
+      "id": "c19-ev-goo-1",
+      "sourceId": "ea014-c19-google",
+      "claimId": "c19-fact",
+      "originId": "google-2026-12-16-gemini-titanium",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening announcement",
+      "quote": "Today, we’re introducing Gemini Titanium, our frontier cybersecurity model with state-of-the-art performance for cyber defense. Titanium is available to approved partners through the new Fairwind Beacon tier — a dedicated, more tightly governed tier requiring additional vetting and the strongest security controls within the\nFairwind Program\n, our cyber defense program for trusted partners.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c19-google-titanium.txt",
+      "sha256": "ce11dcaee064f8be102747cf895a126ac3c4cb9091172ef6fb26b1fbe7052b5e"
+    },
+    {
+      "id": "c19-ev-goo-2",
+      "sourceId": "ea014-c19-google",
+      "claimId": "c19-impact",
+      "originId": "google-2026-12-16-gemini-titanium",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Chromium CodeMender results",
+      "quote": "Titanium discovered 5x more verified vulnerabilities than competing models in its class and demonstrated deeper root-cause reasoning across Chromium's multi-process architecture — discovering cross-component flaws that earlier models missed, including 140 previously unknown vulnerabilities. For patching, Titanium generated higher-quality patches than other leading models tested in over 97% of cases.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c19-google-titanium.txt",
+      "sha256": "ce11dcaee064f8be102747cf895a126ac3c4cb9091172ef6fb26b1fbe7052b5e"
+    },
+    {
+      "id": "c19-ev-goo-3",
+      "sourceId": "ea014-c19-google",
+      "claimId": "c19-limitation",
+      "originId": "google-2026-12-16-gemini-titanium",
+      "accessedAt": "2026-12-21",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Wiz pentest paragraph",
+      "quote": "Titanium chained a previously unknown and buried route in a JavaScript file through an internal proxy allowlist bypass that enabled unauthenticated cloud access — going from initial clue to full bypass in just 15 minutes within a single run on a target, whereas 370+ prior agent-hours had found zero critical findings.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "artifact": "governance/evidence/ea014-20261221/sources/c19-google-titanium.txt",
+      "sha256": "ce11dcaee064f8be102747cf895a126ac3c4cb9091172ef6fb26b1fbe7052b5e"
+    },
+    {
+      "id": "c19-ev-imp-1",
+      "sourceId": "ea014-c19-impress",
+      "claimId": "c19-impact",
+      "originId": "impress-2026-12-17-gemini-titanium",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Wiz production rollout",
+      "quote": "これらの結果を踏まえ、Wizは進行中のRed Agentの拡張と、Scan for Goodプログラムにおいて、本番ワークフローへのTitaniumの導入を進めている。",
+      "url": "https://www.watch.impress.co.jp/docs/news/2165491.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c19-impress-titanium.txt",
+      "sha256": "02a730b5866e482971b4ad7a9b2fe32378c0628940145f031223c7e0fed2f45c"
+    },
+    {
+      "id": "c19-ev-imp-2",
+      "sourceId": "ea014-c19-impress",
+      "claimId": "c19-fact",
+      "originId": "impress-2026-12-17-gemini-titanium",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "External researchers & pricing",
+      "quote": "研究者らはTitaniumを使用してインターネット上の重要なシステムにおいて100件以上のゼロデイ脆弱性を発見し、報告したという。このすべての発見事項については、責任ある開示の手続きが進められている。",
+      "url": "https://www.watch.impress.co.jp/docs/news/2165491.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c19-impress-titanium.txt",
+      "sha256": "02a730b5866e482971b4ad7a9b2fe32378c0628940145f031223c7e0fed2f45c"
+    },
+    {
+      "id": "c19-ev-net-1",
+      "sourceId": "ea014-c19-netsecurity",
+      "claimId": "c19-fact",
+      "originId": "scannetsecurity-2026-12-21-gemini-titanium",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Pricing & Beacon tier",
+      "quote": "一部のパートナーはすでにAPI経由で利用しており、料金は入力100万トークンあたり6ドル、出力100万トークンあたり30ドルです。",
+      "url": "https://s.netsecurity.ne.jp/article/2026/12/21/57105.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c19-netsecurity-titanium.txt",
+      "sha256": "34dea8acd74aa18e10cd0a47a848a49773bd352d905b8232c28c17b69a05ec11"
+    },
+    {
+      "id": "c19-ev-net-2",
+      "sourceId": "ea014-c19-netsecurity",
+      "claimId": "c19-limitation",
+      "originId": "scannetsecurity-2026-12-21-gemini-titanium",
+      "accessedAt": "2026-12-21",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Prompt injection & partners",
+      "quote": "CrowdStrike、Palo Alto Networks、Fortinet、Zscalerなどのセキュリティ企業もパートナーとして検証に参加しています。",
+      "url": "https://s.netsecurity.ne.jp/article/2026/12/21/57105.html",
+      "artifact": "governance/evidence/ea014-20261221/sources/c19-netsecurity-titanium.txt",
+      "sha256": "34dea8acd74aa18e10cd0a47a848a49773bd352d905b8232c28c17b69a05ec11"
+    }
+  ]
+}

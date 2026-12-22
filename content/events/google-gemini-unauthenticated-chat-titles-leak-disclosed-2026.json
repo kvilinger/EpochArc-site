@@ -1,0 +1,131 @@
+{
+  "id": "google-gemini-unauthenticated-chat-titles-leak-disclosed-2026",
+  "slug": "google-gemini-unauthenticated-chat-titles-leak-disclosed-2026",
+  "title": {
+    "en": "Security Researcher Discloses Patched Google Gemini Flaw That Streamed Strangers' Live Chat Titles Without Login ($31,337 Bounty)",
+    "zhHans": "安全研究员披露 Google Gemini 已修复严重隐私漏洞：无需登录即可实时监听陌生用户聊天标题（获 31,337 美元赏金）"
+  },
+  "searchSummary": {
+    "en": "On Dec 19, researcher Paul Koeck disclosed a patched Google Gemini web vulnerability where misconfigured Punctual notification permissions streamed live cross-account chat titles, IDs, and stable pseudonymous user tokens to unauthenticated browsers; Google fixed it Nov 19 and paid a $31,337 bounty.",
+    "zhHans": "12 月 19 日，安全研究员 Paul Koeck 公开一项已修复的 Google Gemini 网页端漏洞：后台通知服务 Punctual 权限错配致未登录浏览器可实时订阅跨账户聊天标题、对话 ID 及稳定匿名用户标识；Google 已于 11 月 19 日修复并授予 31,337 美元漏洞赏金。"
+  },
+  "summary": {
+    "en": "On December 19, 2026, Vienna-based security researcher Paul Koeck published a technical write-up disclosing a privacy vulnerability in Google Gemini's web application (`gemini.google.com`) that allowed any signed-out client—with no Google account, cookies, or OAuth token—to subscribe to a live stream of other users' newly generated chat titles. The flaw stemmed from Gemini's per-user task-notification topics in Google's internal Punctual service having their owner set as public (`is_public`), meaning omitting a user-ID prefix filter in a four-request WebChannel watch returned real-time chat titles (summarizing user prompts), conversation and turn IDs, timestamps, and a stable pseudonymous user identifier linking multiple chats from the same person. Koeck reported the bug on September 7, Google deployed a server-side fix on November 19, Koeck verified the patch on November 28, and Google's Vulnerability Reward Program awarded $31,337 on December 3; full prompts and Gemini replies were never exposed.",
+    "zhHans": "2026 年 12 月 19 日，维也纳安全研究员 Paul Koeck 发布技术披露文章，详述其在 Google Gemini 网页应用（`gemini.google.com`）中发现的实时隐私泄露漏洞：任意未登录客户端（无需 Google 账号、Cookie 或 OAuth 令牌）仅需四步 HTTP 请求即可订阅陌生用户的实时聊天标题流。漏洞成因在于 Gemini 依托 Google 内部任务推送服务 Punctual 发布的单用户通知主题被错误标记为公开（`is_public`），移除自身用户 ID 前缀过滤后，服务端即跨账户广播由用户提示词生成的实时聊天标题、会话与轮次 ID、时间戳及可将多次对话关联至同一人的稳定匿名用户标识。Koeck 于 9 月 7 日上报、Google 于 11 月 19 日修复、Koeck 于 11 月 28 日复测确认，Google 漏洞奖励计划于 12 月 3 日发放 31,337 美元赏金；完整提示词与模型回复未被泄露。"
+  },
+  "narrative": {
+    "en": "Koeck's disclosure illustrates how mundane backend authorization misconfigurations—rather than exotic prompt-injection exploits—can leak sensitive user intent at massive scale across consumer AI platforms. Even without exposing full conversation transcripts, a live stream of prompt-derived titles paired with a persistent pseudonymous user identifier can reveal private medical, legal, travel, or employment queries linked across sessions. Google's $31,337 top-tier bounty confirms the severity of the flaw, while Koeck noted he used an automated event counter without reading strangers' actual titles and verified the patch prior to public disclosure.",
+    "zhHans": "Koeck 的披露表明，消费级 AI 平台面临的重大隐私隐患未必来自复杂的提示词注入，常规的后端访问控制错配同样可能造成大规模实时意图泄露。即便未外泄完整对话正文，由提示词提炼的标题叠加可跨会话关联同一人的稳定匿名 ID，仍足以暴露医疗、法律、出行或求职等高度敏感信息。Google 授予 31,337 美元高额赏金印证了该漏洞的严重性；Koeck 表示测试期间仅用脚本统计事件数量而未人工查阅他人标题，并在确认修复后才公开技术细节。"
+  },
+  "date": "2026-12-19",
+  "datePrecision": "day",
+  "categories": [
+    "safety"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "risk_creation",
+      "severity": -1,
+      "direction": "negative",
+      "description": {
+        "en": "Before Google's November 19 server-side fix, an access-control flaw in Gemini's Punctual notification feed exposed live cross-account chat titles and linkable pseudonymous user IDs to unauthenticated requests.",
+        "zhHans": "在 Google 于 11 月 19 日实施服务端修复前，Gemini 通知推送服务的权限错配导致未认证请求即可实时获取跨账户聊天标题及可关联匿名用户 ID。"
+      },
+      "affectedGroups": [
+        "consumers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c22-paulkoeck",
+        "ea014-c22-maccus"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c22-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c22-paulkoeck",
+        "ea014-c22-maccus"
+      ],
+      "text": {
+        "en": "On December 19, 2026, security researcher Paul Koeck disclosed a patched Google Gemini vulnerability in which public Punctual notification topics streamed live cross-account chat titles, conversation IDs, and stable pseudonymous user IDs to unauthenticated browsers; Google fixed the flaw in November and awarded a $31,337 VRP bounty.",
+        "zhHans": "2026 年 12 月 19 日，安全研究员 Paul Koeck 披露已修复的 Google Gemini 漏洞：因 Punctual 通知主题被设为公开，未登录浏览器可实时接收跨账户聊天标题、会话 ID 及稳定匿名用户 ID；Google 已于 11 月修复并支付 31,337 美元赏金。"
+      }
+    },
+    {
+      "id": "c22-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c22-paulkoeck",
+        "ea014-c22-maccus"
+      ],
+      "text": {
+        "en": "The flaw created an unauthenticated live cross-account metadata exposure affecting active Gemini web chats prior to Google's November patch.",
+        "zhHans": "该漏洞在 11 月修复前形成了无需身份验证即可跨账户实时窃取活跃 Gemini 网页对话元数据的风险暴露。"
+      }
+    },
+    {
+      "id": "c22-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea014-c22-paulkoeck",
+        "ea014-c22-maccus"
+      ],
+      "text": {
+        "en": "The feed did not expose full prompts, Gemini responses, or allow opening full chats, Google fixed the server-side bug a month before public disclosure, and no malicious in-the-wild exploitation has been reported.",
+        "zhHans": "该数据流未泄露完整提示词或模型回复，也无法打开他人完整聊天；Google 已在公开前一个月完成修复，且未见恶意在野利用报告。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea014-c22-paulkoeck",
+      "supports": [
+        "c22-fact",
+        "c22-impact",
+        "c22-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea014-c22-maccus",
+      "supports": [
+        "c22-fact",
+        "c22-impact",
+        "c22-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "meta-muse-macos-vulnerability-2026",
+    "zai-zcode-workspace-upload-incident-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "reviewedAt": "2026-12-21",
+    "lastSourceCheckAt": "2026-12-21",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea014-20261221/google-gemini-unauthenticated-chat-titles-leak-disclosed-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-21",
+        "changeType": "created",
+        "summary": "EA-014 v2.4 staging event created and independently audited by antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2"
+      }
+    ],
+    "publishedAt": "2026-12-21"
+  }
+}
