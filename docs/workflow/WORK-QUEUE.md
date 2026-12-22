@@ -1,6 +1,6 @@
 # 当前工作清单与接手状态
 
-最后核对：**2026-12-13 UTC**。维护者：当前协调 Agent；任务 owner 另记。
+最后核对：**2026-12-22 UTC**。维护者：当前协调 Agent；任务 owner 另记。
 
 这是当前待办的唯一索引，不是编辑规则、自动调度器或发布授权。规则见 [EDITORIAL-STANDARD](EDITORIAL-STANDARD.md)，执行见 [WORKFLOW](WORKFLOW.md)，认领规则见 [根目录 AGENTS.md](../../AGENTS.md)。旧批次中的 status/progress/README 只是当时快照；冲突时核对 Git、实际批准及发布报告，不能按文件名猜测。
 
@@ -36,6 +36,20 @@
 ## 当前任务卡
 
 状态与认领字段定义见文末。优先顺序不是执行授权。
+
+### EA-014：新一轮增量发现与内容生产（2026-12-13 至 2026-12-21 UTC）
+
+- status：`done`
+- 最新授权：2026-12-22T15:23:00Z（本地 2026-12-22T23:23:00+08:00）用户明确回复「批准」，批准 `EA014_EXACT_APPROVAL_REQUEST.json`（SHA-256: `fe03b9dc9d33d1b36e4ce8fac301c5b900384a02c3ae6e15cf16d315346a6694`）对应的全部 27 条事件、76 条新来源及白名单提交/推送/线上核验
+- owner / claimedAtUTC：antigravity-eb6ae22d / 2026-12-21T14:41:00Z
+- baseCommit / workspace：发布父提交 `a2033b2c03512b724225766f6a7ccdf779315f81` / `/Users/gang/pi-cwd-20260526/epocharc-workspace/active/2026-12-13-to-2026-12-21-discover/`
+- 已完成、精确批准、推送并公网核验（勿重复发布）：
+  - **正式内容与治理记录**：写入 27 条 `status: "published"`（`publishedAt: "2026-12-21"`）新事件（含 1 条 L2：`mit-sutherland-verifies-alpoge-claude-lean4-proofs-2026` [`L2-CAPABILITY`, idx 3]，与 26 条 L1 [18 条有实质影响分 + 8 条零外部影响，合计 19 计分 / 8 零分]），尾部追加 76 条 `ea014-*` 来源（存量 932 条零改动，合计 1,008 条），写入 `governance/runs/latest-data-full-2026-12-21.json`（`runDigest`: `919d7c143db5d1cf3cb36240bf98f1e3c2ac406751200f5d74976473285d0c0b`）、27 份 `governance/reviews/ea014-20261221/*.json`、冻结证据 `governance/evidence/ea014-20261221/`（175/175 逐字校验原句）、真实人工批准上下文 `governance/evidence/2026-12-22/human/ea014-27-exact-approval-context.json`（SHA-256: `853ef20362c11c830f2f13f96f2c09a116dfddbcbef1a1b98906f87073739c22`）及 27 份 `governance/approvals/*.json`（`approvedAt: "2026-12-22"`）。另按 `EVID-02`/`EVID-03`/`IDENT-01` 如实跳过 2 项（`nvidia-fleet-intelligence-neocloud-mandate-20261130` 11 月 30 日超窗、`google-consumer-gemini-agent-tab-20261214` 12 月 9 日超窗且消费页重定向）并留置 3 项（`ft-232b-gpu-debt-and-anthropic-17b-talks-20261216`、`schmidt-sciences-ai-at-work-grants-20261215`、`us-retailers-pull-ai-chatbot-toys-20261218` 同源 AP 单一通讯社且关联 PIRG 主 PDF 为 11 月 17 日）。
+  - **独立复核与正式库验收**：独立只读子会话 `antigravity-subagent:65a877af-8cb9-430c-b1f4-7845c62687f2`（模型 `gemini-4-neon-xhigh`，同模型家族独立只读会话，非跨模型标定实验）经 Round 1 `REVISE`（12 项阻断问题 + 12 项建议全量修订，含将 C23 诚实转入 `hold`）→ Round 2 签发 **`ACCEPT`**（0 阻断项，`bilingualParity: true`，`provenanceIntegrity: true`）；正式仓库执行 `python3 -B scripts/validate_all.py`（0 错误，336 事件 / 1,008 来源 / 4 方向 / 6 主线，6 历史警告）、`report_impact_batch.py`（`flags: []`）、`npm run test:editorial`（75/75）、`npm run test:impact-ui`（6/6）、`npm run build`（350 EN + 350 zh-hans 页 / 700 sitemap URL / 229.8 KB `rss.xml`）及 `npm run test:seo`（10/10）全部通过。
+  - **白名单提交与推送**：165 路径白名单提交并推送至 `origin/main`：**`04ffddd0198542be1cd0c25cbd6ccb1bf085f896`**。
+  - **公网核验（`2026-12-22T15:26:47Z`，严格 HTTPS TLS，报告 `production-verification.json`、`release-report.json`）**：`data/events.json`（336 条）、`data/events_summary.json`（336 条）、`data/sources.json`（1,008 条）、`rss.xml`（336 条）与 `sitemap.xml`（700 URL，含全部 54 个新增双语路由）5 份核心文件 SHA-256 与构建产物 **100% 字节级一致**（`exactMatch: true`）；56/56 双语页面（2 个首页 + 54 个新事件中英文详情页）均返回 HTTP 200 且 canonical 与标题匹配；4/4 `/governance/*` 探测返回 HTTP 404，治理材料未公开暴露。
+- blocker：无
+- nextAction：无（本批次已结案上线；勿重复发布；下一次增量发现请从 `2026-12-21` 起算）
 
 ### EA-013：新一轮增量发现与内容生产（2026-12-07 至 2026-12-13 UTC）
 
