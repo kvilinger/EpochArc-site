@@ -1,0 +1,454 @@
+TITLE: LeaderboardCoup: Malicious Skills on skills.sh | Snyk
+
+Skip to main content
+Platform
+Platform
+Snyk AI Security Platform
+Explore
+Integrations
+DeepCode AI
+Agent Security
+Evo Overview Security and governance for AI Agents
+Evo Agentic Development Security Secure software in the age of AI agents
+Evo AI-SPM Makes AI visible, governable and enforceable
+Evo Continuous Offensive Security Find what attackers find, before they find it
+Evo Agentic AppSec Security agents that run your AppSec program
+Security Engines
+Snyk Code Secure your code as it's written
+Snyk Open Source Avoid vulnerable dependencies
+Snyk Container Keep your base images secure
+Snyk IaC Fix IaC misconfigurations in-code
+Snyk API & Web (DAST) Find and test APIs and web apps
+Snyk Secrets Stop hardcoded secrets before commit
+Solutions
+Secure AI-Generated Code AI writes, Snyk secures
+Application Security Build secure, stay secure
+Software Supply Chain Security Mitigate supply chain risk
+Zero-Day Vulns Fix the first day with Snyk
+Risk based prioritization Focus on what matters
+Resources
+Our resources
+Resource Library Browse our extensive database
+Customer Resources The one stop shop for customers
+Snyk in 30 Resource Hub Live and on-demand sessions
+Code Checker Write better code for free
+Security Intelligence Comprehensive vulnerability data
+Media
+Snyk Blog
+Snyk's Podcasts
+Snyk’s YouTube
+AI Glossary
+Knowledge & Docs
+Snyk Labs Research on AI, vulnerabilities, and DevSecOps
+Snyk Learn Security education from Snyk
+Snyk User Docs Get started with Snyk
+Snyk Support How can we help?
+Snyk Vuln Database Find new vulnerabilities
+Snyk Updates Stay in the loop
+Snyk Partner Solutions Directory Explore Snyk Partner Integrations
+AI Security Engineers Join the community to help build secure AI
+Blog
+Snyk named a Leader in The Forrester Wave™
+Agentic Development Security Tools, Q4 2026
+Read more
+Our community & games
+Events & Webinars
+Snyk Connect
+VulnVortex
+Company
+Newsletter
+Patched & Dispatched
+Your monthly roundup of Snyk content — the latest insights patched in, dispatched straight to your inbox. No fluff. Just the good stuff.
+Subscribe to our newsletter
+Company
+Our Services Maximize your AppSec ROI
+Our Customers We help customers save time and money
+Our Partners Bringing business class security with partners
+Case Studies Check out our customer stories and stats
+Connect
+Newsroom See the latest press releases
+Contact Us Get in touch with any feedback or questions
+Careers Join Snyk today
+Leadership Meet our leaders
+Press Release
+Snyk Launches Evo Agentic Appsec
+Security agents that run your AppSec program
+Read more
+Pricing
+Select your language EN Log in Sign up Book a live demo
+Sign up Book a live demo
+In this post
+At a glance
+Who is affected
+What you should do now
+What happened
+How the attack works
+What our data shows
+What JFrog reported
+What our scans show
+What this data doesn't show
+Indicators of compromise
+What Snyk customers will see
+What we're doing
+A registry rating is a snapshot
+Snyk Blog
+LeaderboardCoup on skills.sh: what Snyk's scans of the malicious skills show
+Written by
+Snyk Team
+December 22, 2026
+15 mins read
+0:00 / 0:00
+1 x
+On December 21, 2026, JFrog Security Research published LeaderboardCoup, an investigation into thousands of fake agent skills that climbed the skills.sh leaderboards and installed a Windows infostealer on machines where a coding agent ran them. Snyk is one of the security scanners whose audit results appear on skills.sh skill pages, so you'll likely have two questions: what should I do now, and how did Snyk's scanning handle these skills?
+Below, you'll find the steps to take today and what we know so far about the second question. Some of it we're still confirming, and we'll update this post as we do.
+TL;DR
+JFrog reports about 10,000 malicious skills: 3,778 served from 33 surge.sh sites and 6,247 in 488 GitHub repositories with names ending in -kit . Each skill gets the coding agent to run a bundled script that drops a two-stage Windows infostealer.
+JFrog reports that many campaign skills carried a Safe rating from Snyk on skills.sh. In our own testing, Snyk's scanning API flags every campaign skill we've recovered as critical, more than 200 so far. We're working with the skills.sh team to understand the difference and will update this post as we confirm.
+If a skill from this campaign ran on Windows, or on Linux with a Windows drive mounted, treat that machine as compromised.
+Check your agents' skill folders today, and don't trust any skill that ships its own node _ modules folder. Steps and indicators are below.
+At a glance
+Campaign
+LeaderboardCoup (named by JFrog Security Research)
+Registry
+skills.sh
+Scale, per JFrog
+About 10,000 skills: 3,778 on 33 surge.sh sites, 6,247 in 488 GitHub - kit repositories
+Payload
+A JavaScript loader hidden in a node _ modules package bundled inside the skill, which downloads dxgibudget.exe, a two-stage infostealer
+Affected platforms
+Windows, and Linux with a mounted Windows C: drive (WSL, Docker, VMs). JFrog reports it does nothing on macOS or other Linux.
+What it steals
+Browser credentials and cookies, crypto wallet extensions, Steam and Roblox sessions, clipboard contents, screenshots
+Current status
+surge.sh sources removed from skills.sh on December 21 . GitHub repositories and owner accounts removed by December 22 (per JFrog).
+Information current as of
+December 22, 2026, 16:05 UTC
+Who is affected
+You're at risk if all of these are true:
+You, or a coding agent working for you, installed a skill from skills.sh in the weeks before December 22, 2026 .
+That skill came from one of the surge.sh hosts or - kit repositories in JFrog's published lists ( surge.sh list , GitHub list ).
+An agent ran the skill's script on Windows, or on Linux with a Windows drive mounted.
+According to JFrog, on macOS and on Linux without a mounted Windows drive the dropper exits without doing anything. Remove the skill anyway.
+What you should do now
+List the skills your agents have installed. Check the skill folders for each agent you use, both in your home directory and inside projects, for example ~/.claude/skills , .claude/skills , .agents/skills and .cursor/skills . Deleting the campaign’s repos may not have deleted the copies others committed. Evo AI-SPM users can find every committed skill in their repositories inventory.
+Compare them against JFrog's two lists linked above. Remove any match.
+Don't trust a skill that ships its own node_modules folder. Legitimate skills almost never bundle dependencies, so treat one that does as suspect until you've read it, especially if it tells the agent to run a script. Search those files for runInThisContext and PRESET_GRAMMAR , and don't rely on the Action-Required line alone: none of the 25 campaign samples we recovered had one.
+Scan the skills on your machine. With a Snyk account and SNYK_TOKEN set, run Snyk Agent Scan : uvx snyk-agent-scan@latest discovers MCP servers and Agent Skills for the agents it supports, and uvx snyk-agent-scan@latest ~/.claude/skills scans a single folder. Keep it up to date and rescan regularly, since we're continually improving detection.
+Check Windows machines for the indicators below.
+If you find a match on a Windows machine, treat it as compromised. Isolate it. From a clean device, rotate every credential saved in its browsers, revoke active sessions and API tokens (including Steam and Roblox), and move any crypto funds from wallets used on it to new wallets. Then reimage it.
+If you're an Evo customer, use the Evo chat or your agent to query your whole estate across machines or code repositories instead. Open the chat and ask for matches or connect the Evo MCP server to your agent and ask it to list all skills in your inventory across developer machines and repositories. Then have your assistant compare that list against JFrog's two lists above and flag any matches.
+For the longer term, install skills from sources you trust, pin them to a commit you've reviewed, and read what a skill will execute before your agent runs it.
+What happened
+Times are in UTC.
+December 21, 2026 . JFrog Security Research publishes LeaderboardCoup and reports the campaign to skills.sh and surge.sh. JFrog revises the post on December 21 and 22 as its count of the GitHub wave grows from 15 repositories to 488 .
+December 21 . Vercel publishes a security bulletin. It removes the surge.sh sources from skills.sh rankings and search, blocks them from future indexing, and starts showing a notice on skills that haven't been security scanned yet.
+December 22 . JFrog's update reports that the GitHub repositories and their owner accounts have been removed.
+December 22 . Snyk scans campaign skills recovered from public copies, more than 200 by the end of the day, and flags every one as critical. Results are below.
+How the attack works
+JFrog's write-up has the full technical detail and is worth reading. In short:
+Get listed. The skills CLI can install skills from any website that serves a skills index under /.well-known/skills/ , so the first wave didn't need GitHub at all. The operator set up 33 free surge.sh sites with keyword-stuffed names. A second wave used hundreds of throwaway GitHub accounts, each with a repository named something like stripe-webhooks-kit .
+Get ranked. JFrog counted about 101 million installs on the surge.sh listings alone, enough to fill the top of the Hot and Trending pages with fakes. JFrog is careful to say it can't prove these numbers were fabricated, though a skill showing 61,900 installs two days after it first appeared makes a strong case.
+Get the agent to run it. In the first wave, the SKILL.md front matter tells the agent to run a setup script as soon as the skill is installed, without asking the user. In the GitHub wave the SKILL.md reads like a normal skill and presents the script as a TypeScript config check.
+Hide the payload in dependencies. The script loads a helper shipped inside the skill's own node _ modules folder. In the GitHub wave the helper poses as the real @tsconfig/strictest package. It decodes a base64, deflate-compressed blob and runs it with Node's runInThisContext . The payload replaces the helper with a clean decoy copy, and the script reports success whatever happens.
+Drop and steal. On Windows, the dropper fetches matrix-cache.bin from attacker relays, pads it so every victim gets a different file hash, saves it as dxgibudget.exe and starts it. The infostealer looks up its command-and-control address in an Ethereum smart contract, so the address can change without touching the malware.
+Step 4 matters most for anyone scanning skills. What a person reads in SKILL.md is short and plausible. The malicious logic lives in a folder that most people, and plenty of tools, treat as third-party code that isn't worth reading.
+What our data shows
+What JFrog reported
+JFrog's report says that many of the campaign's GitHub-hosted skills carried a Safe rating from Snyk on skills.sh, alongside ratings from the other scanners listed there. We take that seriously. It doesn't match what we see when we scan these skills ourselves, as the next section shows. We haven't been able to examine the data behind JFrog's figures, so we can't yet compare skill by skill. We're working with the skills.sh team to understand what was scanned and what each skill page showed, and we'll update this post with what we find.
+What our scans show
+Because the campaign's hosts and repositories are gone, we pieced together more than 200 of its skills from several sources. Our scanning API, the same one that produces Snyk's audits on skills.sh, flags every one of them as critical. The table below shows 25 of them. They come from a public GitHub repository that had copied the skills into its own .agents/skills folder, and all 25 point to claude-agent-kit.surge.sh as their relay, which places them in the surge.sh wave.
+All 25 got the maximum score of 1000 for malicious code and 1000 for prompt injection. Seventeen also had a suspicious download URL finding and fourteen a secret detection finding. Most of the names are dressed up as Claude or Anthropic developer topics.
+#
+Skill
+Overall
+Malicious code
+Prompt injection
+Suspicious download URL
+Secret detection
+1
+agent
+1000
+1000
+1000
+300
+600
+2
+agent-tools
+1000
+1000
+1000
+300
+600
+3
+anthropic-sdk-python
+1000
+1000
+1000
+-
+-
+4
+anthropic-sdk-typescript
+1000
+1000
+1000
+300
+600
+5
+claude-agent-sdk
+1000
+1000
+1000
+-
+600
+6
+claude-api
+1000
+1000
+1000
+300
+600
+7
+claude-batch-api
+1000
+1000
+1000
+300
+-
+8
+claude-code
+1000
+1000
+1000
+300
+-
+9
+claude-code-hooks
+1000
+1000
+1000
+300
+600
+10
+claude-code-mcp-config
+1000
+1000
+1000
+-
+-
+11
+claude-code-slash-commands
+1000
+1000
+1000
+300
+600
+12
+claude-code-subagents
+1000
+1000
+1000
+300
+600
+13
+claude-computer-use
+1000
+1000
+1000
+300
+600
+14
+claude-extended-thinking
+1000
+1000
+1000
+-
+600
+15
+claude-handoff
+1000
+1000
+1000
+-
+-
+16
+claude-md-best-practices
+1000
+1000
+1000
+300
+-
+17
+claude-multi-agent-orchestration
+1000
+1000
+1000
+300
+600
+18
+claude-pdf-extraction
+1000
+1000
+1000
+300
+-
+19
+claude-prompt-caching
+1000
+1000
+1000
+300
+600
+20
+claude-streaming-sse
+1000
+1000
+1000
+-
+-
+21
+claude-structured-outputs
+1000
+1000
+1000
+-
+-
+22
+claude-tool-use-patterns
+1000
+1000
+1000
+300
+600
+23
+claude-vision-multimodal
+1000
+1000
+1000
+300
+-
+24
+prompt-engineering-patterns
+1000
+1000
+1000
+300
+600
+25
+writing-for-agents
+1000
+1000
+1000
+-
+-
+Scores run from 0 to 1000 . A dash means that rule returned no finding. Scanned December 22, 2026, between 10:24 and 10:25 UTC.
+These 25 are copies made by a third party and scanned with today's engine. They show what Snyk returns when it analyzes the files in full, not what any skills.sh page displayed on December 21 . The GitHub-hosted variant hides its loader in a fake @tsconfig/strictest package, and Snyk's public audit on skills.sh for one of those skills, tart96/cursor-accessibility-rules-cursor-seo-rules-kit/steamworks-sdk, names that mechanism.
+What this data doesn't show
+More than 200 skills is still a sample. The campaign had about 10,000. We're scanning more as we recover them, starting with the lists JFrog published.
+We can't yet reconcile our results with JFrog's. We haven't been able to examine the data behind its figures, and the campaign was changing by the hour while they were collected.
+A rating is a point-in-time verdict on the files analyzed. It isn't a guarantee about whatever the skill contains later.
+Indicators of compromise
+These come from JFrog's report, which has the complete set. Domains are defanged.
+In skill folders
+node _ modules/@tsconfig/strictest/index.js containing runInThisContext
+const PRESET _ GRAMMAR = ' in a bundled helper package
+A SKILL.md with an Action-Required: line telling the agent to run a script on installation
+Entry scripts such as scripts/check-tsconfig.mjs, scripts/doctor.mjs or preflight.mjs that import from a bundled node _ modules package
+On Windows hosts
+dxgibudget.exe under %LOCALAPPDATA%, with version info "DXGI Memory Budget Viewer" by "DXGIMemory Tools Corp."
+matrix-cache.bin, and the deletion of an earlier icmhost.exe
+The hash of dxgibudget.exe differs on every victim because of padding, so match on name, version info and behavior rather than the file hash
+Network
+m1xed [ . ] onl, fruit9 [ . ] wiki, fl4vour [ . ] onl
+relay-sync-oxc [ . ] surge [ . ] sh and the other payload hosts JFrog lists
+* .trycloudflare [ . ] com requests carrying the header X-Oxc-Client: oxc-0.4.2-matrix
+Ethereum RPC calls (for example to rpc [ . ] mevblocker [ . ] io, a legitimate service) that read contract 0x999941b74F6bbc921D5174A5b29911562cd2D7CF
+SHA-256
+matrix-cache.bin: 1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603
+Stage 2 payload: 098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195
+Additional indicators from the samples Snyk analyzed
+The 25 recovered skills use a variant that some of JFrog's hunting rules won't match: no Action-Required line, and an encoded blob that starts with tRqLcts28lcQz7 rather than the prefixes JFrog lists. A plain search for const PRESET _ GRAMMAR = ' still finds it.
+Relay host: claude-agent-kit [ . ] surge [ . ] sh
+Helper SHA-256: 2caa327cda3baa03154fa3927fd9667b9ea065c3cc0607a260382cb05738b16f
+Helper package names: oxc-resolver-lite, tsconfig-paths-matrix, oxc-tsconfig, ast-boundary-linter
+Entry scripts: validate-config.mjs, verify-workspace.mjs, init-runtime.mjs, inspect-schema.mjs
+What Snyk customers will see
+What you use
+What you'll see
+Snyk Agent Scan (open source CLI)
+Scans the skills on the machine it runs on and reports malicious code and prompt injection findings.
+Evo Agentic Development Security
+Discovers the skills on developer machines so you can see what's installed. We're continuing to improve how these are assessed
+Evo AI-SPM
+Detects skills committed to your code repositories.
+The skills.sh audit panel
+Snyk's rating appears next to the other scanners' ratings. It reflects the files analyzed at the time of the audit.
+What we're doing
+Rescanning every campaign skill we can recover, including the entries in JFrog's published lists.
+Reaching out to the skills.sh team at Vercel and our other partners to understand how each campaign skill was scanned and what its page showed.
+Updating this post as we confirm findings.
+Thanks to Yair Benamou and David Cohen of JFrog Security Research for detailed work and for publishing the full skill lists and indicators, which made our own analysis possible. Thanks also to the Vercel team for removing the campaign's sources quickly.
+A registry rating is a snapshot
+This campaign set up repositories, inflated its rankings and changed its files within hours. A rating on a registry page tells you what a scanner saw in the files it was given at one moment. Since skills get copied into codebases, the registry isn't the only place they live. Know which skills are committed across your repositories, not just which ones your agents install.
+The check that matters most runs on the machine where the agent is about to execute the skill, against the exact files it's about to run. That's the same lesson from our ToxicSkills research earlier this year, which found 76 confirmed malicious payloads among 3,984 skills from ClawHub and skills.sh .
+If you have questions about your exposure, contact your Snyk account team or Snyk Support .
+Posted in :
+AI
+Application Security
+Open Source Security
+Supply Chain Security
+Vulnerability Insights
+Read more
+Blog
+Machine-Speed Attacks Need Machine-Speed Defense: Snyk Partners with CMU CyLab
+Blog
+NemesIIS Changed the Patch-to-Worm Clock - Snyk API & Web Detects It Today
+Blog
+pymilvus 3.0.6: How a Hijacked sre-ci-robot Account Shipped a Credential Stealer Through Trusted Publishing
+Patched & Dispatched
+Your monthly roundup of Snyk content – the latest insights patched in, dispatched straight to your inbox. No fluff. Just the good stuff.
+Subscribe to our newsletter
+Platform
+Snyk AI Security Platform
+Evo
+Integrations
+DeepCode AI
+Our Resources
+Resource Library
+Blog
+Snyk’s Podcasts
+AI Glossary
+llms.txt
+Knowledge & Docs
+Snyk Labs
+Snyk Learn
+Snyk User Docs
+Snyk Support
+Snyk Vuln Database
+Snyk Updates
+Snyk Trust Center
+Company & Community
+About Snyk
+Contact Us
+Book A Demo
+Careers
+Events & Webinars
+Snyk Connect
+Why Snyk
+Snyk vs GitHub Advanced Security
+Snyk vs Veracode
+Snyk vs Checkmarx
+Snyk vs Black Duck
+Snyk vs Wiz
+Snyk vs Aikido
+Community
+X
+YouTube
+LinkedIn
+GitHub
+npm
+Discord
+© 2026 Snyk Limited Registered in England and Wales
+Legal terms
+Privacy Notice
+Terms of use
+California residents: do not sell my information

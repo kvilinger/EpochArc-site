@@ -1,0 +1,208 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "deepmind-security-oversight-agent-antigravity-gemini-2026",
+  "subjectDigest": "47b31f345dc629b2a5bbdd968f3ec57591bcb30e6ed8d95d27712cec86f5b880",
+  "inputsDigest": "ac00fd187ea7031b6a047d0400c0800124ccf52ddef732c1882502f67efcec9c",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "deepmind-security-oversight-agent-20261221",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c17-fact"
+  ],
+  "identity": {
+    "seriesId": "runtime-agent-security-monitors",
+    "action": "deepmind-deploys-hybrid-security-oversight-agent-in-antigravity-and-gemini",
+    "stage": "deployed",
+    "dateBasis": "2026-12-21 Google DeepMind announcement and technical white paper publication date.",
+    "deduplicationReason": "Distinct Dec 21 DeepMind neuro-symbolic runtime agent monitor white paper and product rollout; separate from Nov 23 OpenAI/Cisco Shirudo Linux eBPF defense.",
+    "comparedEventIds": [
+      "openai-cisco-shirudo-2026",
+      "openai-superintelligence-control-principles-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is publishing and deploying a real-time runtime security oversight system to defend autonomous AI agents against prompt injection."
+  },
+  "significance": {
+    "rationale": "Single-vendor runtime safety architecture entering initial product rollout without adoption across two unaffiliated production organizations.",
+    "whyNotHigher": "L2-SAFETY-PRACTICE requires verified production adoption by at least two unaffiliated organizations; currently deployed only within Google/DeepMind products.",
+    "whyNotLower": "Combines a 37-page technical white paper, tens of millions of internal protected actions, third-party Gray Swan AI evaluation, and live product rollout.",
+    "comparisonEventIds": [
+      "openai-cisco-shirudo-2026",
+      "openai-superintelligence-control-principles-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY-PRACTICE",
+        "criteria": {
+          "new_safety_practice": {
+            "value": true,
+            "rationale": "Stateful hybrid neuro-symbolic runtime mediator inspecting autonomous agent tool calls before execution.",
+            "evidenceIds": [
+              "c17-ev-dm-1",
+              "c17-ev-pdf-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "Operated within Google/DeepMind internal workflows and products; zero unaffiliated external organizations have deployed it independently.",
+            "evidenceIds": [
+              "c17-ev-dm-1",
+              "c17-ev-aig-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "paradigm_shift",
+      "observation": "observed",
+      "evidenceIds": [
+        "c17-ev-dm-1",
+        "c17-ev-dm-2",
+        "c17-ev-pdf-1",
+        "c17-ev-aig-1"
+      ],
+      "observedSince": "2026-12-21",
+      "observedUntil": "2026-12-25",
+      "baseline": "Autonomous coding agents relied primarily on static allowlists, manual user prompts, or standalone model-level guardrails vulnerable to indirect prompt injection.",
+      "outcome": "Google DeepMind deployed its hybrid rule-plus-LLM Security Oversight Agent across tens of millions of internal developer actions (~99% pass-through) and initiated rollout to Antigravity Auto mode and Gemini code execution.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Google DeepMind's official blog, 37-page white paper, and independent AI Governance commentary confirm the architecture, rollout, and Gray Swan AI testing caveats.",
+    "evidenceIds": [
+      "c17-ev-dm-1",
+      "c17-ev-dm-2",
+      "c17-ev-aig-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No formal dispute documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "mlq.ai and GadgetsNow returned HTTP 403 during Confirm and were not bypassed; DeepMind's full blog, 37-page white paper PDF, and AI Governance analysis were directly archived."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for deepmind-security-oversight-agent-antigravity-gemini-2026."
+  },
+  "evidence": [
+    {
+      "id": "c17-ev-dm-1",
+      "sourceId": "ea015-c17-deepmind-blog",
+      "claimId": "c17-fact",
+      "originId": "deepmind-2026-12-21-security-oversight-agent",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Rollout & interruption metrics",
+      "quote": "Low interruption in live workflows: While helping catch attacks, the system lets nearly 99% of actions across Google’s live internal workflows pass without interruption.",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c17_deepmind1.txt",
+      "sha256": "780f8d41c4cfe8c06a641cff6ae6be4b962660c575dd5e85db3c727c7ce490bc"
+    },
+    {
+      "id": "c17-ev-dm-2",
+      "sourceId": "ea015-c17-deepmind-blog",
+      "claimId": "c17-impact",
+      "originId": "deepmind-2026-12-21-security-oversight-agent",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Third-party evaluation section",
+      "quote": "Nearly 3x fewer attacks in third-party testing: In Gray Swan AI evaluations on an agent using Gemini 3.8 Flash, pairing it with existing safeguards cut successful prompt injection attacks by nearly 3x compared to those safeguards alone.",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c17_deepmind1.txt",
+      "sha256": "780f8d41c4cfe8c06a641cff6ae6be4b962660c575dd5e85db3c727c7ce490bc"
+    },
+    {
+      "id": "c17-ev-dm-3",
+      "sourceId": "ea015-c17-deepmind-blog",
+      "claimId": "c17-fact",
+      "originId": "deepmind-2026-12-21-security-oversight-agent",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Product deployment paragraph",
+      "quote": "It already protects tens of millions of live internal developer actions at Google, and we’ve begun an initial rollout for individuals in Google Antigravity’s Auto mode",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c17_deepmind1.txt",
+      "sha256": "780f8d41c4cfe8c06a641cff6ae6be4b962660c575dd5e85db3c727c7ce490bc"
+    },
+    {
+      "id": "c17-ev-pdf-1",
+      "sourceId": "ea015-c17-deepmind-pdf",
+      "claimId": "c17-fact",
+      "originId": "deepmind-2026-12-21-security-oversight-agent",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "White paper abstract",
+      "quote": "Autonomous coding agents execute long-horizon, multi-turn workflows spanning repository exploration,\nweb browsing, package installation, code edits, shell commands, and remote deployments, without\nstep-by-step human supervision.",
+      "url": "https://deepmind.google/documents/63/SecurityOversightAgent.pdf",
+      "artifact": "governance/evidence/ea015-20261225/sources/c17_deepmind2.txt",
+      "sha256": "bea98c73355f0161a33a1fbae530e6e12fa521489c8c72154b253a60f2b68f7d"
+    },
+    {
+      "id": "c17-ev-aig-1",
+      "sourceId": "ea015-c17-aigov",
+      "claimId": "c17-limitation",
+      "originId": "deepmind-2026-12-21-security-oversight-agent",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Analysis bullet 3",
+      "quote": "The 99% non-interruption rate in live workflows matters for business continuity governance, but it applies specifically to Google's internal developer environment. Organizations in other sectors cannot assume the same interruption profile without testing their own workflows.",
+      "url": "https://aigovernance.com/news/google-deepminds-hybrid-agent-guard-cuts-prompt-injection-attacks-fourfold",
+      "artifact": "governance/evidence/ea015-20261225/sources/c17_aigov.txt",
+      "sha256": "b2efa3aced1a139304df71a60a9ed91f6ee9481dc28ba03c4495ad732d55c4d6"
+    },
+    {
+      "id": "c17-ev-aig-2",
+      "sourceId": "ea015-c17-aigov",
+      "claimId": "c17-impact",
+      "originId": "deepmind-2026-12-21-security-oversight-agent",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Analysis bullet 2",
+      "quote": "The finding that a purely AI-based monitor was four times less effective than a hybrid approach directly challenges governance programs that rely on model-level safeguards alone.",
+      "url": "https://aigovernance.com/news/google-deepminds-hybrid-agent-guard-cuts-prompt-injection-attacks-fourfold",
+      "artifact": "governance/evidence/ea015-20261225/sources/c17_aigov.txt",
+      "sha256": "b2efa3aced1a139304df71a60a9ed91f6ee9481dc28ba03c4495ad732d55c4d6"
+    },
+    {
+      "id": "c17-ev-aig-3",
+      "sourceId": "ea015-c17-aigov",
+      "claimId": "c17-fact",
+      "originId": "deepmind-2026-12-21-security-oversight-agent",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Opening paragraph",
+      "quote": "Google DeepMind published Bringing real-time security oversight to AI agents , a blog post and technical white paper. The paper describes a hybrid security oversight agent designed to defend autonomous AI agents against prompt injection attacks.",
+      "url": "https://aigovernance.com/news/google-deepminds-hybrid-agent-guard-cuts-prompt-injection-attacks-fourfold",
+      "artifact": "governance/evidence/ea015-20261225/sources/c17_aigov.txt",
+      "sha256": "b2efa3aced1a139304df71a60a9ed91f6ee9481dc28ba03c4495ad732d55c4d6"
+    }
+  ]
+}

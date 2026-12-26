@@ -1,0 +1,283 @@
+TITLE: Voxtral 3.1 audio model family in Public Preview | Mistral documentation
+
+Mistral Docs
+Getting Started
+Getting Started
+Vibe
+Vibe
+Studio
+Studio
+Inference & Models
+Inference & Models
+Resources
+Resources
+Admin
+Admin
+API
+API
+Reach out
+Try Studio
+⌘K
+Resources
+Overview
+Build
+API reference
+SDKs
+Cookbooks
+MCP
+Supported languages
+Migration guides
+Updates
+Release notes
+Knowledge base
+FAQ
+Troubleshooting
+General
+Agents
+Workflows and deployments
+Audio and OCR
+Evaluations and traces
+Vibe
+Admin Panel
+Glossary
+Error glossary
+Known limitations
+Output marking and detection
+Observability integrations
+Deprecated features
+Deprecated features
+Fine-tuning API (legacy)
+Native reasoning (deprecated)
+Fine-Tuning
+Overview
+Text & Vision Fine-tuning
+Classifier Factory
+Moderation & Guardrailing
+Moderation & Guardrailing (deprecated)
+Mistral Moderation 2411
+Safe Prompt
+Community
+Ambassadors
+Mistral Events
+Resources
+Release notes
+Voxtral 3.1 audio model family in Public Preview
+Voxtral 3.1 audio model family in Public Preview
+Major release Models API
+Public Preview · Mistral-Hosted (API & AI Studio)
+Four Voxtral 3.1 audio models are now available in Public Preview across the Mistral API and AI Studio, upgrading both speech-to-text transcription and expressive text-to-speech.
+Models in Voxtral 3.1
+Voxtral Mini Transcribe 3.1 ( voxtral-mini-transcribe-3-1 ): fast, cost-effective offline transcription and diarization across 54 languages ($0.0035/Min). See the model page .
+Voxtral Mini Transcribe Realtime 3.1 ( voxtral-mini-transcribe-realtime-3-1 ): sub-500ms realtime streaming transcription with end-of-turn detection and on-demand flush across 46 languages and dialects ($0.008/Min). See the model page .
+Voxtral Small Transcribe 3.1 ( voxtral-small-transcribe-3-1 ): flagship offline transcription and diarization model with SOTA accuracy across 54 languages ($0.004/Min). See the model page .
+Voxtral Mini TTS 3.1 ( voxtral-mini-tts-3-1 ): expressive text-to-speech across 39 languages and 50+ dialects with 43 preset voices, instant and professional voice cloning, and realtime streaming ($13/M Chars). See the model page .
+What's new
+Speech to text: multi-language candidate forcing ( languages for 2 to 5 candidate languages), Cantonese ( yue ) support, offline speaker_references on both Mini and Small, long-audio files up to 2 GB on the API (1 GB in AI Studio), and realtime on-demand flush ( input_audio.flush_now / transcription.flush_done ).
+Text to speech: expanded to 39 languages, explicit language forcing, voice_locale voice localization for professionally cloned voices, 7 new preset voices (43 total), pause tags ( [pause] , [pause=long] ), expressiveness (1.0 to 4.0) and phoneme_hints in realtime sessions, and a 30-second reference clip limit for voice cloning.
+Get started
+Explore the Audio overview , Speech to Text , and Text to Speech documentation.
+Read more
+December 2026
+December 17, 2026
+Major release Models API
+Mistral 5 Nano and Mistral 5 Flash in Public Preview
+Learn more
+December 17, 2026
+Studio
+Workflows General Availability
+Learn more
+December 16, 2026
+Studio
+Evaluation SDK updates (0.11.3 to 0.12.0)
+Learn more
+December 16, 2026
+Studio
+Triggers: signal running workflows and pause or resume triggers
+Learn more
+December 15, 2026
+Vibe Code
+Vibe security plugin for Vibe Desktop
+Learn more
+December 14, 2026
+Studio Vibe Work
+Connectors: workspace scoping rollout and Marketplace submissions
+Learn more
+December 10, 2026
+Major release Vibe Work Vibe Code
+Vibe Desktop on Linux
+Learn more
+December 9, 2026
+Studio API
+Agents SDK v1.2
+Learn more
+December 8, 2026
+Studio
+Search Toolkit: workflow-based ingestion
+Learn more
+December 7, 2026
+Major release Studio
+Knowledge in Studio
+Learn more
+December 7, 2026
+Vibe Code
+Vibe CLI 3.1.4 to 3.2.1
+Learn more
+December 3, 2026
+Major release Models
+Mistral Crash Dynamics (Crashtral) early preview
+Learn more
+December 3, 2026
+Vibe Work
+Vibe Slides: generate, refine and deliver PowerPoint decks in Vibe Work
+Learn more
+December 3, 2026
+Studio
+Workflows SDK v4
+Learn more
+December 2, 2026
+Major release API Studio Vibe Work
+Output marking and Content Credentials
+Learn more
+December 2, 2026
+Major release Models API
+Z.ai GLM 5.4 available on Mistral Cloud and the API
+Learn more
+November 2026
+November 30, 2026
+Studio
+DataSync in Private Preview
+Learn more
+November 30, 2026
+Major release Models
+Mistral Multimodal Embed (Clipstral) released
+Learn more
+November 17, 2026
+Major release Vibe Work
+Unified Search in Vibe Work
+Learn more
+November 17, 2026
+Vibe Work Vibe Code
+Vibe Desktop: Work and Code in one app
+Learn more
+November 13, 2026
+Major release API
+Responses API in Public Preview
+Learn more
+November 12, 2026
+Major release Studio API
+Spending limits in the Admin Panel
+Learn more
+November 5, 2026
+Studio
+Build datasets from production telemetry
+Learn more
+November 5, 2026
+Studio
+HTTP API connectors: connect any web API
+Learn more
+November 5, 2026
+Studio API
+Managed Agents: write an agent once, run it anywhere
+Learn more
+November 5, 2026
+Studio
+Managed datasets for evaluations
+Learn more
+November 5, 2026
+Studio
+Mistral Apps CLI: scaffold, develop, and deploy Studio apps
+Learn more
+November 5, 2026
+Studio
+Offline evaluations with the Evaluation SDK
+Learn more
+November 5, 2026
+Studio
+Online evaluations: catch regressions on live traffic
+Learn more
+November 5, 2026
+Studio
+Studio apps in Vibe Code Web
+Learn more
+November 5, 2026
+Studio
+Tracing for managed agents
+Learn more
+November 5, 2026
+Studio
+Webhooks and triggers: react to events in your tools
+Learn more
+November 5, 2026
+Studio
+Workflow builder: describe your automation in natural language
+Learn more
+October 2026
+October 30, 2026
+Studio
+Managed search index: a managed vector index for agents and workflows
+Learn more
+October 29, 2026
+API Models
+Mistral Large 4 reasoning effort now supports low, medium, and high only
+Learn more
+October 22, 2026
+Models
+Z.ai GLM 5.3 Flash available on the API
+Learn more
+October 20, 2026
+Studio API
+Voice Agents released: managed real-time bidirectional voice pipeline
+Learn more
+October 20, 2026
+Models API
+Voxtral 3 audio model family released in Public Preview
+Learn more
+October 14, 2026
+Studio
+Secrets Manager — store and inject secrets in Studio
+Learn more
+October 14, 2026
+Studio
+Workflow Visualizer
+Learn more
+October 9, 2026
+Studio
+Managed Deployments
+Learn more
+October 6, 2026
+Models
+Mistral Large 4 available in Public Preview
+Learn more
+Why Mistral
+About us
+Our Customers
+Careers
+Contact us
+Explore
+AI Solutions
+Partners
+Research
+Documentation
+Documentation
+FAQ
+Ambassadors
+Cookbooks
+Build
+Studio
+Vibe
+Compute
+Try the API
+Legal
+Terms of service
+Privacy policy
+Legal notice
+Privacy Choices
+Brand
+Community
+Discord
+X
+Github
+LinkedIn
+© 2026 Mistral AI
+Select Language
+English

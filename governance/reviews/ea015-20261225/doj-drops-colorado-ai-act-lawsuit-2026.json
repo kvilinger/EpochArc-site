@@ -1,0 +1,172 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "doj-drops-colorado-ai-act-lawsuit-2026",
+  "subjectDigest": "e697dd250d3675db775d4e1f7a7937f280afa2e217f2ec42001e1f5382fa2073",
+  "inputsDigest": "e4320efdeee54aae67bedbb4a35cb1ddd8f23591258f9139fa0ef2d73283a8a6",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "doj-drops-colorado-ai-act-lawsuit-20261223",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c14-fact"
+  ],
+  "identity": {
+    "seriesId": "us-federal-vs-state-ai-preemption-litigation",
+    "action": "doj-voluntarily-dismisses-colorado-sb24-205-intervention-lawsuit",
+    "stage": "withdrawn",
+    "dateBasis": "2026-12-23 DOJ Office of Public Affairs press release and AI Weekly report date.",
+    "deduplicationReason": "Distinct Dec 23 procedural dismissal closing the federal DOJ intervention in Colorado AI Act litigation.",
+    "comparedEventIds": [
+      "california-ag-openai-suit-2026",
+      "eu-ai-act-nudification-ban-watermark-effective-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is a federal litigation dismissal closing a state-vs-federal AI governance dispute."
+  },
+  "significance": {
+    "rationale": "Voluntary dismissal without prejudice after legislative repeal produces no binding judicial precedent.",
+    "whyNotHigher": "L2-GOVERNANCE requires a binding or precedential action applying beyond named parties; a voluntary dismissal without prejudice yields no court ruling on constitutional merits.",
+    "whyNotLower": "Marks the resolution of the Trump administration's first federal courtroom intervention against a state AI statute.",
+    "comparisonEventIds": [
+      "california-ag-openai-suit-2026",
+      "us-senate-passes-export-controls-modernization-act-s6088-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "Voluntary dismissal without prejudice issued no court ruling on First Amendment or preemption merits.",
+            "evidenceIds": [
+              "c14-ev-aiw-1",
+              "c14-ev-aiw-2"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": false,
+            "rationale": "Procedural dismissal closes only the specific intervention against Colorado.",
+            "evidenceIds": [
+              "c14-ev-doj-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "Courthouse News returned HTTP 403 during Confirm and was not bypassed.",
+            "evidenceIds": [
+              "c14-ev-aiw-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Official DOJ press release and independent AI Weekly summary agree on the Dec 23 dismissal without prejudice and absence of a constitutional merits ruling.",
+    "evidenceIds": [
+      "c14-ev-doj-1",
+      "c14-ev-aiw-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Federal-state clash over algorithmic discrimination mandates ended via repeal rather than merits adjudication, leaving preemption disputes unresolved.",
+    "evidenceIds": [
+      "c14-ev-doj-2",
+      "c14-ev-aiw-2"
+    ]
+  },
+  "limitations": [
+    "Courthouse News returned HTTP 403 and Epstein Becker Green failed TLS handshake during Confirm and were not bypassed."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for doj-drops-colorado-ai-act-lawsuit-2026."
+  },
+  "evidence": [
+    {
+      "id": "c14-ev-doj-1",
+      "sourceId": "ea015-c14-justice",
+      "claimId": "c14-fact",
+      "originId": "us-doj-2026-12-23-colorado-ai-dismissal",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraph",
+      "quote": "Today, the Justice Department announced that because Colorado has repealed its “algorithmic discrimination” law, the Department has voluntarily dismissed its complaint in intervention against the State.",
+      "url": "https://www.justice.gov/opa/pr/justice-department-secures-relief-colorados-algorithmic-discrimination-law",
+      "artifact": "governance/evidence/ea015-20261225/sources/c14_justice.txt",
+      "sha256": "1ab07e27d38d689cd8ea2bb44217460f56ed31a102ee028da5e337e03f59e0b2"
+    },
+    {
+      "id": "c14-ev-doj-2",
+      "sourceId": "ea015-c14-justice",
+      "claimId": "c14-limitation",
+      "originId": "us-doj-2026-12-23-colorado-ai-dismissal",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Civil Division statement",
+      "quote": "The dismissal of this case is without prejudice to future litigation, and the Department will continue to closely watch state efforts to regulate Super Intelligence,” said Acting Assistant Attorney General Jonathan D. Guynn of the Justice Department’s Civil Division.",
+      "url": "https://www.justice.gov/opa/pr/justice-department-secures-relief-colorados-algorithmic-discrimination-law",
+      "artifact": "governance/evidence/ea015-20261225/sources/c14_justice.txt",
+      "sha256": "1ab07e27d38d689cd8ea2bb44217460f56ed31a102ee028da5e337e03f59e0b2"
+    },
+    {
+      "id": "c14-ev-aiw-1",
+      "sourceId": "ea015-c14-aiweekly",
+      "claimId": "c14-fact",
+      "originId": "us-doj-2026-12-23-colorado-ai-dismissal",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead bullets 1-2",
+      "quote": "The Justice Department voluntarily dismissed its First Amendment challenge to Colorado's AI anti-discrimination law on December 23, without prejudice to future litigation.",
+      "url": "https://aiweekly.co/alerts/doj-drops-colorado-ai-law-suit-after-xai-exits-state-repeals",
+      "artifact": "governance/evidence/ea015-20261225/sources/c14_aiweekly.txt",
+      "sha256": "2f5d709c5f0deaf622a613baeb6e59872b8a82a7aad44af87a243cf95c789679"
+    },
+    {
+      "id": "c14-ev-aiw-2",
+      "sourceId": "ea015-c14-aiweekly",
+      "claimId": "c14-limitation",
+      "originId": "us-doj-2026-12-23-colorado-ai-dismissal",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead bullet 3",
+      "quote": "Musk's xAI withdrew from the case on December 18, five days before the DOJ exit; no court ruled on the First Amendment or preemption questions.",
+      "url": "https://aiweekly.co/alerts/doj-drops-colorado-ai-law-suit-after-xai-exits-state-repeals",
+      "artifact": "governance/evidence/ea015-20261225/sources/c14_aiweekly.txt",
+      "sha256": "2f5d709c5f0deaf622a613baeb6e59872b8a82a7aad44af87a243cf95c789679"
+    },
+    {
+      "id": "c14-ev-aiw-3",
+      "sourceId": "ea015-c14-aiweekly",
+      "claimId": "c14-fact",
+      "originId": "us-doj-2026-12-23-colorado-ai-dismissal",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead bullet 2",
+      "quote": "Colorado suspended SB 24-205 before its June 30 effective date and replaced it with a narrower statute taking effect January 1, 2027, covering AI in admissions and hiring.",
+      "url": "https://aiweekly.co/alerts/doj-drops-colorado-ai-law-suit-after-xai-exits-state-repeals",
+      "artifact": "governance/evidence/ea015-20261225/sources/c14_aiweekly.txt",
+      "sha256": "2f5d709c5f0deaf622a613baeb6e59872b8a82a7aad44af87a243cf95c789679"
+    }
+  ]
+}

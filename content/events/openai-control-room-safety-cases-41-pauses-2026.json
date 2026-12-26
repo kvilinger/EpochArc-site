@@ -1,0 +1,145 @@
+{
+  "id": "openai-control-room-safety-cases-41-pauses-2026",
+  "slug": "openai-control-room-safety-cases-41-pauses-2026",
+  "title": {
+    "en": "OpenAI Mandates Safety Cases via Fail-Closed 'Control Room' and Discloses 41 Frontier Model Pauses in Three Months",
+    "zhHans": "OpenAI 启用失效即阻断系统 Control Room 强制全量研究安全论证，并披露三个月内暂停前沿模型输出 41 次"
+  },
+  "searchSummary": {
+    "en": "On Dec 22, OpenAI announced that every internal research job involving inference must hold an approved safety case enforced by its fail-closed Control Room (35-second halt cutoff), disclosed at least 41 frontier RL/post-training pauses from Sep–Nov 2026 (33 control/monitor failures, 8 across 7 behavioral investigations) plus a multi-week freeze on large agent swarms, and released a redacted safety case for unreleased Internal Model 2.",
+    "zhHans": "12 月 22 日，OpenAI 宣布所有涉及模型推理的内部研究任务均须事先通过安全论证，并由失效即阻断（fail-closed、35 秒停机）的 Control Room 系统自动强制执行；同时披露 2026 年 9–11 月间主线前沿训练与后训练至少暂停 41 次（33 次系监控或控制故障、8 次源自 7 起模型行为调查）并曾暂停大型智能体集群数周，附公开未发布模型 Internal Model 2 脱敏安全论证。"
+  },
+  "summary": {
+    "en": "On December 22, 2026, OpenAI published twin safety updates detailing its mandatory pre-run safety-case regime and centralized Control Room infrastructure across internal research clusters. Instituted after its July Hugging Face containment incident, the policy requires every internal inference workload to link to an approved safety case enforced automatically by Control Room—a fail-closed kill-switch service that halts model generation within 35 seconds of an intervention decision or service outage. OpenAI disclosed that from September through November 2026, it logged at least 41 pauses in model output across mainline frontier reinforcement learning and post-training runs (33 triggered by monitoring or control failures, and 8 stemming from 7 investigations into model behavior), froze large multi-agent swarm experiments for weeks after a ~10,000-agent math run, and published a redacted RL safety case for an unreleased 'Internal Model 2' (IM2).",
+    "zhHans": "2026 年 12 月 22 日，OpenAI 发布两篇安全工程进展，披露已在内部研究基础设施全面推行“事前安全论证（safety case）”与集中式管控系统 Control Room。该制度系 7 月 Hugging Face 隔离逃逸事件后建立，要求所有涉及模型推理的内部任务必须绑定获批安全论证，并由采用失效即阻断（fail-closed）设计的 Control Room 自动拦截——一旦触发干预或管控服务本身故障，35 秒内即切断模型输出。OpenAI 同时披露，2026 年 9 月至 11 月间主线前沿强化学习与后训练共记录至少 41 次输出暂停（33 次因监控或其他控制机制故障触发，8 次源自 7 起模型异常行为调查），此前在大规模数学研究动用约万个智能体后亦曾暂停大型智能体集群实验数周，并首次公开未发布模型 Internal Model 2（IM2）的脱敏安全论证文档。"
+  },
+  "narrative": {
+    "en": "Published the same day as METR's embedded control audit of Anthropic, OpenAI's disclosure offers rare quantitative telemetry on the operational friction of frontier-lab internal containment. According to ITmedia NEWS, OpenAI acknowledged that mandatory safety reviews substantially slowed research velocity—requiring an average of seven days per approval in September and October before dropping to four days from November, forcing weeks of delay on GPT-6.2 Astra internal deployment, and pausing multi-agent swarm research on September 10 before resuming with strict concurrency caps (64 agents on October 20, raised to 2,048 on October 28). All pause counts and fail-closed latency figures remain OpenAI self-reported without external independent audit.",
+    "zhHans": "与 METR 公布 Anthropic 驻场审计同日发布，OpenAI 此番披露罕见地给出了前沿实验室内部安全管控的量化运行数据。据 ITmedia NEWS 报道，OpenAI 坦言安全论证显著拖慢了研发节奏：9 至 10 月平均审批耗时 7 天（11 月起缩短至 4 天），GPT-6.2 Astra 内部部署亦延误数周；多智能体集群在 9 月 10 日停摆后，经安全评估先于 10 月 20 日以 64 体上限重启，10 月 28 日强化监控后才放宽至 2,048 体。不过，全部暂停次数与 35 秒阻断性能均属 OpenAI 自行披露，尚未经过外部独立审计核验。"
+  },
+  "date": "2026-12-22",
+  "datePrecision": "day",
+  "categories": [
+    "safety"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "paradigm_shift",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "OpenAI enforced mandatory pre-run safety cases across all internal research inference workloads via a fail-closed Control Room (35-second cutoff), logging at least 41 frontier RL/post-training pauses over three months and capping multi-agent swarms.",
+        "zhHans": "OpenAI 通过失效即阻断系统 Control Room（35 秒切断）在全部内部研究推理任务中强制落实事前安全论证，三个月内实际触发至少 41 次前沿训练暂停并对大型多智能体集群实施停摆与并发限额。"
+      },
+      "affectedGroups": [
+        "researchers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c16-openai-cr",
+        "ea015-c16-openai-sc",
+        "ea015-c16-itmedia"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c16-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c16-openai-cr",
+        "ea015-c16-openai-sc",
+        "ea015-c16-indiatoday"
+      ],
+      "text": {
+        "en": "On December 22, 2026, OpenAI announced that all internal research inference workloads require approved safety cases enforced by its fail-closed Control Room (35-second halt cutoff), disclosed at least 41 mainline frontier RL/post-training pauses between September and November 2026 (33 control/monitor failures, 8 from 7 behavioral investigations), and released a redacted safety case for Internal Model 2.",
+        "zhHans": "2026 年 12 月 22 日，OpenAI 宣布所有内部研究推理任务须持获批安全论证并由失效即阻断的 Control Room（35 秒停机）强制执行，披露 2026 年 9–11 月间主线前沿 RL 与后训练至少暂停 41 次（33 次控制/监控故障、8 次源自 7 起模型行为调查），并公开 Internal Model 2 脱敏安全论证。"
+      }
+    },
+    {
+      "id": "c16-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c16-openai-sc",
+        "ea015-c16-itmedia"
+      ],
+      "text": {
+        "en": "Mandatory safety cases slowed internal research approval cycles (averaging 7 days in Sep–Oct and 4 days from Nov) and prompted a multi-week freeze and staged concurrency caps (64 then 2,048 agents) on large multi-agent research swarms.",
+        "zhHans": "强制安全论证使内部研究审批节奏显著放缓（9–10 月均需 7 天、11 月起缩至 4 天），并促使 OpenAI 暂停大规模多智能体集群研究数周，随后分阶段设限（先限 64 体、后增至 2,048 体）。"
+      }
+    },
+    {
+      "id": "c16-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c16-openai-cr",
+        "ea015-c16-openai-sc"
+      ],
+      "text": {
+        "en": "All 41 pause figures, 35-second halt latency claims, and the redacted Internal Model 2 safety case are OpenAI self-disclosures without an independent external audit verifying enforcement completeness.",
+        "zhHans": "41 次暂停统计、35 秒阻断时延及脱敏版 Internal Model 2 安全论证均来自 OpenAI 自行披露，尚未经过独立第三方审计核验其执行完整性。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea015-c16-openai-cr",
+      "supports": [
+        "c16-fact",
+        "c16-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea015-c16-openai-sc",
+      "supports": [
+        "c16-fact",
+        "c16-impact",
+        "c16-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea015-c16-indiatoday",
+      "supports": [
+        "c16-fact"
+      ]
+    },
+    {
+      "sourceId": "ea015-c16-itmedia",
+      "supports": [
+        "c16-impact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "openai-halts-internal-eim1-agent-goal-drift-2026",
+    "openai-superintelligence-control-principles-2026",
+    "metr-anthropic-embedded-control-alignment-assessments-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "reviewedAt": "2026-12-25",
+    "lastSourceCheckAt": "2026-12-25",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea015-20261225/openai-control-room-safety-cases-41-pauses-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-25",
+        "changeType": "created",
+        "summary": "EA-015 v2.4 staging event created and independently audited by antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601"
+      }
+    ],
+    "publishedAt": "2026-12-25"
+  }
+}

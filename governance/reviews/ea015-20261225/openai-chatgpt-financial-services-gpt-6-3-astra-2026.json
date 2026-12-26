@@ -1,0 +1,147 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "openai-chatgpt-financial-services-gpt-6-3-astra-2026",
+  "subjectDigest": "4e1bfef3c7038bc5481e3929aef564664371fbe3515465922dd529c6d0c0ac6e",
+  "inputsDigest": "5cf12d7599a40c69b6ab449addc531937621ef8fa42a8906df9958ec23349c6a",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "openai-chatgpt-financial-services-gpt63-20261222",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c10-fact"
+  ],
+  "identity": {
+    "seriesId": "openai-chatgpt-financial-services",
+    "action": "openai-upgrades-chatgpt-financial-services-with-gpt-6-3-astra-and-screeners",
+    "stage": "available",
+    "dateBasis": "2026-12-22 official OpenAI update post and Dec 22 The Next Web report.",
+    "deduplicationReason": "Distinct Dec 22 vertical product upgrade adding GPT-6.3 Astra, Company Screeners, LSEG estimates, and Grata data; distinct from Dec 11 general GPT-6.3 Astra launch.",
+    "comparedEventIds": [
+      "openai-gpt-6-3-astra-2026",
+      "openai-chatgpt-wallet-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is upgrading a commercial enterprise vertical product with a newer model, financial search index, and licensed market data feeds."
+  },
+  "significance": {
+    "rationale": "Vertical enterprise feature update without independent benchmark replication or two unaffiliated bank production adoption studies.",
+    "whyNotHigher": "L2-PRODUCT requires a new workflow independently verified in production across at least two unaffiliated organizations; cited partner names are vendor-listed design/enterprise customers without external outcome verification.",
+    "whyNotLower": "Integrates frontier reasoning (GPT-6.3 Astra) directly with hosted institutional financial data feeds (LSEG, Grata) and structured Company Screeners.",
+    "comparisonEventIds": [
+      "openai-gpt-6-3-astra-2026",
+      "aws-ai-factories-onprem-claude-openai-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT",
+        "criteria": {
+          "new_workflow": {
+            "value": false,
+            "rationale": "Iterative model and data-connector upgrade to an existing vertical product launched in September 2026.",
+            "evidenceIds": [
+              "c10-ev-tnw-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "No independent production outcome reports from two unaffiliated banks documented as of 2026-12-25.",
+            "evidenceIds": [
+              "c10-ev-tnw-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "OpenAI announcement and independent The Next Web reporting agree on features and vendor-tested numbers while noting the self-administered nature of the 56-task benchmark.",
+    "evidenceIds": [
+      "c10-ev-oai-1",
+      "c10-ev-tnw-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No public controversy documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "OpenAI designed and executed the 56-task banking evaluation internally; partner mentions (BBVA, Evercore, etc.) are vendor-disclosed rather than independent production studies."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for openai-chatgpt-financial-services-gpt-6-3-astra-2026."
+  },
+  "evidence": [
+    {
+      "id": "c10-ev-oai-1",
+      "sourceId": "ea015-c10-openai",
+      "claimId": "c10-fact",
+      "originId": "openai-2026-12-22-financial-services-gpt63",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening announcement",
+      "quote": "Today, we’re building on those advances with an update to ChatGPT for Financial Services. Company Screeners and more precise financial search help investors find companies that meet their investment criteria and understand what’s driving their performance. We’re also adding consensus estimates from LSEG and private company data from Grata Intelligence.",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c10_openai_dec22.txt",
+      "sha256": "7e6b36813101e4872b1bb1add5b801e0d758bb3e804472f98d7892a9136cc9e6"
+    },
+    {
+      "id": "c10-ev-oai-2",
+      "sourceId": "ea015-c10-openai",
+      "claimId": "c10-limitation",
+      "originId": "openai-2026-12-22-financial-services-gpt63",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Benchmark section",
+      "quote": "We evaluated GPT‑6.3 Astra on 56 internal investment banking tasks. Each model received all the information needed to complete the assignments, allowing us to focus on its ability to reason through financial problems and exercise judgment. GPT‑6.3 Astra scored 50.9% on average, compared with 46.8% for Claude Fable 5.2, at approximately 70% lower cost per task.",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c10_openai_dec22.txt",
+      "sha256": "7e6b36813101e4872b1bb1add5b801e0d758bb3e804472f98d7892a9136cc9e6"
+    },
+    {
+      "id": "c10-ev-tnw-1",
+      "sourceId": "ea015-c10-tnw",
+      "claimId": "c10-fact",
+      "originId": "openai-2026-12-22-financial-services-gpt63",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "OpenAI has added its new GPT-6.3 Astra model and a rebuilt search for financial documents to ChatGPT for Financial Services, it said on Tuesday .",
+      "url": "https://thenextweb.com/news/openai-chatgpt-financial-services-gpt-6-3-astra-search-update",
+      "artifact": "governance/evidence/ea015-20261225/sources/c10_tnw.txt",
+      "sha256": "941d4568be50d6c475ca001abf9186b12719a6c124fc76fc5eba7593184999f7"
+    },
+    {
+      "id": "c10-ev-tnw-2",
+      "sourceId": "ea015-c10-tnw",
+      "claimId": "c10-limitation",
+      "originId": "openai-2026-12-22-financial-services-gpt63",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 4",
+      "quote": "OpenAI designed the tasks and ran the test itself. Each model received all the information it needed, so the test measured reasoning rather than search, it said.",
+      "url": "https://thenextweb.com/news/openai-chatgpt-financial-services-gpt-6-3-astra-search-update",
+      "artifact": "governance/evidence/ea015-20261225/sources/c10_tnw.txt",
+      "sha256": "941d4568be50d6c475ca001abf9186b12719a6c124fc76fc5eba7593184999f7"
+    }
+  ]
+}

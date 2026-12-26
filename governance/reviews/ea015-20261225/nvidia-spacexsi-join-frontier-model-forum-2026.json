@@ -1,0 +1,133 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "nvidia-spacexsi-join-frontier-model-forum-2026",
+  "subjectDigest": "45958733b044b05295a6df5ad5807af3eccc3bd62859bfa7f6f6aa4c47af32ab",
+  "inputsDigest": "a4f78b00ee5c9021644822f6917812efdb6fd41aafa2d5836854b91e726a28bb",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "nvidia-spacexsi-join-frontier-model-forum-20261221",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c22-fact"
+  ],
+  "identity": {
+    "seriesId": "frontier-model-forum-governance",
+    "action": "nvidia-and-spacexsi-join-frontier-model-forum",
+    "stage": "announced",
+    "dateBasis": "2026-12-21 official Frontier Model Forum announcement date.",
+    "deduplicationReason": "Distinct Dec 21 FMF membership expansion adding NVIDIA and SpaceXSI.",
+    "comparedEventIds": [
+      "g20-miami-doral-declaration-super-intelligence-2026",
+      "openai-superintelligence-control-principles-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is expanding a dedicated frontier AI industry-safety coalition to include chip-infrastructure and systems operators."
+  },
+  "significance": {
+    "rationale": "Voluntary industry coalition membership expansion without newly adopted binding standards or verified production safety-practice outcomes.",
+    "whyNotHigher": "L2-SAFETY-PRACTICE requires a concrete new safety practice verified in production across unaffiliated organizations; a coalition membership announcement does not meet that bar.",
+    "whyNotLower": "Expands the primary Western frontier AI safety consortium to eight members by adding NVIDIA and SpaceXSI.",
+    "comparisonEventIds": [
+      "g20-miami-doral-declaration-super-intelligence-2026",
+      "openai-superintelligence-control-principles-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY-PRACTICE",
+        "criteria": {
+          "new_safety_practice": {
+            "value": false,
+            "rationale": "Membership announcement expanding FMF roster rather than launching a verified new production safety practice.",
+            "evidenceIds": [
+              "c22-ev-fmf-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "No concrete joint production safety practice verified from this expansion yet.",
+            "evidenceIds": [
+              "c22-ev-fmf-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Official Frontier Model Forum announcement and independent AI Post Hub analysis confirm NVIDIA and SpaceXSI joining the eight-member roster.",
+    "evidenceIds": [
+      "c22-ev-fmf-1",
+      "c22-ev-aph-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No public controversy documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Voluntary membership expansion with no newly published joint technical deliverables as of December 25, 2026."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for nvidia-spacexsi-join-frontier-model-forum-2026."
+  },
+  "evidence": [
+    {
+      "id": "c22-ev-fmf-1",
+      "sourceId": "ea015-c22-fmf",
+      "claimId": "c22-fact",
+      "originId": "fmf-2026-12-21-nvidia-spacexsi",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraphs",
+      "quote": "The Frontier Model Forum (FMF) is pleased to welcome NVIDIA and SpaceXSI as its newest members.",
+      "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c22_fmf.txt",
+      "sha256": "f33bcfb6ec4ae37c9958b9d953cc3e441c7953bdab93a82f23158a68122b13cc"
+    },
+    {
+      "id": "c22-ev-fmf-2",
+      "sourceId": "ea015-c22-fmf",
+      "claimId": "c22-limitation",
+      "originId": "fmf-2026-12-21-nvidia-spacexsi",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Member roster",
+      "quote": "NVIDIA and SpaceXSI join existing members Amazon, Anthropic, Google, Meta, Microsoft and OpenAI.",
+      "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c22_fmf.txt",
+      "sha256": "f33bcfb6ec4ae37c9958b9d953cc3e441c7953bdab93a82f23158a68122b13cc"
+    },
+    {
+      "id": "c22-ev-aph-1",
+      "sourceId": "ea015-c22-aiposthub",
+      "claimId": "c22-fact",
+      "originId": "fmf-2026-12-21-nvidia-spacexsi",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead summary",
+      "quote": "Adding Nvidia and SpaceXSI pulls compute hardware and large-scale systems directly into the Frontier Model Forum’s safety coordination.",
+      "url": "https://www.aiposthub.com/en/frontier-model-forum-nvidia-spacexsi-expansion-2026-en-2214/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c22_aiposthub.txt",
+      "sha256": "2a77cdb61e794b063373154c5ab950a9aa5f467695b26114f775c6866678e982"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "baai-livegenebench-prospective-genetics-benchmark-2026",
+  "subjectDigest": "b275bfde5febf75b0c6f2f78b2e2192afbd7cdd6d197b17329534e2914ca6647",
+  "inputsDigest": "8325af227909baa2784e8477c1f3dbe897b2d9d75f1301a873882d652f56dc52",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "baai-livegenebench-genetics-benchmark-20261221",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c03-fact"
+  ],
+  "identity": {
+    "seriesId": "scientific-discovery-agent-benchmarks",
+    "action": "baai-releases-livegenebench-time-locked-genetics-benchmark",
+    "stage": "available",
+    "dateBasis": "2026-12-21 arXiv v1 submission date ('Submitted on 21 Dec 2026 (v1), last revised 23 Dec 2026 (v2)').",
+    "deduplicationReason": "New open-source prospective human genetics discovery benchmark submitted Dec 21; no prior LiveGeneBench entry exists.",
+    "comparedEventIds": [
+      "deepmind-cellgemma-open-cell-model-2026",
+      "anthropic-claude-conjectures-biology-grants-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is publishing a new scientific evaluation benchmark and sandboxed multi-omics environment measuring AI agent discovery capability."
+  },
+  "significance": {
+    "rationale": "New un-peer-reviewed benchmark preprint without independent follow-on adoption yet.",
+    "whyNotHigher": "L2-METHOD requires at least two independent follow-on works adopting the benchmark; zero documented as of 2026-12-25.",
+    "whyNotLower": "Provides an open, contamination-resistant 40 GB pre-2022 sandbox and 71 clinical-genetics discovery tasks with public code.",
+    "comparisonEventIds": [
+      "deepmind-cellgemma-open-cell-model-2026",
+      "google-deepmind-mit-futuretech-ai-in-science-study-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-METHOD",
+        "criteria": {
+          "new_method_or_framework": {
+            "value": true,
+            "rationale": "Introduces a 40 GB time-locked pre-2022 multi-omics sandbox paired with 71 prospective 2022-2026 human genetics tasks.",
+            "evidenceIds": [
+              "c03-ev-arxiv-1",
+              "c03-ev-gh-1"
+            ]
+          },
+          "independent_follow_on_works": {
+            "value": 0,
+            "rationale": "Preprint submitted Dec 21; no independent follow-on studies documented yet.",
+            "evidenceIds": [
+              "c03-ev-arxiv-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Primary arXiv preprint, GitHub repo, and Hugging Face paper page all originate from the same author team (Grade B primary fact); external third-party coverage returned HTTP 403 and was not bypassed.",
+    "evidenceIds": [
+      "c03-ev-arxiv-1",
+      "c03-ev-gh-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No public dispute documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "All three archived sources (arXiv, GitHub, Hugging Face paper summary) share the BAAI author-team origin; an external summary on mlq.ai returned HTTP 403 during Confirm and was not bypassed.",
+    "Un-peer-reviewed preprint as of December 25, 2026."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for baai-livegenebench-prospective-genetics-benchmark-2026."
+  },
+  "evidence": [
+    {
+      "id": "c03-ev-arxiv-1",
+      "sourceId": "ea015-c03-arxiv",
+      "claimId": "c03-fact",
+      "originId": "baai-2026-12-21-livegenebench",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "arXiv abstract",
+      "quote": "We introduce LiveGeneBench, an extensible benchmark comprising 71 tasks from experimental and clinical discoveries (2022-2026), together with a 40 GB research environment.",
+      "url": "https://arxiv.org/abs/2612.34691",
+      "artifact": "governance/evidence/ea015-20261225/sources/c03_arxiv.txt",
+      "sha256": "1af13b9c7874435127f412a2d5cd07b2c8ae3d7bb2863586e043aff4816383bb"
+    },
+    {
+      "id": "c03-ev-arxiv-3",
+      "sourceId": "ea015-c03-arxiv",
+      "claimId": "c03-fact",
+      "originId": "baai-2026-12-21-livegenebench",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "arXiv abstract results",
+      "quote": "(GPT-6.3-Astra) passes only 53.8% of the 65 tasks requiring both accurate predictions and mechanistic explanations, despite supporting evidence in the provided sandbox for most tasks.",
+      "url": "https://arxiv.org/abs/2612.34691",
+      "artifact": "governance/evidence/ea015-20261225/sources/c03_arxiv.txt",
+      "sha256": "1af13b9c7874435127f412a2d5cd07b2c8ae3d7bb2863586e043aff4816383bb"
+    },
+    {
+      "id": "c03-ev-arxiv-2",
+      "sourceId": "ea015-c03-arxiv",
+      "claimId": "c03-limitation",
+      "originId": "baai-2026-12-21-livegenebench",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Submission header",
+      "quote": "[Submitted on 21 Dec 2026 ( v1 ), last revised 23 Dec 2026 (this version, v2)]",
+      "url": "https://arxiv.org/abs/2612.34691",
+      "artifact": "governance/evidence/ea015-20261225/sources/c03_arxiv.txt",
+      "sha256": "1af13b9c7874435127f412a2d5cd07b2c8ae3d7bb2863586e043aff4816383bb"
+    },
+    {
+      "id": "c03-ev-gh-1",
+      "sourceId": "ea015-c03-github",
+      "claimId": "c03-fact",
+      "originId": "baai-2026-12-21-livegenebench",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Repository README",
+      "quote": "LiveGeneBench (v2.3) is an evaluation suite and sandboxed environment for measuring whether AI agents can perform prospective human genetic discovery and mechanistic translation—combining target prioritization with trajectory-grounded mechanistic explanation using pre-2022 ( < 2022-01-01 ) reference databases and literature",
+      "url": "https://github.com/ShuqiLu/LiveGeneBench",
+      "artifact": "governance/evidence/ea015-20261225/sources/c03_github.txt",
+      "sha256": "23c72eec982d642dd80b7e7726ef2092b7247057acfe95b99609a3e7f8c0591d"
+    },
+    {
+      "id": "c03-ev-hf-1",
+      "sourceId": "ea015-c03-hf",
+      "claimId": "c03-fact",
+      "originId": "baai-2026-12-21-livegenebench",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Author summary on HF Papers",
+      "quote": "Across 16 agent systems and 71 tasks",
+      "url": "https://huggingface.co/papers/2612.34691",
+      "artifact": "governance/evidence/ea015-20261225/sources/c03_hf.txt",
+      "sha256": "0393415bb3a4282bbe694cd13fb570d03481dc7670a6e8a4f68673cc7dc28e3e"
+    }
+  ]
+}

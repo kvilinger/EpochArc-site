@@ -1,0 +1,123 @@
+TITLE: NVIDIAがループ型言語モデル「Dory2.0 4B」を公開、推論のループ回数を増やすと性能がどんどん向上して大きなモデルに勝てる - GIGAZINE
+
+▼サーバー運営を助ける支援をお願いします
+▲サーバー運営を助ける支援をお願いします
+毎月
+825円(税込)
+900円 (うち手数料33円)
+毎月
+1回
+親愛なる読者の皆さまへ。ご存じの通り価格高騰などの悪影響でサーバー運営がとても苦しい状態です。回線や台数を整理し見直せる部分は全て見直しましたが、やはりまだ危険水域です。このままだと1ページを10分割ぐらいして無理矢理PVを増やさざるを得なくなってしまいます。そこで、GIGAZINEの物理的なサーバーたちを、たった1円でも良いので親愛なる読者の皆さまに支援してもらえればとっても助かります！今すぐ寄付は上のボタンから！
+・ これまでGIGAZINEを支援してくれたメンバーのリスト
+GIGAZINEにログイン
+メンバー登録はココをクリック
+ユーザー名
+パスワード - パスワードの再発行
+ログインしたままにする
+2026年12月25日 11時56分
+AI
+NVIDIAがループ型言語モデル「Dory2.0 4B」を公開、推論のループ回数を増やすと性能がどんどん向上して大きなモデルに勝てる
+NVIDIAがAIモデル「 Dory2.0 4B 」をオープンウェイトモデルとして無償公開しました。
+Dory2.0 4B: A Looped Language Model That Teaches Itself - NVIDIA Nemotron
+https://research.nvidia.com/labs/nemotron/dory2.0/
+We're releasing NVIDIA-Nemotron-Labs-Dory2.0-4B, a looped language model whose accuracy improves with inference compute, allowing a single checkpoint to serve multiple compute budgets. By increasing the loop count, this 4B model competes with models up to 9x its total parameters. pic.twitter.com/iinIJbsYZh
+— Shantanu Acharya (@imSAcharya) December 22, 2026
+Dory2.0 4Bはパラメーター数40億の小型な言語モデルです。ループ型言語モデルとして設計されており、推論の際に各層をループして 隠れ状態 を洗練することでトークンの予測精度を向上させることができます。
+ループ回数は最大4回まで設定可能。以下のグラフは横軸がループ回数、縦軸が13種のベンチマークテストの平均スコアを示しています。Dory2.0 4Bはループ回数を増やすごとにスコアが向上し、4回ループする設定ではQwen3.6 35B-A3BやGemma 4 26B-A4Bといった規模の大きなモデルを上回ることに成功しました。
+ループ回数を増やすごとに1トークンごとの計算量は増加しますが、タスク解決に費やすトークン数は減少します。以下のグラフはベンチマークタスクに取り組んだ際の出力トークン数を示しており、2ループでは1ループに比べて出力トークンが34％削減され、4ループでは44％削減されました。
+計算量の増加によるコスト増大は出力トークン数の削減で相殺できるケースがあります。以下のグラフは1ループでのコストに対する2ループ(薄い青)および4ループ(濃い青)のコスト増減率を示したもので、コーディングベンチマークのSciCodeを解くコストは2ループで0.3倍、4ループで0.4倍となりました。一方で生物学や物理学の難問を解くGPQA Diamondのコストは2ループで1.1倍、4ループで1.61倍に増加しました。NVIDIAは「2ループではほとんどのベンチマークテストで精度とコスト効率の両方を向上させられる。4ループでは平均精度が最も高くなる」とアピールしています。
+Dory2.0 4BはオープンウェイトモデルとしてHugging Faceで公開されています。BF16版だけでなくNVFP4版やGGUF版も配布されています。ライセンスはいずれも OpenMDW-1.1 を採用しています。
+nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 · Hugging Face
+https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
+nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4 · Hugging Face
+https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4
+nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF · Hugging Face
+https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF
+お気に入りに設定
+記事タイトルとURLをコピー
+・関連記事
+国産AIモデル「edama-petit-0.1」が無償公開される、日本でフルスクラッチ開発されたモデルでGGUF公開済みなので手軽に試せる - GIGAZINE
+ローカルで動く高性能AI「Qwen4-35B-A3B」が登場、Qwen3.8-Flash-Nextと同等性能 - GIGAZINE
+高性能オープンウェイトモデル「Mistral 5 Flash」「Mistral 5 Nano」のプレビュー版が登場、Claude Haiku 5.5に匹敵する性能でStrata開発者が対応を明言 - GIGAZINE
+高性能AIモデル「Muse Glimmer 1.5」が無償公開される、30Bクラスで同等規模のモデルを上回る性能 - GIGAZINE
+中国製高性能AIモデル「GLM-5.4」がオープンウェイトモデルとして無償公開される - GIGAZINE
+Grok 4.8は1.8兆パラメーターのループ型モデルを採用し近日中にベータ版が登場予定＆3.6兆パラメーターのループ型モデルも学習中 - GIGAZINE
+・関連コンテンツ
+RTX 5090を使って1.8秒で動画を生成できる動画生成AIモデル「FastWan-QAD」が登場、Wan2.1を量子化＆蒸留して95.6倍に高速化
+高速かつ高精度な視覚言語モデル「Zamba2-VL」が登場、Transformerより高速なアーキテクチャで開発
+アメリカ企業がローカル動作する高性能オープンモデル「Laguna XS.2」をリリース、オープンモデルで躍進する中国勢に対抗できるか
+Qwen3.8 27Bを5.9GBまで小型化しつつ性能は98.2％維持したAIモデル「Ternary Bonsai 2 27B」が登場
+Claude Opus 4.7と同等性能のコーディングAIモデル「Ornith-1.0」が登場、ローカルで動作する小型モデルもラインナップ
+NVIDIAがTransformerとMambaを組み合わせたハイブリッド推論モデル「Nemotron Nano 2」をリリース
+GPUメモリが小さくてもパラメーター数が大きい言語モデルをトレーニング可能になる手法「QLoRA」が登場、一体どんな手法なのか？
+Microsoftが1.58ビットの大規模言語モデルをリリース、行列計算を足し算にできて計算コスト激減へ
+<< 次の記事
+誰かと一緒に時間を過ごした方がエネルギーが高まって疲労が軽減されるとの研究結果
+前の記事 >>
+Metaの従業員は「AIによる回答」がウェブサイトのトラフィックを奪う可能性を認識していた
+2026年12月25日 11時56分00秒 in AI , Posted by log1o_hf
+You can read the machine translated English article NVIDIA has unveiled 'Dory2.0 4B,' a loop… .
+最新ニュース40件
+記事検索
+カテゴリ
+有料メンバー
+無料メンバー
+教育
+AI
+動画
+メモ
+ハードウェア
+ソフトウェア
+ネットサービス
+サイエンス
+スマホ
+レビュー
+試食
+ゲーム
+取材
+ヘッドライン
+アニメ
+乗り物
+セキュリティ
+映画
+食
+生き物
+デザイン
+マンガ
+創作
+ウェブアプリ
+ピックアップ
+インタビュー
+お知らせ
+コラム
+広告
+過去の記事
+{
+window.location = '/news/' + getElementById('calendar-datepicker').value.replace(/-/g, '/');
+})();">過去記事を見る
+人気記事ランキング
+直近24時間（1時間ごとに更新。5分ごとは こちら ）
+OpenAIのサム・アルトマンCEOが「AIが人間より賢くなっているので規制が必要」と主張
+GIGAZINE冬のプレゼント大放出企画「アンケートに答えて全部持っていってください！」
+DAZNが赤字続きで身売りなどを検討中
+人間の脳はロボット製の「第3の親指」にほぼ瞬時に適応できることが判明
+無能なふりをして「？？？」などと煽りまくるとClaudeが著作権保護の制限を突破してエルヴィス・プレスリーの歌詞を出力することが判明
+「感染するがん」が魚で初めて見つかる、がん細胞そのものが寄生虫のように宿主を替えて増殖
+AnthropicがClaude 5.6でJSON出力の保証を廃止し失敗時にも課金へ
+フォントそのものにOSを組み込んでコマンドを実行できる「Shellvetica」が登場
+200体のAIエージェントが1億パラメータを直接「記入」して学習なしで言語モデルを構築することに成功、かかった時間はわずか73時間
+Claude Codeの生みの親が「ソフトウェアのシンギュラリティ」に突入しつつあると指摘、AIによる開発が計画よりも速くなる時代に
+ネタのタレコミ
+その他のお問い合わせ
+広告掲載について
+GIGAZINEについて
+採用情報
+お邪魔して申し訳ないです。読者のための記事を掲載し続けるため、どうかサーバー代として300円をご寄付いただけないでしょうか。
+×
+いいえ、後で時間があれば
+はい、寄付します
+←
+喜んでメールでリマインドさせていただきます。
+引き続き記事をお読みください。
+メールアドレス
+送信

@@ -1,0 +1,97 @@
+{
+  "id": "mistral-voxtral-3-1-audio-models-preview-2026",
+  "slug": "mistral-voxtral-3-1-audio-models-preview-2026",
+  "title": {
+    "en": "Mistral AI Releases Voxtral 3.1 Four-Model Audio Family in Public Preview Across STT, Sub-500ms Realtime, and TTS",
+    "zhHans": "Mistral AI 公测发布 Voxtral 3.1 四款语音模型，覆盖离线转写、500ms 内实时识别与语音合成"
+  },
+  "searchSummary": {
+    "en": "On Dec 21, Mistral AI launched four Voxtral 3.1 audio models in Public Preview across Mistral API and AI Studio: Mini/Small offline transcription across 54 languages ($0.0035–$0.004/min), sub-500ms Realtime STT across 46 languages ($0.008/min), and Mini TTS ($13/1M chars).",
+    "zhHans": "12 月 21 日，Mistral AI 在 Mistral API 与 AI Studio 公测上线四款 Voxtral 3.1 语音模型，包括覆盖 54 种语言的 Mini/Small 离线转写（每分钟 0.0035/0.004 美元）、46 种语言 500 毫秒内实时转写（每分钟 0.008 美元）及 Mini 语音合成（每百万字符 13 美元）。"
+  },
+  "summary": {
+    "en": "On December 21, 2026, Mistral AI released the Voxtral 3.1 audio model family in Public Preview on the Mistral API and AI Studio, comprising three speech-to-text (STT) models and one expressive text-to-speech (TTS) model. The lineup includes Voxtral Mini Transcribe 3.1 ($0.0035/min) and flagship Voxtral Small Transcribe 3.1 ($0.004/min) covering 54 languages with diarization, Voxtral Mini Transcribe Realtime 3.1 ($0.008/min) delivering sub-500ms streaming transcription with end-of-turn detection across 46 languages and dialects, and Voxtral Mini TTS 3.1 ($13 per million characters) supporting voice cloning and localization.",
+    "zhHans": "2026 年 12 月 21 日，Mistral AI 在 Mistral API 与 AI Studio 公测推出 Voxtral 3.1 语音模型家族，包含三款语音转文本（STT）模型与一款富有表现力的文本转语音（TTS）模型。其中，支持 54 种语言离线转写与说话人分离的 Voxtral Mini Transcribe 3.1 与旗舰 Small Transcribe 3.1 定价分别为每分钟 0.0035 美元与 0.004 美元；覆盖 46 种语言与方言、延迟低于 500 毫秒并带话轮结束检测的实时流式模型 Mini Transcribe Realtime 3.1 定价每分钟 0.008 美元；支持音色克隆与本地化的 Mini TTS 3.1 定价每百万字符 13 美元。"
+  },
+  "narrative": {
+    "en": "Rather than bundling speech tasks into a single endpoint, Mistral split Voxtral 3.1 into task-optimized APIs targeting batch transcription, low-latency voice agents, and multilingual speech synthesis, expanding language support (including Cantonese) and realtime flush controls. Because the lineup launched in Public Preview on December 21 without independent production adoption case studies or external WER/latency benchmarks yet, external operational impact remains unobserved.",
+    "zhHans": "Mistral 并未将语音能力封装为单一通用接口，而是按批量转写、低延迟语音智能体与多语种语音合成拆分为四款专用接口，并扩展了粤语支持与实时刷新控制。鉴于该系列仅于 12 月 21 日进入公开预览阶段，尚缺乏独立生产环境采用案例及第三方词错率与延迟实测，其外部实际影响目前尚未显现。"
+  },
+  "date": "2026-12-21",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 0,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [],
+  "claims": [
+    {
+      "id": "c05-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c05-mistral",
+        "ea015-c05-4geeks"
+      ],
+      "text": {
+        "en": "On December 21, 2026, Mistral AI released four Voxtral 3.1 audio models in Public Preview across the Mistral API and AI Studio: Mini Transcribe 3.1 ($0.0035/min, 54 languages), Small Transcribe 3.1 ($0.004/min, 54 languages), Mini Transcribe Realtime 3.1 ($0.008/min, sub-500ms, 46 languages), and Mini TTS 3.1.",
+        "zhHans": "2026 年 12 月 21 日，Mistral AI 在 Mistral API 与 AI Studio 公测发布四款 Voxtral 3.1 语音模型：Mini Transcribe 3.1（每分钟 0.0035 美元，54 语种）、Small Transcribe 3.1（每分钟 0.004 美元，54 语种）、Mini Transcribe Realtime 3.1（每分钟 0.008 美元，500ms 内实时，46 语种）及 Mini TTS 3.1。"
+      }
+    },
+    {
+      "id": "c05-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c05-mistral",
+        "ea015-c05-4geeks"
+      ],
+      "text": {
+        "en": "Voxtral 3.1 is in Public Preview and SOTA accuracy claims are Mistral self-reported without independent external audio benchmark verification or documented enterprise production adoption yet.",
+        "zhHans": "Voxtral 3.1 目前处于公开预览阶段，其 SOTA 精度表述源自 Mistral 自报，尚未见独立第三方语音基准核验或已证实的企业生产环境采用。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea015-c05-mistral",
+      "supports": [
+        "c05-fact",
+        "c05-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea015-c05-4geeks",
+      "supports": [
+        "c05-fact",
+        "c05-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "cohere-transcribe-2-open-weight-asr-2026",
+    "mistral-discovery-open-science-division-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "reviewedAt": "2026-12-25",
+    "lastSourceCheckAt": "2026-12-25",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea015-20261225/mistral-voxtral-3-1-audio-models-preview-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-25",
+        "changeType": "created",
+        "summary": "EA-015 v2.4 staging event created and independently audited by antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601"
+      }
+    ],
+    "publishedAt": "2026-12-25"
+  }
+}

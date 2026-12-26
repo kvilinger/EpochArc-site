@@ -1,0 +1,190 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "zai-glm-5-4-open-weights-2026",
+  "subjectDigest": "7eb2eb1549e44840cffcdb9114b18dca443d3dd51af2f34a398cef6b99dedd30",
+  "inputsDigest": "02be6c1c5dfa2876da6def8534cf992543e5b82cfd619aae21a159b74d94084e",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "zai-glm-5-4-open-weights-20261223",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c07-fact"
+  ],
+  "identity": {
+    "seriesId": "zai-glm-5-models",
+    "action": "zai-releases-glm-5-4-open-weights-on-huggingface",
+    "stage": "available",
+    "dateBasis": "2026-12-23 open-weight release date confirmed on Hugging Face repo and gihyo.jp Dec 24 report.",
+    "deduplicationReason": "Distinct availability/redistribution stage (open-weight release on Dec 23) following the Nov 23 hosted-only launch (`zai-glm-5-4-2026`).",
+    "comparedEventIds": [
+      "zai-glm-5-4-2026",
+      "glm-52-open-source-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is changing product distribution/access by publishing downloadable open weights for an already-announced hosted model."
+  },
+  "significance": {
+    "rationale": "Meaningful distribution shift to open weights, but without two unaffiliated production organizations documenting deployment as of Dec 25.",
+    "whyNotHigher": "L2-PRODUCT-ACCESS requires at least two unaffiliated production organizations adopting the open weights; none verified within 48 hours of release.",
+    "whyNotLower": "Releases a 754B frontier Loop Transformer checkpoint with day-one SGLang and vLLM deployment support.",
+    "comparisonEventIds": [
+      "zai-glm-5-4-2026",
+      "amazon-ergo-open-weight-trainium3sr-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Transitions 754B GLM-5.4 from hosted-only access to downloadable open weights compatible with SGLang, vLLM, TokenSpeed, and Transformers.",
+            "evidenceIds": [
+              "c07-ev-hf-1",
+              "c07-ev-gihyo-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "No two unaffiliated organizations have yet documented production deployment of GLM-5.4 weights as of 2026-12-25.",
+            "evidenceIds": [
+              "c07-ev-gihyo-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c07-ev-hf-1",
+        "c07-ev-gihyo-1"
+      ],
+      "observedSince": "2026-12-23",
+      "observedUntil": "2026-12-25",
+      "baseline": "Since November 23, 2026, GLM-5.4 was accessible only through Z.ai's hosted chat, coding plans, and API.",
+      "outcome": "Public weights (`zai-org/GLM-5.4`) became downloadable on Hugging Face with SGLang, vLLM, TokenSpeed, and Transformers support.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Primary Hugging Face model card and independent gihyo.jp coverage confirm the Dec 23 open-weight release and framework support.",
+    "evidenceIds": [
+      "c07-ev-hf-1",
+      "c07-ev-gihyo-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No public controversy documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Model card lists `license: other`; 2T-3T intelligence comparability is Z.ai's own claim without independent replication."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for zai-glm-5-4-open-weights-2026."
+  },
+  "evidence": [
+    {
+      "id": "c07-ev-hf-1",
+      "sourceId": "ea015-c07-hf",
+      "claimId": "c07-fact",
+      "originId": "zai-2026-12-23-glm-5-4-open-weights",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "YAML frontmatter & Introduction",
+      "quote": "GLM-5.4 is our first flagship model built on the Loop Transformer architecture, reaching intelligence levels comparable to 2T-3T parameter models.",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "artifact": "governance/evidence/ea015-20261225/sources/c07_hf_readme.txt",
+      "sha256": "9e1834d1203a2ccc2a19932bb89132d61256e4ab0130838bf6c2c09c6aaa4078"
+    },
+    {
+      "id": "c07-ev-hf-3",
+      "sourceId": "ea015-c07-hf",
+      "claimId": "c07-impact",
+      "originId": "zai-2026-12-23-glm-5-4-open-weights",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Serve GLM-5.4 Locally section",
+      "quote": "## Serve GLM-5.4 Locally\n\nGLM-5.4 supports deployment with the following frameworks. Feel free to try them out:\n\n- [SGLang]",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "artifact": "governance/evidence/ea015-20261225/sources/c07_hf_readme.txt",
+      "sha256": "9e1834d1203a2ccc2a19932bb89132d61256e4ab0130838bf6c2c09c6aaa4078"
+    },
+    {
+      "id": "c07-ev-hf-2",
+      "sourceId": "ea015-c07-hf",
+      "claimId": "c07-limitation",
+      "originId": "zai-2026-12-23-glm-5-4-open-weights",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "YAML frontmatter",
+      "quote": "license: other",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "artifact": "governance/evidence/ea015-20261225/sources/c07_hf_readme.txt",
+      "sha256": "9e1834d1203a2ccc2a19932bb89132d61256e4ab0130838bf6c2c09c6aaa4078"
+    },
+    {
+      "id": "c07-ev-gihyo-1",
+      "sourceId": "ea015-c07-gihyo",
+      "claimId": "c07-fact",
+      "originId": "zai-2026-12-23-glm-5-4-open-weights",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "Z. aiは2026年12月23日、同社のフラッグシップモデルの最新バージョン 「GLM-5. 4」 のオープンウェイト版をHugging Faceで公開した [1] 。 SGLang 、 vLLM 、 TokenSpeed 、 Transformers でのデプロイにも対応している，",
+      "url": "https://gihyo.jp/article/2026/12/glm-5-4",
+      "artifact": "governance/evidence/ea015-20261225/sources/c07_gihyo.txt",
+      "sha256": "88116be82c73b7cd33dbf661ec1101b19996289e96dcc77acc959b13207e3b4f"
+    },
+    {
+      "id": "c07-ev-gihyo-2",
+      "sourceId": "ea015-c07-gihyo",
+      "claimId": "c07-impact",
+      "originId": "zai-2026-12-23-glm-5-4-open-weights",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Footnote 1",
+      "quote": "[1] GLM-5. 4は2026年11月23日に発表されており、すでにZ. aiチャットやGLM Coding Plan、ZCode、APIなど同社のサービスで利用可能となっている。",
+      "url": "https://gihyo.jp/article/2026/12/glm-5-4",
+      "artifact": "governance/evidence/ea015-20261225/sources/c07_gihyo.txt",
+      "sha256": "88116be82c73b7cd33dbf661ec1101b19996289e96dcc77acc959b13207e3b4f"
+    },
+    {
+      "id": "c07-ev-gihyo-3",
+      "sourceId": "ea015-c07-gihyo",
+      "claimId": "c07-limitation",
+      "originId": "zai-2026-12-23-glm-5-4-open-weights",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Architecture paragraph",
+      "quote": "754Bパラメータモデルでありながら、推論の 「計算深度」 を高めることで、2T～3Tパラメータ級に匹敵する知能水準を目指している。",
+      "url": "https://gihyo.jp/article/2026/12/glm-5-4",
+      "artifact": "governance/evidence/ea015-20261225/sources/c07_gihyo.txt",
+      "sha256": "88116be82c73b7cd33dbf661ec1101b19996289e96dcc77acc959b13207e3b4f"
+    }
+  ]
+}

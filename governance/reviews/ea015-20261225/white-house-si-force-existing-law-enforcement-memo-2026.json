@@ -1,0 +1,199 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "white-house-si-force-existing-law-enforcement-memo-2026",
+  "subjectDigest": "3f8729aa37738c1e780ddfb7117a766a2323f383c8edc3a25a8d3e9537e18414",
+  "inputsDigest": "630d5451a3eeadeee503db68843c4edf575c3f89aed6928114938521c545c73a",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "white-house-si-force-enforcement-memo-20261222",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c13-fact"
+  ],
+  "identity": {
+    "seriesId": "us-white-house-si-force-governance",
+    "action": "white-house-si-force-issues-18-page-existing-law-enforcement-memo",
+    "stage": "announced",
+    "dateBasis": "2026-12-22 public announcement date verified by FedScoop ('announced publicly Tuesday') and MeriTalk.",
+    "deduplicationReason": "New Dec 22 federal enforcement-coordination memorandum by the White House SI Force; distinct from Dec 15 G20 Miami Doral Declaration.",
+    "comparedEventIds": [
+      "g20-miami-doral-declaration-super-intelligence-2026",
+      "eu-ai-act-nudification-ban-watermark-effective-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is an executive governance memorandum directing federal agency enforcement priorities across existing statutes."
+  },
+  "significance": {
+    "rationale": "Executive interagency coordination memo without new binding statutory obligations or independent legal-precedent effect.",
+    "whyNotHigher": "L2-GOVERNANCE requires a binding or precedential legal action applying beyond named parties; an internal executive memo directing agencies to use existing statutes creates no new binding law.",
+    "whyNotLower": "Sets formal White House federal enforcement priorities across four named AI risk domains in an 18-page interagency directive.",
+    "comparisonEventIds": [
+      "g20-miami-doral-declaration-super-intelligence-2026",
+      "us-senate-passes-export-controls-modernization-act-s6088-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "Internal executive memorandum coordinating existing statutory authorities rather than enacting new binding rules or court precedent.",
+            "evidenceIds": [
+              "c13-ev-wh-1",
+              "c13-ev-mt-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": true,
+            "rationale": "Addresses federal enforcement posture across all federal agencies and regulated private entities.",
+            "evidenceIds": [
+              "c13-ev-fs-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "Federal-policy journalism archived (FedScoop, MeriTalk); no independent legal-scholarly analysis archived yet.",
+            "evidenceIds": [
+              "c13-ev-fs-1",
+              "c13-ev-mt-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Full 18-page White House PDF plus independent FedScoop and MeriTalk reports corroborate the directive's scope and four risk categories.",
+    "evidenceIds": [
+      "c13-ev-wh-1",
+      "c13-ev-fs-1",
+      "c13-ev-mt-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No formal legal challenge documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "PBS NewsHour returned HTTP 202 during Confirm and was not bypassed; primary 18-page White House PDF was directly extracted and verified."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for white-house-si-force-existing-law-enforcement-memo-2026."
+  },
+  "evidence": [
+    {
+      "id": "c13-ev-wh-1",
+      "sourceId": "ea015-c13-whitehouse",
+      "claimId": "c13-fact",
+      "originId": "whitehouse-2026-12-22-si-force-memo",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Page 1 Intro",
+      "quote": "The government should not\nunnecessarily impede SI development with poorly conceived or unduly burdensome regulation.",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "artifact": "governance/evidence/ea015-20261225/sources/c13_whitehouse.txt",
+      "sha256": "e5d6fd737a9afef82374575a301eb52b54396c17cab76f05548121710c51c2ff"
+    },
+    {
+      "id": "c13-ev-wh-2",
+      "sourceId": "ea015-c13-whitehouse",
+      "claimId": "c13-limitation",
+      "originId": "whitehouse-2026-12-22-si-force-memo",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Page 1 Memorandum Header",
+      "quote": "FROM: SUPER INTELLIGENCE FORCE\nTO: HEADS OF FEDERAL AGENCIES\nSUBJECT: COORDINATING THE ENFORCEMENT OF FEDERAL LAW\nTO PROTECT AMERICA AND THE AMERICAN PEOPLE",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "artifact": "governance/evidence/ea015-20261225/sources/c13_whitehouse.txt",
+      "sha256": "e5d6fd737a9afef82374575a301eb52b54396c17cab76f05548121710c51c2ff"
+    },
+    {
+      "id": "c13-ev-fs-1",
+      "sourceId": "ea015-c13-fedscoop",
+      "claimId": "c13-fact",
+      "originId": "whitehouse-2026-12-22-si-force-memo",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraphs 1-2",
+      "quote": "In a memo announced publicly Tuesday, President Donald Trump’s Super Intelligence Force —which uses the administration’s preferred term for AI — identified multiple existing statutes and regulations for agencies to leverage in an effort to coordinate government enforcement",
+      "url": "https://fedscoop.com/trump-ai-force-agencies-risks-existing-law-memo/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c13_fedscoop.txt",
+      "sha256": "06eb3ede77f1e005dab808ff020fa0e3759688aea44daf52d83608c37894d793"
+    },
+    {
+      "id": "c13-ev-fs-2",
+      "sourceId": "ea015-c13-fedscoop",
+      "claimId": "c13-limitation",
+      "originId": "whitehouse-2026-12-22-si-force-memo",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraph 3",
+      "quote": "the memo’s reliance on existing authorities is a continuation of the Trump administration’s light-touch approach to AI enforcement",
+      "url": "https://fedscoop.com/trump-ai-force-agencies-risks-existing-law-memo/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c13_fedscoop.txt",
+      "sha256": "06eb3ede77f1e005dab808ff020fa0e3759688aea44daf52d83608c37894d793"
+    },
+    {
+      "id": "c13-ev-mt-1",
+      "sourceId": "ea015-c13-meritalk",
+      "claimId": "c13-fact",
+      "originId": "whitehouse-2026-12-22-si-force-memo",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraphs 2-4",
+      "quote": "In an 18-page memorandum to agency heads, the SI Force outlined how agencies can use existing criminal, civil, and regulatory authorities to address AI-related risks without imposing sweeping new regulations on the technology industry.",
+      "url": "https://www.meritalk.com/articles/white-house-outlines-federal-enforcement-strategy-for-ai-related-threats/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c13_meritalk.txt",
+      "sha256": "df62ed6b45765c69576f66e2d5f7284e8fcb3ac47b42e7f5f0085cc62b003743"
+    },
+    {
+      "id": "c13-ev-mt-2",
+      "sourceId": "ea015-c13-meritalk",
+      "claimId": "c13-fact",
+      "originId": "whitehouse-2026-12-22-si-force-memo",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraph 4",
+      "quote": "The enforcement strategy focuses on four areas: cybersecurity and critical infrastructure, national security, financial crime, and consumer protection.",
+      "url": "https://www.meritalk.com/articles/white-house-outlines-federal-enforcement-strategy-for-ai-related-threats/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c13_meritalk.txt",
+      "sha256": "df62ed6b45765c69576f66e2d5f7284e8fcb3ac47b42e7f5f0085cc62b003743"
+    },
+    {
+      "id": "c13-ev-mt-3",
+      "sourceId": "ea015-c13-meritalk",
+      "claimId": "c13-limitation",
+      "originId": "whitehouse-2026-12-22-si-force-memo",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraph 3",
+      "quote": "It also leaves room for additional regulations where existing protections prove insufficient.",
+      "url": "https://www.meritalk.com/articles/white-house-outlines-federal-enforcement-strategy-for-ai-related-threats/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c13_meritalk.txt",
+      "sha256": "df62ed6b45765c69576f66e2d5f7284e8fcb3ac47b42e7f5f0085cc62b003743"
+    }
+  ]
+}

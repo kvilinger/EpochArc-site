@@ -1,0 +1,163 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "sap-exclusive-talks-acquire-pigment-ai-planning-2026",
+  "subjectDigest": "bdffae8d564f23809f126b5df3427596fb334734c5b00e7e4025a2b8da43b9fa",
+  "inputsDigest": "f5b1ced66059221f2193f572ebc36db0acc607e9f9d3b4fc9c0466ba8cd371e0",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "sap-pigment-exclusive-acquisition-talks-20261222",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c23-fact"
+  ],
+  "identity": {
+    "seriesId": "enterprise-software-ai-acquisitions",
+    "action": "sap-enters-exclusive-talks-to-acquire-pigment",
+    "stage": "announced",
+    "dateBasis": "2026-12-22 official SAP News Center press release date.",
+    "deduplicationReason": "New Dec 22 exclusive acquisition negotiation announcement by SAP and Pigment.",
+    "comparedEventIds": [
+      "anthropic-ipo-2026",
+      "discovery-loop-1-2b-seed-jeff-dean-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "commerce",
+    "reason": "Core action is an announced exclusive M&A negotiation in the enterprise AI software market."
+  },
+  "significance": {
+    "rationale": "Exclusive acquisition negotiations pending consultation, regulatory clearance, and H1 2027 closing; no structural ownership change has been executed yet.",
+    "whyNotHigher": "L2-COMMERCE requires an executed structural change affecting external actors; exclusive talks before closing do not satisfy `structural_change_executed`.",
+    "whyNotLower": "Official joint SAP–Pigment M&A announcement representing SAP's largest reported AI software acquisition bid since Qualtrics.",
+    "comparisonEventIds": [
+      "anthropic-ipo-2026",
+      "discovery-loop-1-2b-seed-jeff-dean-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-COMMERCE",
+        "criteria": {
+          "structural_change_executed": {
+            "value": false,
+            "rationale": "Companies entered exclusive negotiations only; closing is expected in H1 2027 pending works council and regulatory approvals.",
+            "evidenceIds": [
+              "c23-ev-sap-1",
+              "c23-ev-sap-2"
+            ]
+          },
+          "external_actors_affected": {
+            "value": 0,
+            "rationale": "No executed ownership or market-structure change affecting external actors has occurred yet.",
+            "evidenceIds": [
+              "c23-ev-tnw-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Official SAP press release confirms exclusive negotiations and H1 2027 target close; TNW and Mint independently report undisclosed official terms alongside FT/CNBC ~$3B/€3B estimates.",
+    "evidenceIds": [
+      "c23-ev-sap-1",
+      "c23-ev-tnw-1",
+      "c23-ev-mint-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No formal dispute documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Axios, Computer Weekly, and Constellation Research returned HTTP 403 during Confirm and were not bypassed; reported $3B/€3B price is unconfirmed by SAP and Pigment."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for sap-exclusive-talks-acquire-pigment-ai-planning-2026."
+  },
+  "evidence": [
+    {
+      "id": "c23-ev-sap-1",
+      "sourceId": "ea015-c23-sap",
+      "claimId": "c23-fact",
+      "originId": "sap-2026-12-22-pigment-exclusive-talks",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Lead paragraph",
+      "quote": "WALLDORF and PARIS — SAP SE (NYSE: SAP) and Pigment today announced they have entered exclusive discussions for SAP to acquire Pigment, an AI-native enterprise planning platform.",
+      "url": "https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c23_sap.txt",
+      "sha256": "30d5df553a6b66fde040f11bbce0d1327092602c83d3f17faa6f09b2ff728658"
+    },
+    {
+      "id": "c23-ev-sap-2",
+      "sourceId": "ea015-c23-sap",
+      "claimId": "c23-limitation",
+      "originId": "sap-2026-12-22-pigment-exclusive-talks",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraph 2",
+      "quote": "The planned transaction is subject to consultation with Pigment’s works council as well as customary closing conditions, including regulatory approvals. Under these conditions, closing can be expected for the first half of 2027. Terms of the planned transaction were not disclosed",
+      "url": "https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c23_sap.txt",
+      "sha256": "30d5df553a6b66fde040f11bbce0d1327092602c83d3f17faa6f09b2ff728658"
+    },
+    {
+      "id": "c23-ev-tnw-1",
+      "sourceId": "ea015-c23-tnw",
+      "claimId": "c23-fact",
+      "originId": "sap-2026-12-22-pigment-exclusive-talks",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "SAP will pay about €3bn ($3.2bn), the Financial Times reported , citing people familiar with the matter. A person briefed on the deal put the price at $3bn, CNBC reported . SAP and Pigment declined to comment to CNBC.",
+      "url": "https://thenextweb.com/news/sap-pigment-acquisition-exclusive-talks-3bn",
+      "artifact": "governance/evidence/ea015-20261225/sources/c23_tnw.txt",
+      "sha256": "939b467fe769a5d6e8a224a59c57e2a47579392b7048efef565fbaab620395ab"
+    },
+    {
+      "id": "c23-ev-tnw-2",
+      "sourceId": "ea015-c23-tnw",
+      "claimId": "c23-limitation",
+      "originId": "sap-2026-12-22-pigment-exclusive-talks",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 3",
+      "quote": "Either figure would make it SAP’s biggest deal since it bought Qualtrics for $8bn, and the largest under chief executive Christian Klein. It would also beat Pigment’s $2.3bn valuation from October.",
+      "url": "https://thenextweb.com/news/sap-pigment-acquisition-exclusive-talks-3bn",
+      "artifact": "governance/evidence/ea015-20261225/sources/c23_tnw.txt",
+      "sha256": "939b467fe769a5d6e8a224a59c57e2a47579392b7048efef565fbaab620395ab"
+    },
+    {
+      "id": "c23-ev-mint-1",
+      "sourceId": "ea015-c23-livemint",
+      "claimId": "c23-fact",
+      "originId": "sap-2026-12-22-pigment-exclusive-talks",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead summary",
+      "quote": "SAP has entered exclusive talks to acquire AI planning startup Pigment in a deal reportedly worth $3 billion, its biggest acquisition since Qualtrics in 2019. The transaction is expected to close in the first half of 2027.",
+      "url": "https://www.livemint.com/companies/news/why-is-sap-betting-3-billion-on-pigment-how-the-deal-could-transform-business-planning-and-decision-making-11798043140033.html",
+      "artifact": "governance/evidence/ea015-20261225/sources/c23_livemint.txt",
+      "sha256": "6b59603502f9aa9083cb50ac55affefc148d3ea3a00634ade8c918d80076bd9c"
+    }
+  ]
+}

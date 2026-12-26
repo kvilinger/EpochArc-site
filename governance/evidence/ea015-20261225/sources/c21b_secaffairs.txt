@@ -1,0 +1,197 @@
+TITLE: Anthropic Says Its OSS Scanner Helped Fix More Than 21,000 Vulnerabilities
+
+Home
+Cyber Crime
+Cyber warfare
+APT
+Data Breach
+Deep Web
+Hacking
+Hacktivism
+Intelligence
+Artificial Intelligence
+Internet of Things
+Laws and regulations
+Malware
+Mobile
+Reports
+Security
+Social Networks
+Terrorism
+ICS-SCADA
+Crypto
+POLICIES
+Contact me
+MUST READ
+Singapore Healthcare Breach: Attackers Accessed Data of 1.1 Million People
+|
+KFC Japan Data Breach May Expose Personal Information of 17.45 Million Users
+|
+Meta Ray-Ban Glasses Face Sales Ban in the Netherlands
+|
+Cyberattack on France's Interior Ministry Exposes Sensitive Police Data
+|
+U.S. CISA adds Quantum CatDV Server and Six Apart Movable Type flaws to its Known Exploited Vulnerabilities catalog
+|
+Anthropic Says Its OSS Scanner Helped Fix More Than 21,000 Vulnerabilities
+|
+German Police Investigate Teen Who Ran AI-Powered darknet drug market
+|
+U.S. CISA adds ServiceNow and Apple flaws to its Known Exploited Vulnerabilities catalog
+|
+Yazio Data Breach Impacts 26.5 Million Users
+|
+ShinyHunters: US Unmasks Two Suspects Behind Major Data Theft Campaigns
+|
+My New Book is out! THE CYBERCRIME FACTORY: The New Illegal Industry at the Crossroads of Cybercrime, Geopolitics and Artificial Intelligence
+|
+AI Agents Target Over 130 Defense and Aerospace Organizations in Hacking Campaign
+|
+Apple Fixes Exploited iPhone Zero-Day and Serious TLS Security Flaw
+|
+Konami Warns of Data Breach Affecting Up to 2.24 Million Customers
+|
+Apache patches max-severity Traffic Server bugs that could expose protected resources
+|
+IoT and OT Systems: Europe’s Critical Infrastructure Faces Growing Cyber Threats
+|
+Fake Christmas invitations used to install remote control software ScreenConnect
+|
+SECURITY AFFAIRS AI-CYBERSECURITY NEWSLETTER ROUND 13
+|
+SECURITY AFFAIRS MALWARE NEWSLETTER ROUND 127
+|
+Security Affairs newsletter Round 609 by Pierluigi Paganini – INTERNATIONAL EDITION
+|
+Home
+Cyber Crime
+Cyber warfare
+APT
+Data Breach
+Deep Web
+Hacking
+Hacktivism
+Intelligence
+Artificial Intelligence
+Internet of Things
+Laws and regulations
+Malware
+Mobile
+Reports
+Security
+Social Networks
+Terrorism
+ICS-SCADA
+Crypto
+POLICIES
+Contact me
+Home
+Artificial Intelligence
+Breaking News
+Hacking
+Security
+Anthropic Says Its OSS Scanner Helped Fix More Than 21,000 Vulnerabilities
+Anthropic Says Its OSS Scanner Helped Fix More Than 21,000 Vulnerabilities
+Pierluigi Paganini
+December 23, 2026
+Anthropic says its AI scanner helped open-source maintainers fix 21,337 vulnerabilities in two months, while human review remains essential.
+Anthropic says maintainers patched 21,337 vulnerabilities its OSS Scanner reported in about two months. The company launched the free, opt-in tool in October to find flaws in open-source projects and suggest fixes.
+The scanner exists because finding bugs got easier than reporting them.
+“With the release of Claude Mythos Preview in April, we scaled up our efforts to find and disclose vulnerabilities in open-source software.” reads the report published by the AI company. “By late May, we had found tens of thousands of potential security flaws, but discovery outpaced disclosure.”
+Human review slowed the process at first. External security firms manually checked the vulnerabilities found by Anthropic. Between April and early October, the company shared 1,338 confirmed flaws, most rated high or critical. Maintainers fixed at least 496 of them, about 37%. Some maintainers wanted to receive findings before they were checked. By early October, Anthropic had sent 3,214 unverified reports. This led the company to launch its self-service scanner.
+The scanner made the process much faster. Anthropic says that within two weeks of its first reports on October 15, maintainers had fixed as many high- and critical-severity flaws as they had during the previous six months of manual reporting. By December 15, the scanner had sent 85,077 reports.
+“Within two weeks of the scanner’s first reports on October 15, maintainers patched as many high- and critical-severity vulnerabilities as they had in the preceding six months of our manual reporting.” continues the report.”As of December 15, OSS Scanner had sent 85,077 reports. Maintainers had patched 25% of all reported issues; of the 12,253 reports (14%) we rated high or critical severity, they’d patched 4,378 (36%).”
+That 36% is close to the previous success rate, but the scanner handled far more reports. Before October, maintainers fixed between 28% and 35% of high- and critical-severity findings. The rate fell to about 24% when the scanner sent a large number of new reports, then recovered to 35%. Anthropic warns that these figures may be influenced by self-selection: projects that choose to use the scanner may be more willing to fix security issues.
+The median time to fix a vulnerability is 6.6 days across all severity levels and 4.7 days for high- and critical-severity flaws. Some projects fix issues within hours, while others need several weeks.
+The tool also gets better at finding things. On a fixed set of codebases, the launch version returned 369 findings, November’s returned 584 and December’s 734. Results can swing by about 11% between runs of the same version, and Anthropic credits newer models and prompts shaped by maintainer feedback. A scanner that doubles its findings also doubles the reading list for volunteers.
+Accuracy is the real question. In a pre-launch review by the outside experts who vet the company’s disclosures, 88% of 97 critical and high findings met the bar. In early December, 99 of 100 critical and high findings qualified, and the one exception was already public. Among the rest, 46 of 49 medium findings (94%) and 39 of 51 low ones (76%) qualified, with the misses mostly ordinary bugs or hardening tips.
+Severity ratings remain one of the scanner’s weak points. Anthropic says that its ratings usually matched those of expert reviewers, and when they differed, the gap was almost always just one level. The ratings matched in 78% of 186 cases. In the remaining 40 cases, 38 differed by only one level, with the scanner rating some flaws too high and others too low.
+There is one possible limitation in this test: reviewers could see the scanner’s original severity ratings, which may have influenced their own assessments.
+One case shows why Anthropic thinks the models may rate some bugs better than people do. Experts told it that a race condition in OpenBSD’s fork was unexploitable, because the window never opens under normal conditions. After 48 hours, Claude Mythos Preview built a working privilege escalation that gave root on a default install, succeeding in one of five attempts.
+For every finding, Claude writes several fixes and a second agent vets them. Of the 85,077 reports, 71,199 (84%) came with at least one vetted patch, 12,213 (14%) had only rejected attempts and 1,665 (2%) had none. Reports with a patch were about 40% likelier to be fixed within two weeks, though that may favor easier bugs.
+Maintainers rarely use the patches untouched. Among merged fixes, they used 17% as is, made slight edits to 49% and rewrote or replaced 34%. Of unchanged Claude patches, only 0.2% were reverted within 14 days, against 2.3% for maintainer-written patches and 3.2% for modified ones. After controlling for size, the gap was 0.5% to 2.3%.
+Anthropic also checked whether the fixes worked. It found 85% of Claude-written patches addressed the issue without creating a new one, against 62% of maintainer patches. Maintainer patches introduced new bugs 22% of the time against 5% for Claude’s, and left the bug partly unfixed 22% against 10%. The company concedes that maintainers may write their own patches for trickier bugs, which would skew the comparison.
+Anthropic estimates that its OSS Scanner has cost $8.7 million so far, paid through its Defender Advantage Fund. Each report costs about $79, rising to $550 for high- and critical-severity findings. Maintainer feedback is mostly positive: only 3.5% of findings reviewed were considered non-issues, and fewer than 5% of commented reports received complaints. Common concerns include inflated severity ratings, lengthy reports and too many findings for small teams. Anthropic is adding private GitHub advisories, dependency alerts and controls for reporting and patching, including severity thresholds and the option to pause scans until most reported issues are fixed.
+“We’re at the midpoint of automating the find-and-fix loop. OSS Scanner can handle detection and most of triage; we’re still refining severity ratings, and patching regularly requires human intervention, particularly for open-source codebases designed to be read, maintained, and improved by humans.” concludes the report. “Even so, the scanner has helped maintainers patch more vulnerabilities in days than our CVD program did in months.”
+Follow me on Twitter: @securityaffairs and Facebook and Mastodon
+Pierluigi Paganini
+( SecurityAffairs – hacking, Anthropic)
+facebook
+linkedin
+twitter
+AI
+Anthropic
+Artificial Intelligence
+Hacking
+information security news
+IT Information Security
+OSS Scanner
+Pierluigi Paganini
+Security Affairs
+Security News
+you might also like
+Pierluigi Paganini
+December 25, 2026
+Singapore Healthcare Breach: Attackers Accessed Data of 1.1 Million People
+Read more
+Pierluigi Paganini
+December 24, 2026
+Meta Ray-Ban Glasses Face Sales Ban in the Netherlands
+Read more
+leave a comment
+newsletter
+Subscribe to my email list and stay
+up-to-date!
+recent articles
+Singapore Healthcare Breach: Attackers Accessed Data of 1.1 Million People
+Data Breach / December 25, 2026
+KFC Japan Data Breach May Expose Personal Information of 17.45 Million Users
+Uncategorized / December 24, 2026
+Meta Ray-Ban Glasses Face Sales Ban in the Netherlands
+Security / December 24, 2026
+Cyberattack on France's Interior Ministry Exposes Sensitive Police Data
+Data Breach / December 24, 2026
+U.S. CISA adds Quantum CatDV Server and Six Apart Movable Type flaws to its Known Exploited Vulnerabilities catalog
+Security / December 24, 2026
+To contact me write an email to:
+Pierluigi Paganini :
+[email protected]
+LEARN MORE
+QUICK LINKS
+Home
+Cyber Crime
+Cyber warfare
+APT
+Data Breach
+Deep Web
+Hacking
+Hacktivism
+Intelligence
+Artificial Intelligence
+Internet of Things
+Laws and regulations
+Malware
+Mobile
+Reports
+Security
+Social Networks
+Terrorism
+ICS-SCADA
+Crypto
+POLICIES
+Contact me
+Copyright@securityaffairs 2024
+We use cookies on our website to give you the most relevant experience by remembering your preferences and repeat visits. By clicking “Accept All”, you consent to the use of ALL the cookies. However, you may visit "Cookie Settings" to provide a controlled consent.
+Cookie Settings Accept All
+Manage consent
+Close
+Privacy Overview
+This website uses cookies to improve your experience while you navigate through the website. Out of these cookies, the cookies that are categorized as necessary are stored on your browser as they are essential for the working of basic functionalities of the website. We also use third-party cookies that help us analyze and understand how you use this website. These cookies will be stored in your browser only with your consent. You also have the option to opt-out of these cookies. But opting out of some of these cookies may have an effect on your browsing experience.
+Necessary
+Necessary
+Always Enabled
+Necessary cookies are absolutely essential for the website to function properly. This category only includes cookies that ensures basic functionalities and security features of the website. These cookies do not store any personal information.
+Non-necessary
+Non-necessary
+Any cookies that may not be particularly necessary for the website to function and is used specifically to collect user personal data via analytics, ads, other embedded contents are termed as non-necessary cookies. It is mandatory to procure user consent prior to running these cookies on your website.
+SAVE & ACCEPT

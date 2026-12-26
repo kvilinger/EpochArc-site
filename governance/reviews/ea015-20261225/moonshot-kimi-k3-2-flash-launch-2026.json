@@ -1,0 +1,147 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "moonshot-kimi-k3-2-flash-launch-2026",
+  "subjectDigest": "3b7adad6f76b631f38b9e181ccfa6da7f20cb8721b28f8a0873eb62d779cd7c0",
+  "inputsDigest": "e171544e4ba200916f6cf998cd5163bb6b3348364cf9fe193f609a5f429f7173",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "moonshot-kimi-k3-2-flash-20261222",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c06-fact"
+  ],
+  "identity": {
+    "seriesId": "moonshot-kimi-k3-models",
+    "action": "moonshot-launches-kimi-k3-2-flash-multimodal-fast-model",
+    "stage": "available",
+    "dateBasis": "2026-12-22 launch date confirmed by Moonshot Kimi K3.2 Flash blog and PC Watch Dec 22 report.",
+    "deduplicationReason": "New compact multimodal Flash model launch on Dec 22; distinct from Nov 4 Kimi K3.1 Pro open-weight release.",
+    "comparedEventIds": [
+      "kimi-k31-pro-open-weights-2026",
+      "deepseek-v4-1-flash-1214-agent-update-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is launching a new cost- and speed-optimized multimodal product model across Moonshot's consumer and developer applications."
+  },
+  "significance": {
+    "rationale": "Initial application rollout with API and open weights still forthcoming and no independent production adoption documented.",
+    "whyNotHigher": "L2-PRODUCT / L2-PRODUCT-ACCESS requires verified production adoption across unaffiliated organizations; API and weights are not yet live as of Dec 25.",
+    "whyNotLower": "Introduces Moonshot's first Flash-tier 1M-context native video model with domestic Chinese accelerator adaptations and steep cached-input discounts.",
+    "comparisonEventIds": [
+      "deepseek-v4-1-flash-1214-agent-update-2026",
+      "kimi-k31-pro-open-weights-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT",
+        "criteria": {
+          "new_workflow": {
+            "value": false,
+            "rationale": "Speed- and cost-optimized sibling tier rather than a structurally new workflow.",
+            "evidenceIds": [
+              "c06-ev-kimi-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "API and open weights are scheduled for coming weeks; zero external production deployments documented as of 2026-12-25.",
+            "evidenceIds": [
+              "c06-ev-kimi-3"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Moonshot official technical blog and independent PC Watch reporting align on launch scope, pricing, and staged API/open-weight availability.",
+    "evidenceIds": [
+      "c06-ev-kimi-1",
+      "c06-ev-pcw-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No public controversy documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "API and open weights remain announced-only ('coming weeks') as of December 25, 2026; only one Impress publication (PC Watch) is cited to avoid publisher double-counting."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for moonshot-kimi-k3-2-flash-launch-2026."
+  },
+  "evidence": [
+    {
+      "id": "c06-ev-kimi-1",
+      "sourceId": "ea015-c06-kimi",
+      "claimId": "c06-fact",
+      "originId": "moonshot-2026-12-22-kimi-k3-2-flash",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Overview & capabilities",
+      "quote": "With 1M context window and native support for image and video inputs , Kimi K3.2 Flash delivers strong performance across coding, reasoning, and agentic tasks. However, within the Kimi model family, K3.1 Pro is still stronger on more demanding tasks, and a performance gap remains between K3.2 Flash and other frontier models.",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "artifact": "governance/evidence/ea015-20261225/sources/c06_kimi.txt",
+      "sha256": "821b0d211be77085c9bcd205ab05b2c87a1bbd6013c7290f8b2c00fc1354556e"
+    },
+    {
+      "id": "c06-ev-kimi-2",
+      "sourceId": "ea015-c06-kimi",
+      "claimId": "c06-fact",
+      "originId": "moonshot-2026-12-22-kimi-k3-2-flash",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "API pricing section",
+      "quote": "Kimi K3.2 Flash will be available through the Kimi API at $0.30 per million input tokens and $1.20 per million output tokens . Cached input costs $0.006 per million tokens , 98% less than uncached input:",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "artifact": "governance/evidence/ea015-20261225/sources/c06_kimi.txt",
+      "sha256": "821b0d211be77085c9bcd205ab05b2c87a1bbd6013c7290f8b2c00fc1354556e"
+    },
+    {
+      "id": "c06-ev-kimi-3",
+      "sourceId": "ea015-c06-kimi",
+      "claimId": "c06-limitation",
+      "originId": "moonshot-2026-12-22-kimi-k3-2-flash",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Availability & hardware optimization",
+      "quote": "Kimi K3.2 Flash is available today in Kimi Work , Kimi Code , Kimi.ai , and the Kimi app (the rollout may take up to 12 hours to reach all users). We'll roll out API access and open the model weights in the coming weeks.",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "artifact": "governance/evidence/ea015-20261225/sources/c06_kimi.txt",
+      "sha256": "821b0d211be77085c9bcd205ab05b2c87a1bbd6013c7290f8b2c00fc1354556e"
+    },
+    {
+      "id": "c06-ev-pcw-1",
+      "sourceId": "ea015-c06-pcwatch",
+      "claimId": "c06-fact",
+      "originId": "moonshot-2026-12-22-kimi-k3-2-flash",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraphs",
+      "quote": "Moonshot AIは12月22日、小型AIモデル「Kimi K3.2 Flash」を発表し、順次提供を開始した。",
+      "url": "https://pc.watch.impress.co.jp/docs/news/2166978.html",
+      "artifact": "governance/evidence/ea015-20261225/sources/c06_impress2.txt",
+      "sha256": "b62e74681853dacf06ac62e2446fe99931388b88a8b229eab1e9c7aaa1ee002b"
+    }
+  ]
+}

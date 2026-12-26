@@ -1,0 +1,134 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "nvidia-nemotron-dory-2-0-4b-looped-lm-2026",
+  "subjectDigest": "79b1cb9d25b5ea22802a72a32fd8e4611da27a2138f88411928ecf0e06362156",
+  "inputsDigest": "c5c27d3d5f401d68133ae6015d78991c98a6174b326ef8e7f65aa6732ee0d551",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "nvidia-nemotron-dory-2-0-4b-20261222",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c02-fact"
+  ],
+  "identity": {
+    "seriesId": "looped-recurrent-depth-language-models",
+    "action": "nvidia-nemotron-releases-dory2-0-4b-open-weight-looped-lm",
+    "stage": "available",
+    "dateBasis": "2026-12-22 explicit 'Published: December 22, 2026' timestamp on NVIDIA Nemotron research release page.",
+    "deduplicationReason": "New open-weight looped 4B language model release on Dec 22; distinct from Z.ai GLM-5.4 and prior Nemotron releases.",
+    "comparedEventIds": [
+      "alibaba-qwen4-35b-a3b-open-weight-2026",
+      "mistral-5-nano-flash-nvidia-open-weights-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is publishing a novel looped recurrent-depth language model architecture and open weights trading inference loops for accuracy."
+  },
+  "significance": {
+    "rationale": "Vendor-reported open-weight research release without independent replication or two unaffiliated follow-on works adopting the method.",
+    "whyNotHigher": "Neither L2-CAPABILITY (independent replication of a previously infeasible task) nor L2-METHOD (two independent follow-on works) is satisfied as of 2026-12-25.",
+    "whyNotLower": "Documents a concrete, inspectable open-weight looped architecture (Attention + Gated DeltaProduct) demonstrating elastic test-time compute in a 4B checkpoint.",
+    "comparisonEventIds": [
+      "alibaba-qwen4-35b-a3b-open-weight-2026",
+      "zai-glm-5-4-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-METHOD",
+        "criteria": {
+          "new_method_or_framework": {
+            "value": true,
+            "rationale": "Combines Attention + Gated DeltaProduct hybrid layers with 1-4 per-token weight-shared loops and self-teaching depth distillation.",
+            "evidenceIds": [
+              "c02-ev-nv-1",
+              "c02-ev-nv-2"
+            ]
+          },
+          "independent_follow_on_works": {
+            "value": 0,
+            "rationale": "Released three days before cutoff; zero independent follow-on works documented as of 2026-12-25.",
+            "evidenceIds": [
+              "c02-ev-nv-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Primary NVIDIA Nemotron research post and independent Japanese tech coverage from GIGAZINE confirm release details; benchmark claims remain vendor-reported.",
+    "evidenceIds": [
+      "c02-ev-nv-1",
+      "c02-ev-gig-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No public controversy documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "All benchmark scores (AIME25, SWE-bench Verified, and 13-task average) are self-reported by NVIDIA Nemotron Labs; Hugging Face model page returned HTTP 401 when queried anonymously during Confirm and was not bypassed."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for nvidia-nemotron-dory-2-0-4b-looped-lm-2026."
+  },
+  "evidence": [
+    {
+      "id": "c02-ev-nv-1",
+      "sourceId": "ea015-c02-nvidia",
+      "claimId": "c02-fact",
+      "originId": "nvidia-2026-12-22-dory2-4b",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Lead abstract",
+      "quote": "We introduce Nemotron-Labs Dory2.0 4B, a looped language model whose accuracy improves with inference compute as the loop count increases, allowing a single checkpoint to serve multiple compute budgets. Going from one to four loops, AIME25 rises from 74.8 to 94.6 and SWE-bench Verified from 47.1 to 65.5.",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c02_nvidia.txt",
+      "sha256": "aef0541a77a52d1749744e079aa674c5a1a9de38f2df85271e8ad8e29656edb4"
+    },
+    {
+      "id": "c02-ev-nv-2",
+      "sourceId": "ea015-c02-nvidia",
+      "claimId": "c02-limitation",
+      "originId": "nvidia-2026-12-22-dory2-4b",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Architecture overview",
+      "quote": "Dory2.0 is a hybrid model that combines attention layers with Gated DeltaProduct (GDP) layers, which mix tokens through a fixed-size state whose cost and memory do not grow with context length. It supports one to four loops and contexts of up to 256K tokens.",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c02_nvidia.txt",
+      "sha256": "aef0541a77a52d1749744e079aa674c5a1a9de38f2df85271e8ad8e29656edb4"
+    },
+    {
+      "id": "c02-ev-gig-1",
+      "sourceId": "ea015-c02-gigazine",
+      "claimId": "c02-fact",
+      "originId": "nvidia-2026-12-22-dory2-4b",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "NVIDIAがAIモデル「 Dory2.0 4B 」をオープンウェイトモデルとして無償公開しました。",
+      "url": "https://gigazine.net/news/20261225-nvidia-dory2-looped-language-model/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c02_gigazine.txt",
+      "sha256": "a5c5f02a59bc481510ee0685b389d4fff2400266b0703cfdb803761914c11223"
+    }
+  ]
+}

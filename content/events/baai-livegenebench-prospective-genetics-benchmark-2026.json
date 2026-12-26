@@ -1,0 +1,102 @@
+{
+  "id": "baai-livegenebench-prospective-genetics-benchmark-2026",
+  "slug": "baai-livegenebench-prospective-genetics-benchmark-2026",
+  "title": {
+    "en": "BAAI and Collaborators Release LiveGeneBench, a Time-Locked Pre-2022 Sandbox Benchmark for Autonomous Human Genetic Discovery",
+    "zhHans": "北京智源研究院等发布时间锁定于 2022 年前的自主人类基因发现沙盒基准 LiveGeneBench"
+  },
+  "searchSummary": {
+    "en": "On Dec 21, BAAI and collaborators released LiveGeneBench (arXiv:2612.34691), 71 prospective human genetic discovery tasks from 2022–2026 studies paired with a 40 GB pre-2022 multi-omics sandbox, reporting a 53.8% peak pass rate (by GPT-6.3-Astra) across the 65 tasks requiring both accurate predictions and mechanistic explanations.",
+    "zhHans": "12 月 21 日，北京智源研究院及合作机构发布 LiveGeneBench（arXiv:2612.34691），包含 71 项取材自 2022–2026 年实验与临床发现的前瞻性人类基因发现任务及 40 GB 2022 年前多组学沙盒环境，在 65 项同时要求准确预测与机制解释的任务中最高通过率为 53.8%（GPT-6.3-Astra）。"
+  },
+  "summary": {
+    "en": "On December 21, 2026, researchers affiliated with the Beijing Academy of Artificial Intelligence (BAAI) and collaborating institutions published LiveGeneBench (arXiv:2612.34691) alongside open code and datasets on GitHub. Designed to prevent literature memorization, the benchmark pairs 71 tasks derived from 2022–2026 wet-lab and clinical genetic discoveries with a localized 40 GB research sandbox time-locked to pre-2022 (< 2022-01-01) reference databases and literature, requiring agents to nominate causal disease genes or functional variants and verify biological mechanisms with executable code. Across 16 evaluated native agent systems, the authors reported that the strongest agent (GPT-6.3-Astra) passed 53.8% of the 65 tasks requiring both accurate predictions and mechanistic explanations.",
+    "zhHans": "2026 年 12 月 21 日，北京智源研究院（BAAI）及合作研究团队在 arXiv（2612.34691）与 GitHub 开源发布了人类基因发现智能体基准 LiveGeneBench。为防止大模型依靠记忆既有文献作答，该基准构建了严格时间锁定于 2022 年 1 月 1 日之前、容量约 40 GB 的本地多组学数据库与文献沙盒，并将 2022–2026 年间发表的湿实验与临床新发现转化为 71 项前瞻性任务，要求智能体提名致病基因或功能变异并通过代码执行验证生物学机制。在作者对 16 套原生智能体系统的评测中，最强系统（GPT-6.3-Astra）在 65 项同时要求准确预测与机制解释的任务中通过率为 53.8%。"
+  },
+  "narrative": {
+    "en": "Static science benchmarks often conflate genuine investigative reasoning with training-set recall. LiveGeneBench addresses contamination structurally by freezing historical bioinformatics databases prior to January 1, 2022 and scoring both fine-grained target prioritization and trajectory-grounded mechanistic verification against later clinical discoveries. Because the arXiv preprint (v2 revised December 23) has not yet undergone peer review and all archived primary materials originate from the author team, external adoption as a community evaluation standard remains to be seen.",
+    "zhHans": "传统静态科研基准往往难以区分模型究竟具备真实探究能力还是仅依赖训练语料记忆。LiveGeneBench 通过将参考数据库与文献严格封存在 2022 年之前，并以 2022–2026 年真实临床与湿实验成果检验智能体的靶点排序和代码驱动机制验证轨迹，从结构上隔离数据污染。由于该预印本（12 月 23 日提交 v2 修订版）尚未经过同行评审，且当前归档材料均来自作者团队本身，其作为外部通用评测标准的采用度仍有待后续观察。"
+  },
+  "date": "2026-12-21",
+  "datePrecision": "day",
+  "categories": [
+    "capability"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 0,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [],
+  "claims": [
+    {
+      "id": "c03-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c03-arxiv",
+        "ea015-c03-github",
+        "ea015-c03-hf"
+      ],
+      "text": {
+        "en": "On December 21, 2026, researchers published LiveGeneBench (arXiv:2612.34691) and open-sourced its GitHub repository comprising 71 prospective human genetic discovery tasks (2022–2026) inside a 40 GB pre-2022 multi-omics sandbox, reporting that the strongest evaluated agent (GPT-6.3-Astra) passed 53.8% of the 65 tasks requiring both accurate predictions and mechanistic explanations.",
+        "zhHans": "2026 年 12 月 21 日，研究团队发布 LiveGeneBench 预印本（arXiv:2612.34691）并开源 GitHub 仓库，提供涵盖 2022–2026 年成果的 71 项前瞻性人类基因发现任务与 40 GB 2022 年前多组学沙盒，最强受测智能体（GPT-6.3-Astra）在 65 项同时要求准确预测与机制解释的任务中通过率为 53.8%。"
+      }
+    },
+    {
+      "id": "c03-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c03-arxiv"
+      ],
+      "text": {
+        "en": "LiveGeneBench is an un-peer-reviewed preprint (v1 Dec 21, v2 Dec 23), and no independent third-party benchmark reproductions or external press analyses were accessible without access blocks as of December 25, 2026.",
+        "zhHans": "LiveGeneBench 尚属未同行评审预印本（12 月 21 日 v1、12 月 23 日 v2），且截至 2026 年 12 月 25 日未获取到无访问限制的独立第三方复测或外部报道。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea015-c03-arxiv",
+      "supports": [
+        "c03-fact",
+        "c03-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea015-c03-github",
+      "supports": [
+        "c03-fact"
+      ]
+    },
+    {
+      "sourceId": "ea015-c03-hf",
+      "supports": [
+        "c03-fact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "anthropic-claude-conjectures-biology-grants-2026",
+    "deepmind-cellgemma-open-cell-model-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "reviewedAt": "2026-12-25",
+    "lastSourceCheckAt": "2026-12-25",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea015-20261225/baai-livegenebench-prospective-genetics-benchmark-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-25",
+        "changeType": "created",
+        "summary": "EA-015 v2.4 staging event created and independently audited by antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601"
+      }
+    ],
+    "publishedAt": "2026-12-25"
+  }
+}

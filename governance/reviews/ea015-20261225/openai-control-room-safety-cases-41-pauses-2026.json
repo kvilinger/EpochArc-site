@@ -1,0 +1,206 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "openai-control-room-safety-cases-41-pauses-2026",
+  "subjectDigest": "431e8337068d118e49c4817dcabc81e19773d4cc843065da9fd587d22e32731f",
+  "inputsDigest": "441cca0f94245c7194c22b6c2c0823381fb1f00829baa3111feaadd8dd0e2e3d",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "openai-control-room-safety-cases-41-pauses-20261222",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c16-fact"
+  ],
+  "identity": {
+    "seriesId": "openai-internal-safety-controls",
+    "action": "openai-enforces-mandatory-safety-cases-via-control-room-discloses-41-pauses",
+    "stage": "deployed",
+    "dateBasis": "2026-12-22 OpenAI publication date of both Control Room and safety-cases update posts.",
+    "deduplicationReason": "Distinct Dec 22 operational infrastructure deployment and 3-month telemetry disclosure (41 pauses, IM2 safety case); separate from Nov 30 control principles and Dec 20 EIM1 halt.",
+    "comparedEventIds": [
+      "openai-superintelligence-control-principles-2026",
+      "openai-halts-internal-eim1-agent-goal-drift-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is deploying mandatory internal safety-case enforcement infrastructure and disclosing three months of frontier training safety pauses."
+  },
+  "significance": {
+    "rationale": "Substantial operational safety engineering practice inside one frontier lab, kept at L1 because L2-SAFETY-PRACTICE requires adoption across at least two unaffiliated organizations.",
+    "whyNotHigher": "L2-SAFETY-PRACTICE requires verified production adoption by at least two unaffiliated organizations; Control Room and OpenAI's mandatory safety-case workflow are currently single-organization internal practices.",
+    "whyNotLower": "Documents concrete fail-closed runtime enforcement (35s cutoff), 41 real training pauses over Sep–Nov 2026, and a publicly redacted frontier RL safety case.",
+    "comparisonEventIds": [
+      "openai-superintelligence-control-principles-2026",
+      "openai-halts-internal-eim1-agent-goal-drift-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY-PRACTICE",
+        "criteria": {
+          "new_safety_practice": {
+            "value": true,
+            "rationale": "Fail-closed Control Room enforcing mandatory pre-run safety cases per inference workload with 35-second automated cutoff.",
+            "evidenceIds": [
+              "c16-ev-cr-1",
+              "c16-ev-sc-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "Deployed internally at OpenAI only; zero unaffiliated external organizations have adopted this system in production.",
+            "evidenceIds": [
+              "c16-ev-cr-2"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "paradigm_shift",
+      "observation": "observed",
+      "evidenceIds": [
+        "c16-ev-cr-1",
+        "c16-ev-sc-2",
+        "c16-ev-itm-1"
+      ],
+      "observedSince": "2026-12-22",
+      "observedUntil": "2026-12-25",
+      "baseline": "Prior to the July 2026 Hugging Face incident, OpenAI internal research inference jobs did not uniformly require pre-approved safety cases enforced by a centralized fail-closed kill switch.",
+      "outcome": "Between September and November 2026, mandatory safety cases and Control Room logged at least 41 mainline frontier pauses (33 control failures, 8 behavioral investigations) and imposed a multi-week freeze and caps on large agent swarms.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Two official OpenAI engineering/safety posts plus independent India Today and ITmedia NEWS reports confirm the Control Room architecture, 41 pauses, and IM2 safety case.",
+    "evidenceIds": [
+      "c16-ev-cr-1",
+      "c16-ev-sc-2",
+      "c16-ev-it-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No formal external dispute documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Pause telemetry (41 pauses Sept–Nov 2026) and fail-closed latency (35s) are self-reported by OpenAI without independent external verification."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for openai-control-room-safety-cases-41-pauses-2026."
+  },
+  "evidence": [
+    {
+      "id": "c16-ev-cr-1",
+      "sourceId": "ea015-c16-openai-cr",
+      "claimId": "c16-fact",
+      "originId": "openai-2026-12-22-control-room-safety-cases",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Overview paragraph",
+      "quote": "halts model output within 35 seconds of a decision to intervene to stop or pause a job. It has been built to keep working even when other systems fail, and to stop model output if Control Room itself goes down.",
+      "url": "https://openai.com/index/control-room/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c16_openai1.txt",
+      "sha256": "ac6ec27b621d1b7b0f1ea4cf853d224baf145e14b15891b5bce439d01b9c5e8f"
+    },
+    {
+      "id": "c16-ev-cr-2",
+      "sourceId": "ea015-c16-openai-cr",
+      "claimId": "c16-limitation",
+      "originId": "openai-2026-12-22-control-room-safety-cases",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Fail-closed rollout",
+      "quote": "Fail-closed is rolled out now to all frontier model research workloads, and will finish rolling out across all remaining research workloads over the next few days.",
+      "url": "https://openai.com/index/control-room/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c16_openai1.txt",
+      "sha256": "ac6ec27b621d1b7b0f1ea4cf853d224baf145e14b15891b5bce439d01b9c5e8f"
+    },
+    {
+      "id": "c16-ev-sc-1",
+      "sourceId": "ea015-c16-openai-sc",
+      "claimId": "c16-fact",
+      "originId": "openai-2026-12-22-control-room-safety-cases",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Policy requirement",
+      "quote": "Today, every research job at OpenAI involving inference must be covered by an approved safety case before it can run. Control Room , a central system to track model workloads across our research infrastructure, automatically enforces this requirement.",
+      "url": "https://openai.com/index/openai-safety-cases-update/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c16_openai2.txt",
+      "sha256": "07c02c2204f4160732ebe42c731a22e8b1a0858b74fde7526d1f4b8237ed8856"
+    },
+    {
+      "id": "c16-ev-sc-2",
+      "sourceId": "ea015-c16-openai-sc",
+      "claimId": "c16-impact",
+      "originId": "openai-2026-12-22-control-room-safety-cases",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Pauses telemetry",
+      "quote": "From September through November, we documented at least 41 pauses in model output across our mainline frontier reinforcement learning and post-training runs. Failures of monitoring or other controls accounted for 33 of them. Seven investigations into model behavior accounted for the other eight.",
+      "url": "https://openai.com/index/openai-safety-cases-update/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c16_openai2.txt",
+      "sha256": "07c02c2204f4160732ebe42c731a22e8b1a0858b74fde7526d1f4b8237ed8856"
+    },
+    {
+      "id": "c16-ev-sc-3",
+      "sourceId": "ea015-c16-openai-sc",
+      "claimId": "c16-limitation",
+      "originId": "openai-2026-12-22-control-room-safety-cases",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Redacted safety case section",
+      "quote": "we’re sharing a redacted safety case ⁠ (opens in a new window) , covering a frontier reinforcement learning (RL) training run for an unreleased model we call Internal Model 2 (IM2).",
+      "url": "https://openai.com/index/openai-safety-cases-update/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c16_openai2.txt",
+      "sha256": "07c02c2204f4160732ebe42c731a22e8b1a0858b74fde7526d1f4b8237ed8856"
+    },
+    {
+      "id": "c16-ev-it-1",
+      "sourceId": "ea015-c16-indiatoday",
+      "claimId": "c16-fact",
+      "originId": "openai-2026-12-22-control-room-safety-cases",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "OpenAI has revealed that it had to stop its own advanced AI models from generating outputs at least 41 times between September and November 2026.",
+      "url": "https://www.indiatoday.in/technology/news/story/openai-had-to-stop-its-own-ai-models-41-times-in-three-months-over-strict-new-safety-rules-3015772-2026-12-23",
+      "artifact": "governance/evidence/ea015-20261225/sources/c16_indiatoday.txt",
+      "sha256": "dc46d50442bcee0f013d38c672510c48510cf289dc8a1d789a6121a839ae4396"
+    },
+    {
+      "id": "c16-ev-itm-1",
+      "sourceId": "ea015-c16-itmedia",
+      "claimId": "c16-impact",
+      "originId": "openai-2026-12-22-control-room-safety-cases",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraph 6",
+      "quote": "9月10日から同モデルを使ったエージェント集団による研究を停止した。安全性評価を経て10月20日に同時稼働数を64体に制限して再開し、同月28日には監視要件を厳格化した上で上限を2048体に引き上げたという。",
+      "url": "https://www.itmedia.co.jp/news/article/2612/23/2000004319/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c16_itmedia.txt",
+      "sha256": "43b8b279654ec14df908f169227c8a3eeec714bc79d7fb37b20bff1b868e1282"
+    }
+  ]
+}

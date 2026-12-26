@@ -1,0 +1,133 @@
+{
+  "id": "zai-glm-5-4-open-weights-2026",
+  "slug": "zai-glm-5-4-open-weights-2026",
+  "title": {
+    "en": "Z.ai Releases Open Weights for 754B Loop Transformer Flagship GLM-5.4 on Hugging Face",
+    "zhHans": "Z.ai 在 Hugging Face 开源 754B Loop Transformer 旗舰模型 GLM-5.4 权重"
+  },
+  "searchSummary": {
+    "en": "On Dec 23, one month after its hosted launch, Z.ai published open weights for its 754B-parameter Loop Transformer flagship GLM-5.4 on Hugging Face under a custom license ('other'), supporting SGLang, vLLM, TokenSpeed, and Transformers.",
+    "zhHans": "12 月 23 日（继 11 月 23 日托管版发布一个月后），Z.ai 在 Hugging Face 以自定义许可协议（other）开源 754B 参数 Loop Transformer 旗舰模型 GLM-5.4 权重，支持 SGLang、vLLM、TokenSpeed 与 Transformers 部署。"
+  },
+  "summary": {
+    "en": "On December 23, 2026, Z.ai publicly released open model weights for its 754-billion-parameter flagship GLM-5.4 (`zai-org/GLM-5.4`) on Hugging Face under a custom license (`license: other`), following the model's initial November 23 hosted launch across Z.ai chat and API services. Built on Z.ai's first Loop Transformer architecture—looping a shared 28-layer block twice with per-token gating to increase effective reasoning depth without adding parameters—the open release supports self-hosted deployment via SGLang, vLLM, TokenSpeed, and Hugging Face Transformers.",
+    "zhHans": "2026 年 12 月 23 日，继 11 月 23 日推出托管与 API 服务后，Z.ai 在 Hugging Face（`zai-org/GLM-5.4`）以自定义许可（`license: other`）正式公开 754B 参数旗舰模型 GLM-5.4 的开放权重。该模型系 Z.ai 首款采用 Loop Transformer 架构的旗舰模型，通过将权重共享的 28 层中间模块循环执行两次并引入逐 token 门控更新以在不增加参数的情况下加深推理计算深度；开源权重支持通过 SGLang、vLLM、TokenSpeed 与 Transformers 进行自托管部署。"
+  },
+  "narrative": {
+    "en": "Releasing downloadable checkpoints shifts GLM-5.4 from a proprietary hosted offering to an inspectable self-hostable flagship for organizations running large GPU clusters. Z.ai claims the looped 754B design targets intelligence levels comparable to 2T–3T parameter models and anchors its 'Generalized Coding' direction, though independent third-party evaluation of the open checkpoints and production adoption at scale have not yet been documented as of December 25.",
+    "zhHans": "公开可下载权重使 GLM-5.4 从纯云端托管产品转变为具备大算力集群的企业与研究机构可自行部署和审计的开放旗舰模型。Z.ai 宣称该 754B 循环结构旨在达到媲美 2T–3T 参数级模型的智能水平并推动“广义编程（Generalized Coding）”，但截至 12 月 25 日，针对开源权重的独立第三方基准复测及规模化生产部署尚未见公开报告。"
+  },
+  "date": "2026-12-23",
+  "datePrecision": "day",
+  "categories": [
+    "product"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "access_democratization",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Public release of 754B GLM-5.4 checkpoints on Hugging Face with SGLang, vLLM, TokenSpeed, and Transformers support enabled self-hosted deployment of Z.ai's Loop Transformer flagship previously restricted to hosted plans.",
+        "zhHans": "在 Hugging Face 公开 754B GLM-5.4 权重并适配 SGLang、vLLM、TokenSpeed 与 Transformers，使此前仅限云端托管使用的 Loop Transformer 旗舰模型首次支持本地与私有集群自托管部署。"
+      },
+      "affectedGroups": [
+        "developers",
+        "researchers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c07-hf",
+        "ea015-c07-gihyo"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c07-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c07-hf",
+        "ea015-c07-gihyo"
+      ],
+      "text": {
+        "en": "On December 23, 2026, Z.ai published open weights for its 754B Loop Transformer flagship GLM-5.4 (`zai-org/GLM-5.4`) on Hugging Face under a custom license (`other`), supporting SGLang, vLLM, TokenSpeed, and Transformers.",
+        "zhHans": "2026 年 12 月 23 日，Z.ai 在 Hugging Face（`zai-org/GLM-5.4`）以自定义许可（`other`）开源 754B Loop Transformer 旗舰模型 GLM-5.4 权重，支持 SGLang、vLLM、TokenSpeed 与 Transformers 部署。"
+      }
+    },
+    {
+      "id": "c07-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c07-hf",
+        "ea015-c07-gihyo"
+      ],
+      "text": {
+        "en": "Making the 754B checkpoints publicly downloadable transitioned GLM-5.4 from hosted-only access (launched Nov 23) to self-hostable inference across standard open-source serving frameworks.",
+        "zhHans": "公开下载 754B 权重使 GLM-5.4 由 11 月 23 日以来的纯托管服务扩展为可经主流开源推理框架自托管部署的模型。"
+      }
+    },
+    {
+      "id": "c07-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c07-hf",
+        "ea015-c07-gihyo"
+      ],
+      "text": {
+        "en": "GLM-5.4 carries a custom license (`other`) rather than MIT/Apache 2.0, its 2T–3T parity claim is vendor-stated, and no independent production deployments have been verified within two days of release.",
+        "zhHans": "GLM-5.4 采用自定义许可（`other`）而非 MIT/Apache 2.0，其媲美 2T–3T 模型的表述为厂商自述，且开源两天内尚未见独立生产部署记录。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea015-c07-hf",
+      "supports": [
+        "c07-fact",
+        "c07-impact",
+        "c07-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea015-c07-gihyo",
+      "supports": [
+        "c07-fact",
+        "c07-impact",
+        "c07-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "zai-glm-5-4-2026",
+    "glm-52-open-source-2026",
+    "nvidia-nemotron-dory-2-0-4b-looped-lm-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "reviewedAt": "2026-12-25",
+    "lastSourceCheckAt": "2026-12-25",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea015-20261225/zai-glm-5-4-open-weights-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-25",
+        "changeType": "created",
+        "summary": "EA-015 v2.4 staging event created and independently audited by antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601"
+      }
+    ],
+    "publishedAt": "2026-12-25"
+  }
+}

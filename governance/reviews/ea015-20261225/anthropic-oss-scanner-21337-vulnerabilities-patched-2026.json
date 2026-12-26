@@ -1,0 +1,191 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "anthropic-oss-scanner-21337-vulnerabilities-patched-2026",
+  "subjectDigest": "bf20bf0c19b3e5602c9ff9c1e5d67eed5f1c01ddb7dd37ed500369efba0b5ba5",
+  "inputsDigest": "cefc67821560983ac31c7ecbce3e2fe38fa058730a5bd2075c78026b99972f29",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "anthropic-oss-scanner-21337-patched-20261222",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c21b-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-automated-oss-vulnerability-remediation",
+    "action": "anthropic-reports-21337-patched-oss-scanner-issues-and-ghsa-integration",
+    "stage": "deployed",
+    "dateBasis": "2026-12-22 official Anthropic research post date (`Dec 22, 2026`).",
+    "deduplicationReason": "Distinct Dec 22 two-month operational milestone report for OSS Scanner (21,337 patched vulnerabilities), cleanly split from C21a (Claude's Constitution v2).",
+    "comparedEventIds": [
+      "anthropic-claude-ship-2026",
+      "openai-gpt6-cyber-restricted-launch-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is disclosing large-scale defensive vulnerability-remediation outcomes across open-source software via an automated AI security scanner."
+  },
+  "significance": {
+    "rationale": "Substantial real-world open-source patching volume (21,337 fixes across 594 projects), kept at L1 under strict v2.4 L2-SAFETY-PRACTICE because enrollment and patch validation currently rely solely on Anthropic's own report without independent external verification of two named unaffiliated organizations' production outcomes.",
+    "whyNotHigher": "L2-SAFETY-PRACTICE requires independent verification of adoption by at least two unaffiliated organizations; Security Affairs summarizes Anthropic's blog rather than independently auditing the enrolled projects, and SecurityWeek returned HTTP 403.",
+    "whyNotLower": "Documents concrete two-month operational scale (594 enrolled projects, 85,077 reports, 21,337 patched issues, 4.7-day high/critical median fix time).",
+    "comparisonEventIds": [
+      "anthropic-claude-ship-2026",
+      "openai-cisco-shirudo-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY-PRACTICE",
+        "criteria": {
+          "new_safety_practice": {
+            "value": true,
+            "rationale": "Automated opt-in AI vulnerability scanning paired with tested patch suggestions and GitHub Security Advisories integration.",
+            "evidenceIds": [
+              "c21b-ev-anth-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": null,
+            "rationale": "Anthropic reports 594 enrolled open-source projects, but independent third-party verification of named unaffiliated organizations' deployments is not yet archived.",
+            "evidenceIds": [
+              "c21b-ev-anth-1",
+              "c21b-ev-sa-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "paradigm_shift",
+      "observation": "observed",
+      "evidenceIds": [
+        "c21b-ev-anth-1",
+        "c21b-ev-anth-2",
+        "c21b-ev-sa-1"
+      ],
+      "observedSince": "2026-12-22",
+      "observedUntil": "2026-12-25",
+      "baseline": "Prior manual researcher-led vulnerability disclosure could not keep pace with tens of thousands of AI-discovered open-source flaws.",
+      "outcome": "Between October 15 and December 15, 2026, maintainers across 594 enrolled projects patched 21,337 scanner-reported issues (25% of 85,077 reports) at a 6.6-day overall and 4.7-day high/critical median fix time.",
+      "materialChange": true
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Anthropic's official research report and independent Security Affairs coverage agree on the Dec 15 milestone counts and human-review caveats.",
+    "evidenceIds": [
+      "c21b-ev-anth-1",
+      "c21b-ev-sa-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No formal public dispute documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "SecurityWeek returned HTTP 403 during Confirm and was not bypassed; all numerical outcomes come from Anthropic's own OSS Scanner telemetry."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for anthropic-oss-scanner-21337-vulnerabilities-patched-2026."
+  },
+  "evidence": [
+    {
+      "id": "c21b-ev-anth-1",
+      "sourceId": "ea015-c21b-anthropic",
+      "claimId": "c21b-fact",
+      "originId": "anthropic-2026-12-22-oss-scanner-results",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraph",
+      "quote": "In October, we released OSS Scanner , a free, opt-in tool that uses our most capable models to find vulnerabilities in open-source projects and suggest patches. Since then, 594 projects have enrolled, and their maintainers have patched 21,337 scanner-reported issues.",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "artifact": "governance/evidence/ea015-20261225/sources/c21b_anthropic.txt",
+      "sha256": "7e3552a9809626f6e6875bd175f9be7d15c6191eb073bf9c22af0bded200b274"
+    },
+    {
+      "id": "c21b-ev-anth-2",
+      "sourceId": "ea015-c21b-anthropic",
+      "claimId": "c21b-impact",
+      "originId": "anthropic-2026-12-22-oss-scanner-results",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Early results section",
+      "quote": "Within two weeks of the scanner’s first reports on October 15, maintainers patched as many high- and critical-severity vulnerabilities as they had in the preceding six months of our manual reporting. As of December 15, OSS Scanner had sent 85,077 reports. Maintainers had patched 25% of all reported issues;",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "artifact": "governance/evidence/ea015-20261225/sources/c21b_anthropic.txt",
+      "sha256": "7e3552a9809626f6e6875bd175f9be7d15c6191eb073bf9c22af0bded200b274"
+    },
+    {
+      "id": "c21b-ev-anth-3",
+      "sourceId": "ea015-c21b-anthropic",
+      "claimId": "c21b-limitation",
+      "originId": "anthropic-2026-12-22-oss-scanner-results",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Self-selection caveat",
+      "quote": "patch rate may reflect self-selection, because maintainers who opt in to reports are more likely to act on them.",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "artifact": "governance/evidence/ea015-20261225/sources/c21b_anthropic.txt",
+      "sha256": "7e3552a9809626f6e6875bd175f9be7d15c6191eb073bf9c22af0bded200b274"
+    },
+    {
+      "id": "c21b-ev-sa-1",
+      "sourceId": "ea015-c21b-secaffairs",
+      "claimId": "c21b-fact",
+      "originId": "anthropic-2026-12-22-oss-scanner-results",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead summary",
+      "quote": "Anthropic says its AI scanner helped open-source maintainers fix 21,337 vulnerabilities in two months, while human review remains essential.",
+      "url": "https://securityaffairs.com/206287/ai/anthropic-says-its-oss-scanner-helped-fix-more-than-21000-vulnerabilities.html",
+      "artifact": "governance/evidence/ea015-20261225/sources/c21b_secaffairs.txt",
+      "sha256": "5593b92ef1fd2bffc89e5dd7d31d090726331cea686f3da17a77a09bee609488"
+    },
+    {
+      "id": "c21b-ev-sa-2",
+      "sourceId": "ea015-c21b-secaffairs",
+      "claimId": "c21b-impact",
+      "originId": "anthropic-2026-12-22-oss-scanner-results",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Remediation speed paragraph",
+      "quote": "The median time to fix a vulnerability is 6.6 days across all severity levels and 4.7 days for high- and critical-severity flaws.",
+      "url": "https://securityaffairs.com/206287/ai/anthropic-says-its-oss-scanner-helped-fix-more-than-21000-vulnerabilities.html",
+      "artifact": "governance/evidence/ea015-20261225/sources/c21b_secaffairs.txt",
+      "sha256": "5593b92ef1fd2bffc89e5dd7d31d090726331cea686f3da17a77a09bee609488"
+    },
+    {
+      "id": "c21b-ev-sa-3",
+      "sourceId": "ea015-c21b-secaffairs",
+      "claimId": "c21b-limitation",
+      "originId": "anthropic-2026-12-22-oss-scanner-results",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead summary",
+      "quote": "while human review remains essential.",
+      "url": "https://securityaffairs.com/206287/ai/anthropic-says-its-oss-scanner-helped-fix-more-than-21000-vulnerabilities.html",
+      "artifact": "governance/evidence/ea015-20261225/sources/c21b_secaffairs.txt",
+      "sha256": "5593b92ef1fd2bffc89e5dd7d31d090726331cea686f3da17a77a09bee609488"
+    }
+  ]
+}

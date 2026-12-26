@@ -1,0 +1,95 @@
+{
+  "id": "nvidia-nemotron-dory-2-0-4b-looped-lm-2026",
+  "slug": "nvidia-nemotron-dory-2-0-4b-looped-lm-2026",
+  "title": {
+    "en": "NVIDIA Nemotron Labs Releases Open-Weight Looped Language Model Dory2.0 4B Scaling Accuracy With Inference Loops",
+    "zhHans": "英伟达 Nemotron 实验室开源 4B 循环架构语言模型 Dory2.0 4B，可随推理循环次数动态提升准确率"
+  },
+  "searchSummary": {
+    "en": "On Dec 22, NVIDIA Nemotron Labs released open-weight Dory2.0 4B (BF16, NVFP4, GGUF), a hybrid Attention + Gated DeltaProduct looped model (256K context) that runs a shared block 1 to 4 times per token, raising vendor-reported AIME25 from 74.8 to 94.6 and SWE-bench Verified from 47.1 to 65.5.",
+    "zhHans": "12 月 22 日，英伟达 Nemotron 实验室开源 4B 循环语言模型 Dory2.0 4B（提供 BF16/NVFP4/GGUF 权重，支持 256K 上下文），融合注意力层与 Gated DeltaProduct 并在单 token 推理中循环共享模块 1 至 4 次，厂商报告 AIME25 从 74.8 升至 94.6、SWE-bench Verified 从 47.1 升至 65.5。"
+  },
+  "summary": {
+    "en": "On December 22, 2026, NVIDIA's Nemotron Labs published and released open weights (BF16, NVFP4, and GGUF) for Nemotron-Labs Dory2.0 4B, a 4-billion-parameter looped language model supporting 256K-token contexts. Combining standard attention layers with fixed-state Gated DeltaProduct (GDP) layers, Dory2.0 runs a shared layer block from one to four times per token before predicting the next token, allowing one checkpoint to trade inference compute for higher accuracy without increasing parameter count. In NVIDIA's self-reported evaluations across 13 benchmarks, increasing loop count from one to four raised AIME25 from 74.8 to 94.6 and SWE-bench Verified from 47.1 to 65.5.",
+    "zhHans": "2026 年 12 月 22 日，英伟达 Nemotron 实验室公开并释放了 40 亿参数循环架构语言模型 Nemotron-Labs Dory2.0 4B 的开放权重（提供 BF16、NVFP4 与 GGUF 格式，支持最高 256K 上下文）。该模型将标准注意力层与状态大小固定的 Gated DeltaProduct（GDP）层相结合，在预测下一 token 前对共享层块迭代执行 1 至 4 次循环，使单一权重可在不增加参数规模的前提下通过增加推理算力换取更高准确率。据英伟达自报的 13 项基准评测结果，将循环次数从 1 次增至 4 次时，AIME25 得分由 74.8 升至 94.6，SWE-bench Verified 由 47.1 升至 65.5。"
+  },
+  "narrative": {
+    "en": "Dory2.0 succeeds NVIDIA's earlier Dory1.0 experiment and demonstrates an elastic test-time compute mechanism orthogonal to generating longer chain-of-thought traces: latent state refinement through weight-shared layer loops. By pairing self-teaching depth distillation with fixed-memory Gated DeltaProduct layers, NVIDIA claims the 4B checkpoint at four loops competes with models several times its parameter size. As of December 25, all benchmark scores remain vendor-reported without independent third-party evaluation or follow-on production deployments.",
+    "zhHans": "作为初代 Dory1.0 的延续，Dory2.0 展示了独立于“拉长思维链输出”的另一条测试时计算扩展路径——通过共享权重的层间循环在隐状态中深化推理。结合自蒸馏深度训练与内存占用不随上下文线性增长的 Gated DeltaProduct 混合结构，英伟达称该 4B 模型在 4 次循环配置下可与参数规模高出数倍的模型竞争。截至 12 月 25 日，上述基准分数均来自英伟达自报，尚无独立第三方复测或大规模生产部署验证。"
+  },
+  "date": "2026-12-22",
+  "datePrecision": "day",
+  "categories": [
+    "capability"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 0,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [],
+  "claims": [
+    {
+      "id": "c02-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c02-nvidia",
+        "ea015-c02-gigazine"
+      ],
+      "text": {
+        "en": "On December 22, 2026, NVIDIA Nemotron Labs released open-weight Nemotron-Labs Dory2.0 4B (BF16, NVFP4, GGUF), a hybrid Attention and Gated DeltaProduct looped language model supporting 1 to 4 loops per token and 256K context, reporting AIME25 rising from 74.8 to 94.6 and SWE-bench Verified from 47.1 to 65.5 across 1 to 4 loops.",
+        "zhHans": "2026 年 12 月 22 日，英伟达 Nemotron 实验室发布开放权重循环语言模型 Nemotron-Labs Dory2.0 4B（含 BF16/NVFP4/GGUF 格式，融合注意力与 Gated DeltaProduct 层，支持单 token 1 至 4 次循环及 256K 上下文），并报告循环次数从 1 增至 4 时 AIME25 从 74.8 升至 94.6、SWE-bench Verified 从 47.1 升至 65.5。"
+      }
+    },
+    {
+      "id": "c02-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c02-nvidia"
+      ],
+      "text": {
+        "en": "Benchmark gains across the 13 reported tasks are vendor evaluations by NVIDIA Nemotron Labs and have not yet been independently reproduced or adopted in follow-on papers.",
+        "zhHans": "所披露的 13 项基准成绩均源自英伟达 Nemotron 实验室自测，截至 12 月 25 日尚无独立第三方复现或后续论文采用记录。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea015-c02-nvidia",
+      "supports": [
+        "c02-fact",
+        "c02-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea015-c02-gigazine",
+      "supports": [
+        "c02-fact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "zai-glm-5-4-open-weights-2026",
+    "mistral-5-nano-flash-nvidia-open-weights-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "reviewedAt": "2026-12-25",
+    "lastSourceCheckAt": "2026-12-25",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea015-20261225/nvidia-nemotron-dory-2-0-4b-looped-lm-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-25",
+        "changeType": "created",
+        "summary": "EA-015 v2.4 staging event created and independently audited by antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601"
+      }
+    ],
+    "publishedAt": "2026-12-25"
+  }
+}

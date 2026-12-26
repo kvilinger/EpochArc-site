@@ -1,0 +1,161 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "mistral-voxtral-3-1-audio-models-preview-2026",
+  "subjectDigest": "9eeaccb49494ddf11b781803e82c9e4469e3e7a32e4425f7f429acd253e7b576",
+  "inputsDigest": "e5bbe207c48ce30ac7eb0cb2b37fbe21002e34f70e8f57067ea4ba9b77a516cb",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "mistral-voxtral-3-1-audio-family-20261221",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c05-fact"
+  ],
+  "identity": {
+    "seriesId": "mistral-voxtral-audio-models",
+    "action": "mistral-releases-voxtral-3-1-four-audio-models-public-preview",
+    "stage": "preview",
+    "dateBasis": "2026-12-21 official Mistral release notes URL and date (2026-12-21-voxtral-3-1-audio-family).",
+    "deduplicationReason": "New Voxtral 3.1 four-model audio public preview release on Dec 21; distinct from Cohere Transcribe 2 and Mistral text models.",
+    "comparedEventIds": [
+      "cohere-transcribe-2-open-weight-asr-2026",
+      "mistral-5-nano-flash-nvidia-open-weights-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is releasing a four-model commercial speech-to-text and text-to-speech API family into Public Preview."
+  },
+  "significance": {
+    "rationale": "Public Preview API launch without documented external production adoption across unaffiliated organizations.",
+    "whyNotHigher": "L2-PRODUCT requires a new workflow adopted in production by at least two unaffiliated organizations; none documented during the 4-day preview window.",
+    "whyNotLower": "Ships four concrete hosted audio endpoints spanning offline diarization, sub-500ms streaming STT, and expressive TTS.",
+    "comparisonEventIds": [
+      "cohere-transcribe-2-open-weight-asr-2026",
+      "openai-gpt-live-1-2-full-duplex-video-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT",
+        "criteria": {
+          "new_workflow": {
+            "value": false,
+            "rationale": "Upgrades hosted STT, realtime transcription, and TTS endpoints rather than establishing a previously unavailable workflow.",
+            "evidenceIds": [
+              "c05-ev-mistral-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "Public Preview launched Dec 21; zero unaffiliated production deployments verified as of 2026-12-25.",
+            "evidenceIds": [
+              "c05-ev-4g-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Mistral official release notes and independent 4Geeks breakdown agree on model lineup, Public Preview status, and pricing.",
+    "evidenceIds": [
+      "c05-ev-mistral-1",
+      "c05-ev-4g-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No public controversy documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Mistral's SOTA accuracy label is self-reported and models remain in Public Preview."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for mistral-voxtral-3-1-audio-models-preview-2026."
+  },
+  "evidence": [
+    {
+      "id": "c05-ev-mistral-1",
+      "sourceId": "ea015-c05-mistral",
+      "claimId": "c05-fact",
+      "originId": "mistral-2026-12-21-voxtral-3-1",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Release summary",
+      "quote": "Four Voxtral 3.1 audio models are now available in Public Preview across the Mistral API and AI Studio, upgrading both speech-to-text transcription and expressive text-to-speech.",
+      "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "artifact": "governance/evidence/ea015-20261225/sources/c05_mistral.txt",
+      "sha256": "e22fbce0abf8200dd3a108942599948077f032795df10452bd6fa7ac54c94363"
+    },
+    {
+      "id": "c05-ev-mistral-2",
+      "sourceId": "ea015-c05-mistral",
+      "claimId": "c05-fact",
+      "originId": "mistral-2026-12-21-voxtral-3-1",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Model list",
+      "quote": "Voxtral Mini Transcribe Realtime 3.1 ( voxtral-mini-transcribe-realtime-3-1 ): sub-500ms realtime streaming transcription with end-of-turn detection and on-demand flush across 46 languages and dialects ($0.008/Min).",
+      "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "artifact": "governance/evidence/ea015-20261225/sources/c05_mistral.txt",
+      "sha256": "e22fbce0abf8200dd3a108942599948077f032795df10452bd6fa7ac54c94363"
+    },
+    {
+      "id": "c05-ev-mistral-3",
+      "sourceId": "ea015-c05-mistral",
+      "claimId": "c05-limitation",
+      "originId": "mistral-2026-12-21-voxtral-3-1",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Model list",
+      "quote": "Voxtral Small Transcribe 3.1 ( voxtral-small-transcribe-3-1 ): flagship offline transcription and diarization model with SOTA accuracy across 54 languages ($0.004/Min).",
+      "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "artifact": "governance/evidence/ea015-20261225/sources/c05_mistral.txt",
+      "sha256": "e22fbce0abf8200dd3a108942599948077f032795df10452bd6fa7ac54c94363"
+    },
+    {
+      "id": "c05-ev-4g-1",
+      "sourceId": "ea015-c05-4geeks",
+      "claimId": "c05-fact",
+      "originId": "mistral-2026-12-21-voxtral-3-1",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Opening paragraph",
+      "quote": "Voxtral 3.1 is Mistral AI's four model audio family launched in Public Preview on December 21, 2026, across the Mistral API and AI Studio, covering offline transcription, sub 500ms realtime speech to text, and expressive text to speech.",
+      "url": "https://4geeks.com/en/blog/ai-tools/what-is-voxtral-3-1",
+      "artifact": "governance/evidence/ea015-20261225/sources/c05_4geeks.txt",
+      "sha256": "59c9c5d90e96be0f4b17b5bff320f5a134e408555d0fa9d0034a286c35bfff83"
+    },
+    {
+      "id": "c05-ev-4g-2",
+      "sourceId": "ea015-c05-4geeks",
+      "claimId": "c05-limitation",
+      "originId": "mistral-2026-12-21-voxtral-3-1",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead summary",
+      "quote": "Mistral Voxtral 3.1 ships four Public Preview audio models for offline transcription, sub-500ms realtime STT, and expressive TTS with pricing from $0.0035/min.",
+      "url": "https://4geeks.com/en/blog/ai-tools/what-is-voxtral-3-1",
+      "artifact": "governance/evidence/ea015-20261225/sources/c05_4geeks.txt",
+      "sha256": "59c9c5d90e96be0f4b17b5bff320f5a134e408555d0fa9d0034a286c35bfff83"
+    }
+  ]
+}

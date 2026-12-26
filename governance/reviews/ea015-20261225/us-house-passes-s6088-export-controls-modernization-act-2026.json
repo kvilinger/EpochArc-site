@@ -1,0 +1,187 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "us-house-passes-s6088-export-controls-modernization-act-2026",
+  "subjectDigest": "509ad498bea033e214700669ee15f77179827f67d847646cc8973c4f2bd2c034",
+  "inputsDigest": "3fa6af6053e4fe091c5bf91af491f3b30689576a2fab94ca97903fabf11e9660",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "us-house-passes-s6088-export-controls-20261221",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c11-fact"
+  ],
+  "identity": {
+    "seriesId": "us-s6088-export-controls-modernization-act",
+    "action": "us-house-passes-s6088-331-0-enrolled-and-trump-signals-signature",
+    "stage": "proposed",
+    "dateBasis": "2026-12-21 House 331-0 passage clearing Congress (enrolled Dec 22 on GovInfo; Trump signing statement Dec 24).",
+    "deduplicationReason": "Distinct bicameral passage and enrollment stage clearing Congress (331-0 House vote + enrolled bill + Dec 24 presidential signing pledge), advancing beyond EA-014's Dec 20 Senate-only passage (`us-senate-passes-export-controls-modernization-act-s6088-2026`).",
+    "comparedEventIds": [
+      "us-senate-passes-export-controls-modernization-act-s6088-2026",
+      "us-bis-remote-access-ai-chips-rule-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Core action is bicameral congressional passage and enrollment of major federal AI semiconductor export-control legislation."
+  },
+  "significance": {
+    "rationale": "Cleared both chambers of Congress and awaiting formal presidential signature; not yet enacted binding law as of 2026-12-25 UTC.",
+    "whyNotHigher": "L2-GOVERNANCE requires a binding enacted action in force or legal precedent; S. 6088 remains an enrolled bill awaiting formal presidential signature as of 2026-12-25.",
+    "whyNotLower": "Unanimous 331-0 House passage completes congressional approval of sweeping statutory AI chip, remote-access, and anti-smuggling controls, with presidential signing intent announced Dec 24.",
+    "comparisonEventIds": [
+      "us-senate-passes-export-controls-modernization-act-s6088-2026",
+      "eu-ai-act-nudification-ban-watermark-effective-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": false,
+            "rationale": "Bill is enrolled (`BILLS-119s6088enr`) with presidential signing intent announced Dec 24, but not yet formally signed into Public Law as of 2026-12-25.",
+            "evidenceIds": [
+              "c11-ev-gov-1",
+              "c11-ev-cbs-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": true,
+            "rationale": "Once signed, statutory export-licensing and remote-access rules apply broadly across U.S. semiconductor, cloud, and server exporters.",
+            "evidenceIds": [
+              "c11-ev-gov-1",
+              "c11-ev-house-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "Law-firm analysis (Baker McKenzie) failed TLS handshake during Confirm and was not bypassed; independent press coverage archived.",
+            "evidenceIds": [
+              "c11-ev-mfg-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "GovInfo enrolled-bill record, Congressional press release, Manufacturing Dive, and CBS News independently confirm 331-0 House passage and Dec 24 presidential signing intent.",
+    "evidenceIds": [
+      "c11-ev-gov-1",
+      "c11-ev-mfg-1",
+      "c11-ev-cbs-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "President Trump publicly remarked the bill 'can cause lots of problems' after initial White House hesitation over trade and domestic chipmaker friction before committing to sign rather than veto.",
+    "evidenceIds": [
+      "c11-ev-cbs-2"
+    ]
+  },
+  "limitations": [
+    "Formal presidential signature and Public Law number have not yet been recorded as of December 25, 2026 UTC; Baker McKenzie legal alert failed SSL EOF during Confirm and was not bypassed."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for us-house-passes-s6088-export-controls-modernization-act-2026."
+  },
+  "evidence": [
+    {
+      "id": "c11-ev-gov-1",
+      "sourceId": "ea015-c11-govinfo",
+      "claimId": "c11-fact",
+      "originId": "us-congress-2026-12-21-s6088-enrolled",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "GovInfo official bill details",
+      "quote": "An Act To require the Under Secretary of Commerce for Industry and Security to require a license for the export, reexport, or in-country transfer of certain integrated circuits, and for other purposes.",
+      "url": "https://www.govinfo.gov/app/details/BILLS-119s6088enr",
+      "artifact": "governance/evidence/ea015-20261225/sources/c11_govinfo.txt",
+      "sha256": "fbe3a2ed2d292e5c2bdec9083995adbdc33a86e855ca7230dd3fb34f13dbd03b"
+    },
+    {
+      "id": "c11-ev-house-1",
+      "sourceId": "ea015-c11-house",
+      "claimId": "c11-fact",
+      "originId": "us-house-2026-12-23-s6088-passage",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Press release lead",
+      "quote": "House’s 331–0 passage on Monday of the bipartisan Export Controls Modernization Act of 2026 (S. 6088), which includes the Chip Security Act he co-led to combat the smuggling of advanced American AI chips to China.",
+      "url": "https://krishnamoorthi.house.gov/media/press-releases/house-unanimously-passes-bipartisan-export-controls-package-including",
+      "artifact": "governance/evidence/ea015-20261225/sources/c11_house.txt",
+      "sha256": "c5e5d9736a41a6b03c5f423d38bc1dc10bcffb9c1a0d4ea628f75f8f108b3cea"
+    },
+    {
+      "id": "c11-ev-mfg-1",
+      "sourceId": "ea015-c11-mfgdive",
+      "claimId": "c11-fact",
+      "originId": "us-congress-2026-12-21-s6088-enrolled",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Subhead",
+      "quote": "House lawmakers approved the Export Controls Modernization Act of 2026 in a 331-0 vote, sending it to President Donald Trump’s desk for his signature.",
+      "url": "https://www.manufacturingdive.com/news/congress-passes-bill-tightens-chip-export-controls-china-trump/835699/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c11_mfgdive.txt",
+      "sha256": "3260c75f073338ab695d9712674166cfbdc3c2aeb83f34fdeb077a64f9aaac97"
+    },
+    {
+      "id": "c11-ev-cbs-1",
+      "sourceId": "ea015-c11-cbs",
+      "claimId": "c11-limitation",
+      "originId": "cbs-2026-12-24-trump-s6088-sign",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraphs 1-2",
+      "quote": "President Trump indicated Thursday that he will sign into law an export controls bill that aims to stem the flow of advanced chips to foreign adversaries like China.",
+      "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c11_cbs.txt",
+      "sha256": "17355dad8cf78f8df085bd6a488d173165c7cadbaa4f4a4543ce352bc6ec4a96"
+    },
+    {
+      "id": "c11-ev-cbs-2",
+      "sourceId": "ea015-c11-cbs",
+      "claimId": "c11-limitation",
+      "originId": "cbs-2026-12-24-trump-s6088-sign",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 4",
+      "quote": "\"I think it's a bill that can cause lots of problems but I'm going to sign it,\" he told NBC. \"I'm not going to do a veto.\"",
+      "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c11_cbs.txt",
+      "sha256": "17355dad8cf78f8df085bd6a488d173165c7cadbaa4f4a4543ce352bc6ec4a96"
+    },
+    {
+      "id": "c11-ev-gov-2",
+      "sourceId": "ea015-c11-govinfo",
+      "claimId": "c11-limitation",
+      "originId": "us-congress-2026-12-21-s6088-enrolled",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Bibliographic citation",
+      "quote": "S. 6088 (ENR) - Export Controls Modernization Act of 2026",
+      "url": "https://www.govinfo.gov/app/details/BILLS-119s6088enr",
+      "artifact": "governance/evidence/ea015-20261225/sources/c11_govinfo.txt",
+      "sha256": "fbe3a2ed2d292e5c2bdec9083995adbdc33a86e855ca7230dd3fb34f13dbd03b"
+    }
+  ]
+}

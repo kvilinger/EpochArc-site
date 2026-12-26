@@ -1,0 +1,96 @@
+{
+  "id": "openai-gpt-6-2-cyber-daybreak-red-launch-2026",
+  "slug": "openai-gpt-6-2-cyber-daybreak-red-launch-2026",
+  "title": {
+    "en": "OpenAI Releases Gated Cybersecurity Model GPT-6.2 Cyber Under Daybreak Red Program, Reporting 82.7% on ExploitBench Plus",
+    "zhHans": "OpenAI 在 Daybreak Red 计划下定向发布网络攻防模型 GPT-6.2 Cyber，自报 ExploitBench Plus 达 82.7%"
+  },
+  "searchSummary": {
+    "en": "On Dec 21, OpenAI introduced GPT-6.2 Cyber for vetted Daybreak Red security customers (including via Amazon Bedrock), citing binary/firmware vulnerability patching without source code and an 82.7% ExploitBench Plus arbitrary code execution score (vs. 63.5% Gemini Titanium, 36.5% Claude Mythos 5.2), while expanding lower-refusal defensive access in Daybreak Blue.",
+    "zhHans": "12 月 21 日，OpenAI 向通过审查的 Daybreak Red 客户（含 Amazon Bedrock 渠道）定向推出网络攻防模型 GPT-6.2 Cyber，主打无源码二进制与固件漏洞挖掘及热补丁验证，并自报 ExploitBench Plus 任意代码执行成功率达 82.7%（对比 Gemini Titanium 63.5%、Claude Mythos 5.2 36.5%），同步扩大 Daybreak Blue 低拒答防御访问。"
+  },
+  "summary": {
+    "en": "On December 21, 2026, OpenAI launched GPT-6.2 Cyber, its specialized cybersecurity model for autonomous vulnerability discovery, exploit verification, binary/firmware patching without source code, and red-teaming its own fixes. Because of dual-use offensive risks, OpenAI restricted GPT-6.2 Cyber to vetted Daybreak Red organizations (including via Amazon Bedrock) while granting all Daybreak Red members lower-refusal access to GPT-6.3 Astra and inviting a broader set of defenders into Daybreak Blue with GPT-6 Astra and GPT-6.1 Sol. On ExploitBench Plus, OpenAI reported GPT-6.2 Cyber achieved arbitrary code execution in 82.7% of cases—versus 63.5% for Google's Gemini Titanium and 36.5% for Anthropic's Claude Mythos 5.2—using more than 5x fewer output tokens than Gemini.",
+    "zhHans": "2026 年 12 月 21 日，OpenAI 发布网络攻防专用模型 GPT-6.2 Cyber，专注于自主漏洞挖掘、利用验证、无源码二进制与固件直接修补以及自测补丁稳健性。鉴于攻防两用风险，GPT-6.2 Cyber 仅向通过准入审查的 Daybreak Red 组织（含经由 Amazon Bedrock 接入）开放，同时为全体 Daybreak Red 客户提供低拒答版 GPT-6.3 Astra，并在 Daybreak Blue 层面向更广泛防御者扩大 GPT-6 Astra 与 GPT-6.1 Sol 的低拒答测试权限。OpenAI 报告称，GPT-6.2 Cyber 在 ExploitBench Plus 基准上的任意代码执行成功率达到 82.7%（高于 Google Gemini Titanium 的 63.5% 与 Anthropic Claude Mythos 5.2 的 36.5%），且输出 token 消耗比 Gemini 少 5 倍以上。"
+  },
+  "narrative": {
+    "en": "Coming six weeks after OpenAI's November 5 restricted launch of GPT-6 Cyber, GPT-6.2 Cyber extends gated defensive-vs-offensive model access directly into raw compiled binaries and legacy end-of-life firmware where source code is unavailable (such as router firmware patched and hardware-tested in OpenAI's demos). Expanding Daybreak Red onto Amazon Bedrock institutionalizes tiered, vetted cloud distribution for cyber-critical frontier models. However, ExploitBench Plus scores remain vendor-reported without independent security-community replication as of December 25.",
+    "zhHans": "距 11 月 5 日定向发布 GPT-6 Cyber 仅六周，GPT-6.2 Cyber 将受控网络攻防模型的能力进一步推向缺乏源代码的编译二进制文件与停维老旧设备固件（OpenAI 演示了路由器固件漏洞修补与实机验证）。将 Daybreak Red 接入 Amazon Bedrock 也标志着分级审查式云端分发正在成为高危网络安全前沿模型的标准模式。但截至 12 月 25 日，ExploitBench Plus 成绩仍属 OpenAI 自报，尚无外部独立安全研究机构复测。"
+  },
+  "date": "2026-12-21",
+  "datePrecision": "day",
+  "categories": [
+    "safety"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 0,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [],
+  "claims": [
+    {
+      "id": "c18-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c18-openai",
+        "ea015-c18-gihyo"
+      ],
+      "text": {
+        "en": "On December 21, 2026, OpenAI launched gated cybersecurity model GPT-6.2 Cyber for vetted Daybreak Red customers (including via Amazon Bedrock), expanding lower-refusal defensive access in Daybreak Blue and reporting an 82.7% arbitrary code execution rate on ExploitBench Plus.",
+        "zhHans": "2026 年 12 月 21 日，OpenAI 面向受审 Daybreak Red 客户（含 Amazon Bedrock）推出网络攻防模型 GPT-6.2 Cyber，同步扩大 Daybreak Blue 低拒答防御访问，并自报 ExploitBench Plus 任意代码执行率达 82.7%。"
+      }
+    },
+    {
+      "id": "c18-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c18-openai"
+      ],
+      "text": {
+        "en": "ExploitBench Plus performance (82.7%) and firmware-patching tests are OpenAI self-reported, and access remains closed to general public auditing under Daybreak Red vetting.",
+        "zhHans": "ExploitBench Plus 82.7% 成绩及固件修补测试均为 OpenAI 自报，且模型在 Daybreak Red 准入限制下尚未对公众或广泛外部研究者开放独立复核。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea015-c18-openai",
+      "supports": [
+        "c18-fact",
+        "c18-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea015-c18-gihyo",
+      "supports": [
+        "c18-fact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "openai-gpt6-cyber-restricted-launch-2026",
+    "anthropic-oss-scanner-21337-vulnerabilities-patched-2026",
+    "allstate-sec-8k-ai-driven-cyberattacks-outages-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "reviewedAt": "2026-12-25",
+    "lastSourceCheckAt": "2026-12-25",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea015-20261225/openai-gpt-6-2-cyber-daybreak-red-launch-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-25",
+        "changeType": "created",
+        "summary": "EA-015 v2.4 staging event created and independently audited by antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601"
+      }
+    ],
+    "publishedAt": "2026-12-25"
+  }
+}

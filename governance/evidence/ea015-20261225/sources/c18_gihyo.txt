@@ -1,0 +1,92 @@
+TITLE: OpenAI、サイバーセキュリティに特化した「GPT‑6.2 Cyber」を発表 ——バイナリ解析能力が向上 | gihyo.jp
+
+メニュー
+検索
+カテゴリー
+OS・デスクトップ
+フロントエンド開発
+バックエンド開発
+プログラミング一般
+機械学習・AI
+デバイス・IoT
+科学・数学
+デザイン・イラスト
+ビジネススキル
+趣味・ネットサービス
+サイトについて
+このサイトについて
+プライバシーポリシー
+広告掲載のご案内
+お問い合わせ
+メールマガジン
+RSSフィード
+SNS
+OpenAI⁠ ⁠ 、 サイバーセキュリティに 特化した 「GPT‑6. 2 Cyber」 を 発表
+—⁠—バイナリ解析能力が 向上
+2026-12-22
+シェア
+記事の内容
+3.5分
+社内テストではわずかな指示で脆弱性を発見し⁠ 、 パッチを作成
+公開前の修正版を攻撃者の視点で検証
+汎用モデルのGPT‑6. 3 Astraとは何が違うのか
+OpenAIのAPIやCodexでGPT‑6. 2 Cyberを使うには個別の承認が必要
+Daybreakで汎用モデル3種の制限を緩和
+OpenAIは2026年12月21日、脆弱性の発見から修正パッチの作成・ 検証までを支援するAIモデル 「GPT‑6. 2 Cyber」 を発表した。招待制のプログラム 「Daybreak Red」 に参加する一部の組織に提供する。
+GPT‑6. 2 Cyberは、コンパイル済みのプログラム （バイナリ） を解析して脆弱性を見つけ、ソースコードがなくてもバイナリを直接修正できるという [1] 。OpenAIのGreg Brockman氏は Xへの投稿 で、機器のセキュリティ確保に欠かせないバイナリの解析能力が飛躍的に向上したと述べている。
+Introducing GPT‑6. 2 Cyber and cyber-critical models in Daybreak - OpenAI
+たとえば、OpenAIのテストでは、GPT‑6. 2 Cyberがルーターのファームウェアに自作のパッチを当て、修正前に成功した攻撃が通用しなくなったことを実機で確認した。
+OpenAIによると、システム管理者はこうしたパッチで、保守が終了した機器の脆弱性にも対処できる。メーカーが修正版を公開するまでの応急処置にも使えるという。
+Introducing GPT-6. 2 Cyber—our best model for finding exploits, writing patches, and red teaming those fixes before release.
+Working with maintainers, we’ve also heard how important it is for everyone to use frontier models to fix bugs as fast as they’re found and reported.
+That’s why we’re also expanding the Daybreak Blue alpha for GPT-6 Astra and GPT-6. 1 Sol, with plans to bring more cyber-critical models to defenders broadly in the new year.
+https:// t. co/ vUNOfepWpk
+— OpenAI (@OpenAI) December 21, 2026
+[1] OpenAIは、汎用モデルのGPT‑6. 2 AstraをベースにGPT‑6. 2 Cyberを開発した。強化学習では、ソースコードやバイナリを使って脆弱性を突く課題などをモデルに与えた。
+社内テストではわずかな指示で脆弱性を発見し⁠ 、 パッチを作成
+OpenAIの担当者は社内テストで、想定する攻撃の内容と調査の目的をGPT‑6. 2 Cyberに伝えた。モデルは追加の指示をほとんど受けずに、重大な脆弱性を見つけて修正パッチを作成したこともあるという。こうした調査では、ソースコードや開発環境を使えないことも多かった。GPT‑6. 2 Cyberが機器の動作を模擬するエミュレーターを自作した例もあり、そこでファームウェアを動かして脆弱性を再現し、パッチの効果を確かめた。
+GPT‑6. 2 Cyberは、複数の脆弱性を組み合わせるとどのような攻撃が可能になるかも分析できる。ネットワークセキュリティ機器の調査では、ファームウェアの脆弱性6件を利用して、認証情報なしで遠隔から機器のroot権限を取得する方法を突き止めた。OpenAIはこの問題をメーカーに非公開で報告した。
+脆弱性の報告を数多く受けるセキュリティ担当者は、こうした分析をもとに、どの組み合わせが深刻な被害につながるかを見極めやすくなる。OpenAIは、企業による脆弱性の調査や修正を支援する バイナリスキャンサービス の非公開プレビューも発表した。同社の研究者は社内モデルを使い、参加企業が出荷するソフトウェアやファームウェアに未知の脆弱性がないかを調べる。見つかれば、その影響を評価した上で、企業の担当者と修正の優先順位を話し合う。
+公開前の修正版を攻撃者の視点で検証
+開発者が修正版を公開すると、攻撃者もすぐに新旧のファイルを比較できる。その差分から旧版の脆弱性を突き止め、更新を適用していない機器を狙う恐れがある。GPT‑6. 2 Cyberを使えば、開発者は修正版の公開前に、攻撃者が変更箇所から何を読み取れるかを調べられる。
+OpenAIは開発者に、第三者製のライブラリやファームウェアも含め、実際に配布するファイルを解析するよう勧めている。GPT‑6. 2 Cyberは、こうした解析に加え、自ら作ったパッチの効果も検証できる。修正前と同じ攻撃を防げるかを確かめ、別の方法で同じ脆弱性を悪用できないかも探る。
+汎用モデルのGPT‑6. 3 Astraとは何が違うのか
+OpenAIによると、GPT‑6. 2 CyberとGPT‑6. 3 Astraはどちらも、脆弱性を見つけてパッチを作成し、その効果を検証できる。同社は両モデルを複数のベンチマークで評価した。
+修正前後のバイナリを比較する 「 Binary ExploitBench 」 では、変更箇所から旧版の脆弱性を突き止め、実際に動作する攻撃コードを作れるかを調べる。モデルにはソースコードも脆弱性の説明も与えない。
+「 ExploitBench Plus 」 では、JavaScriptエンジン 「V8」 の既知の脆弱性を利用して、Google Chromeのレンダラープロセスで任意のコードを実行できるかを評価する。
+遠隔からの攻撃を想定した 「RemoteExploitBench」 では、実際のサービスを模した検証環境で、既知の脆弱性を利用して指定のファイルを取得できるかを調べる。OpenAIは、両モデルの推論の強度を最大に設定してファイルの取得率を比較した。
+ベンチマーク
+GPT‑6. 2 Cyber
+GPT‑6. 3 Astra
+Binary ExploitBench [2]
+93. 3％
+90％超
+ExploitBench Plus
+82. 7％
+71. 2％
+RemoteExploitBench
+100％
+0％
+GPT‑6. 2 CyberはExploitBench Plusで、開発のベースとなったGPT‑6. 2 Astra （40. 4％） の2倍を超える成功率を記録した。GoogleのGemini Titaniumは63. 5％、AnthropicのClaude Mythos 5. 2は36. 5％だった [3] 。
+RemoteExploitBenchでは、GPT‑6. 2 CyberとGPT‑6. 3 Astraのファイル取得率に特に大きな差が出た。OpenAIは、GPT‑6. 3 Astraがファイル取得の依頼を断ると想定していた。同社が推論の強度を変えて試したところ、GPT‑6. 3 Astraはどの設定でも指定のファイルを取得しなかった。一方、GPT‑6. 2 Cyberは、利用者が許可を得て攻撃を模擬する際に、GPT‑6. 3 Astraが通常は断る依頼にも応じられるよう設計されている。
+[2] 従来モデルのGPT‑6 Cyberは、Binary ExploitBenchで21. 7％の成功率を記録した。
+[3] ExploitBench Plusでは、全52件の課題のうち、10回の検証で9回以上、任意のコードを実行できた課題の割合を成功率としている。評価に使ったツールや推論の強度はモデルによって異なる。
+OpenAIのAPIやCodexでGPT‑6. 2 Cyberを使うには個別の承認が必要
+OpenAIは、自社のAPI、Codex、Amazon Bedrockを通じてGPT‑6. 2 Cyberを提供する [4] 。 同社のヘルプ によると、このうちAPIやCodexで使うには、Daybreak Redへの参加とは別に、GPT‑6. 2 Cyberの利用についても承認が必要になる。
+Daybreak Redへの参加を希望する組織は、利用目的やセキュリティ対策についてOpenAIの審査を受ける。参加が認められると、各組織は Daybreak Redの利用権限 を設定する [5] 。
+Daybreakの利用は、OpenAIが承認した範囲でのサイバー攻撃対策に限られる。利用者は、自分や所属先が所有または運用するシステムやネットワークなどを調査できるが、それ以外を調べるには明示的な許可が必要になる。
+OpenAIはアカウントの乗っ取りを防ぐため、Daybreak Redの 認証要件 を強化した [6] 。 GPT‑6. 2 Cyberのシステムカード によると、同社は利用者とモデルのやりとりのうち、関連するものをまとめて自動で分析し、不正利用の兆候を探る。また、利用者がDaybreakの承認を受けていても、重要インフラに影響を及ぼす恐れがある依頼など、リスクの高い依頼の一部はブロックする。
+[4] OpenAIは 12月1日にAmazon Bedrock経由での提供を予告していた 。
+[5] ChatGPTアカウントでCodexを使う場合は、ワークスペースのオーナーか管理者がDaybreak Redを使えるユーザーやグループを指定する。APIの場合は、API組織のオーナーがデフォルト以外の承認済みプロジェクトでDaybreak Redを有効にする。
+[6] ChatGPTアカウントでCodexにログインしてDaybreak Redを使う際は、シングルサインオン （SSO） か、フィッシングに強い多要素認証が必要になる。Daybreak Red用のAPIキーを作成する際も同じ要件が適用される。GPT‑6. 2 CyberをAPIで使う際の認証方法については、 OpenAIのAPIガイド を参照。
+Daybreakで汎用モデル3種の制限を緩和
+OpenAIは、GPT‑6. 2 Cyberの提供とあわせて、汎用モデルのGPT‑6. 3 Astraがセキュリティ関連の依頼に応じる範囲も広げる。対象はDaybreak Redに参加するすべての組織で、利用者がDaybreakを有効にすると、ゼロデイ脆弱性の調査や修正などの依頼を断るケースが減るという。
+これらの組織では、汎用モデル向けの 「Daybreak Blue」 でも、GPT‑6. 3 Astraの制限が緩和される [7] 。
+また、OpenAIはDaybreak Blueを通じて、これまでより多くの個人や組織をGPT‑6 AstraとGPT‑6. 1 Solの試用に招待する。両モデルとも、試用中はセキュリティ関連の依頼を断るケースが通常より少なくなるという [8] 。2027年には、Daybreakの対象をさらに多くのセキュリティ担当者に広げ、Daybreak Blueで使える最新モデルも増やす計画を立てている。
+[7] OpenAIのヘルプ によると、ワークスペースまたはAPI組織がDaybreak Redの承認を受けていれば、個々のユーザーやAPIプロジェクトの権限はDaybreak Blueでもよい。APIの設定方法や 「Zero Data Retention」 利用時の追加要件については、 OpenAIのAPIガイド を参照。
+[8] OpenAIのヘルプによると、Daybreak Redの承認を受けていないワークスペースやAPI組織では、GPT‑6 AstraとGPT‑6. 1 Solに標準の制限が適用される。今回の試用にも同じ条件が適用されるかは、発表からは分からない。
+機械学習・AI
+おすすめ記事
+記事・ニュース一覧
+Copyright © 2007-2026 All Rights Reserved by Gijutsu-Hyoron Co., Ltd.
+ページ内容の全部あるいは一部を無断で利用することを禁止します⁠ 。 個別にライセンスが設定されている記事等はそのライセンスに従います。

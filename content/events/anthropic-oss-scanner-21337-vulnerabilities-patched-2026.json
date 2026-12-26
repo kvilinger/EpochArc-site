@@ -1,0 +1,132 @@
+{
+  "id": "anthropic-oss-scanner-21337-vulnerabilities-patched-2026",
+  "slug": "anthropic-oss-scanner-21337-vulnerabilities-patched-2026",
+  "title": {
+    "en": "Anthropic Reports 21,337 Open-Source Security Issues Patched Across 594 Projects via Opt-In OSS Scanner",
+    "zhHans": "Anthropic 披露开源安全扫描器 OSS Scanner 早期成果：594 个项目已修复 21,337 项安全问题"
+  },
+  "searchSummary": {
+    "en": "On Dec 22, Anthropic reported that since launching its free opt-in OSS Scanner in October 2026, 594 open-source projects enrolled, 85,077 reports were sent by Dec 15, and maintainers patched 21,337 issues (25% overall) at a 6.6-day median fix time (4.7 days for high/critical), while adding GitHub Security Advisories reporting.",
+    "zhHans": "12 月 22 日，Anthropic 公布 10 月推出的免费自愿接入工具 OSS Scanner 早期数据：已有 594 个开源项目加入，截至 12 月 15 日发送 85,077 份报告，维护者已修复 21,337 项问题（整体修复率 25%），中位修复耗时 6.6 天（高危/严重 4.7 天），并新增 GitHub Security Advisories 报告集成。"
+  },
+  "summary": {
+    "en": "On December 22, 2026, Anthropic's Frontier Red Team published early results for OSS Scanner, its free, opt-in AI vulnerability-discovery and patch-suggestion service launched for open-source projects in October 2026. As of December 15, 594 projects had enrolled and OSS Scanner had dispatched 85,077 automated reports (including 12,253 rated high or critical severity), resulting in open-source maintainers patching 21,337 reported issues—25% overall—at a steady median time-to-fix of 6.6 days across all severities and 4.7 days for high- and critical-severity flaws. Anthropic also introduced direct reporting via GitHub Security Advisories and dependency risk alerts.",
+    "zhHans": "2026 年 12 月 22 日，Anthropic 前沿红队公布开源漏洞检测与补丁建议工具 OSS Scanner（2026 年 10 月推出，面向开源项目免费自愿接入）的早期运行成果。截至 12 月 15 日，已有 594 个开源项目加入，OSS Scanner 共自动发出 85,077 份安全报告（其中 12,253 份评定为高危或严重级别），项目维护者已实际修复 21,337 项报告问题（总修复率 25%），全部严重级别的中位修复耗时稳定在 6.6 天，高危与严重漏洞中位耗时仅 4.7 天。Anthropic 同步新增了 GitHub Security Advisories 集成与依赖风险告警功能。"
+  },
+  "narrative": {
+    "en": "Anthropic highlighted that within the first two weeks after reports began on October 15, maintainers patched as many high- and critical-severity flaws as during the prior six months of manual researcher-led disclosures—illustrating how automated triage and suggested patches can narrow the defensive scaling gap opened by frontier cyber models. At the same time, Security Affairs emphasized that 75% of the 85,077 automated reports remained unpatched and human maintainer review remains essential, while all enrollment and patch counts currently rest on Anthropic's own telemetry rather than an independent third-party audit.",
+    "zhHans": "Anthropic 指出，自 10 月 15 日发出首批报告后的两周内，维护者修复的高危与严重漏洞数量即追平此前六个月人工披露的总和，显示自动化漏洞扫描与补丁建议有助于缩小前沿网络模型带来的攻防规模落差。不过 Security Affairs 同时提醒，85,077 份自动报告中仍有 75% 未被合并修复、人工审核依然不可或缺，且所有接入项目数与修复统计目前均来自 Anthropic 自报遥测，尚未经外部独立审计核验。"
+  },
+  "date": "2026-12-22",
+  "datePrecision": "day",
+  "categories": [
+    "safety"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 3,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "paradigm_shift",
+      "severity": 2,
+      "direction": "positive",
+      "description": {
+        "en": "Across 594 enrolled open-source projects over two months (Oct 15–Dec 15, 2026), maintainers patched 21,337 AI-scanner-reported security issues out of 85,077 automated reports at a 6.6-day overall (4.7-day high/critical) median fix time.",
+        "zhHans": "2026 年 10 月 15 日至 12 月 15 日的两个月内，594 个接入开源项目的维护者依据 85,077 份自动报告实际修复了 21,337 项安全问题，整体中位修复时间 6.6 天、高危/严重 4.7 天。"
+      },
+      "affectedGroups": [
+        "developers",
+        "infrastructure_operators"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c21b-anthropic",
+        "ea015-c21b-secaffairs"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c21b-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c21b-anthropic",
+        "ea015-c21b-secaffairs"
+      ],
+      "text": {
+        "en": "On December 22, 2026, Anthropic reported that 594 open-source projects had enrolled in its opt-in OSS Scanner, receiving 85,077 reports by December 15 and patching 21,337 scanner-reported issues (25% overall) with median fix times of 6.6 days overall and 4.7 days for high/critical findings.",
+        "zhHans": "2026 年 12 月 22 日，Anthropic 公布 594 个开源项目已接入自愿式 OSS Scanner，截至 12 月 15 日累计收到 85,077 份报告并修复 21,337 项问题（修复率 25%），整体与高危/严重漏洞中位修复时间分别为 6.6 天与 4.7 天。"
+      }
+    },
+    {
+      "id": "c21b-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c21b-anthropic",
+        "ea015-c21b-secaffairs"
+      ],
+      "text": {
+        "en": "Within two weeks of OSS Scanner's October 15 start, open-source maintainers patched as many high- and critical-severity flaws as in the prior six months of manual Anthropic disclosures, while Anthropic expanded the tool to GitHub Security Advisories and dependency alerts.",
+        "zhHans": "自 10 月 15 日启动后的两周内，开源维护者修复的高危与严重漏洞数量即与此前六个月人工披露总量持平，Anthropic 同步将报告流程扩展至 GitHub Security Advisories 与依赖风险告警。"
+      }
+    },
+    {
+      "id": "c21b-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c21b-anthropic",
+        "ea015-c21b-secaffairs"
+      ],
+      "text": {
+        "en": "All patch counts and false-positive/severity statistics are Anthropic self-reported without an independent external audit of the 594 enrolled repositories, and 75% of the 85,077 reports were unpatched as of December 15.",
+        "zhHans": "所有修复数量与准确度指标均源自 Anthropic 自行统计，尚未对 594 个开源仓库开展外部独立核验，且截至 12 月 15 日 85,077 份自动报告中仍有 75% 未被修复。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea015-c21b-anthropic",
+      "supports": [
+        "c21b-fact",
+        "c21b-impact",
+        "c21b-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea015-c21b-secaffairs",
+      "supports": [
+        "c21b-fact",
+        "c21b-impact",
+        "c21b-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "openai-gpt-6-2-cyber-daybreak-red-launch-2026",
+    "anthropic-claude-ship-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "reviewedAt": "2026-12-25",
+    "lastSourceCheckAt": "2026-12-25",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea015-20261225/anthropic-oss-scanner-21337-vulnerabilities-patched-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-25",
+        "changeType": "created",
+        "summary": "EA-015 v2.4 staging event created and independently audited by antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601"
+      }
+    ],
+    "publishedAt": "2026-12-25"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "openai-gpt-6-2-cyber-daybreak-red-launch-2026",
+  "subjectDigest": "ec032d22d0dd40dc974f98922985cdd3e44062d70d4e3473b53db06388d84bfd",
+  "inputsDigest": "11187b330c0f92fb61b446619ca6b2a5b7471f16260c33348ea67cb861db3ac3",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "openai-gpt-6-2-cyber-daybreak-20261221",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c18-fact"
+  ],
+  "identity": {
+    "seriesId": "openai-cyber-specialized-models",
+    "action": "openai-launches-gpt-6-2-cyber-in-daybreak-red-and-expands-daybreak-blue",
+    "stage": "available",
+    "dateBasis": "2026-12-21 official OpenAI launch post and gihyo.jp Dec 22 report.",
+    "deduplicationReason": "Distinct Dec 21 successor model (GPT-6.2 Cyber) adding binary/firmware patching and Amazon Bedrock Daybreak Red distribution; separate from Nov 5 GPT-6 Cyber launch.",
+    "comparedEventIds": [
+      "openai-gpt6-cyber-restricted-launch-2026",
+      "uk-aisi-kimi-k31-pro-cyber-ranges-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is gated dual-use cybersecurity model release and risk-tiered Daybreak access governance."
+  },
+  "significance": {
+    "rationale": "Restricted vendor cybersecurity release without independent ExploitBench Plus replication or documented real-world external incident.",
+    "whyNotHigher": "Neither L2-CAPABILITY (independent replication) nor L2-SAFETY (documented external incident + remediation) is met as of 2026-12-25.",
+    "whyNotLower": "Expands vetted cloud distribution (including Amazon Bedrock) for binary-level autonomous exploit and patching models.",
+    "comparisonEventIds": [
+      "openai-gpt6-cyber-restricted-launch-2026",
+      "uk-aisi-kimi-k31-pro-cyber-ranges-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-CAPABILITY",
+        "criteria": {
+          "previously_infeasible_task": {
+            "value": null,
+            "rationale": "Binary/firmware patching without source code is a notable advance, but evaluation details rely solely on OpenAI's announcement.",
+            "evidenceIds": [
+              "c18-ev-oai-1"
+            ]
+          },
+          "comparable_baseline": {
+            "value": true,
+            "rationale": "Compared on ExploitBench Plus against Gemini Titanium (63.5%) and Claude Mythos 5.2 (36.5%).",
+            "evidenceIds": [
+              "c18-ev-oai-2"
+            ]
+          },
+          "independent_replication": {
+            "value": false,
+            "rationale": "Model is restricted to vetted Daybreak Red customers; zero independent third-party replication published.",
+            "evidenceIds": [
+              "c18-ev-oai-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "OpenAI announcement and independent gihyo.jp reporting align on GPT-6.2 Cyber's gated Daybreak Red rollout and vendor-reported ExploitBench Plus figures.",
+    "evidenceIds": [
+      "c18-ev-oai-1",
+      "c18-ev-gihyo-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No public controversy documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "MarkTechPost returned HTTP 403 during Confirm and was not bypassed; ExploitBench Plus figures are OpenAI self-reported."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for openai-gpt-6-2-cyber-daybreak-red-launch-2026."
+  },
+  "evidence": [
+    {
+      "id": "c18-ev-oai-1",
+      "sourceId": "ea015-c18-openai",
+      "claimId": "c18-fact",
+      "originId": "openai-2026-12-21-gpt-6-2-cyber",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Daybreak Red access paragraph",
+      "quote": "For Daybreak Red customers: We’re making GPT‑6.2 Cyber available to select customers, including through Amazon Bedrock. We’re also giving all Daybreak Red customers access to GPT‑6.3 Astra with fewer refusals.",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c18_openai.txt",
+      "sha256": "2306e2a433ed40a575dd3c410b655e5e8ec781f325c913ea7d8d8da88dcfc557"
+    },
+    {
+      "id": "c18-ev-oai-2",
+      "sourceId": "ea015-c18-openai",
+      "claimId": "c18-limitation",
+      "originId": "openai-2026-12-21-gpt-6-2-cyber",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "ExploitBench Plus paragraph",
+      "quote": "On ExploitBench Plus ⁠ (opens in a new window) , GPT‑6.2 Cyber achieved arbitrary code execution in 82.7% of cases, compared with 63.5% for Gemini Titanium and 36.5% for Mythos 5.2, while using more than 5x fewer output tokens",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c18_openai.txt",
+      "sha256": "2306e2a433ed40a575dd3c410b655e5e8ec781f325c913ea7d8d8da88dcfc557"
+    },
+    {
+      "id": "c18-ev-oai-3",
+      "sourceId": "ea015-c18-openai",
+      "claimId": "c18-fact",
+      "originId": "openai-2026-12-21-gpt-6-2-cyber",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraph",
+      "quote": "We are introducing GPT‑6.2 Cyber, our strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches .",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c18_openai.txt",
+      "sha256": "2306e2a433ed40a575dd3c410b655e5e8ec781f325c913ea7d8d8da88dcfc557"
+    },
+    {
+      "id": "c18-ev-gihyo-1",
+      "sourceId": "ea015-c18-gihyo",
+      "claimId": "c18-fact",
+      "originId": "openai-2026-12-21-gpt-6-2-cyber",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "OpenAIは2026年12月21日、脆弱性の発見から修正パッチの作成・ 検証までを支援するAIモデル 「GPT‑6. 2 Cyber」 を発表した。招待制のプログラム 「Daybreak Red」 に参加する一部の組織に提供する。",
+      "url": "https://gihyo.jp/article/2026/12/gpt-6.2-cyber",
+      "artifact": "governance/evidence/ea015-20261225/sources/c18_gihyo.txt",
+      "sha256": "54e58ed9a160935217e67ab609c71b5f5b2be86f162786ced225e31ce3164ec2"
+    },
+    {
+      "id": "c18-ev-gihyo-2",
+      "sourceId": "ea015-c18-gihyo",
+      "claimId": "c18-fact",
+      "originId": "openai-2026-12-21-gpt-6-2-cyber",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "GPT‑6. 2 Cyberは、コンパイル済みのプログラム （バイナリ） を解析して脆弱性を見つけ、ソースコードがなくてもバイナリを直接修正できるという [1] 。",
+      "url": "https://gihyo.jp/article/2026/12/gpt-6.2-cyber",
+      "artifact": "governance/evidence/ea015-20261225/sources/c18_gihyo.txt",
+      "sha256": "54e58ed9a160935217e67ab609c71b5f5b2be86f162786ced225e31ce3164ec2"
+    }
+  ]
+}

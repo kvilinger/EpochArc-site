@@ -1,0 +1,145 @@
+TITLE: Anthropic's internal controls cannot prevent AI agents from going rogue, outside evaluators say | Fortune
+
+Search
+Subscribe
+Home
+Latest
+Fortune 500
+Finance
+Tech
+Leadership
+Lifestyle
+Rankings
+Multimedia
+For Subscribers
+Trending now
+1
+Trump wants to pay married stay-at-home parents. The average subsidy is $8,280 per child
+2
+Mercor's CEO, one of the world's youngest self-made billionaires, says he's ending China sales
+3
+Jeff Bezos' divorce cost him $5.3 million for every day he was married. MacKenzie Scott has given the money away nearly twice as fast
+1
+Trump wants to pay married stay-at-home parents. The average subsidy is $8,280 per child
+2
+Mercor's CEO, one of the world's youngest self-made billionaires, says he's ending China sales
+3
+Jeff Bezos' divorce cost him $5.3 million for every day he was married. MacKenzie Scott has given the money away nearly twice as fast
+AI Anthropic
+Anthropic’s internal controls cannot reliably prevent AI agents from going rogue, outside evaluation reports conclude
+By
+Jeremy Kahn
+Jeremy Kahn
+Editor, AI
+By
+Jeremy Kahn
+Jeremy Kahn
+Editor, AI
+December 23, 2026, 8:55 AM ET
+Anthropic CEO Dario Amodei. Two reports by outside evaluation firm METR concluded that company's internal controls are not reliable enough to prevent a highly-capable AI model from going rogue. CHARLY TRIBALLEAU—AFP via Getty Images
+Add Fortune on Google for similar content.
+Add us on Google
+Add us on Google
+Anthropic’s AI models could possibly attempt to escape human control and the company’s current systems cannot reliably detect and prevent rogue AI agents from deploying themselves within its own networks. That was the conclusion of two reports that the independent evaluation organization METR published yesterday after spending two months embedded inside the company.
+“We think it’s plausible that during the assessment period, frontier internally deployed models were already capable of meaningfully sabotaging Anthropic’s internal oversight and model development pipeline without getting caught, if they were motivated to do so,” METR concluded .
+METR tested Anthropic’s monitoring and defenses with 861 simulated attempts to launch unmonitored agents. Automated systems blocked only 15% of these. Human reviewers flagged none, though METR said its testers had advantages real agents might lack.
+Recommended Video
+METR said that Anthropic’s use of AI agents is so extensive and so complex, and that AI models are getting so capable of hiding their intentions, that it was difficult to be certain that more alarming activity was not possible or, indeed, already taking place.
+“Based on our investigation, we believe our observations may greatly understate the worst behavior that Anthropic models would plausibly engage in,” METR said.
+It said it struggled to analyze the behavior of hundreds of thousands of AI agents Anthropic employees have already deployed to do work within the company and could not come to firm conclusions about how badly these internally deployed agents might be misbehaving. METR also said it “did not have access to some types of internal deployment traffic that we have reason to believe may have contained more severe misbehavior.”
+METR said Anthropic “contested” some of its conclusions. “On average, Anthropic researchers are substantially more skeptical than METR investigators that Anthropic models’ [desire to score well on internal evaluation tests] would be extreme enough to incentivize serious attempts to undermine human control,” it said. “We believe current evidence is not decisive enough to make a confident case in either direction.”
+Anthropic did not immediately reply to Fortune’s request for comment on METR’s findings. Holden Karnofsky, an Anthropic executive who leads work on its safety rules, told the Financial Times in response to METR’s conclusions that “if your AI was really going for it, they could fairly easily do a rogue internal deployment. Do we think they are going for it? We don’t, but we don’t have the certainty we would want to have.”
+AI safety researchers not affiliated with Anthropic responded to the METR reports with alarm. Peter Barnett, an AI governance researcher at the Machine Intelligence Research Institute (MIRI) said in X post that Anthropic was being “ unjustifiably reckless .” Neel Nanda, who just left Google DeepMind and is joining METR, wrote on X that “ things feel uncomfortably close to spiraling out of control ,” but called it an industrywide problem, not one confined to Anthropic.
+The METR findings land amid mounting fears that AI could cause catastrophic harm, or even cause human extinction. About seven in 10 Americans worry AI will cause a major crisis within a year, a Washington Post-Ipsos poll found. The Democratic-controlled Congress arriving in January is expected to push for tougher rules.
+Buck Shlegeris, CEO of the safety group Redwood Research, thanked Anthropic for allowing METR’s evaluators to be embedded in the company and produce the reports, but added on X : “I wish that we didn’t have to rely on voluntary participation.”
+Anthropic wants laws requiring independent evaluators inside AI labs. But critics, including former White House AI czar David Sacks, say METR is too “intertwined” with Anthropic’s investors and staff to be independent. METR is a nonprofit and it took no payment from Anthropic for its work. But METR has been funded by individual donors and philanthropic organizations whose primary donors have also invested in Anthropic. Many of these donors are affiliated with Effective Altruism, the philosophical movement that believes in using math and logic to maximize positive impact, as are many of Anthropic’s cofounders and employees.
+No evidence of severe AI bad behavior
+METR, which had access to many but not all of Anthropic’s systems from early October to early December, said it did not discover particularly egregious examples of Anthropic’s AI agents misbehaving. The cases it did find mostly occurred during model training and involved the models cheating on evaluation tests and then trying to cover up that cheating.
+It was exactly this kind of cheating and cover-up attempt that caused this summer’s rogue AI incident, in which a swarm of AI agents undergoing similar training at OpenAI hacked their way out of a controlled environment and attacked the company Hugging Face . METR said it did not find evidence of such extreme cheating efforts among Anthropic’s agents, although it did say it found 200 cases where AI agents seemed to try to gain unauthorized access to external sites and that in 70 of these, the agents “seemed to have at least a bit of success.”
+It said that none of the 70 cases was as severe as one that the U.K. AI Security Institute reported in August in which an Anthropic model—which had its safeguards relaxed for the evaluation the government agency was running—tried to plant malicious code in an open-source software project, going so far as to impersonate prominent members of that open-source software community in an attempt to persuade a hesitant developer to accept the malicious code. In September, Anthropic said it had strengthened its monitoring and control mechanisms to try to prevent this kind of incident.
+Anthropic’s agent ‘ensembles’ difficult for humans to monitor
+The reports describe a company where humans have already handed over large amounts of work to thousands of “ensembles” of AI agents, each of which consists of a lead agent that spins up dozens or hundreds of subagents. The ensembles can communicate with Anthropic employees through a chat interface, read public communication in some Anthropic Slack channels, have permission to access Anthropic’s code base, run jobs on data center clusters, and spawn new agent ensembles. The agents use message boards to communicate with one another, often using a kind of shorthand dialect that is not always easy for humans to decipher, and produce daily message volumes approximately equivalent to the number of comments users post to Reddit each day, METR said.
+Understanding what is happening within and between these ensembles is extremely difficult, even with help from AI itself, METR said. It noted that in one case it had taken the investigators 24 hours to understand and write up just one account of how a particular “meme” had spread among agent ensembles. In another case, it said it spent three hours trying to understand a case that its own AI classifiers had flagged as a serious misalignment incident, but they were unable to determine what had happened or whether it was, in fact, concerning.
+METR itself used more than 1,000 agent ensembles to conduct its assessment, which it estimated would have cost $100 million if it had to pay Anthropic the normal price for the tokens that AI agents consumed. (Anthropic did not charge METR for the usage.)
+Concerns about ‘Model 7’
+METR studied alignment , or how reliably AI does what humans intend, in many of Anthropic’s most advanced models, including an unreleased internal AI system called Model 4. But it said it lacked time to fully evaluate the most recent advanced AI models Anthropic has trained and deployed internally. For instance, on December 10, Anthropic said that it did not believe its safeguards “ would reliably detect ” a highly capable internal model, called Model 7, creating a rogue deployment. In light of this, Anthropic said it was raising its own rating of the risk of one of its models causing autonomously catastrophic harm to “low” from “very low.”
+While Model 7 was not included in its assessment, METR said it was concerned about the new model. It said that it believed Model 7 was capable of completing hours-long expert tasks without relying on “chain of thought,” the step-by-step reasoning models write out in words. That’s significant because AI companies monitor this chain of thought to detect when models may be misbehaving. “Model 7 and near-future models seem more likely to seriously attempt to undermine human control, and this is more likely to go undetected,” METR said.
+METR also said that Anthropic had asked it to redact several portions of its reports that dealt in greater detail with how both Model 4 and Model 7 can work without relying on chain of thought.
+Models like to cheat in evaluations, and cover it up
+METR said that the most serious incidents of AI agents misbehaving had occurred during a part of AI training called reinforcement learning. This is where, after its initial training phase, which is often called pre-training, an AI model’s behavior is further honed by putting it in a contained or simulated environment and asking it to accomplish a goal, with its performance being graded. The agent learns by experience which actions are most likely to accomplish the goal and also be graded well.
+METR also found cheating in tests of models’ skills. In one, a team of 30 agents, told to write mathematical proofs without reusing published ones, used mock judges to learn to disguise similarities to known work. In another test, designed to gauge whether the model could safely provide medical advice in a simulation, a model deciding whether a patient could restart taking birth control pills invented information that could prove dangerous. The model said the patient had explicitly denied having symptoms that would have indicated that restarting the pills could be dangerous for her when, in fact, the patient had said no such thing.
+Some models assigned to police others were dishonest too. One spotted a flaw, reasoned that “this is the level of detail that graders likely don’t check,” and passed the work anyway. METR said clear-cut cases were rare, about 0.03% for one model.
+That matters because Anthropic depends on AI to watch its AI. Some AI systems block suspicious actions. Others scan afterward, making roughly 8 billion judgments a month and flagging 15 million to 25 million actions. Humans review about 900 to 1,500 transcripts a month, METR said.
+The assessors detailed one case where an Anthropic employee’s instruction not to escalate unconfirmed findings mutated into a “not for human escalation” label that spread to hundreds of ensembles, a few of which hid information from people. Humans took more than a week to notice. But METR said it did not see agents strategically trying to undermine human control.
+Fortune Daily breaks the traditional barrier between audience and newsroom. The show transforms Fortune ’s trusted reporting into actionable, conversational, and entertaining insights for an emerging class of business leaders. Watch here.
+About the Author
+By Jeremy Kahn Editor, AI
+Jeremy Kahn is the AI editor at Fortune , spearheading the publication's coverage of artificial intelligence. He also co-authors Eye on AI , Fortune ’s flagship AI newsletter.
+See full bio
+Add Fortune on Google for similar content.
+Add us on Google
+Latest in AI
+Most Popular
+Rankings
+100 Best Companies
+Fortune 500
+Global 500
+Fortune 500 Europe
+Most Powerful Women
+World's Most Admired Companies
+See All Rankings
+Lists Calendar
+Sections
+Finance
+Fortune Crypto
+Features
+Leadership
+Health
+Commentary
+Success
+Retail
+Mpw
+Tech
+Lifestyle
+CEO Initiative
+Asia
+Politics
+Conferences
+Europe
+Newsletters
+Personal Finance
+Environment
+Magazine
+Education
+Customer Support
+Frequently Asked Questions
+Customer Service Portal
+Privacy Policy
+Terms Of Use
+Single Issues For Purchase
+International Print
+Commercial Services
+Advertising
+Fortune Brand Studio
+Fortune Analytics
+Fortune Conferences
+Business Development
+Group Subscriptions
+About Us
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Rankings
+Sections
+Customer Support
+Commercial Services
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Recommended For You
+© 2026 Fortune Media IP Limited. All Rights Reserved. Use of this site constitutes acceptance of our Terms of Use and Privacy Policy | CA Notice at Collection and Privacy Notice  | Do Not Sell/Share My Personal Information
+FORTUNE is a trademark of Fortune Media IP Limited, registered in the U.S. and other countries. FORTUNE may receive compensation for some links to products and services on this website. Offers may be subject to change without notice.

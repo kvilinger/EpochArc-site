@@ -1,0 +1,223 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "anthropic-claude-opus-sonnet-5-6-retention-policy-2026",
+  "subjectDigest": "c76ae2d3a562addee1a3b09dcee648d9db82d7e3d1049078108d0063a3bc4bfd",
+  "inputsDigest": "17a45315f27f1c12c3471882c6cebb7d75a34eb301eaa1eeed31b96df5e17d50",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "anthropic-claude-opus-sonnet-5-6-data-retention-20261221",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c04-fact"
+  ],
+  "identity": {
+    "seriesId": "anthropic-claude-5-model-releases",
+    "action": "anthropic-launches-claude-opus-5-6-sonnet-5-6-with-30-day-retention-mandate",
+    "stage": "available",
+    "dateBasis": "2026-12-21 official Anthropic launch post and data-retention changelog date (updated Dec 22).",
+    "deduplicationReason": "Actual Dec 21 GA release of Claude Opus 5.6 & Sonnet 5.6 plus mandatory 30-day retention policy; distinct from Dec 18 pretraining-safeguard pre-announcement.",
+    "comparedEventIds": [
+      "anthropic-llm-pretraining-safeguards-developer-backlash-2026",
+      "openai-gpt-6-3-astra-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Primary action is shipping two flagship commercial models (Claude Opus 5.6 and Sonnet 5.6) with a binding secondary safety-policy change removing automatic ZDR.",
+    "secondaryClaimId": "c04-impact"
+  },
+  "significance": {
+    "rationale": "Major flagship release coupled with an immediate enterprise ZDR policy shift, but without two unaffiliated production organizations documenting a new workflow change as of Dec 25.",
+    "whyNotHigher": "L2-PRODUCT / L2-PRODUCT-ACCESS requires at least two unaffiliated organizations demonstrating real production workflow adoption, which is not yet documented four days post-launch.",
+    "whyNotLower": "Simultaneously ships a flagship model generation and enforces a material, breaking 30-day retention requirement on enterprise ZDR API consumers.",
+    "comparisonEventIds": [
+      "openai-gpt-6-3-astra-2026",
+      "anthropic-llm-pretraining-safeguards-developer-backlash-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT-ACCESS",
+        "criteria": {
+          "material_access_change": {
+            "value": true,
+            "rationale": "Removes automatic Zero Data Retention coverage for Opus 5.6 across commercial API and cloud platforms unless 30-day retention or vetted exemption is enabled.",
+            "evidenceIds": [
+              "c04-ev-ret-1",
+              "c04-ev-nb-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "No two named unaffiliated organizations have yet published documented production migration outcomes as of 2026-12-25.",
+            "evidenceIds": [
+              "c04-ev-nb-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "risk_creation",
+      "observation": "observed",
+      "evidenceIds": [
+        "c04-ev-ret-1",
+        "c04-ev-nb-1"
+      ],
+      "observedSince": "2026-12-21",
+      "observedUntil": "2026-12-25",
+      "baseline": "Prior Anthropic flagship API models such as Claude Opus 5.5 dropped directly into existing commercial Zero Data Retention (ZDR) workspaces without mandatory 30-day storage.",
+      "outcome": "Opus 5.6 removed automatic ZDR coverage, returning HTTP 400 (Claude API) and 403 (Google Cloud) errors unless customers enabled 30-day retention or obtained vetted ZDR exemptions.",
+      "materialChange": true
+    }
+  ],
+  "consensus": {
+    "level": "debated",
+    "reason": "Model launch and 30-day Covered Model retention policy are directly verified in Anthropic's official changelog and independently analyzed by Simon Willison and Notebookcheck; enterprise trade-offs and refusal scope remain actively debated.",
+    "evidenceIds": [
+      "c04-ev-anth-1",
+      "c04-ev-ret-1",
+      "c04-ev-nb-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Developers and enterprise buyers pushed back strongly against revoking automatic ZDR (forcing workspace-wide logging unless exempted) and against parallel restrictions blocking LLM pretraining research.",
+    "evidenceIds": [
+      "c04-ev-simon-2",
+      "c04-ev-nb-1"
+    ]
+  },
+  "limitations": [
+    "Anthropic's 23.5 MB System Card PDF was archived in raw form; public claims rely strictly on directly verified text from Anthropic's official launch post, data-retention changelog, Simon Willison, and Notebookcheck."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for anthropic-claude-opus-sonnet-5-6-retention-policy-2026."
+  },
+  "evidence": [
+    {
+      "id": "c04-ev-anth-1",
+      "sourceId": "ea015-c04-anthropic",
+      "claimId": "c04-fact",
+      "originId": "anthropic-2026-12-21-claude-5-6",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraphs",
+      "quote": "Claude Opus 5.6 is a substantial improvement on Claude Opus 5.5 and is available at the same price.",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "artifact": "governance/evidence/ea015-20261225/sources/c04_anthropic1.txt",
+      "sha256": "dacc720de08dba3769ac70a0575db76241d8e8733ea61f990f721966b204ea90"
+    },
+    {
+      "id": "c04-ev-anth-2",
+      "sourceId": "ea015-c04-anthropic",
+      "claimId": "c04-fact",
+      "originId": "anthropic-2026-12-21-claude-5-6",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Product rollout paragraph",
+      "quote": "Both models are rolling out in Claude Duet , our proactive agent for everyday work, and their improved spatial skills contribute to Claude 3D Builds , a new type of artifact where Claude can easily create and refine 3D models from user instructions.",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "artifact": "governance/evidence/ea015-20261225/sources/c04_anthropic1.txt",
+      "sha256": "dacc720de08dba3769ac70a0575db76241d8e8733ea61f990f721966b204ea90"
+    },
+    {
+      "id": "c04-ev-ret-1",
+      "sourceId": "ea015-c04-claude-ret",
+      "claimId": "c04-impact",
+      "originId": "anthropic-2026-12-21-claude-5-6",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Self-serve API retention section",
+      "quote": "For self-serve Claude Platform customers, Opus 5.6 is available with data retention. Data is stored for 30 days by Anthropic or your cloud provider.",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "artifact": "governance/evidence/ea015-20261225/sources/c04_claude_ret.txt",
+      "sha256": "d0b64130386eca9bb62531ec2548cf89560ba24b6d3dcf0c8678fa32c8ccdf56"
+    },
+    {
+      "id": "c04-ev-ret-2",
+      "sourceId": "ea015-c04-claude-ret",
+      "claimId": "c04-limitation",
+      "originId": "anthropic-2026-12-21-claude-5-6",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Enterprise ZDR & Dec 22 clarification",
+      "quote": "Opus 5.6 is available with Zero Data Retention (ZDR) for enterprise customers on the Claude Platform or through cloud platforms that have a relationship with Anthropic or our partners.",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "artifact": "governance/evidence/ea015-20261225/sources/c04_claude_ret.txt",
+      "sha256": "d0b64130386eca9bb62531ec2548cf89560ba24b6d3dcf0c8678fa32c8ccdf56"
+    },
+    {
+      "id": "c04-ev-simon-1",
+      "sourceId": "ea015-c04-simon",
+      "claimId": "c04-fact",
+      "originId": "simonwillison-2026-12-21-claude-5-6",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Opening paragraph",
+      "quote": "Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities.",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c04_simon.txt",
+      "sha256": "33073378b6314284a9d3cdc5e7ef44665c6576cbab67c0a83a20326987caa6bf"
+    },
+    {
+      "id": "c04-ev-simon-2",
+      "sourceId": "ea015-c04-simon",
+      "claimId": "c04-limitation",
+      "originId": "simonwillison-2026-12-21-claude-5-6",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Paragraph 2",
+      "quote": "The release is overshadowed by Anthropic’s recent announcement of new restrictions on how their models can be used",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c04_simon.txt",
+      "sha256": "33073378b6314284a9d3cdc5e7ef44665c6576cbab67c0a83a20326987caa6bf"
+    },
+    {
+      "id": "c04-ev-nb-1",
+      "sourceId": "ea015-c04-notebookcheck",
+      "claimId": "c04-impact",
+      "originId": "notebookcheck-2026-12-24-opus-5-6-zdr",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead summary & paragraph 1",
+      "quote": "Anthropic has classified Claude Opus 5.6 as a Covered Model , requiring data to be stored for 30 days by default for automated safety monitoring and removing automatic zero data retention (ZDR) coverage across workspaces, Claude Enterprise organizations, and third-party platforms",
+      "url": "https://www.notebookcheck.net/Anthropic-mandates-30-day-data-retention-on-Claude-Opus-5-6-even-for-ZDR-customers.1362780.0.html",
+      "artifact": "governance/evidence/ea015-20261225/sources/c04_notebookcheck.txt",
+      "sha256": "c8e6e8019f3bfcfb671227e6842c6e28a0ba5aec63f71dcb36ad8a64cd17d92b"
+    },
+    {
+      "id": "c04-ev-nb-2",
+      "sourceId": "ea015-c04-notebookcheck",
+      "claimId": "c04-limitation",
+      "originId": "notebookcheck-2026-12-24-opus-5-6-zdr",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Subhead",
+      "quote": "Claude Opus 5.6 documentation warns that API calls return 400 errors and Google Cloud requests return 403 errors unless data retention is enabled or ZDR eligibility is confirmed",
+      "url": "https://www.notebookcheck.net/Anthropic-mandates-30-day-data-retention-on-Claude-Opus-5-6-even-for-ZDR-customers.1362780.0.html",
+      "artifact": "governance/evidence/ea015-20261225/sources/c04_notebookcheck.txt",
+      "sha256": "c8e6e8019f3bfcfb671227e6842c6e28a0ba5aec63f71dcb36ad8a64cd17d92b"
+    }
+  ]
+}

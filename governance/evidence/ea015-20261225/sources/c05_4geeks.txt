@@ -1,0 +1,144 @@
+TITLE: What Is Voxtral 3.1? Mistral Audio Models & Pricing | 4Geeks
+
+4Geeks chosen to deliver AI education in the Bahamas alongside Harvard, Oxford, and Columbia. See more
+4Geeks chosen to deliver AI education in the Bahamas alongside Harvard, Oxford, and Columbia. See more
+4Geeks chosen to deliver AI education in the Bahamas alongside Harvard, Oxford, and Columbia. See more
+PROGRAMS
+WHY 4GEEKS
+THE ACADEMY
+CAMPUS
+UPCOMING
+EN SIGN IN
+EN SIGN IN Open menu
+Dec 23, 2026 · 7 min read
+What Is Voxtral 3.1? Mistral's Audio Models for STT and TTS Explained
+Mistral Voxtral 3.1 ships four Public Preview audio models for offline transcription, sub-500ms realtime STT, and expressive TTS with pricing from $0.0035/min.
+4A
+4Geeks Academy
+Table of Contents
+All four Voxtral 3.1 models and API pricing
+What's new in Voxtral 3.1 speech to text
+What's new in Voxtral 3.1 text to speech
+Which Voxtral 3.1 model should you pick?
+Limits to know before shipping on Voxtral 3.1
+Keep exploring
+6 min read
+Voxtral 3.1 is Mistral AI's four model audio family launched in Public Preview on December 21, 2026, across the Mistral API and AI Studio, covering offline transcription, sub 500ms realtime speech to text, and expressive text to speech. Unlike a single generalist audio endpoint, Voxtral 3.1 splits work across four priced models starting at $0.0035 per minute for offline transcription and $13 per million characters for TTS, with up to 54 STT languages and 43 preset TTS voices. The catch: all four Voxtral 3.1 models are Mistral hosted Premier previews with no open weights to self host, and Public Preview APIs can still change before general availability. For developers building voice agents and audio pipelines, 4Geeks Academy teaches production AI systems in its 24 Weeks AI Engineering program.
+That's the launch in one breath. What makes Voxtral 3.1 worth a close look for voice engineers isn't just lower per minute pricing; it's the practical plumbing Mistral added for real audio workflows: 2 GB file uploads on the API, multi language candidate forcing, on demand streaming flush, and 30 second voice cloning. Below is the full model breakdown, verified API pricing, and how to pick the right endpoint.
+Last verified December 23, 2026, against Mistral's Voxtral 3.1 release notes (December 21, 2026) and the official Mistral model pages for all four Voxtral 3.1 endpoints.
+All four Voxtral 3.1 models and API pricing
+Mistral split Voxtral 3.1 into three speech to text (STT) models and one text to speech (TTS) model. Here is how their specs and published API rates compare:
+Model API model ID Job Languages Key capabilities API price
+Voxtral Mini Transcribe 3.1 voxtral-mini-transcribe-3-1 Fast, low cost offline STT 54 languages Diarization, timestamps, speaker references, context biasing, 64K context $0.0035 / min
+Voxtral Small Transcribe 3.1 voxtral-small-transcribe-3-1 Flagship accuracy offline STT 54 languages Highest accuracy STT, diarization, timestamps, speaker references, 64K context $0.004 / min
+Voxtral Mini Transcribe Realtime 3.1 voxtral-mini-transcribe-realtime-3-1 Streaming STT for voice agents 46 languages & dialects Sub 500ms latency, end of turn detection, on demand flush, diarization, 64K context $0.008 / min
+Voxtral Mini TTS 3.1 voxtral-mini-tts-3-1 Expressive TTS & voice cloning 39 languages, 50+ dialects 43 preset voices, instant & pro cloning, pause tags, offline & realtime streaming $13 / M chars
+Notice the tiny price gap between the two offline transcription models: voxtral-small-transcribe-3-1 costs $0.004 per minute compared to $0.0035 for Mini, only half a tenth of a cent more per minute for Mistral's flagship accuracy tier. For batch pipelines where transcript quality drives downstream RAG or analytics, Small is easy to justify.
+What's new in Voxtral 3.1 speech to text
+If you've wired transcription into a real app, you know the pain points aren't clean studio clips; they're bilingual calls, multi hour recordings, and awkward pauses in live voice agents. Voxtral 3.1 targets those exact failure modes:
+Multi language candidate forcing: Pass 2 to 5 candidate languages via languages when callers code switch or accents confuse auto detection, instead of choosing between rigid single language lock and noisy global detection.
+Cantonese ( yue ) support: Added directly to the STT language roster across the 54 language offline models.
+Offline speaker references ( speaker_references ): Both Mini and Small offline models accept speaker references alongside diarization, making it much easier to label who said what in recurring meetings or podcasts.
+Up to 2 GB audio files: Upload long recordings up to 2 GB directly through the Mistral API (or up to 1 GB in AI Studio) without chopping files into dozens of tiny chunks first.
+On demand realtime flush: In live streaming sessions on voxtral-mini-transcribe-realtime-3-1 , your app can trigger input_audio.flush_now and wait for transcription.flush_done to finalize buffered speech immediately, alongside built in end of turn detection.
+What's new in Voxtral 3.1 text to speech
+voxtral-mini-tts-3-1 works both offline and in realtime streaming sessions, and Mistral packed it with steering controls that voice agent builders normally have to hack around:
+39 languages and 50+ dialects, with explicit language forcing: Tell the model the exact target language rather than hoping it guesses right from short brand names or mixed language sentences.
+43 preset voices (7 new): Ready to use out of the box without training a custom voice.
+Instant and professional voice cloning: Supports a 30 second reference clip limit for voice cloning, plus voice_locale localization for professionally cloned voices so one brand voice adapts cleanly across regions.
+Fine grained delivery controls: Insert pause tags ( [pause] , [pause=long] ), tune expressiveness on a 1.0 to 4.0 scale, and pass phoneme_hints in realtime sessions so product names and technical terms get pronounced accurately.
+Which Voxtral 3.1 model should you pick?
+The four endpoints map cleanly to four developer jobs:
+Pick voxtral-mini-transcribe-3-1 ($0.0035/min) when you're processing huge archives of calls, lectures, or support tickets and want the lowest per minute bill with diarization and timestamps included.
+Pick voxtral-small-transcribe-3-1 ($0.004/min) when transcript accuracy matters more than shaving 12% off your transcription bill, such as medical, legal, or technical meeting notes.
+Pick voxtral-mini-transcribe-realtime-3-1 ($0.008/min) when you're building a live voice agent or live captioning pipeline that needs sub 500ms latency, end of turn detection, and manual flush control.
+Pick voxtral-mini-tts-3-1 ($13/M chars) when you need streaming speech synthesis with explicit pause, pronunciation, and expressiveness controls paired with your own LLM backend.
+Modular STT + LLM + TTS vs end to end speech to speech
+Voxtral 3.1 is a modular audio stack: you pair its realtime STT and TTS endpoints with whatever reasoning model and tool orchestration you prefer. If you want a single end to end speech to speech model instead, compare modular Voxtral pipelines against Meta Muse Realtime Voice or Gemini Live Duplex . Modular pipelines give you full control over your text LLM, prompt caching, and logging; native speech to speech models simplify turn taking when you don't need to swap the reasoning model.
+Limits to know before shipping on Voxtral 3.1
+Keep three constraints in mind while evaluating Voxtral 3.1:
+Hosted Premier API only: Unlike Mistral's open weight text models, Voxtral 3.1 is listed as Mistral Hosted (API and AI Studio) Premier models. You can't download weights to run on your own GPUs.
+Public Preview status: Launched December 21, 2026 in Public Preview, so expect possible parameter tweaks or rate limit adjustments before general availability.
+Language count varies by endpoint: Offline STT covers 54 languages, realtime STT covers 46 languages and dialects, and TTS covers 39 languages (50+ dialects). Verify your exact target language on the specific endpoint you plan to call.
+Keep exploring
+Want the full picture of Mistral's text models and Vibe workspace? Read what Mistral AI is .
+Comparing voice AI backends for agents? Check Meta Muse Realtime Voice and Gemini Live Duplex , or browse the AI tools hub .
+Ready to build real voice and agent applications? Explore 4Geeks Academy's AI Engineering program .
+On this page
+All four Voxtral 3.1 models and API pricing
+What's new in Voxtral 3.1 speech to text
+What's new in Voxtral 3.1 text to speech
+Which Voxtral 3.1 model should you pick?
+Limits to know before shipping on Voxtral 3.1
+Keep exploring
+Exploring Voxtral 3.1 for audio agents? Build the server layer agents connect to
+Practice exposing real capabilities to AI agents from concept to working tool in our free interactive exercise, Building an MCP Server.
+Start the free exercise
+Frequently Asked Questions
+What is Mistral Voxtral 3.1?
+How much do the Voxtral 3.1 models cost on the Mistral API?
+What is the difference between Voxtral Mini Transcribe 3.1 and Small Transcribe 3.1?
+Does Voxtral 3.1 support realtime voice agents?
+Are the Voxtral 3.1 models open weights?
+How does voice cloning work in Voxtral Mini TTS 3.1?
+Do I get a job after completing the program?
+GeekForce or GeekPal, which one to choose?
+Why 4Geeks Academy?
+Subscribe for more
+Company
+Contact Us
+Academy
+Partners
+Pricing
+Events
+Upcoming Dates
+FAQ
+Awards
+Main Programs
+AI Fluency
+AI Engineering
+AI Flex
+Other Programs
+AI Engineering for Developers
+AI Fluency for Data Analysis
+AI Fluency for HR
+AI Fluency for Marketing
+AI Fluency for Sales
+Applied AI Course
+Data Science and Machine Learning with AI
+Cybersecurity
+Full Stack with AI
+Locations
+Toronto, Canada
+Madrid, Spain
+Barcelona, Spain
+Valencia, Spain
+Malaga, Spain
+Berlin, Germany
+Lisbon, Portugal
+Hamburg, Germany
+Munich, Germany
+Dublin, Ireland
+Milan, Italy
+Rome, Italy
+Rest of Europe
+Santiago, Chile
+Bogota, Colombia
+Mexico City, Mexico
+Caracas, Venezuela
+Buenos Aires, Argentina
+La Paz, Bolivia
+Costa Rica
+Quito, Ecuador
+Panama City, Panama
+Montevideo, Uruguay
+Lima, Peru
+For Companies
+4Geeks For Companies
+Talent
+For Students
+Free Interactive Tutorials
+How to's
+Student Support
+Programs on 4geeks.com are offered by LearnPack Inc. LearnPack is not licensed by the Florida Commission for Independent Education. 4Geeks LLC, d/b/a 4Geeks Academy (License #5904), offers Full-Stack Software Development.
+Privacy Policy Cookies Terms and Conditions Code of Conduct Privacy choices

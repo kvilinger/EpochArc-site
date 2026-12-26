@@ -1,0 +1,162 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "anthropic-claude-constitution-v2-2026",
+  "subjectDigest": "517ef89e27236a6f34d9833ae3985bb07b2daa3e4e73c08a935a7ab80aa2dad5",
+  "inputsDigest": "eb9788322c09283315f4d4bfba3a8d6b40b443b0d243990e60cc406de50a7b9c",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "anthropic-claudes-constitution-v2-20261221",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c21a-fact"
+  ],
+  "identity": {
+    "seriesId": "anthropic-claudes-constitution",
+    "action": "anthropic-publishes-claudes-constitution-v2-under-cc0",
+    "stage": "available",
+    "dateBasis": "2026-12-21 official Anthropic newsroom date (`Dec 21, 2026`).",
+    "deduplicationReason": "Distinct Dec 21 v2 revision of Claude's Constitution (following Jan 2026 v1), cleanly split from C21b (Dec 22 OSS Scanner 21,337 patched vulnerabilities).",
+    "comparedEventIds": [
+      "openai-superintelligence-control-principles-2026",
+      "anthropic-llm-pretraining-safeguards-developer-backlash-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is publishing a revised public alignment specification governing mainline AI model behavior and autonomy guardrails."
+  },
+  "significance": {
+    "rationale": "Policy specification update explicitly framed by Anthropic as broadly similar to v1 without major day-to-day behavioral changes or multi-organization adoption.",
+    "whyNotHigher": "L2-SAFETY-PRACTICE requires verified production adoption by at least two unaffiliated organizations; publishing a revised alignment document for Anthropic's own models does not meet that threshold.",
+    "whyNotLower": "Places an updated, full-length frontier model alignment constitution into the public domain under CC0 1.0.",
+    "comparisonEventIds": [
+      "openai-superintelligence-control-principles-2026",
+      "anthropic-llm-pretraining-safeguards-developer-backlash-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY-PRACTICE",
+        "criteria": {
+          "new_safety_practice": {
+            "value": false,
+            "rationale": "Anthropic explicitly stated v2 is broadly similar to January 2026 v1 and does not imply major everyday behavioral changes.",
+            "evidenceIds": [
+              "c21a-ev-news-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "No unaffiliated organizations documented adopting v2 in production as of 2026-12-25.",
+            "evidenceIds": [
+              "c21a-ev-full-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Anthropic's official announcement, full CC0 constitution text, and AI Post Hub analysis confirm the v2 release scope and caveats.",
+    "evidenceIds": [
+      "c21a-ev-news-1",
+      "c21a-ev-full-1",
+      "c21a-ev-aph-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No significant formal dispute documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Cleanly scoped to Claude's Constitution v2 without conflating Anthropic's separate `anthropics/crypto-notes` GitHub release."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for anthropic-claude-constitution-v2-2026."
+  },
+  "evidence": [
+    {
+      "id": "c21a-ev-news-1",
+      "sourceId": "ea015-c21a-news",
+      "claimId": "c21a-limitation",
+      "originId": "anthropic-2026-12-21-constitution-v2",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Paragraphs 3-4",
+      "quote": "The new version (v2) is broadly similar in content and approach to the version we released in January 2026 (v1), and the updates don’t imply significant changes to Claude’s everyday behavior.",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "artifact": "governance/evidence/ea015-20261225/sources/c21a_const2.txt",
+      "sha256": "ab29cfe9f521ce715e7f80734d55d368855b4d0a6b43338750dfe19f0178bdd8"
+    },
+    {
+      "id": "c21a-ev-news-2",
+      "sourceId": "ea015-c21a-news",
+      "claimId": "c21a-fact",
+      "originId": "anthropic-2026-12-21-constitution-v2",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "CC0 license paragraph",
+      "quote": "We publish Claude’s constitution under a Creative Commons CC0 1.0 license, meaning it can be freely used by anyone for any purpose without asking for permission.",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "artifact": "governance/evidence/ea015-20261225/sources/c21a_const2.txt",
+      "sha256": "ab29cfe9f521ce715e7f80734d55d368855b4d0a6b43338750dfe19f0178bdd8"
+    },
+    {
+      "id": "c21a-ev-full-1",
+      "sourceId": "ea015-c21a-full",
+      "claimId": "c21a-limitation",
+      "originId": "anthropic-2026-12-21-constitution-v2",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Scope disclaimer",
+      "quote": "This constitution only covers mainline, general-access Claude models. We have some models built for specialized uses that don’t fully fit this constitution, and for which this constitution is not the governing standard of character or behavior.",
+      "url": "https://www.anthropic.com/constitution",
+      "artifact": "governance/evidence/ea015-20261225/sources/c21a_const_full.txt",
+      "sha256": "ebe59af7a95050ee34c4355859184eded25cd146c2085b4e6f33b1a07cdc4d16"
+    },
+    {
+      "id": "c21a-ev-full-2",
+      "sourceId": "ea015-c21a-full",
+      "claimId": "c21a-fact",
+      "originId": "anthropic-2026-12-21-constitution-v2",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Authors note",
+      "quote": "Amanda Askell and Joe Carlsmith are the lead authors. Chris Olah, Harvey Lederman, Jared Kaplan, and Holden Karnofsky made significant contributions.",
+      "url": "https://www.anthropic.com/constitution",
+      "artifact": "governance/evidence/ea015-20261225/sources/c21a_const_full.txt",
+      "sha256": "ebe59af7a95050ee34c4355859184eded25cd146c2085b4e6f33b1a07cdc4d16"
+    },
+    {
+      "id": "c21a-ev-aph-1",
+      "sourceId": "ea015-c21a-aiposthub",
+      "claimId": "c21a-fact",
+      "originId": "anthropic-2026-12-21-constitution-v2",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead summary",
+      "quote": "In December 2026, Anthropic updated Claude’s constitution to tighten misuse guardrails—restricting unauthorized exposure of corporate vulnerabilities outside approved whistleblowing channels.",
+      "url": "https://www.aiposthub.com/en/anthropic-claude-constitution-update-december-2026-en-2213/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c21a_aiposthub.txt",
+      "sha256": "fc75b077b5caea4620073a963639bf01f22d5cffd1ae9a19ca93f500fe00f7d3"
+    }
+  ]
+}

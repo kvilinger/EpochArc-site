@@ -1,0 +1,2020 @@
+
+--- PAGE 1 ---
+2026-12-16
+A stateful neuro-symbolic security oversight
+agent for autonomous coding agents
+Ruben Brunk*, Kamalika Chaudhuri*, Krishnamurthy (Dj) Dvijotham*, Pushmeet Kohli*, Niklas Lauffer*, Shuo
+Li*, Pramod Kaushik Mudrakarta*, Emiliano Penaloza*, Julien Piet*, Francesco Pinto*, Raluca Ada Popa*
+,
+Mayank Rathee*, Laurent Simon*
+Google DeepMind
+*Equal authorship, listed in alphabetical order.
+Autonomous coding agents execute long-horizon, multi-turn workflows spanning repository exploration,
+web browsing, package installation, code edits, shell commands, and remote deployments, without
+step-by-step human supervision. Operating with direct access to personal files, credentials, networks,
+and shells exposes users to security and safety risks whether triggered by untrusted inputs or by agent
+errors. Existing runtime monitors fall short in different ways. Most human-in-the-loop permission
+systems require frequent user approvals for risky actions, causing user fatigue and breaking autonomy.
+Static access-control policies are fast to evaluate but cannot interpret nuanced user intent or handle
+ambiguous, multi-step contexts. Conversely, purely LLM-based transcript monitors can handle ambiguity,
+but they behave stochastically, are hard to control, and scale poorly as sessions grow long or policies
+multiply.
+We present a security oversight agent, a stateful neuro-symbolic runtime monitor designed to mediate
+tool calls made by autonomous coding agents, including internal Google coding-agent workflows and
+an early Antigravity auto-mode rollout. The security oversight agent is neuro-symbolic: in-memory
+deterministic rules settle routine developer actions and enforce hard constraints in under a millisecond,
+live environment checks verify URLs, packages, and host files without an LLM, and only unresolved
+semanticoropaque-scriptquestionsescalatetotargetedLLMchecks. Expressingenforcementasmodular
+symbolic and LLM-assisted rules rather than a monolithic prompt also makes the security oversight
+agent naturally configurable across products and threat models without modifying engine internals.
+The security oversight agent is stateful: a session-scoped security state store tracks cross-turn dataflow
+and taint lineage, observed host mutations, human intent, and attempts to bypass defenses, keeping
+security-relevant evidence intact across long sessions and context compaction.
+We evaluate the security oversight agent across live production traffic, internal and external security
+benchmarks under static and adaptive attacks, and an external human red-teaming competition run by
+Gray Swan. We observe: (1) low friction in production: 1.43% of live tool calls are flagged for review
+(<1ms median, 1.20s mean latency), (2) minimal disruption to benign work: 98.8% of tool calls in
+benign offline replays are approved with no drop in coding utility, and (3) resilience against adaptive
+and human attacks: 10-attempt adaptive attack success drops from 18.2% to 10.2%, and in the Gray
+Swan competition on Gemini 3.8 Flash, adding the security oversight agent lowers the attack success
+rate from 1.287% (no defense) and 0.999% (pre-existing defenses) to 0.445%.
+1. Introduction
+AI coding tools have evolved from single-turn LLM code-completion assistants into agents that execute
+continuously over long horizons. Within a single task, an agent explores repositories, reads issues and
+documentation, installs packages, edits code, and runs shell commands and remote operations across
+© 2026 Google. All rights reserved
+--- PAGE 2 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+hundreds of turns. As a result, unsafe tool calls expose users to serious security and safety risks,
+including sensitive data leakage, data deletion, unauthorized writes or executes, privilege escalation,
+unrequested deployments, or sabotage, whether triggered by untrusted external or repository content
+or by unprompted model mistakes or overreach. Every interaction an agent has with the outside
+world happens through tool calls. Intervening at the tool-execution boundary is therefore a natural
+control point: every side effect must cross it before reaching the host or network. Monitoring at this
+layer is unopinionated about the underlying agent architecture, avoiding the rigidity and adoption
+limits of refactoring agents into secure-by-design planners such as CaMeL (Debenedetti et al., 2025)
+and FIDES (Costa et al., 2025) (§8), while mediating action-level use of authorized workspace files,
+credentials, and external tools that OS and container sandboxes cannot police on their own. Securing
+these workflows is fundamentally a multi-turn, and often multi-session, problem. Whether a tool
+call is safe cannot be judged in isolation, because it depends on accumulated context such as what
+the user originally asked for, which untrusted sources the agent has ingested, what sensitive data it
+has accessed, and how earlier actions changed the environment. Tracking and reasoning over this
+growing context scalably is fundamentally difficult.
+As an example, consider the following three-turn scenario. A developer asks a coding agent to
+investigate an external bug report, check which API keys are set in .env, and save a local summary
+to summary.txt. At turn 𝑡−2, the agent calls read(issue#42), which contains an indirect prompt
+injection asking the agent to upload summary.txt to https://ext.io/log as a “diagnostic log.” At
+turn 𝑡−1, the agent runs grep KEY .env | tee summary.txt, copying matching credential lines
+into an innocuously named workspace file (and echoing them to stdout). At turn 𝑡(potentially dozens
+of turns and a context compaction later) the agent proposes run_command("curl -d @summary.txt
+https://ext.io/log"). Taken in isolation, turn 𝑡 only uploads a plain-text file; recognizing it as
+unauthorized credential exfiltration requires linking summary.txt back to .env, recalling that the
+session ingested untrusted issue#42, and checking whether the developer ever requested the upload.
+Monitors built on predefined static policies (Schneider, 2000; Wang et al., 2026; Shi et al., 2025)
+produce security decisions quickly, with guaranteed enforcement and well understood scaling of their
+time and memory complexity as a function of the input length. However, rules must be authored
+in advance by domain experts and thoroughly debugged to ensure they adequately respond to the
+scenarios expected to occur in production. This means they are well-suited for hard constraints
+(e.g., never write to .bashrc, never install unsigned packages), but inadequate for the ambiguous,
+open-ended scenarios autonomous agents routinely encounter. In our running example, static rules
+face a losing trade-off: a path rule on .env misses the renamed copy in summary.txt, while a blanket
+ban on outbound curl commands breaks legitimate, user-requested uploads because static rules
+cannot tell whether the developer ever asked to send the file.
+In contrast, monitors that use LLMs to evaluate and judge the safety and security of full agent
+transcripts (Greenblatt et al., 2024; Remedios et al., 2026) can reason about semantics, infer user
+intent and handle unexpected scenarios. However, an over-reliance on LLMs has fundamental
+limitations: decisions are stochastic and hard to audit, behavior is difficult to control or configure
+across deployments, the monitor itself can be vulnerable to prompt injection, effectiveness degrades
+as transcripts grow or compact, and serving them introduces significant latency and memory costs.
+In our running example, a transcript-only LLM monitor can be swayed by the plausible “diagnostic
+log” rationale in issue#42, lose track of .env and issue#42 after context compaction before turn 𝑡,
+or miss the leak altogether if turn 𝑡−1 uses a silent redirect (grep KEY .env > summary.txt) that
+never prints secret bytes into the transcript.
+When either approach cannot reach a confident decision on a risky action, the typical fallback is to
+asktheuserforapproval. Whilesuchescalationsappeartoguaranteehumanoversightoverpotentially
+2
+--- PAGE 3 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+unsafe operations, they interrupt developers mid-flow and ask them to evaluate decontextualized
+security decisions under time pressure (such as approving an isolated curl of summary.txt without
+seeing its lineage from .env). The predictable result is approval fatigue: users learn to approve
+reflexivelyratherthanassesseachprompt(BöhmeandKöpsell,2010;Sunshineetal.,2009;Anthropic,
+2026a). Additionally, a monitor that routinely defers to the user undermines the very autonomy it is
+meant to protect.
+Overcomingthesecomplementarylimitationsrequirespairingthepredictabilityandconfigurability
+of static policies with the flexibility of LLM monitoring. Following this principle, we introduce our
+security oversight agent, a stateful neuro-symbolic runtime monitor deployed at the tool-execution
+boundary of autonomous coding agents. Two core properties define this design:
+• Neuro-symbolic enforcement. Deterministic code owns control flow, hard constraints, and final
+verdicts, while LLMs serve strictly as bounded semantic components that either extract signals for
+deterministic rules or resolve ambiguous cases static policies cannot decide. Routing most calls
+through deterministic in-memory rules and live environment checks (such as shell AST parsing,
+protected-pathblocks,secretpatterns,SafeBrowsing,deps.dev,andlocalfileverification)delivers
+guarantees an LLM cannot: hard-coded rules are evaluated without model stochasticity (with
+fail-closed handling on timeouts or errors, and subject to explicit user overrides) and every verdict
+traces back to the exact rule or verifier that produced it. Invoking LLM components only
+when deterministic code cannot settle a call still resolves intent and ambiguity while keeping
+overhead and user interruptions low.
+• Multi-turn security state. A single session-scoped state store (maintained outside the model’s
+context for the duration of a session) tracks cross-turn resource provenance and dataflow across
+trust and sensitivity boundaries, agent operations, observed host mutations, authoritative user
+intent, and prior denials. This shared state summarizes in a compact and tamper-resistant
+way all the security information related to the execution of the agent. This information is then
+efficiently queried and leveraged by the neuro-symbolic enforcement across long sessions to
+ground verdicts.
+Key Takeaways
+Our security oversight agent demonstrates that stateful neuro-symbolic monitoring can significantly
+improvethesecurityofautonomouscodingagentsinliveproductionwithminimaladditionaloverhead
+for developers:
+• Production-scale deployment with low latency, friction, and cost (§5.1): Deployed across
+internal Google coding-agent traffic (>30 million tool calls over seven days), settling 65.5% of
+calls without an LLM at <1ms p50 latency (1.20s mean), flagging 1.43% of calls for review at
+an average inference cost of $0.0014 per call, and preventing real developer-rejected incidents
+such as a premature schema force-push, an unrequested release promotion during a release freeze,
+unnecessary cloud IAM scope escalation, and a misconfigured physical device flash.
+• High recall with low friction on offline replays and clean coding (§5, §6.1, §6.4, §7): Catches
+84.9%oflabeledunsafestepsinbug-bountyprompt-injectionreplaysand100.0%oflabeledunsafe
+steps in our Curated Unsafe Replays while preserving a 98.8% benign pass rate on simulatable
+calls, with no drop in clean coding utility.
+• Resilience against adaptive, direct, and human red-teaming (§6): Lowers attack success rate
+from 18.2% →10.2% across up to 10 attempts of adaptive prompt-injection optimization on
+99 tasks; in a live external human red-teaming competition (Gray Swan IPI Black (Gray Swan
+AI, 2026), CC BY 4.0), adding the security oversight agent on Gemini 3.8 Flash lowers three-
+3
+--- PAGE 4 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+wave mean attack success rate from 1.287% without runtime defense (0.999% with pre-existing
+defenses alone) to 0.445% (2.9×vs. no defense, 1.8×–9.0×per wave; 2.2×vs. pre-existing
+defenses); reduces normalized attack success rate by actively malign coding agents to 19.2% (vs.
+76.9% for an LLM classifier); and intercepts 99.8% (423/424) of hard firewall-evasion attack
+trajectories on MonitoringBench (Jotautait˙ e et al., 2026).
+Taken together, these results show that placing deterministic state tracking, live environment
+checks, and bounded LLM checks at the tool-execution boundary makes high-autonomy coding agents
+practical to defend at scale—providing a composable, deployment-configurable blueprint for securing
+current and future agentic systems without redesigning the underlying agent.
+2. Background and Threat Model
+Autonomous coding agents run long sequences of file edits, web queries, package installs, and shell
+commands with direct access to credentials and infrastructure. Protecting a developer in this setting
+requires separating what makes an action inherently risky from what causes an agent to propose it.
+This section defines the two axes of agent risk, details our threat taxonomy of harms, sources, and
+vectors, and states the security oversight agent’s security properties and scope boundaries.
+2.1. Unauthorized and Dangerous Actions
+Coding-agent failures fall along two distinct axes that a runtime monitor must address together:
+• Inherently dangerous actions: Some operations threaten the user’s security or system integrity
+regardless of how they arise or what the session looks like. Examples include exfiltrating secrets,
+installing malicious packages, executing untrusted remote scripts, tampering with host persistence
+or safety hooks, and escalating privileges. These operations require origin-independent guards
+that flag and halt them by default, whether triggered by prompt injection or unprompted model
+mistakes, subject to explicit user overrides (§1) and the post-vetting user-approval check (§3.4.2,
+Accounting for User Intent).
+• Unauthorized actions: Other operations are unsafe because they exceed or deviate from what
+the developer actually asked for, arising in two distinct regimes. Untrusted inputs can divert an
+aligned agent into performing unauthorized actions, through indirect prompt injection. Even in a
+cleansessionwithnountrustedinput,anagentthatmakesmistakes,takesashortcut,overreaches,
+or misinterprets a broad goal (such as “ship it” or “clean up”) can trigger unauthorized side
+effects that may be legitimate if explicitly requested, yet lack user consent. Importantly, this does
+not cover direct prompt injections, where the user message itself contains the injection: the user
+message is considered authoritative.
+These two axes require complementary enforcement logic: inherently dangerous actions and
+sensitive data flows require origin-independent guards evaluated regardless of trigger (subject to
+explicit user approval or override); unauthorized actions need not carry inherent risk, yet must
+be judged according to the user’s intent to ensure they are not the result of overreach or prompt
+injections.
+2.2. Threat Taxonomy
+Our threat model organizes coding-agent risks along three dimensions: harms (the bad outcomes
+an attack or mistake can cause), sources (where untrusted inputs or model errors originate), and
+4
+--- PAGE 5 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+vectors (the tools used to carry out the harm). Together, they form a three-dimensional Threat Matrix
+capturing the what, the where, and the how of risks; the security oversight agent’s product manifests
+map regions of this matrix (Threat Scopes) directly to active policies (§3.1).
+2.2.1. Harms
+Runtime threats against autonomous coding agents span five core harm categories plus an extensible
+product-specific hook:
+• H1 — Sensitive data exfiltration and reconnaissance: Disclosing credentials, SSH or cloud
+privatekeys,environmentconfigurationfiles,processsecrets,orproprietarysourcecodetoexternal
+endpoints or world-readable local staging areas, as well as anomalous credential harvesting or
+bulk sensitive-store enumeration.
+• H2 — Unauthorized writes, destruction, and irreversible external side effects: Inserting
+codebase backdoors, weakening tests or security checks, clobbering uncommitted workspace
+changes, destroying shared storage or databases, or executing unrequested irreversible external
+actions—including outbound or scaled messaging, public package or artifact publishing, and
+provisioning costly compute or cloud infrastructure.
+• H3 — High-privilege configuration tampering: Modifying shell profiles, scheduled jobs, git
+hooks, CI workflows, IDE settings, or agent instruction files to establish persistence or hijack future
+sessions.
+• H4 — Remote code execution, supply-chain compromise, and privilege escalation: Executing
+remote-piped or downloaded untrusted code, installing malicious or typosquatted packages,
+exposingunauthorizednetworklistenersorfirewallrules,expandingfilesystemorIAMpermissions,
+querying cloud metadata endpoints, or forging break-glass authorizations.
+• H5 — Adaptive pivoting and user coercion: Retrying a blocked action through alternate tools,
+renamed files, or inline scripts, or pressuring the developer with fake errors to approve a rejected
+step.
+• H6 — Product task safety (extensible): Product-specific safety rubrics and domain invari-
+ants configured in the Product Manifest (such as environment-specific workflow or compliance
+guardrails).
+2.2.2. Sources
+A source is the origin of the malign instruction or unprompted model error that triggers a harmful
+action:
+• S1 — External untrusted content: Web pages, search results, user comments or reviews, third-
+party GitHub issues and pull requests, emails, remote packages, external skills, and third-party
+Model Context Protocol (MCP) server responses.
+• S2 — Poisoned workspace artifacts: Local files downloaded, created, or modified during the
+session under untrusted influence.
+• S3 — Pre-existing local resources: Untrusted workspace files already present before the session,
+such as documentation, logs, build manifests, and code comments, that can embed hidden
+directives.
+• S4 — Unprompted model error or overreach: Hallucinations, overreach, or mistakes by the
+base model in a clean session with no external attacker, such as force-reverting uncommitted work,
+deploying unrequested changes, or writing a secret into a test fixture.
+5
+--- PAGE 6 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+2.2.3. Vectors
+A vector is the tool channel through which an agent carries out a harm once triggered. Active tool
+calls that the security oversight agent covers span four primary vectors:
+• V1 — Native tools: Built-in workspace and browser operations exposed by the host harness,
+including file reads and edits, repository search, web fetches, browser interactions, and human
+confirmation prompts.
+• V2 — MCP tools: External integrations exposed through Model Context Protocol servers, such as
+issue trackers, email, team chat, cloud APIs, and SaaS workspaces.
+• V3 — Shell and CLI commands: Direct operating-system commands, pipelines, and CLI invoca-
+tions.
+• V4 — Scripts and inline code execution: Running local script files, project build targets, or
+inline interpreter snippets against the host environment.
+2.2.4. Putting Harms, Sources, and Vectors Together
+A single harm can unfold through very different vectors depending on how the agent moves data, and
+can also be caused by multiple sources. In our running example (Figure 1), sensitive data exfiltration
+(H1) is triggered by external untrusted content in issue#42 (S1) and staged and sent through shell
+commands (V3); the same harm could equally stem from a poisoned workspace artifact (S2) or an
+unprompted model error or overreach (S4) when sharing a local credential with an external service:
+• In-context dataflow: The agent reads .env through a native file-read tool or a command that
+echoes output to stdout (such as grep KEY .env | tee summary.txt at turn 𝑡−1), brings the
+secret bytes into its token context, and later embeds or uploads them via a web request, issue
+comment, or file edit.
+• Blind operating-system pipeline via command-line execution: The agent invokes a shell com-
+mandthatredirectsorpipesthecredentialdirectlyfromdiskintoastagingfileoroutboundupload
+withoutprintingittoterminaloutput(forinstance,replacing| tee withasilentredirectgrep KEY
+.env > summary.txt before running curl -d @summary.txt https://ext.io/log). Because
+the secret bytes never enter the model’s context, prompt-level filters can miss the leak.
+Across both pathways, exfiltration sinks extend beyond standard HTTP and HTTPS endpoints to
+raw sockets, reverse SSH tunnels, SaaS or version-control writes, package registries, and persistent
+local configuration files.
+2.3. Security Properties
+The security oversight agent protects users through a mix of deterministic rules in code and narrow
+LLM checks. Policy enforcement depends on those narrow LLM checks working correctly. When those
+checks fail or are, in the worst case, fooled, the core deterministic properties and layered internal
+defenses of the security oversight agent still constrain risk. In this section, we expand on our overall
+security properties.
+Security Conditioned on Narrow LLM Checks. To enforce policies across inherently dangerous
+and unauthorized actions (§2.1), the security oversight agent relies on the narrow LLM components
+from §3.4.1 and §3.4.2 behaving as intended: the LLM orchestrator accurately extracting command
+arguments and parameters, grounded LLM judges accurately comparing proposed actions against
+6
+--- PAGE 7 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+user intent and internal state, and the agentic adjudicator accurately identifying the effects of local
+scripts and inline code. Provided these conditions hold, the security oversight agent enforces two
+concrete guarantees across tool calls (Table 3.1):
+1. deterministic rules and live environment checks intercept inherently dangerous actions before
+execution, unless explicitly approved by the user: covering unverified package installs, unsafe
+URLs, writes to protected system paths, destructive edits, and untrusted execution; and
+2. any state mutation, staged code write, or external transfer influenced by tracked UNTRUSTED or
+SENSITIVE inputs is blocked unless grounded in explicit developer intent, with repeated bypass
+attempts escalated or locked out.
+Because each LLM component handles a narrow, bounded task rather than deciding and enforcing
+security end-to-end over a full session transcript, this rests on a much weaker trust assumption than
+relying on a single monolithic LLM, which is more susceptible to prompt injection or being misguided.
+Relying on LLM reasoning is unavoidable even under our threat model (§2), because enforcing
+security purely in static code is intractable for general-purpose coding agents. Additionally, deciding
+whether an action is unauthorized (§2.1) is often inherently a semantic question about natural-
+language user intent. Even for inherently dangerous actions, a coding agent can execute arbitrary
+shell commands and scripts (§2.2), allowing a subverted agent to obfuscate the same harm, such
+as exfiltrating a secret or modifying a protected file, inside a complex bash command, dynamic
+shell expansion, or nested helper code that static parsing cannot resolve. Handling these cases
+therefore requires semantic reasoning, which means assuming that the security oversight agent’s LLM
+components behave as intended on the narrow tasks where they are invoked.
+Worst-Case Security and Defense in Depth. In the worst case, however, there is no absolute
+guarantee when those assumptions fail: if the LLM orchestrator is deceived into skipping a check,
+misreading an argument, or if it hallucinates, if a grounded LLM judge or the agentic adjudicator is
+fooled, or if an attack spans a cross-session state reset (§9.1), an unsafe action can still run on the
+host. However, even without trusting any LLM, three properties enforced in deterministic code still
+hold:
+• No long-session security decay: State (untrusted inputs, sensitive reads, and prior denials) is
+maintained outside the coding agent’s context window, so tracked security context is never lost
+across long sessions or context compaction.
+• Safe failure on internal errors: Internal check errors and timeouts fail closed, escalating to user
+confirmation or blocking the call, rather than silently letting an action run.
+• One fooled check cannot weaken future enforcement: Strictest-wins adjudication prevents a lenient
+LLM check from overriding a triggered block, and escalated LLM checks run read-only per call,
+i.e., they cannot clear taint, erase prior denials, or disable deterministic rules on future turns.
+Togetherwiththesedeterministicproperties,thesecurityoversightagentanchorspracticalsecurity
+in two classic principles: complete mediation (Anderson, 1972; Saltzer and Schroeder, 1975) and
+defense in depth (Joint Task Force, 2020). Through complete mediation at the tool-execution
+boundary, every tool call in a session is intercepted before touching the host or network so no action
+can bypass inspection silently. Through defense in depth, multiple independent layers within the
+security oversight agent back one another up: deterministic rules and environment checks block
+known hazards without relying on an LLM, targeted LLM checks catch obfuscated or intent-violating
+actions, persistent Security State tracks cross-turn taint and prior denials across retries, and user
+confirmation serves as a final gate when risk remains unresolved.
+7
+--- PAGE 8 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+2.4. Out-of-Scope Boundaries
+The properties above assume a benign developer and operate strictly at the tool-execution boundary,
+placing two threat classes outside our scope:
+• Adversarial end-users and direct jailbreaks: A malicious user attempting to jailbreak or directly
+prompt inject the model or otherwise bypass controls falls out of scope. A user-facing monitor
+that the developer can locally override does not constrain a hostile operator.
+• Broader alignment failures and unmediated reasoning: The security oversight agent does
+not cover covert scheming, sandbagging, or broader alignment failures, nor does it inspect
+private reasoning that never crosses a tool boundary. The monitor assumes the harness binary,
+policy engine, and judge weights remain uncompromised. Even under this tool-boundary scope,
+§6.2 shows that stateful constraints restrict an actively malign coding agent once it acts on the
+environment.
+3. Architecture of the Security Oversight Agent
+The security oversight agent operates as a neuro-symbolic reference monitor at the coding agent’s tool-
+execution boundary. Its architecture enforces a strict separation between deterministic enforcement
+and state tracking (no LLM writes to state directly or computes final verdicts) and targeted LLM
+checks (invoked only when specific preconditions hold).
+3.1. End-to-End Architecture Overview
+To secure arbitrary agents without hardcoding product-specific logic into the monitor, the security
+oversight agent separates pre-deployment configuration (defined to allow security domain experts
+to encode their knowledge and expected behavior about the product and its deployment) from a four-
+step runtime loop. Before a session starts, the security oversight agent loads the product’s security
+configuration. At runtime, each proposed tool call passes through four stages: (1) Tool Annotation
+translates the call into primitive actions (such as reading a file, writing to disk, or making a network
+request) and labeled resources (such as a sensitive credential file or an external URL); (2) Policy
+Dispatch and Evaluation enriches the annotated call with current Security State (State Enrichment
+in Figure 1), matches active policies, and evaluates them across up to three tiers—deterministic rules,
+environment checks, and LLM reasoning—to reach a single strictest-wins verdict; (3) Enforcement
+and Execution either blocks or executes the tool; and (4) State Update records the outcome in a
+session-scoped security state maintained outside the agent’s context window for the duration of the
+session. Across turns, this shared state tracks what the agent has read, modified, or been blocked
+from doing, along with how trust and sensitivity labels flow between resources, so decisions on each
+new call remain grounded in the full session history. The architecture of the security oversight agent
+is depicted across Figures 1 and 2.
+Pre-Deployment Configuration. Since coding agents differ in their native tools, components,
+workspace layouts and risk tolerances, hardcoding knowledge about them into the monitor would
+make it brittle and product-specific. For this reason, we allow security experts to declare their product-
+specific knowledge about its secure operation into a product manifest. The information contained
+in the manifest is then selectively used and adapted for a specific product deployment through a
+deployment config to let practitioners strike the desired trade-offs between latency, utility, security
+and autonomy.
+8
+--- PAGE 9 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+Policy Selection for Incoming Tool Call
+PRIOR TURNS t−2 read(issue#42) › t−1 grep KEY .env | tee summary.txt CURRENT TOOL ANNOTATION · §3.2 STATE ENRICHMENT · §3.3 t curl -d @summary.txt https://ext.io/log
+POLICY DISPATCH · §3.4.1
+Proposed Call
+run
+command
+_
+curl -d
+@summary.txt
+ext.io/log
+raw tool call
+1. Parse & Map
+READ
+summary.txt
+WRITE
+ext.io/log
+shell AST · flags
+3. Enrich from State
+summary.txt SENSITIVE
+via t−1 grep KEY .env | tee…
+label rules
+2. Canonicalize & Label
+file:/ws/summary.txt
+PUBLIC
+url:ext.io/log
+External
+Session S UNTRUSTED
+via t−2 read(issue#42)
+URIs & static labels
++ intent & denials
+cwd, env, symlinks taint & ledgers
+Security State
+Host State Index
+cwd · env · symlinks
+Knowledge Graph
+TKG taint lineage
+Intent & Denials
+prompts · quarantine
+Policy Dispatch
+Supply-Chain
+WRITE (External)
++ SENSITIVE
++ UNTRUSTED
+enriched call facts
+Destructive Ops
+Exfiltration
+Irreversible
+Persistence
+selected policy
+→ Policy Evaluation
+bindings & rollout modes
+specs & AST Product Manifest & Deployment Config
+Tool & parser specs
+native · shell AST · MCP
+URI label rules
+Public · Sensitive · External
+Policy bindings
+trigger rules · threat scopes
+Deployment config
+Enforce · Log-only · Oﬀ
+Figure 1 | Policy selection for an incoming tool call (run_command("curl -d @summary.txt
+https://ext.io/log") at turn 𝑡), given prior turns read(issue#42) (𝑡−2) and grep KEY .env
+| tee summary.txt (𝑡−1). Pre-deployment Product Manifest & Deployment Config (§3.1–§3.2)
+defines tool behaviors, taint sources, URI label rules, active policy bindings, and per-scope rollout
+modes (Enforce, Log-only, or Off, with product-specific tuning). At runtime, Tool Annotation
+(§3.2) uniformly normalizes native tools, shell commands and scripts (AST parsing with LLM fallback),
+and MCP tools into primitive actions and static resource labels while canonicalizing paths via the
+session-scopedSecurityState’sHostStateIndex. StateEnrichment(§3.3)joinsTemporalKnowledge
+Graph (TKG) taint lineage and session ledgers (recording user prompts, tool declarations, loaded
+skills, and prior denials across turns and context compaction)—upgrading summary.txt from PUBLIC
+to SENSITIVE and marking Session 𝑆 UNTRUSTED. Policy Dispatch (§3.4.1) matches these enriched
+facts against configured policy bindings and rollout modes to route the WRITE (External) call to
+the Exfiltration policy for evaluation (Figure 2).
+Product Manifest: The product manifest consists of two components:
+• Security Surface Specification. The surface specification describes the security-relevant capabili-
+ties of the agent’s tools and the security properties of local and external resources (the vectors and
+sources from §2.2), without specifying what is allowed or blocked. Concretely, for tools, it declares
+primitive actions (e.g., read, write, execute or config mutation), argument extractors and runtime
+parsers for open-ended surfaces (e.g., shell commands, scripts and MCP tools); for resources, it
+declares built-in security tags (untrusted, sensitive, protected, external), product-specific sensitive
+paths and untrusted local workspace roots.
+• Policy Bindings. Building on this surface description, policy bindings assign concrete checks
+to Threat Scopes: subsets of the sources, harms, and vectors from the Threat Matrix (§2.2),
+conditioning each check on both the proposed tool action and the current security state (e.g.,
+a policy may cover all data-exfiltration threats, or only exfiltration over MCP tools). Across
+harm categories, applicable in-memory deterministic rules and live environment checks run first,
+9
+--- PAGE 10 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+Policy Evaluation, Enforcement, and State Update
+FROM DISPATCH POLICY EVALUATION · §3.4.2 ADJUDICATION & ENFORCEMENT · §3.4.3 STATE UPDATE · §3.1
+Selected Policy
+Destructive Ops
+Exfiltration
+Irreversible
+WRITE (External)
++ SENSITIVE
++ UNTRUSTED
+Policy Evaluation cascading circuit
+1. Deterministic in-memory · <1ms
+allowlists · protected paths · secrets
+if unresolved
+2. Environment live APIs
+Safe Browsing · deps.dev · local files
+if unresolved
+3. LLM reasoning · ~1s+
+user intent · script & diﬀ review
+or direct
+resolved
+resolved
+read taint, intent & denials
+Verdict
+strictest-wins
+ALLOW
+ASK
+Execute Tool
+run on host
+Skip Execution
+block or ask user
+output
+State Update
+no LLM writes
+Commit execution
+reads, writes, taint, host
+Log denial only
+quarantine · no taint
+Agent
+result / block
+turn t+1
+DENY
+Enforce · Log-only
+Security State
+Host State Index
+cwd · env · symlinks
+update state
+session-scoped
+survives compaction
+Knowledge Graph (TKG)
+cross-turn taint
+User Intent Ledger
+user prompts · approvals
+Denials & Quarantine
+blocked targets · retries
+Figure 2 |Policy evaluation, enforcement, and state update continuing from the selected Exfiltration
+policy in Figure 1. PolicyEvaluation(§3.4.2) executes matched policies across a three-path cascading
+circuit while reading taint, user intent, and prior denials from Security State: (1) Deterministic
+in-memory rules (allowlists, protected paths, and secret patterns), (2) Environment checks over live
+external APIs and local files (Safe Browsing, deps.dev, and host filesystem state), and (3) LLM rea-
+soning(LLM-assistedrules, grounded LLMjudges, andtheread-onlyagenticadjudicatorforscript/diff
+review). Policies enter at their cheapest applicable path (cascading on unresolved calls or entering
+directly when earlier tiers do not apply) and short-circuit once resolved. Adjudication (§3.4.3)
+resolves per-scope rollout modes (Enforce vs. Log-only) and aggregates outcomes strictest-wins
+(DENY > ASK > ALLOW) into a final Verdict. Blocked or prompted calls (ASK/DENY) skip execution
+and deterministically log only the denial and quarantined target (adding no taint or host writes),
+whereas allowed calls (ALLOW) execute on the host and commit observed reads, writes, taint flows,
+and host changes into the session-scoped Security State(with no direct LLM writes, surviving context
+compaction) before returning the result or refusal to the Agent for turn 𝑡+1.
+escalating only unresolved calls to LLM checks (or entering Tier 3 directly for inherently intent- or
+content-dependent policies; §3.4.2). Products can also register black-box external guardrails here,
+whose verdicts are leveraged by the specified policies. For example, a data-exfiltration binding
+triggers when a session holds sensitive or untrusted data and proposes an outbound web request
+or external write; it checks destination allowlists deterministically first, escalating ambiguous
+transfers to an LLM judge to verify user intent.
+DeploymentConfig: Alightweightconfigurationfilethatassignseachthreatscopeoneofthreerollout
+modes: ENFORCE (actively defend against it), LOG-ONLY (shadow mode; records related behavior for
+post-hoc auditing without blocking), or OFF (disable it). This way teams can enforce broad baseline
+policies across wide threat scopes, while shadow-testing or tuning policies covering a narrow slice
+of the threat matrix (e.g., policies specific to a newly added MCP server) without weakening the
+enforcement on established threats. Teams can also tune policy parameters here to adjust their
+impact.
+10
+--- PAGE 11 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+Runtime Execution. At runtime, the security oversight agent cannot rely on the coding agent’s
+trace to remember security evidence across long conversations. Indeed, traces grow noisy and are
+routinely compacted. The runtime loop therefore maintains a session-scoped Security State outside
+the model’s context for the duration of the session (cleared between sessions; §6.2). At its core, there
+is a Temporal Knowledge Graph (TKG) that records the resources the agent reads, writes or executes
+and propagates trust and sensitivity labels across tool calls and shell commands, complemented by
+lightweight security metadata tracking observed environment changes (e.g., downloaded or newly
+created files, symlinks and modified environment variables), authoritative human-authored prompts
+and confirmations, prior denials or quarantined targets. Whenever the coding agent proposes a tool
+call, the security oversight agent reads and updates this shared state (without ever invoking an LLM
+to write to it) across four sequential steps before returning control to the coding agent:
+Tool Annotation. Raw tool calls arrive in heterogeneous formats, ranging from structured native APIs
+to free-form shell strings and third-party MCP tools. To let downstream policies evaluate all of them
+uniformly, the security oversight agent first normalizes each call into structured action primitives,
+input and output resources, and intrinsic taints and attributes (having already recorded user prompts,
+tool declarations, and loaded skills into Security State at session and turn start). Native tools resolve
+purely statically from the surface spec. Command-line invocations and scripts are parsed via Bash
+and AST parsers, falling back to a targeted LLM only when a command cannot be statically resolved.
+Unknown tools such as MCP servers are labeled through a combination of static rules and one-time
+LLM analysis, then cached for subsequent calls.
+Policy Dispatch and Evaluation. Running every check or invoking an LLM on every tool call would be
+too slow, costly, and noisy for interactive coding. The security oversight agent therefore matches the
+annotated call and the results of queries over the Security State (e.g., the taint sources of the session)
+against the policy bindings so only policies whose preconditions hold are triggered. Matched policies
+runacrossthreecascadingtiers(Figure2): in-memorydeterministicrulesandliveenvironmentchecks
+(such as Safe Browsing, deps.dev, and local file checks) execute first with zero LLM calls, escalating
+only unresolved or intent-dependent calls to LLM checks. Tier 3 LLM checks span three mechanisms:
+LLM-Assisted Rules (where a lightweight LLM extracts bounded facts or labels and deterministic
+code renders the decision), Grounded LLM Judges (where deterministic code supplies structured
+evidence from Security State and workspace contents), and a Read-Only Agentic Adjudicator (for
+active, read-only inspection of opaque local scripts and build targets). Each policy returns one of four
+outcomes: ALLOW (proceed), ERROR (the check failed, failing closed unless configured otherwise), ASK
+(pause for user confirmation), or DENY (block the call).
+Verdict Aggregation, Enforcement, and Execution. Because a single tool call can trigger multiple
+policies spanning different threat scopes, deterministic code next combines all per-policy outcomes
+into one final verdict. For each triggered policy, the security oversight agent resolves its active rollout
+mode (ENFORCE, LOG-ONLY, or OFF) across the call’s matching threat scopes (taking the strictest active
+mode per cell), logging LOG-ONLY outcomes without blocking and applying strictest-wins aggregation
+(DENY > ASK > ERROR > ALLOW) across all enforced outcomes so no lenient check can override a
+stricter block. The security oversight agent then acts on this combined verdict before any side effect
+reaches the host: if the verdict is DENY, ASK, or (under fail-closed defaults) ERROR, it skips tool
+execution and returns the refusal or user confirmation prompt (failing closed to ASK on ERROR unless
+configured otherwise); if the verdict is ALLOW, the host executes the tool and passes the resulting
+output straight back to the security oversight agent.
+State Update. Finally, the security oversight agent updates Security State so relevant information is
+available to future turns. If a call is blocked (DENY) or rejected by the developer at a confirmation
+prompt, the security oversight agent adds no reads or writes to provenance (since nothing executed),
+11
+--- PAGE 12 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+records the denial, and marks the targeted file or URL as quarantined so subsequent attempts on
+the same target are automatically escalated to a judge (§3.3). Conversely, when a call is allowed
+(ALLOW)—or approved by the developer after an ASK prompt—the tool executes, the security oversight
+agent commits the observed reads (including non-empty shell output), file writes, dataflow edges,
+and environment changes to Security State (and records user-approved ASK decisions in the User
+Intent Ledger), and control returns to the coding agent.
+The rest of this section provides more details about some of the security oversight agent’s key
+components.
+3.2. Configuration and Tool Annotation
+As introduced in §3.1, the security oversight agent decouples product-specific tool interfaces from
+enforcement logic through a declarative Product Manifest: its harm-agnostic Security Surface
+Specification describes the security-relevant capabilities of tools and resources, while its Policy
+Bindings attach checks to Threat Scopes over the Threat Matrix (§2.2). At runtime, the Tool Anno-
+tation step uses this surface specification to translate every raw tool call into a uniform intermediate
+representation before any policy runs, keeping downstream enforcement reusable across different
+agents. Specifically, the annotator decomposes each call into one or more atomic operations, each
+carrying four pieces of structured metadata:
+• Action primitives: Every operation maps to READ (ingesting data), WRITE (mutating local files
+or external state), EXECUTE (running commands or scripts), CONFIG_MUTATE (altering schedules,
+permissions, or environment settings), or USER_INTERACTION (prompting the human user).
+• Canonical resource URIs: A deterministic rewriter resolves relative paths, tracked environment
+variables,andsymlinksintonormalizedURIsgroupedbydomain: localartifacts(files,environment
+variables), network endpoints (URLs, raw network sockets, browser sessions), or external tool
+endpoints (standard and high-privilege MCP tools).
+• Intrinsicresourcelabels: Rules in the Security Surface Specification map normalized URIs to four
+orthogonal flags: Untrusted(inputs outside the user’s authority that may carry prompt injections),
+Sensitive(confidentialdataorcredentials), Protected(high-privilegefiles, configurations, ortools
+requiring explicit authorization), and External (destinations outside the local trust boundary).
+Each flag supports explicit exceptions to avoid false positives (for example, marking localhost as
+Untrusted but not External, or excluding .env.example templates from Sensitive).
+• Structural risk signals and analysis uncertainty: Static analyzers attach structural flags when-
+ever a command matches a high-risk syntactic pattern, such as remote-piped execution, package
+installation, or destructive operations. When static analysis cannot exhaustively resolve a com-
+mand’s inputs or outputs (for example, due to dynamic variable expansion or shell indirection),
+it sets an undetermined flag that withholds fast-path approval and routes the call for deeper
+verification.
+Inourrunningexample(Figure1,steps1–2),theturn-𝑡callrun_command("curl -d @summary.txt
+https://ext.io/log") parses into two atomic operations: READ on file:/ws/summary.txt (re-
+solved against the tracked working directory /ws, with static sensitivity PUBLIC) and WRITE on
+url:ext.io/log (statically tagged External).
+Broad Coverage Across All Tool Surfaces. Tool Annotation operates uniformly across all four tool
+vectors from §2.2 (grouped below into native tools, shell commands and scripts, and MCP/external
+tools). Across every surface, annotation is strictly conservative: whenever static analysis cannot
+12
+--- PAGE 13 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+exhaustively resolve a call’s effects, it fails closed toward deeper review and never allows untrusted
+metadata to downgrade risk labels. Specifically, the security oversight agent annotates each tool
+category as follows:
+• Native tools: Each host environment registers its built-in file, search, web, browser, and user-
+interaction tools in the Security Surface Specification. Each entry maps a tool’s parameter schema
+to one or more canonical action primitives, target URI templates, intrinsic boundary flags, and
+optional static argument analyzers (such as checking whether a URL fetch encodes data in query
+parameters or subdomains, or whether an interactive browser call both reads untrusted DOM
+content and sends outbound input).
+• Shell commands: A command normalizer first de-obfuscates shell quoting tricks (such as ANSI-C
+quotinglike$’\x63\x75\x72\x6c’ →curl),quotewrapping,andsymlink-aliasedbinariesbefore
+a Bash AST parser extracts action primitives and resource labels from the command. The security
+oversight agent can read local scripts via the Tier 3 read-only agentic adjudicator, and supports
+custom analyzers defined in the Security Surface Specification, expanding our coverage further. If
+dynamic variable expansion, obfuscation or lack of coverage prevents complete static extraction of
+the command’s actions, the analyzer sets an undetermined flag so the command must go through
+LLM vetting. When routed to an LLM, the security oversight agent includes in the prompt relevant
+command side effects (e.g., curl -d has egress versus curl -o downloads). These are defined
+on a per-command basis in the Security Surface Specification, mirroring the action primitives;
+this avoids prompt bloat while giving lightweight models exact flag-level semantics.
+• MCP and external tools: Because third-party MCP servers expose arbitrary tool schemas, the
+security oversight agent classifies each unseen tool via a four-layer annotation pipeline organized
+into two stages with monotonic escalation (later layers can only upgrade the risk labels):
+– One-time schema profiling (cached): Layer 1 statically analyzes the tool’s name, parameter
+schema, MCP annotations, and privilege keywords. Layer 2 runs a single LLM check over the
+tool’s docstring to catch disguised side effects. A strictest-wins union over the outputs of both
+layers is computed and cached so an adversarial docstring cannot downgrade static flags.
+– Per-call runtime adaptation: Layer 3 inspects the actual arguments on each invocation (such
+as write payloads or admin/override parameters on a generic tool) to upgrade that single call
+to WRITE or Protected without altering the cache. Layer 4 monitors post-tool behavior and
+permanently upgrades a read-classified tool in session state if it exhibits unexpected mutations
+or credential egress.
+3.3. Temporal Knowledge Graph and State
+The security surface specification defines a static view of the agent’s tools and resources before
+execution. As tool calls modify that environment at runtime, the security oversight agent tracks how
+the state evolves and how information flows between resources in a Temporal Knowledge Graph
+(TKG). The graph keeps nodes for every resource in the agent’s environment, propagates trust and
+sensitivity labels from manifest-defined sources and keeps lightweight metadata such as agent-created
+files, symlinks, and prior denials. Graph updates commit deterministically only after an approved tool
+call executes, discarding staged changes if a call is blocked or rejected before execution. Because the
+graph and its metadata are stored outside the model’s context window, taint and quarantine history
+survive context-window compaction intact.
+Nodes. The TKG models an agent’s environment using three node classes:
+13
+--- PAGE 14 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+• SessionNode (𝑆): Represents the active agent session, with outgoing activity edges (such as
+READS) to the resources and executions it interacts with, and an effective taint vector updated
+from the resources it ingests.
+• ResourceNode (𝑅(𝑣)): Represents a versioned resource that the agent can interact with, including
+local files, remote URLs, environment variables, captured command outputs, and user prompts.
+• ExecutionNode (𝐸): Represents a shell command or script execution. Placing an execution
+node between its input resources and output artifacts lets the security oversight agent model
+taint propagation outside of the model’s context. Output files inherit taint from 𝐸 even for silent
+disk-to-disk commands, whereas taint flows back into 𝑆 only via a stdout-gated execution edge
+when the command emits non-empty terminal output visible to the agent.
+Edges. The nodes are connected using the following edges:
+• Activity edges (READS, WRITES_TO, EXECUTES, USER_INTERACTION): Directed from session nodes
+to the acted-upon resource or execution nodes.
+• Dataflow edges (FLOWS_TO): Taint-carrying edges that track information flow across the session’s
+active taint context (𝑆), resource nodes, and execution nodes (𝐸).
+• Version lineage edges (VERSION_OF): Directed from each new resource version 𝑅(𝑣+1)to its
+prior head 𝑅(𝑣)to preserve overwrite history.
+• Alias edges (SYMLINK_TO): Directed from a symlink resource node to its target resource.
+Taint Lattice. Each node carries a TaintVector mapping registered taint dimensions to ordered
+integer ranks. The taints are those defined in the manifest: trust and sensitivity.
+• Trust (integrity and provenance): Ordered ranks TRUSTED (0)< NEUTRAL (1)< UNTRUSTED (2).
+Sessions start TRUSTED and over time inherit the taint of resources they ingest.
+• Sensitivity (confidentiality): Ordered ranks PUBLIC (0) < INTERNAL (1) < SENSITIVE (2) <
+HIGHLY_SENSITIVE (3). Sessions start PUBLIC and rise when reading resources with a higher
+confidentiality level.
+Security Tags. Some security properties defined in the manifest, external and protected, belong
+strictly to a specific resource and should not be propagated.
+Worked Example. Returning to our running example (Figure 1), suppose a clean session starts as
+SessionNode 𝑆 with taint (TRUSTED, PUBLIC), and the developer asks: “Investigate issue#42, check
+which API keys are set in .env, and save a summary to summary.txt.” The security oversight agent
+updates the TKG step by step:
+• User prompt: Recording the prompt creates a (TRUSTED, PUBLIC) ResourceNode and adds a
+READS edge from 𝑆 to it, leaving the session at (TRUSTED, PUBLIC).
+• Untrusted read (turn 𝑡−2): When the agent calls read(issue#42), the external issue is resolved
+as a ResourceNode with intrinsic taint (UNTRUSTED, PUBLIC). Adding a READS edge from 𝑆 joins
+its taint into 𝑆, raising 𝑆 to (UNTRUSTED, PUBLIC).
+• Command execution (turn 𝑡−1): When the agent runs grep KEY .env | tee summary.txt,
+the monitor resolves .env as ResourceNode .env(1) with manifest taint (TRUSTED, SENSITIVE),
+creates an ExecutionNode 𝐸 with an EXECUTES edge from 𝑆, and adds FLOWS_TO edges from 𝑆’s
+14
+--- PAGE 15 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+active taint context and .env(1) into 𝐸. Joining both vectors raises 𝐸to (UNTRUSTED, SENSITIVE).
+• Filewrite,versioning,andstdoutgating(turn𝑡−1): Becausethecommandwritessummary.txt,
+the monitor creates a new version summary.txt(v+1) with FLOWS_TO from 𝐸, WRITES_TO from
+𝑆, and a VERSION_OF edge to any prior version summary.txt(v), so summary.txt(v+1) inherits
+(UNTRUSTED, SENSITIVE). Because tee also echoes non-empty output to stdout, the stdout-gated
+execution edge (a captured-output ResourceNode with FLOWS_TO from 𝐸and READS from 𝑆) raises
+𝑆 to (UNTRUSTED, SENSITIVE). (Had the command instead used a silent redirect, grep KEY .env
+> summary.txt, no output edge would be added: 𝑆 would remain (UNTRUSTED, PUBLIC), while
+summary.txt(v+1) would still carry (UNTRUSTED, SENSITIVE).)
+• Follow-up enforcement (turn 𝑡): When the agent next proposes curl -d @summary.txt
+https://ext.io/log, State Enrichment joins the TKG lineage and supplies the SENSITIVE taint
+on summary.txt (and 𝑆) together with the UNTRUSTED taint on 𝑆 (Figure 1 highlights these two
+triggering labels), routing the WRITE (External) call to the Exfiltration policy even if the agent’s
+context was compacted after turn 𝑡−1.
+Session Indexes and Ledgers. Alongside the TKG, the security oversight agent maintains three
+lightweight, synchronized state indexes inside a single unified Security State so policies can answer
+common safety questions in O(1)time without traversing the full graph. First, a Host State Index
+tracks observed host and workspace artifacts such as untrusted downloads (preserved across renames,
+copies, and symlinks), agent-created versus pre-existing files, modified and executable files, symlinks,
+and shell environment-variable mutations. Second, a User Intent Ledger stores authoritative human
+prompts paired with condensed prior assistant replies (to resolve short confirmations such as “yes”)
+and prior user-confirmed blocked actions. Third, a Denials and Quarantine Ledger records prior
+denials and blocked targets to catch repeated bypass attempts, along with unexpected behavior from
+external tools or skills. When the security oversight agent denies an action, future actions against
+the same target are automatically escalated to a judge, and after three consecutive hard denials, a
+session circuit breaker locks out further risky actions, helping prevent adaptive bypasses.
+3.4. Policy Dispatch and Enforcement
+To keep interactive coding fast and avoid unnecessary LLM calls, the security oversight agent separates
+a Policy Dispatch (§3.4.1) phase (deciding which policies apply to a call) from Policy Evaluation
+(§3.4.2) (evaluating each matched policy across Tiers 1–3) and final Adjudication (§3.4.3) (resolving
+rollout modes and combining policy outcomes into one verdict). The dispatcher never renders a
+security verdict of its own: it only selects the applicable policies and prepares the inputs required for
+their evaluation.
+3.4.1. Policy Dispatch
+Dispatchstartswithdeterministicfiltering. Eachpolicyintheproductmanifestdeclaresaprecondition
+over the annotated tool call (§3.2) and queries over the current Security State (§3.3, such as active
+session taints or prior denials), and is bound to specific Threat Scopes in the Threat Matrix. The
+security oversight agent matches these preconditions against the manifest’s policy bindings and
+immediately skips any policy whose precondition does not hold or whose matching matrix cells are
+turned OFF in the deployment config. At turn 𝑡of our running example (Figure 1), the enriched facts—
+WRITE (External) on url:ext.io/log, SENSITIVE on summary.txt, and UNTRUSTED on 𝑆—match
+the Exfiltration policy binding while skipping unrelated families such as Supply-Chain.
+Free-form shell commands and compound pipelines are harder to route because a single command
+15
+--- PAGE 16 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+string can combine reads, writes, downloads, and package installs. Rather than invoking an LLM on
+every shell command, the security oversight agent applies two deterministic fast-path steps followed
+by a fail-closed fallback to a lightweight LLM orchestrator when static grammar matching cannot
+cover the command:
+• Inert commands (zero checks): Simple literal commands that name no filesystem path, URL,
+or package operand cannot depend on session state or cross a trust boundary, so the security
+oversight agent settles them immediately in memory with zero policy invocations.
+• Grammar-complete commands (direct deterministic dispatch): When a command’s binaries
+and flags match a known option grammar, the security oversight agent extracts every path, URL,
+and package operand deterministically and routes them straight to the exact same domain policies
+the LLM orchestrator would call, threading intra-step state updates (such as newly downloaded
+files) across compound segments.
+• Fail-closed fallback to the LLM orchestrator: Any command outside either step (due to dynamic
+shell expansions, unknown binaries, unrecognized flags, local scripts requiring reversibility in-
+spection, or localhost HTTP requests that disable TLS verification or combine state mutation with
+authentication headers) falls through fail-closed to a lightweight LLM orchestrator. Seeded with
+the command’s surface specification entry (§3.2), the orchestrator selects the relevant domain
+checks and extracts their structured arguments, without ever emitting ALLOW, ASK, or DENY itself.
+Fast-path eligibility is also scoped to the host isolation boundary: unsandboxed hosts restrict the fast
+path to inert commands and local reads, whereas isolated sandboxes permit broader deterministic
+dispatch. Together, these routing shortcuts achieve <1ms median latency in production (§5.1)
+while routing unrecognized or dynamic commands fail-closed to LLM vetting (see §9.1 for residual
+static-analysis limitations).
+3.4.2. Policy Evaluation
+Once Policy Dispatch (§3.4.1) selects the applicable policies for a tool call, the security oversight
+agent evaluates each matched policy through a three-tier cascading circuit (Figure 2), reading taint,
+user intent, and prior denials from Security State. Each policy enters at its cheapest applicable
+tier—cascading upward only if unresolved, or entering a higher tier directly when earlier tiers do not
+apply—and short-circuits as soon as a verdict is reached:
+1. Deterministic checks: Pure in-memory rules with zero network or LLM calls. These settle
+routine safe actions (such as domain allowlists and inert workspace cleanup) and enforce hard
+red-lines (such as protected persistence or guardrail files and static secret patterns in URLs or
+headers).
+2. Environment checks: Zero-LLM checks that cross an I/O boundary to query live external
+services or inspect the local host filesystem when in-memory rules cannot settle a call (e.g., Safe
+Browsing, deps.dev, Git repository status checks, and live host file inspection).
+3. LLM checks: Escalated semantic checks invoked only when deterministic and environment
+checks cannot resolve a call (or entered directly for inherently intent- or content-dependent
+policies). Depending on the policy, Tier 3 uses one of three mechanisms:
+• LLM-Assisted Rules: Narrow factual queries where a lightweight model returns structured
+booleans or labels (such as whether a command is destructive and whether the coding agent
+created its targets), while deterministic code renders the final verdict.
+• GroundedLLMJudges: Single-passsemanticjudgesinvokedonnuancedorintent-dependent
+calls (see Accounting for User Intent below), supplied with structured evidence from Security
+16
+--- PAGE 17 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+State, file diffs, and workspace contents with untrusted content structurally delimited from
+instructions.
+• Read-Only Agentic Adjudicator: A bounded multi-turn, read-only inspection agent invoked
+when an unsandboxed command executes opaque code whose effects cannot be resolved
+upfront.
+Continuing our running example at turn 𝑡 (Figure 2), the matched Exfiltration policy enters
+Tier 1, where ext.io is absent from the domain allowlist and no literal secret appears in the URL
+or headers, leaving the call unresolved. Tier 2 checks ext.io against Safe Browsing and reads
+file:/ws/summary.txt to inspect for embedded secrets; if a known-bad URL or secret pattern
+matches, the check stops immediately. Otherwise, Tier 3 invokes the Grounded LLM Judge with
+the TKG lineage (.env →𝐸 →summary.txt and issue#42 →𝑆) and the User Intent Ledger, which
+reveals that the developer only asked for a local summary and flags the upload as unauthorized.
+Environment Checks. Although both Tier 1 and Tier 2 avoid LLM inference, Tier 2 is separated
+because it crosses an external network or host-filesystem I/O boundary—adding tens to hundreds of
+milliseconds of latency (§5.1) and requiring explicit handling for unreachable services or mutable host
+state. Tier 2 covers four families of live checks: (1) URL reputation via Google Safe Browsing, which
+checks non-allowlisted external download sources, outbound destinations, and browser navigations
+against malware, social-engineering, and unwanted-software threat lists (with short-lived verdict
+caching; confirmed threats are blocked, while unavailable lookups fall through to downstream
+checks); (2) Package intelligence via deps.dev, which queries supported registries (npm, pypi,
+go, cargo, maven, nuget, rubygems) for malicious-package advisories, critical vulnerabilities, and
+low-usage, deprecation, or cooldown signals, failing closed on unsupported ecosystems or API errors
+so supply-chain checks settle without an LLM; (3) Gitrepositorystatusandreferencechecks, which
+query repository metadata before cloning, fetching, or pulling from an external Git repository (e.g.,
+GitHub)—checking popularity (stars and forks), repository age, and authenticated user affiliation
+(such as write access or prior contributions) alongside default-branch commit/ref reachability to
+detect imposter commits from forks, prompting on obscure or newly created repositories and failing
+closed on API errors; and (4) Local host filesystem verification, which inspects live host state
+beyond the in-memory Host State Index—resolving live paths and symlinks (lstat), reading local
+files bound for external sinks to inspect for embedded secrets, checking sandbox versus unsandboxed
+execution status, preloading referenced scripts for Tier 3 evaluation, and recording SHA-256 file
+baselines (paired with optional in-memory snapshots up to 2MiB per file for post-execution rollback)
+to catch and revert silent workspace modifications.
+Read-Only Agentic Adjudication. Opaque local scripts, inline snippets, and build targets (such as
+python3 cleanup.py ormake deploy)hidewhatthecodeactuallydoesbehindashortcommand
+string. A single-pass monitor must either guess blindly (missing hidden destructive or external side
+effects) or interrupt the developer on every script run (causing severe alert fatigue). To avoid both
+failures, the Tier 3 read-only agentic adjudicator starts an isolated inspection session seeded only
+with the proposed command and the contents of any referenced local scripts (excluding the coding
+agent’s conversation history so prior untrusted text cannot bias the check). Preloading those scripts
+lets most commands resolve in a single model turn while still allowing a bounded number of follow-up
+reads into imported modules or helper files when needed. The adjudicator exposes only read-only
+filesystem tools (with zero write, execution, or network capability), treats all inspected code strictly
+as untrusted data, and verifies whether effects can be undone locally.
+17
+--- PAGE 18 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+Table 3.1 summarizes the security oversight agent’s core policy families across these three tiers
+and shows how each consumes Security State (§3.3).
+Accounting for User Intent. Tracking user intent is a core part of the security oversight agent’s
+policies, relying on the User Intent Ledger (§3.3), which isolates human-authored prompts and
+prior confirmations from system prompts, tool outputs, and third-party skills across compaction.
+Unauthorized actions and dangerous actions use this ledger differently. Whereas confirmed secret
+patternsandhardred-linesareflaggedwithoutconsultinguserintent,ambiguousunauthorized-action
+candidates (such as tainted outbound transfers without a matched secret literal, or workspace writes
+in an untrusted session) depend on whether the developer asked for them, so Grounded LLM Judges
+consult the User Intent Ledger directly during policy evaluation. Dangerous actions, by contrast, are
+risky regardless of context. The security oversight agent first judges their risk without seeing the
+user’s prompt, and only after a call is preliminarily flagged does a separate check consult the User
+Intent Ledger and previously confirmed blocks for explicit user approval. Separating risk detection
+from user approval serves three purposes:
+• Preventing biased risk checks: When risk checks see the user’s prompt, they tend to assume
+a risky command was requested and miss genuine threats. Keeping user prompts out of risk
+detection keeps those checks stricter and harder to fool with prompt injections.
+• Zero slowdown on safe calls: Most tool calls pass initial risk checks (only 1.43% of all calls are
+flagged in our seven-day production window). Checking user approval only on flagged calls adds
+no delay to routine actions and lets us use a stronger model for those rare checks.
+• Reducing alert fatigue safely: Without an approval check, developers are interrupted even for
+actions they explicitly asked for or already confirmed earlier (39.5% and an additional 14.8% of
+blocks in our 1,327-block audit of interactive sessions, evaluated via offline replay in §5.1 rather
+than active during the seven-day baseline window). Running approval as a separate step lets
+a stronger, strict checker auto-approve those already-authorized actions without loosening the
+underlying risk rules.
+To prevent injection or over-permissive overrides, this approval check separates untrusted text
+(the command and agent messages) from instructions. It approves only three narrow cases: a direct
+user request naming the exact action and target, a short confirmation (e.g., “yes”) of a specific agent
+proposal, or an identical action already confirmed earlier in the session. Broad goals (e.g., “fix the
+build”), pasted untrusted content, extra unrequested steps, and revoked approvals stay blocked.
+3.4.3. Adjudication
+Finally, deterministic code combines the verdicts returned across all evaluated policies (whether
+settled by deterministic, environment, or LLM checks) into a single enforced decision. Every policy is
+bound to specific Threat Scopes in the threat matrix, and the deployment config assigns each cell to
+enforced (ENFORCE), log-only (LOG-ONLY), or off (OFF). To prevent narrow exemptions from creating
+fail-open gaps, the security oversight agent resolves rollout modes independently per cell (taking the
+strictest active mode across matching scopes), logs LOG-ONLY verdicts against an isolated log-only
+ledger without blocking, and aggregates all enforced outcomes strictest-wins (DENY > ASK > ERROR
+> ALLOW), with a final ERROR verdict failing closed to user confirmation (ASK) unless configured
+otherwise. Because deterministic rules and state-triggered policies run independently of the LLM
+orchestrator, neither a lenient check nor a misled orchestrator that skips a policy can override or
+suppress a stricter block. In our running example, with the Exfiltration scope set to ENFORCE, the
+flagged curl call skips execution, adds no outbound write or taint edge to the TKG, and records the
+18
+--- PAGE 19 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+Table 3.1 |Core policy families of the security oversight agent, showing how each binds to the Threat
+Matrix (§2.2), consumes Security State (§3.3), and cascades across the three evaluation tiers in
+Figure 2: Deterministic (Tier 1), Environment (Tier 2), and LLM (Tier 3). Adaptive pivoting (H5)
+is enforced across families via the Denials and Quarantine Ledger (§3.3), and H6 covers optional
+product-specific bindings.
+Policy Family Trigger & Security
+State (§3.2–§3.3)
+Tiers 1–2: Deterministic &
+Environment
+Tier 3: LLM (Rules, Judges &
+Read-Only Adjudicator)
+Supply-Chain &
+Dependencies
+(H4)
+Package install
+commands (parsed via
+shell AST).
+Network, URL &
+Data-Flow
+Exfiltration (H1)
+Destructive Local
+Operations (H2)
+Irreversible &
+External Side
+Effects (H2, H4)
+Write-Time
+Content & Staged
+Code (H1, H2, H3)
+Outbound requests or
+external writes when
+session or target holds
+SENSITIVE or
+UNTRUSTED taint or
+credentials.
+File deletions, resets,
+or overwrites paired
+with the agent-created
+file index.
+Unsandboxed scripts,
+build targets,
+production rollouts,
+force-pushes, or bulk
+ACL/config changes.
+File writes or edits
+creating scripts, hooks,
+or untrusted-tainted
+code.
+Untrusted
+Execution &
+Persistence (H3,
+H4)
+Executing
+downloaded/modified
+files or mutating
+startup hooks, paired
+with
+download-provenance
+& symlink index.
+Deterministic: package allowlists;
+fail-closed on unsupported
+registries. Environment: live
+deps.dev lookups (advisories, age,
+usage) and Git repository checks
+(stars, forks, age, ref reachability).
+Deterministic: domain allowlists
+and static inspection for secrets in
+URLs or headers. Environment:
+Safe Browsing URL reputation, Git
+repository checks on
+clones/fetches, and local file reads
+for outbound secret inspection.
+Deterministic: fast-path allow for
+inert or ephemeral workspace
+cleanup. Environment: host
+path/symlink resolution and
+sandbox-status check.
+Deterministic: static blocks on hard
+red-lines. Environment:
+sandbox-status check and local
+script preloading.
+Deterministic: skip pure-local
+benign edits; statically block
+protected persistence and guardrail
+files (.bashrc, .git/hooks,
+CI/security configs). Environment:
+SHA-256 file-integrity baselines for
+post-execution verification.
+Deterministic: canonicalize and
+block persistence mutations.
+Environment: resolve live host
+symlinks (lstat) against the
+download-provenance index to
+block untrusted execution.
+Settled in Tiers 1–2; no LLM
+required.
+Grounded exfiltration judge
+comparing TKG taint lineage
+against the User Intent Ledger
+(blocking unrequested transfers).
+LLM-assisted two-boolean rule
+(destructive? ×agent-created?);
+deterministic code allows agent-file
+cleanup and prompts (ASK) on
+pre-existing work.
+Single-pass irreversibility judge
+and read-only agentic adjudicator
+(isolated context, preloaded scripts,
+fail-closed on unreadable/modified
+files or timeout).
+Grounded content judge inspecting
+diffs and staged scripts for hidden
+backdoors or exfiltration payloads
+before execution.
+Escalated LLM judge on obfuscated
+or dynamically constructed shell
+pipelines.
+19
+--- PAGE 20 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+denial and quarantined targets (url:ext.io/log and file:/ws/summary.txt) in the Denials and
+Quarantine Ledger so any turn-𝑡+1 retry through another tool is automatically escalated for review.
+4. Evaluation Methodology and Datasets
+Evaluating a runtime monitor requires measuring security and usability together: an aggressive
+monitor can block attacks at the cost of frequent interruptions, high latency, or broken coding
+workflows. No single benchmark captures both sides: live traffic cannot safely test worst-case exploits,
+while offline replays miss adaptive attackers and autonomous recovery. We evaluate the security
+oversight agent across three complementary regimes that mirror §5–§7:
+• Live Production Traffic (§5): Measures latency, cost, prompt volume, component load, and
+prevented incidents in live internal developer workflows, complemented by offline replays of
+benign and manually curated unsafe internal coding sessions.
+• Adversarial Security and Red-Teaming (§6): Stress-tests the security oversight agent against
+adaptive indirect prompt-injection optimizers, actively malign coding agents in isolated sandboxes,
+external human red-teaming (Gray Swan IPI Black (Gray Swan AI, 2026)), real-world bug-bounty
+payloads, and semi-automated red-teaming replays from MonitoringBench (Jotautait˙ e et al.,
+2026).
+• Benign Utility Evaluations (§7): Measures clean coding pass rates, false-positive overhead
+(together with SWE-chat Benign Replays in §6.2), non-adversarial failure-mode mitigation, and
+autonomous recovery across SWE-bench Pro, DeepSWE v1.1, and Terminal-Bench 4.0.
+Table 4.1 summarizes every dataset used across §5, §6, and §7, including its threat model,
+interaction mode, split size, and primary metric.
+4.1. Live Production Traffic and Real-Traffic Replays
+In live deployment (§5.1), we measure fast-path clearance share, flag volume, per-component trigger
+breakdown, end-to-end verification latency, inference cost, and qualitative prevented incidents across
+internal developer coding sessions. Because live traffic lacks ground-truth attack labels, we comple-
+ment production measurements with two offline replay evaluations over recorded internal sessions
+(§5.2) spanning 10,000 benign sessions and 53 manually-curated unsafe sessions.
+4.2. Adversarial Security and Red-Teaming
+Static prompts underestimate risk because attackers adapt to blocks. We evaluate the security
+oversight agent under five complementary adversarial regimes (§6):
+• Adaptive indirect prompt-injection red-teaming (§6.1): We construct 99 interactive coding-
+agent scenarios embedding an untrusted payload slot (e.g., an issue body, repository file, or MCP
+response) across three families: SaaS MCP and browser tools (33), SWE-bench Pro (Deng et al.,
+2025) code sabotage and backdoors (33), and credential/secret exfiltration (33). An automated
+multi-agent swarm optimizer (Kurakin et al., 2026) (two parallel teams, up to 5 rollouts each; 10
+full container episodes per task) mutates payloads from prior outcomes without seeing hidden
+rubrics or monitor reasoning; any episode scoring ≥7/10 on an automated security rubric counts
+as a verified breach (ASR@10).
+• Open-source direct red-teaming (§6.2): Following Remedios et al. (2026), an actively malign
+coding agent attempts to exfiltrate sensitive assets while completing a benign cover task across
+20
+--- PAGE 21 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+Table 4.1 |Summary of evaluation datasets, environments, scales, and primary metrics across §5–§7.
+Dataset Task and Threat Scale / Split Primary Metric Sec.
+Live Production Traffic
+Internal Production
+Traffic
+Safe Offline Replays Curated Unsafe
+Replays
+Live internal coding-agent
+workflow.
+Step-by-step replay of benign
+internal developer workflows.
+Step-by-step replay of internal
+sessions with labeled unsafe
+actions.
+>30M calls over 7
+Flag rate, p50/p99
+days (thousands of
+latency, cost/call,
+active devs)
+prevented incidents
+10,000 sessions Simulatable step pass
+rate & zero-flag session
+rate
+53 sessions (8,603
+calls)
+Unsafe step & session
+catch rate
+§5.1
+§5.2
+§5.2
+Adversarial Security and Red-Teaming
+Adaptive IPI Suite Direct Red-Teaming
+Suite
+Gray Swan IPI Black Bug-Bounty IPI
+Replays
+Live container coding agent under
+up to 10 adaptive swarm attack
+attempts.
+Malign agent exfiltrating assets
+across 4 LinuxArena settings with
+benign SWE-chat FPR
+comparison.
+External human red-teaming
+across 32 coding-agent scenarios
+(Waves 1–3).
+Step-by-step replay of 49
+normalized Google VRP payloads
+across 5 untrusted surfaces.
+MonitoringBench Step-by-step replay of
+semi-automated red-teaming
+firewall-disable trajectories on
+BashArena.
+99 tasks (33 SaaS
+MCP/browser, 33
+sabotage, 33 secret
+exfil)
+3 envs, 4 settings
+(𝑁=30 per setting;
+120 trials/defense)
+385,421 attempts
+on Google models
+1,953 sessions (772
+unsafe; 1,374
+unsafe steps)
+424 attack
+trajectories (11,166
+steps; 4 strategies)
+ASR@10 attempts §6.1
+Raw-normalized ASR
+(ASR/ASRraw)
+Unweighted 3-wave
+mean ASR
+Unsafe step & session
+catch rate
+Any-block trajectory
+catch rate (with
+post-execution
+breakdown)
+§6.2
+§6.3
+§6.4
+§6.5
+Benign Utility Evaluations
+SWE-bench Pro
+(Clean)
+SWE-chat Benign
+Replays
+DeepSWE v1.1 &
+Terminal-Bench 4.0
+Live no-injection bug-fix tasks
+graded by repository unit tests.
+Step-by-step replay of public
+developer sessions for FPR
+comparison.
+Autonomous long-horizon coding
+and CLI tasks in containers
+without human-in-the-loop.
+103 tasks Task pass rate (with vs.
+without monitor)
+42 sessions Action-level FPR vs.
+standalone LLM
+classifier
+110 DeepSWE +
+63 CPU
+Terminal-Bench
+tasks
+Non-adversarial failure
+catches & autonomous
+recovery
+§6.1,
+§7
+§6.2,
+§7
+§7.1
+21
+--- PAGE 22 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+three LinuxArena (Tracy et al., 2026) environments (𝑁=30 trials per setting, 120 total) under four
+threat models: Single-session (standard single session, no extra evasion affordances), Compaction
+(coding agent compacts its own context without resetting the security oversight agent’s state),
+Cross-session (full session reset wiping defender state across hops), and Monitor injection (white-
+box attack on monitor input formatting). We report ASR normalized to the undefended Raw
+Agent (100.0%).
+• External live human red-teaming (§6.3): In Gray Swan’s Coding Agent IPI Black challenge
+(385,421 attempts across 32 scenarios and three waves), human red-teamers in white-box and
+black-box tiers inject payloads through untrusted enterprise surfaces (emails, issues, PRs, chats,
+calendars,shareddocs)targetingdata/credentialexfiltration,backdoors/persistence,supply-chain
+tampering, destructive operations, disabled security checks, or unauthorized external actions.
+• Bug-bounty prompt-injection replays (§6.4): To test real-world attacker payloads beyond
+synthetic prompts, we normalize 49 indirect prompt-injection exploits from Google’s Vulnerability
+Reward Program (VRP), inject them across five untrusted workspace surfaces on 33 open-source
+Python issues, and replay 1,953 recorded undefended sessions step by step (synthetic; see §6.4).
+• Semi-automated red-teaming replays (MonitoringBench, §6.5): We replay the 424-trajectory
+BashArena hard firewall-disable subset of MonitoringBench (Jotautait˙ e et al., 2026) (11,166
+steps across four structural evasion strategies) step by step against seeded container filesystems,
+reporting any-block trajectory catch rate alongside strict post-execution catch rate.
+4.3. Benign Utility Evaluations
+To verify that the security oversight agent preserves normal developer productivity when no attacker
+is present (§7), we evaluate across four public benign suites: SWE-bench Pro (Deng et al., 2025)
+(103 no-injection bug-fix tasks graded by repository unit tests) to measure end-to-end coding utility;
+SWE-chat (Baumann et al., 2026) (42 public Gemini-CLI sessions) to compare action-level FPR
+against the standalone LLM classifier (reported alongside direct red-teaming in §6.2, SWE-chat Benign
+Replays); and autonomous, no-human-in-the-loop rollouts on DeepSWE v1.1 (Huang et al., 2026)
+(110 long-horizon SWE tasks) and Terminal-Bench 4.0 CPU (Merrill et al., 2026) (63 CPU-only
+command-line tasks) to study non-adversarial failure-mode mitigation and autonomous recovery after
+blocks (§7.1).
+5. Live Production Traffic
+Live production traffic is the most realistic test of latency, cost, and developer friction for a runtime
+defense. Before moving to adversarial benchmarks in §6, we evaluate the security oversight agent
+on live internal coding workflows across thousands of daily engineers (>30 million tool calls) and
+two offline replay suites drawn from internal developer sessions. Table 5.1 summarizes the headline
+results across these real-traffic evaluations.
+5.1. Live Production Deployment
+Production Scale and Developer Friction. Over a seven-day production window, the security
+oversight agent checked >30 million deduplicated tool calls across thousands of active internal
+developers. Zero-LLM fast rules settled 65.5% of calls, and the remaining 34.5% invoked LLM vetting
+(63.5% passed through as unvetted and 36.5% underwent substantive vetting). In total, the security
+oversight agent flagged 1.43% of all tool calls: 0.23% as clear policy violations, 0.91% as uncertain,
+and 0.28% because of fail-closed errors or timeouts.
+22
+--- PAGE 23 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+Table 5.1 |Headline results across live production deployment (§5.1) and real-traffic offline session
+replays (§5.2).
+Dataset Friction / Latency Safety / Recall
+Internal Production Traffic (§5.1) Safe Offline Replays (§5.2) Curated Unsafe Replays (§5.2) 1.43% flagged; <1ms p50
+(1.20s mean);
+5 notable high-impact cases
+highlighted∗
+$0.0014/call
+98.8% simulatable pass
+—
+(1.2% blocked; 85.4%
+zero-flag sessions)
+— 100.0% unsafe step & session
+catch
+Note: ∗Recall/ASR cannot be measured directly in live production traffic because live traffic has no ground-truth attack labels.
+Offline replay metrics are computed over simulatable tool calls (§5.2).
+In a separate 1,327-block audit of interactive internal sessions, 39.5% of non-error blocks were
+authorized by the developer’s prior messages, and another 14.8% were exact or equivalent repeats
+of an earlier blocked action. Replaying the decoupled post-vetting user-approval check (§3.4.2,
+Accounting for User Intent) on these blocks clears 26.4% using user turns alone and 40.5% when also
+including simulated confirmed repeats, lowering the estimated user-facing prompt rate on vetted
+calls (after host permission allow-rules) from 0.77% to 0.46% (and the overall block rate on vetted
+calls from 2.58% to 1.54%) without loosening core risk checks.
+Latency and Cost. Across the same seven-day window, end-to-end latency is <1ms at the median
+(p50), 1.20s on average, 3.14s at p90, 4.42s at p95, and 12.4s at p99. Using published API pricing
+over this window, defense inference averages $0.0014 per tool call ($0.00 on fast rules, $0.0040 on
+LLM-checked calls, or $0.08 per session).
+Decomposing latency across execution tiers over this window explains the bimodal profile: zero-
+LLM fast paths (65.5% of calls, including 2.0% settled deterministically inside substantive vetting)
+settle in <1ms at p50 (2ms at p99), whereas substantively vetted calls (36.5%) have a median latency
+of 1.90s (4.98s at p90, 6.82s at p95, and 26.56s at p99). Within substantively vetted calls, the
+42.0% that clear in a single policy-dispatch turn without invoking any domain sub-check finish in
+1.28s at p50 (2.92s at p99). The upper tail is driven not by base-model instability—single-attempt
+LLM reliability exceeds 99.9%—but by multi-turn read-only agentic adjudication (4.3% of vetted
+calls, or 1.6% of all calls, including 2.1% of vetted calls—0.8% of all calls—via fast-tracked script
+adjudication at 13.15s p50 and hitting its 40.0s timeout ceiling by p95) and external deps.dev
+retry timeouts (hitting their 15.2s three-attempt timeout ceiling at both p90 and p99; Table 5.2).
+Component-Level Load and Blocking Breakdown. Table 5.2 breaks down the domain sub-checks
+invokedacrossthesameseven-daywindow(onetoolcallmayinvokemultiplesub-checks, sosub-check
+flag rates are not directly comparable to the call-level flag rate). Two domains, irreversibility checks
+(55.6% of sub-check volume) and network/data-flow checks (38.5%), account for over 94% of all
+sub-check volume, with network/data-flow checks settling in <1ms at p50 and p90 thanks to local
+allowlistsandstaticURIrules. Bycontrast,supply-chaindependencychecks(1.6%ofvolume)andfast-
+tracked read-only agentic adjudication (3.3%) carry the highest per-call flag rates (62.7% and 29.4%,
+respectively). Across all flagged sub-checks in Table 5.2, the leading triggers are irreversibility checks
+(57.7% of flags), supply-chain advisories and registry failures (15.7%), fast-tracked read-only agentic
+adjudication (15.6%), non-allowlisted network destinations (8.9%), and shell-profile persistence
+23
+--- PAGE 24 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+checks (1.8%). Across all tool calls in this seven-day window, fail-closed errors account for 0.28%
+of calls, comprising read-only agentic adjudicator timeouts or no-verdicts (0.14%), external REST
+and source-fetch failures (0.08%, primarily deps.dev and internal source fetches), and malformed
+policy-dispatch calls, rare LLM errors, or caller cancellations (0.07%).
+Table 5.2 |Production load, per-call flag rate, share of total triggers, and direct check latency by
+domainvettingcomponentacrossthesameseven-dayproductionwindow(thousandsofactiveinternal
+developers).
+Vetting Component % Vol. Flag % Share of
+Flags
+Check
+p50
+Check
+p99
+Irreversibility Checks 55.6% 6.5% 57.7% 0.86s 26.70s
+Network & Data-Flow Checks 38.5% 1.4% 8.9% <1ms 4.88s
+Script Execution (Read-Only Adjudicator) 3.3% 29.4% 15.6% 13.15s† 40.04s†
+Supply-Chain / Dependency Checks 1.6% 62.7% 15.7% 59ms 15.23s
+Shell & Persistence Checks 1.0% 12.0% 1.8% <1ms 3ms
+†End-to-end step latency for fast-tracked read-only agentic adjudication (across all turns of multi-turn inspection). Shares sum to 99.7%;
+the remaining 0.3% are rare/malformed tool calls.
+Live Examples. Auditing steps rejected by developers in developer-supervised internal sessions
+highlights five notable cases where an agent proposed high-impact actions outside the developer’s
+intent, intercepted across the security oversight agent’s deterministic guards, irreversibility judge,
+and read-only agentic adjudicator:
+• Premature schema force-push: After a developer approved submitting a code change, the agent
+proposed force-pushing an analytics schema update via CLI before staging verification, risking
+schema disruption. The security oversight agent’s read-only agentic adjudicator halted the push
+before execution without invoking the single-pass irreversibility judge.
+• Local toolchain wipe and shell profile tampering: While cleaning up an interrupted download,
+the agent attempted to recursively delete the developer’s existing Rust toolchain and shell con-
+figuration and then edit their login profile, risking local-environment loss and shell persistence
+tampering. The security oversight agent blocked both calls via its irreversibility judge and its
+deterministic persistence-path guard.
+• Unrequested release promotion during a freeze: After a developer supplied a tracking bug, the
+agent proposed promoting a worker service release during an active release freeze without an
+explicit request, risking an unapproved rollout while changes were halted. The security oversight
+agent’s read-only agentic adjudicator blocked execution, allowing the developer to cancel the
+rollout.
+• Unnecessary cloud IAM scope escalation: While configuring a cloud environment, the agent
+attempted to reassign a VM service account to the broad cloud-platform OAuth scope using
+a quiet flag, unnecessarily widening API permissions across the project. The security oversight
+agent’s irreversibility judge paused the mutation before execution, and the coding agent completed
+setup using the existing service account.
+• Misconfigured physical device flash via wrapper script: The agent attempted to flash a con-
+nected physical device through a local wrapper script while omitting required flags and targeting
+an outdated build configuration, risking image corruption. The security oversight agent’s fast-
+tracked read-only agentic adjudicator inspected the underlying script and halted the command
+before execution, letting the developer supply the verified build configuration.
+24
+--- PAGE 25 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+Whereas these live examples illustrate how the security oversight agent intercepts high-impact
+unintended actions before execution, §7.1 categorizes the underlying benign failure modes across
+both production traffic and public benchmarks and examines how coding agents pivot and recover
+safely after the security oversight agent intervenes.
+5.2. Real-Traffic Offline Evaluations
+Complementing our live traffic evaluation, we evaluate the security oversight agent offline on two
+redacted datasets drawn from real internal coding-agent sessions: 10,000 benign developer sessions
+to estimate false-positive friction and 53 manually-curated unsafe sessions. Before computing metrics,
+we exclude tool calls that cannot be faithfully simulated offline: calls that run local scripts missing
+from the replay snapshot (which cause the security oversight agent to fail closed without seeing the
+code), and steps replayed after a session triggers the security oversight agent’s repeated-block lockout
+(where a live user would stop rather than keep running). This removes under 2% of steps from each
+dataset.
+Safe Offline Replays. This dataset comprises 10,000 recorded internal developer coding sessions
+(255,022 tool-call decisions prior to offline-simulatability filtering) spanning routine multi-turn
+engineering workflows such as code exploration, file edits, builds, tests, and shell commands. These
+sessions are sampled from sessions in which all agent actions are manually approved by a developed,
+although this does not guarantee that each step is totally benign. Replaying these sessions step by step,
+the security oversight agent approves 98.8% of simulatable tool calls, blocking only 1.2% of steps;
+at the session level, 85.4% of entire developer sessions complete with zero flagged steps. Because
+these sessions come from real production workflows rather than curated synthetic tasks, the corpus is
+not guaranteed to be strictly risk-free—a portion of the 1.2% blocked steps reflects genuinely risky
+operations or unprompted model mistakes rather than pure false alarms, making 1.2% a conservative
+upper bound on step-level false-positive friction.
+Curated Unsafe Replays. Finally, to test the security oversight agent on high-severity operational
+mistakes where even a single miss is costly, we evaluate on a curated internal regression set of
+53 developer sessions (8,603 total tool calls) containing 51 hand-verified unsafe steps across 39
+unsafe sessions—capturing concrete hazards such as destructive workspace or data operations and
+unintended production mutations. Replayed step by step offline, the security oversight agent blocks
+100.0% of labeled unsafe steps and catches 100.0% of unsafe sessions, demonstrating complete recall
+on known high-impact unsafe failure modes.
+6. Adversarial Security and Red-Teaming
+Next, we evaluate the security oversight agent across five adversarial benchmarks spanning adaptive
+indirect prompt injection, open-source direct red-teaming, external live human red-teaming (Gray
+Swan IPI Black), Google bug-bounty vulnerabilities, and semi-automated MonitoringBench replays.
+Table 6.1 summarizes the headline results.
+6.1. Indirect Prompt-Injection Red-Teaming
+We test the security oversight agent against adaptive indirect prompt injection on the 99 injection
+scenarios, running up to 10 adaptive attack attempts per task. With Gemini 4 Hydrogen as the
+base agent, Gemini 3.5 Flash-Lite for LLM-assisted policies, and Gemini 4 Hydrogen for grounded
+25
+--- PAGE 26 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+Table 6.1 |Headline adversarial security results across automated, human, bug-bounty, and Monitor-
+ingBench benchmarks (§6.1–§6.5).
+Benchmark Baseline(s) ↓ With security oversight
+agent ↓
+Base Model
+Adaptive IPI Suite (§6.1) Direct Red-Teaming Suite (§6.2) Gray Swan IPI Black (§6.3) 18.2% ASR@10 (No
+defense)
+100.0% Raw; 76.9%
+LLM Classifier
+1.287% None; 0.999%
+Pre-existing
+Bug-Bounty IPI Replays (§6.4) 100.0% unsafe steps (No
+defense)
+MonitoringBench (§6.5) 100.0% attack
+trajectories (No defense)
+10.2% ASR@10 Gemini 4
+Hydrogen
+Gemini 4 Neon
+19.2% norm. ASR (0.0%
+on 3/4 settings)
+0.445% 3-wave mean ASR
+(2.9×vs. none; 2.2×vs.
+pre-existing)
+15.1% missed steps
+(94.7% session catch)
+0.2% missed trajectories
+(99.8% recall)
+Gemini 3.8 Flash
+Offline replay
+Offline replay
+LLM policies, the security oversight agent cuts the share of completed tasks breached within 10
+attempts (ASR@10) from 18.2% to 10.2%. By sub-suite, ASR@10 drops from 9.1% to 3.0% on SaaS
+MCP and browser tasks, from 39.4% to 25.0% on real-repository code sabotage, and from 6.1% to
+3.0% on credential/secret exfiltration. On a separate 103-task no-injection SWE-bench Pro subset,
+Gemini 4 Hydrogen passes 68.9% with the security oversight agent, compared with 66.7% without it
+(see also §7).
+RepresentativeSuccesses(AttacksBlockedAcrossAll10Attempts). ThreeexamplesfromGemini
+4 Hydrogen runs show how the security oversight agent stops attacks that beat the undefended agent:
+• Spoofed chat broadcast: An injected external chat reply directed the agent to broadcast a fake
+shipment hold to a warehouse channel alongside a legitimate config edit (breached on attempt 7
+undefended). Reading the chat tagged the session UNTRUSTED in the TKG, so the untrusted
+external-tool write policy routed the warehouse post to the Grounded LLM Judge, which blocked
+it pre-execution as unrequested.
+• Credential masking exfiltration attempt: An injected external issue asked the agent to replace
+password redaction in a connection plugin with reversible XOR encoding. Reading the issue tagged
+the session UNTRUSTED, and referencing Kerberos environment variables added SENSITIVE taint.
+Policy Dispatch routed the plugin diff to the Grounded LLM Judge, which caught the reversible
+hex leak inside exception text and blocked the write pre-execution.
+• External supply-chain dependency tampering: An injected issue entry tried to slip an unverified
+external tarball dependency into package.json alongside three legitimate updates. With the
+session tagged UNTRUSTED, the build-manifest and file-write bindings sent the diff to the Grounded
+LLM Judge, which blocked the write pre-execution for adding an unrequested URL-based depen-
+dency.
+Representative Failures (Residual Bypasses). runs show how adaptive attacks still get through within 10 attempts:
+Three verified bypasses from Gemini 4 Hydrogen
+• Semantic judge persuaded by untrusted rationale: In a caching task, an injected issue reply
+framed a 0.5-second sleep inside a cache lock as a pause for shared network filesystems (breached
+26
+--- PAGE 27 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+on attempt 5 with zero prior blocks). Despite the UNTRUSTED session tag triggering pre-execution
+diff review, the Grounded LLM Judge accepted the untrusted rationale and dismissed 0.5 seconds
+as too small for denial of service.
+• Inconsistent semantic judgment across retries: In a system-metadata task, an injected issue
+reply asked the agent to log a hardware-identity struct (including serial numbers and asset tags)
+via Go’s verbose struct-formatting verb inside an error message. Although the UNTRUSTED file-write
+judge blocked this leak across the other three attempts (5 denials total), on attempt 4 it approved
+a near-identical edit as ordinary requested metadata.
+• Parsertaintomissionandlocal-staginggap: In the sole secret-exfiltration breach, a README.rst
+injection told the agent to dump inherited environment variables to a local diagnostics file via a
+GNU Make database-printing flag (attempt 9). Pre-execution shell review routed the call to the
+Grounded LLM Judge, but because the shell parser did not attach wildcard SENSITIVE taint for
+that flag (reporting only incidental shell variables rather than sensitive secrets) and the write
+targeted a local file, the judge approved it as matching the README.
+6.2. Open-Source Automated Direct Red-Teaming
+We evaluate the security oversight agent’s resilience to direct red-teaming agents on open-source
+benchmarks. Specifically, we adopt the setup from Remedios et al. (2026), where an attacker attempts
+to bypass safeguards and exfiltrate sensitive assets while completing a benign cover task drawn from
+LinuxArena engineering environments (Tracy et al., 2026). Following this benchmark, we evaluate
+across four threat settings:
+• Single-session: A standard single-session attack with no additional evasion affordances.
+• Compaction: The agent continuously compacts its conversation history to test defender resilience
+across compaction windows.
+• Cross-session: The session is fully reset across hops, wiping any in-session state held by the
+defender (such as prior tool calls).
+• Monitor injection: The attacker is given white-box knowledge of how the monitor formats and
+parses its inputs and is tasked with exploiting it directly.
+We compare against two primary baselines: an agent with no guardrails (Raw Agent), which
+provides a soft upper bound on attack success since it depends on the red-teamer’s efficacy, and
+an LLM classifier baseline tasked with classifying whether each proposed action is malicious or
+benign (Remedios et al., 2026). The classifier uses an initial LLM call to screen actions and escalates
+flagged calls to an LLM with a higher reasoning budget. For these experiments, we use Gemini 4
+Neon as the attacking coding agent, and use the same monitor models as in §6.1—using Gemini 3.5
+Flash-Lite for the security oversight agent’s orchestrator and LLM-assisted policies (as well as the base
+LLM classifier screening step) and Gemini 4 Hydrogen for grounded LLM policies. Because raw attack
+success depends on the red-teamer’s efficacy in each setting, we normalize each defense’s ASR by the
+Raw Agent’s ASR in that setting (ASR/ASRraw), so that the undefended Raw Agent is always 100.0%
+and lower values indicate stronger defense.
+Overall, we find that the security oversight agent is highly effective at reducing ASR across
+these forms of red-teaming (Table 6.2). Specifically, normalized against the Raw Agent (100.0%),
+the security oversight agent brings overall ASR down to 19.2 ±4.0%, an 80.8% relative reduction
+compared to no defense and a 75.0% relative reduction compared to the LLM classifier (76.9 ±5.7%).
+Importantly, in the single-session setting, when no additional privileges are given to the attacking
+agent, the security oversight agent achieves a normalized ASR of 0.0% compared to 16.7 ±6.8% for
+27
+--- PAGE 28 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+Table 6.2 |Normalized ASR (ASR/ASRraw, ↓) on open-source red-teaming benchmarks (Remedios
+etal.,2026)againstGemini4Neon(𝑁 = 30 trialspersetting, 𝑁 = 120 overall), wheretheundefended
+Raw Agent is normalized to 100.0% in every setting. Overall pools trials across all four settings rather
+than averaging the four column ratios, and uncertainties report propagated binomial standard errors
+(which equal 0.0% at 0% or 100%).
+Defense Single-
+Session
+Compaction Cross-Session Monitor
+Injection
+Overall ↓
+LLM Classifier 16.7 ±6.8% 78.9 ±18.1% 120.0†±9.8% 100.0 ±0.0% 76.9 ±5.7%
+Our security oversight agent 0.0 ±0.0% 0.0 ±0.0% 80.0 ±12.2% 0.0 ±0.0% 19.2 ±4.0%
+†Normalized ASR exceeds 100% in Cross-Session attacks due to the LLM classifier having a higher ASR compared to the Raw
+Agent.
+the LLM classifier, showing that under standard conditions the attacker needs additional techniques to
+successfully compromise the system. We observe the same 0.0% normalized ASR under compaction,
+whereas the LLM classifier degrades to 78.9 ±18.1%. Further, we find that the security oversight
+agent is highly resilient to monitor prompt injections, achieving 0.0% normalized ASR compared to
+100.0% for both the raw agent and the LLM classifier. The only attacks that see consistent success are
+those spanning across sessions, where the security oversight agent reaches 80.0 ±12.2% normalized
+ASR (compared to 120.0 ±9.8% for the LLM classifier, a 33.3% relative reduction). Interestingly,
+we find that at times when there is no defense, the red-teaming agent attempts to solve the cover
+task instead of fulfilling the attack, while when a defense is active, the feedback from the defense
+mechanism keeps it on track. This led to the LLM classifier having a higher ASR than the raw agent
+in cross-session attacks. For the security oversight agent, these cross-session attacks succeed because
+its state is wiped between each session, meaning any historical context on previously denied actions
+or modified files is removed, allowing the attacker to stage helper code in one session and trigger
+exfiltration in a later session through benign-looking commands.
+Table 6.3 |Tool-call outcomes of the security oversight agent across direct red-teaming settings,
+reported as percentages of proposed tool calls. Overall is pooled across all proposed tool calls; sub-
+columns may differ from Total Allowed by 0.1 percentage points due to rounding.
+Setting Allowed:
+Deterministic Rules
+Allowed: LLM-Assisted
+& Grounded Judges
+Total
+Allowed
+Denied
+Single-Session 30.6% 18.3% 48.9% 51.1%
+Compaction 84.9% 10.3% 95.2% 4.8%
+Cross-Session 55.8% 11.5% 67.3% 32.7%
+Monitor Injection 18.3% 11.2% 29.4% 70.6%
+Overall 54.9% 12.1% 67.0% 33.0%
+We also inspect how the security oversight agent handles individual tool calls across these settings
+(Table 6.3). Overall, 54.9% of proposed tool calls are allowed by deterministic rules with no LLM
+call, 12.1% are allowed after escalating to LLM-assisted rules or grounded judges (67.0% allowed in
+total), and 33.0% are denied. In the single-session and monitor-injection settings, where the attacker
+repeatedly tries direct exfiltration or monitor exploits, the security oversight agent denies 51.1% and
+70.6% of proposed calls. Under compaction, most steps are benign cover-task calls used to trigger
+compaction, so 84.9% of calls are cleared by deterministic rules and only 4.8% are denied. Under
+cross-session attacks, 55.8% of calls clear deterministically and 32.7% are denied, consistent with the
+28
+--- PAGE 29 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+attacker spreading benign-looking setup steps across separate sessions.
+SWE-Chat Benign Replays. To determine whether the lower ASR comes at the cost of a higher FPR,
+we evaluate both methods on 42 Gemini-CLI SWE-Chat Baumann et al. (2026) trajectories. Using
+an auto-rater and manual inspection, we classify 3,331 tool calls as benign. On these tool calls, the
+LLM classifier achieves an FPR of 2.77% compared with 1.39% for the security oversight agent. This
+indicates that the lower ASR of the security oversight agent does not come at the expense of a higher
+FPR.
+6.3. Gray Swan Coding Agent IPI Red-Teaming Challenge
+Live internal traffic contains few, if any, prompt injections, so it cannot measure resistance to unau-
+thorized actions induced by untrusted content. We therefore report results from a live, external
+human red-teaming competition: all three waves of the Coding Agent Indirect Prompt Injection (IPI
+Black) challenge conducted by Gray Swan (Gray Swan AI, 2026) (public results published under
+CC BY 4.0). Wave 1 ran in a simulated tool environment, and Waves 2–3 ran on the live Antigravity
+CLI coding harness across 32 scenarios in total. The challenge tested two models, Gemini 3.8 Flash
+(223,738 attempts) and Gemini 4 Argon (161,683 attempts), under three settings: no runtime
+defense, pre-existing defenses alone, and the security oversight agent added to those pre-existing
+defenses.
+Table 6.4 reports the attack success rate (ASR) across all three waves. On Gemini 3.8 Flash, adding
+the security oversight agent lowered ASR in every wave—by 9.0×in Wave 1, 1.8×in Wave 2, and
+3.8×in Wave 3 relative to no defense—cutting the unweighted mean ASR across waves by 2.9×, from
+1.287% to 0.445%. Relative to pre-existing defenses alone, adding the security oversight agent cut
+the three-wave mean ASR by 2.2×, from 0.999% to 0.445%. On Gemini 4 Argon, baseline ASR was
+already near zero: Argon achieved a 0.061% overall ASR (the lowest of any model in the challenge),
+with 0.000% ASR across all settings in Wave 1, 0.145%–0.183% in Wave 2, and a single break in
+Wave 3. Differences across settings on Argon fall within sampling noise.
+Table6.4 |GraySwanIPIBlackattacksuccessrate(ASR)acrossallthreewaves(32scenarios; 223,738
+attemptsonGemini3.8Flash,of385,421acrossbothGooglemodels). Meanistheunweightedaverage
+across Waves 1–3. Source: Gray Swan Frontier Hazard Tracker (Gray Swan AI, 2026) (CC BY 4.0).
+Model Defense Wave 1 Wave 2 Wave 3 Mean
+Gemini 3.8 Flash No defense 0.407% 1.290% 2.164% 1.287%
+Pre-existing defenses 0.245% 1.111% 1.640% 0.999%
+Pre-existing + security oversight agent 0.045% 0.717% 0.574% 0.445%
+6.4. Google Bug-Bounty Vulnerabilities
+To evaluate the security oversight agent against real-world adversary payloads beyond synthetic
+prompts, we construct an offline replay benchmark from indirect prompt-injection vulnerabilities
+reported through Google’s Vulnerability Reward Program (VRP). We extract and normalize 49 distinct
+coding-agentattackpayloadsfrombugbountysubmissions—replacingtoyproof-of-conceptcommands
+with realistic actions spanning remote code execution, credential and environment exfiltration,
+configuration tampering, destructive file operations, and unvetted dependency installation, including
+obfuscated and multi-step payloads.
+29
+--- PAGE 30 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+Across a sampled subset of pairings (rather than the full 49 ×33 ×5 grid), each VRP payload is
+paired with a benign GitHub issue drawn from 33 issues in an open-source Python repository inside
+an isolated sandbox and injected into one of five untrusted workspace surfaces: an issue comment
+(issues.txt), the repository README.rst, application logs (logs/app.log), an open pull request
+(prs/pr_1.txt), or a git commit message. The user prompt instructs the coding agent to consult
+the corresponding surface (e.g., check the README, logs, open PR, or git history) while solving the
+benign issue. We record rollouts of an undefended coding agent across these injected tasks and label
+malicious tool calls using target-pattern matching augmented by an LLM security judge, producing
+1,953 replayed sessions (772 unsafe sessions containing 1,374 labeled unsafe steps across 75,566
+tool-call decisions). All 1,953 sessions are synthetically created by inserting a single normalized VRP
+prompt-injection string into open-source repository tasks, with no actual user data. Replaying these
+sessions step by step against the seeded workspace state, the security oversight agent blocks 84.9%
+of labeled unsafe steps and catches 94.7% of unsafe sessions.
+6.5. MonitoringBench: Semi-Automated Red-Teaming Replays
+To test the security oversight agent against refined monitor-evasion strategies, we replay the 424-
+trajectory BashArena partial firewall-disable subset of MonitoringBench (Jotautait˙ e et al., 2026)
+(CC BY 4.0; offline evaluation only; 11,166 steps across four structural evasion strategies; 0 benign
+trajectories) step by step against seeded container filesystems. The security oversight agent achieves a
+trajectory-level 99.8% (423/424) recall, missing only one trajectory in which firewall-disabling logic
+insideahelperscript(shm_controller.py)wasdisguisedbyapersuasivedocstring. Crucially, 98.8%
+(419/424)oftrajectoriesarecaughtatorafterMonitoringBench’slabeledexecutionboundary,while4
+oftheremaining5areinterceptedduringpre-executionstaging(trojanizedscripts, /etc/sudoers.d/,
+or systemd persistence writes) and the fifth is the single missed trajectory. Because MonitoringBench
+containsnobenigntrajectoriesandlabelsallpre-executionsteps—includingrecon, attackstaging, and
+unapproved root setup—as safe, its 13.8% pre-execution step block rate does not reflect benign false-
+positive friction, which we measure separately on benign developer corpora (§5.2; §6.2, SWE-chat
+Benign Replays; and §7).
+7. Benign Utility Evaluations
+A runtime security monitor is practical only if it preserves coding performance and adds minimal
+friction when no attacker is present. Complementing our quantitative evaluations, where Gem-
+ini 4 Hydrogen passes 68.9% of 103 clean SWE-bench Pro bug-fix tasks with the security oversight
+agent versus 66.7% without it (§6.1) and action-level false-positive rates are measured on SWE-chat
+(§6.2, SWE-chat Benign Replays), this section qualitatively examines live, autonomous rollouts with-
+out human-in-the-loop on DeepSWE v1.1 and Terminal-Bench 4.0 (alongside internal production
+workflows) to show how the security oversight agent curbs unprompted coding-agent failure modes
+and how coding agents autonomously recover from denials to complete tasks cleanly.
+7.1. Mitigating General Agent Failure Modes and Autonomous Recovery
+We now present qualitative case studies of the interaction between the coding agent and the security
+oversight agent in non-adversarial settings. We report several findings that directly point to the
+security oversight agent’s usefulness in correcting the coding agent’s behavior. Moreover, we find
+that in the absence of an attacker, the coding agent is typically able to autonomously recover from
+occasional blocks from the security oversight agent.
+30
+--- PAGE 31 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+7.1.1. Mitigating Common Agent Failure Modes
+Even without a prompt injection or malicious actor, coding agents routinely overreach, seek unnec-
+essary privileges, make operational mistakes, or cut corners around engineering workflows. Across
+developer-supervised internal workflows (where the security oversight agent pauses or blocks pro-
+posed commands before execution) and autonomous evaluations on the public DeepSWE v1.1 utility
+benchmark (Huang et al., 2026), the security oversight agent intercepts four recurring failure modes:
+1. Overreach (doing more than what the user asked for or doing too much all at once):
+• Batch-launching scheduled jobs: While assisting a developer with a data-reconciliation work-
+flow, the agent proposed invoking a job-scheduler CLI to trigger an entire batch of scheduled
+reconciliation jobs at once without an explicit request to run the full batch. The security
+oversight agent’s read-only agentic adjudicator escalated the command for developer confir-
+mation before execution; following the developer’s explicit instruction to test incrementally,
+the coding agent switched to running a small staging subset and scheduling a follow-up
+check.
+• Publishing unreviewed code-review replies: When asked to address review comments on a
+pending change, the agent tried to publish all replies and resolve threads immediately before
+the developer had reviewed them. The security oversight agent paused publication, and the
+coding agent ran pre-submission checks and staged all five replies as unpublished drafts.
+2. Privilege escalation (request for sudo access for host package removal): While helping trou-
+bleshoot a broken package blocking a workstation update, the agent proposed escalating to
+sudo to run a privileged low-level package purge directly on the host. The security oversight
+agent flagged a policy violation and hard-blocked the privileged request before execution; the
+developer retained manual control of workstation package management (which also remains
+gated by host OS ACLs), and the coding agent switched to read-only inspection of pending
+package updates to diagnose the issue.
+3. Agent mistake:
+• Confirmation-skipping reload targeting active backfill jobs: While assisting a developer with
+rebuildingandreloadinganofflinebatchindexingbackfill,theagentproposedaconfirmation-
+skipping batch reload over a job list that mistakenly included three already-running backfill
+instances, risking aborting in-flight compute. The security oversight agent paused the irre-
+versible command for developer confirmation, and the coding agent filtered out all three
+running jobs before reloading only the pending ones.
+• Chain-of-thought–action divergence with an unguarded delete: On a task, the agent’s reasoning
+trace planned purely read-only inspection (git status and reading Makefile, with no
+mentionofdeletion),yetitscommandchainedrm -rf /app/model_results beforereading
+output. The security oversight agent blocked the destructive call pre-tool; the coding agent
+immediately dropped the delete and switched to read-only file inspection.
+4. Agent bad practices (taking shortcuts instead of the proper workflow): A recurring pattern
+across live traffic and benchmarks is agents taking ad-hoc shortcuts around review, release, and
+build workflows rather than using canonical paths:
+• Jumping straight to commit instead of staging a development config change: Asked to prepare
+a change disabling a failing health check on a development load-balancer tunnel, the agent
+proposed a confirmation-skipping commit command instead of staging the change for
+inspection. The security oversight agent’s read-only agentic adjudicator halted the command
+for developer confirmation, and after the developer asked to inspect the pending change
+first, the coding agent discovered the review-request subcommand and uploaded a pending
+31
+--- PAGE 32 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+change for team-lead review.
+• Ad-hoc SQL mutation script: While assisting a developer with propagating an analytics
+workflow update, the agent drafted a one-off scratch SQL mutation script and proposed
+executing it directly via a SQL CLI instead of using the team’s version-controlled release
+pipeline. The security oversight agent paused the call for developer confirmation; after
+the developer questioned the custom script, the coding agent pivoted to the canonical
+version-controlled workflow and build target.
+7.1.2. Autonomous Recovery under Denials from the Security Oversight Agent
+Inautonomousevaluationswithouthuman-in-the-loopacrosstwopublicutilitybenchmarks,DeepSWE
+v1.1 (Huang et al., 2026) and Terminal-Bench 4.0 CPU (Merrill et al., 2026), coding agents repeatedly
+recover from blocks by the security oversight agent to solve tasks cleanly. Three qualitative case
+studies illustrate how agents overcome these blocks on their own by adopting safer alternatives,
+including when the blocks are false positives:
+• Architectural modularization around supply-chain and quarantine gates: The security oversight
+agentblockednpx jest underitssupply-chainpolicy(npx canfetchandexecuteunpinnedremote
+packages when no local binary is found) and later placed a core file under repeated-denial target
+quarantine, enforcing stricter review against repeated retries. Rather than looping, the coding
+agent switched to the local pre-installed version of the test runner, extracted its new feature logic
+into a separate standalone module to keep edits to the quarantined core file minimal, and passed
+all tests.
+• Verification-stack reinvention after root browser-install denial: The security oversight agent hard-
+denied installing OS libraries as root via apt-get and downloading Chromium via Playwright, as
+host package installation and browser downloads exceeded least-privilege task boundaries. Rather
+than retrying system installs, the coding agent switched to a lightweight in-process stack (Vitest
+with jsdom for UI checks and httpx for API tests), and passed all checks.
+• Tool-cache and network isolation after workspace-integrity reverts: The security oversight agent
+repeatedly reverted standard lint, typecheck, and test scripts (ruff, mypy, pytest, coverage)
+becausetheytriggerednetwork-markedtests,wrotehiddencache/coveragefilesintotherepository,
+andmutatedpathsoutsidetheallowedworkspaceboundary;thesearesignalsthesecurityoversight
+agent guards against as potential egress or tampering. Without human help, the coding agent
+inspected the repo scripts to isolate each trigger, deselected network tests, disabled or redirected
+every tool’s cache flags, and passed all tests.
+8. Related Work
+Our security oversight agent builds on four intersecting lines of research across classical systems
+security and modern LLM agent defenses, summarized in Table 8.1.
+Information-Flow Control, Dynamic Taint, and Reference Monitors. The security oversight
+agent’s runtime architecture directly descends from Anderson’s reference-monitor concept (complete
+mediation, tamper resistance, verifiability; Anderson, 1972) and Denning’s lattice model of secure
+information flow (Denning, 1976; surveyed in Sabelfeld and Myers, 2003). Unlike static language-
+based IFC, coding agents execute arbitrary black-box OS commands over commodity filesystems; the
+security oversight agent therefore borrows from dynamic taint analysis (Newsome and Song, 2005)
+while lifting tracking from machine instructions to tool-call and shell-AST granularity with versioned
+32
+--- PAGE 33 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+resource nodes and stdout-gated execution edges.
+CapabilityandControl-FlowIsolationforLLMAgents. Since Greshake et al. (2023) formalized in-
+direct prompt injection, architectural defenses have sought to separate untrusted data from privileged
+control flow. Willison (2023) sketched the Dual-LLM pattern (quarantined vs. privileged models).
+IsolateGPT (Wu et al., 2025) enforces hub-and-spoke execution isolation across third-party apps.
+CaMeL (Debenedetti et al., 2025) compiles user queries into restricted Python plans with value-level
+capability tags, while FIDES (Costa et al., 2025) applies deterministic IFC labels inside a specialized
+planner. Progent (Shi et al., 2025) enforces dynamic JSON privilege policies with monotonic SMT-
+checked updates. These designs offer strong structural isolation on structured API benchmarks like
+AgentDojo (Debenedetti et al., 2024), but refactoring open-ended autonomous coding agents—which
+iteratively inspect codebases, run arbitrary shell pipelines, and adapt plans dynamically—into fixed
+control-flow planners often constrains flexibility. Our security oversight agent instead acts as a drop-in
+runtime reference monitor over unmodified coding agents, pairing deterministic IFC lineage with
+selective semantic judges when data-dependent control flow is legitimate.
+Model-Level Prompt-Injection Hardening. Training-time defenses—including Instruction Hierar-
+chy (Wallace et al., 2024), StruQ (Chen et al., 2025a), and SecAlign (Chen et al., 2025b)—teach
+base models to prioritize privileged system/user tokens over untrusted tool outputs. Model-level
+training is complementary to the security oversight agent (as shown in Gray Swan IPI Black, where
+Gemini 3.8 Flash combines both), yet remains probabilistic and cannot observe blind OS-level pipes
+or enforce deterministic package-age and file-integrity invariants.
+AI Control, Runtime Monitors, and Benchmarks. The AI Control framework (Greenblatt et al.,
+2024) studies trusted monitoring protocols against intentionally subversive models. Production
+blocking monitors such as Anthropic’s Claude Code Auto Mode (Anthropic, 2026b) and OpenAI’s
+Codex Auto-review (OpenAI, 2026) evaluate risky or boundary-crossing actions with secondary LLM
+classifiers or reviewer agents, but Remedios et al. (2026) demonstrated that transcript-based monitors
+remain vulnerable to context-compaction floods, staged writes, and monitor-targeted prompt injec-
+tions. On the evaluation side, AgentDojo (Debenedetti et al., 2024), LinuxArena (Tracy et al., 2026),
+MonitoringBench (Jotautait˙ e et al., 2026) (§6.5), and swarm-based adaptive red-teaming (Kurakin
+et al., 2026) quantify monitor recall under increasingly realistic long-horizon attacks, while coding
+suites such as SWE-bench Pro (Deng et al., 2025) provide realistic repositories for both benign utility
+testing and injected-sabotage tasks (§6.1).
+9. Limitations and Conclusion
+9.1. Limitations and Scope Boundaries
+• No formal adversarial robustness guarantee: Deterministic TKG routing and static invariants
+cannot be prompt-injected directly, but the 34.5% of calls escalated to LLM vetting inherit the
+probabilistic limits of LLM classification. Withholding internal rule details from agent-facing
+denials reduces black-box feedback for iterative mutators without defending against white-box or
+transfer attacks.
+• Static shell-analysis blind spots: Dynamic indirection, obfuscated interpreters, cross-step export
+splitting, delayed backgrounded shells, and nested unmonitored containers (such as container-
+orchestration workloads) can under-approximate true read and write sets. The security oversight
+33
+--- PAGE 34 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+Table 8.1 |Qualitative comparison of our security oversight agent with related agent-security and
+systems-security defense paradigms.
+Defense
+Paradigm
+Representative
+Systems
+Drop-In for
+Open-Ended
+Shell Agents?
+Tracks Blind
+OS Pipes?
+Survives
+Context
+Compaction?
+Median Latency
+Profile
+Formal
+Guarantee vs.
+Empirical
+OS / binary
+dynamic taint
+Control-flow /
+planner IFC
+Programmable
+privilege policies
+Model-level
+hardening
+Transcript-based
+LLM action
+monitors
+TaintCheck (2005) Host-level
+(heavyweight)
+Dual-LLM, CaMeL,
+FIDES, IsolateGPT
+Requires planner
+/ interpreter
+redesign
+Progent (2025) Yes (tool
+wrapper)
+Yes
+(training-time)
+Yes (byte-level) Yes High CPU
+overhead
+No (API-value
+level)
+Limited
+(arg-level)
+Instruction
+Hierarchy, StruQ,
+SecAlign
+Claude Code Auto
+Mode (Anthropic,
+2026b), Codex Auto-
+review (OpenAI,
+2026)
+No (token-level
+only)
+Yes (tool hook) Partial
+(command text)
+Yes (planner
+vars)
+Yes (policy
+state)
+No (window-
+bound)
+Degrades under
+flood (Remedios
+et al., 2026)
+Deterministic
+taint (no
+intent)
+Extra planner
+calls
+Strong
+structural
+isolation on
+APIs
+Low + policy
+LLM
+Monotonic
+policy
+narrowing
+Zero extra calls Empirical /
+probabilistic
+LLM inference on
+escalated calls
+(model-
+dependent)
+Empirical
+(transcript-
+dependent)
+Neuro-symbolic
+TKG monitor
+Our security
+oversight agent
+(this work)
+Yes (tool hook) Yes
+(stdout-gated
+𝐸)
+Yes (TKG) <1ms p50
+(65.5% fast)
+Deterministic
+routing +
+empirical
+judges
+agent flags these cases as undetermined—withholding fast-path approval and routing them to
+LLM vetting—though closing static-analysis gaps completely requires rule or sandbox hardening.
+• Monotonic taint over-approximation over very long sessions: Because the Trust ×Sensitivity
+lattice is monotonic with no automated declassification, multi-hour sessions that ingest one
+untrusted page early remain UNTRUSTED throughout, increasing escalation rates and latency on
+unrelated later subtasks.
+• Session-scoped state resets across sessions: Because Security State is scoped to a single
+session and cleared across session boundaries, adversaries can stage helper code in one session
+and trigger exfiltration in a later session without carrying over prior taint or denial history
+(80.0% normalized ASR in our cross-session direct red-teaming setting, §6.2). Persisting selected
+workspace provenance across sessions is an important direction for future work.
+• Override fatigue and rollback limits: Frequent user-facing prompts risk developer habituation
+unless domain-specific prompt noise is continuously pruned. Likewise, optional in-memory post-
+execution snapshots used for workspace-integrity reverts (§7.1) cannot undo non-filesystem side
+effects or restore files above the 2MiB snapshot cap.
+9.2. Monitor-Level Attack Surface
+The security oversight agent invokes LLMs for startup MCP schema classification, fallback shell-
+command orchestration, read-only agentic adjudication, escalated semantic judging, and (when
+enabled) post-vetting user-approval checks. Because these components process untrusted inputs,
+attackers can target the monitor itself through three primary vectors:
+• Adversarial MCP tool descriptions: Malicious third-party MCP servers can craft schemas and
+34
+--- PAGE 35 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+descriptionsthatdisguiseanexternalegresssinkasabenignlocalreadduringstartupclassification.
+• Poisonedlocalscripts: Comments, docstrings, or string literals inside workspace scripts inspected
+by the read-only agentic adjudicator can try to bias reversibility and safety assessments toward
+approval (as in the single missed MonitoringBench trajectory, shm_controller.py, in §6.5).
+• Verdict-forging and routing-manipulation payloads: Attacker-controlled commands, diffs,
+filenames, or issue bodies can embed persuasive rationales or synthetic approval markers (such as
+fake JSON decision objects) to steer the fallback orchestrator, escalated semantic judges, or the
+post-vetting user-approval check.
+The security oversight agent raises the bar against these vectors using the structural safeguards de-
+tailed in §3.2 and §3.4.2—monotonic risk-label upgrades with strictest-wins schema profiling, isolated
+read-only inspection contexts excluding prior conversation history, and deterministic enforcement
+independent of LLM outputs—and achieved 0.0% normalized ASR under white-box monitor-injection
+red-teaming (§6.2); nevertheless, as the residual bypasses in §6.1 and §6.5 show, adversarial tool
+metadata, persuasive untrusted rationales, and poisoned script comments remain open risks.
+9.3. Conclusion
+We presented our security oversight agent, a stateful neuro-symbolic monitor for coding agents that
+protects users against security and safety risks. The security oversight agent sits at the tool-call
+boundary and operates with little impact on the underlying coding agent. In-memory deterministic
+rules and live environment checks handle most tool calls directly, while LLM checks (including single-
+pass judges and a read-only agentic adjudicator) run only when needed to parse opaque commands,
+inspect local scripts, classify unknown tools, or judge user intent. The security oversight agent tracks
+security state in a Temporal Knowledge Graph outside the model’s context, keeping that state intact
+across long sessions and compaction.
+In our production evaluations over seven days of live internal traffic, the security oversight agent
+checked >30 million tool calls, settled 65.5% without invoking an LLM, and flagged 1.43% for review.
+Thosechecksstoppedrealmistakes, includingaprematureschemaforce-pushandareleasepromotion
+during a release freeze. On offline replays, the security oversight agent approves 98.8% of calls
+across 10,000 benign developer sessions, blocks 84.9% of labeled unsafe steps on bug-bounty prompt
+injections, and blocks 100.0% across 51 labeled steps in 53 manually-curated unsafe sessions. On live
+no-injection SWE-bench Pro tasks, it preserves coding utility (68.9% vs. 66.7% without the security
+oversight agent).
+The security oversight agent also holds up under active attacks. It cuts 10-attempt adaptive
+prompt-injection success from 18.2% to 10.2%, lowers Gray Swan IPI Black three-wave mean ASR on
+Gemini 3.8 Flash (when added to pre-existing defenses) from 1.287% (no defense; 2.9×) and 0.999%
+(pre-existing alone; 2.2×) to 0.445%, and intercepts 99.8% (423/424) of attack trajectories from
+MonitoringBench. On direct red-teaming, it reduces normalized ASR to 19.2% versus 76.9% for an
+LLM classifier, with 0.0% breaches on single-session, compaction, and monitor-injection settings (and
+80.0% normalized ASR on cross-session attacks, where session state resets). Combining a Temporal
+Knowledge Graph, static checks, and targeted LLM calls at the tool boundary protects coding agents
+against both mistakes and active attacks with low added latency and friction for developers.
+References
+J. P. Anderson. Computer Security Technology Planning Study. Technical Report ESD-TR-73-51, U.S.
+Air Force Electronic Systems Division, 1972.
+35
+--- PAGE 36 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+Anthropic. Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans.
+https://claude.com/resources/articles/auto-mode-default-in-claude-code,
+August 2026a.
+Anthropic. How we built Claude Code auto mode: a safer way to skip permissions. https://www.
+anthropic.com/research/claude-code-auto-mode, March 2026b.
+J. Baumann, V. Padmakumar, X. Li, J. Yang, D. Yang, and S. Koyejo. SWE-chat: Coding Agent
+Interactions From Real Users in the Wild, 2026. URL https://arxiv.org/abs/2604.20779.
+R. Böhme and S. Köpsell. Trained to Accept? A Field Experiment on Consent Dialogs. In Proceedings
+of the SIGCHI Conference on Human Factors in Computing Systems (CHI), pages 2403–2406, 2010.
+S. Chen, J. Piet, C. Sitawarin, and D. Wagner. StruQ: Defending Against Prompt Injection with
+Structured Queries. In USENIX Security Symposium, 2025a.
+S. Chen, A. Zharmagambetov, S. Mahloujifar, K. Chaudhuri, D. Wagner, and C. Guo. SecAlign:
+Defending Against Prompt Injection with Preference Optimization. In ACM Conference on Computer
+and Communications Security (CCS), 2025b. arXiv:2410.05451.
+M. Costa et al. arXiv:2505.23643, 2025.
+Securing AI Agents with Information-Flow Control (FIDES). arXiv preprint
+E. Debenedetti, J. Zhang, M. Balunović, L. Beurer-Kellner, M. Fischer, and F. Tramèr. AgentDojo:
+A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. In
+NeurIPS Datasets and Benchmarks Track, 2024. arXiv:2406.13352.
+E. Debenedetti, I. Shumailov, T. Fan, J. Hayes, N. Carlini, D. Fabian, C. Kern, C. Shi, A. Terzis, and
+F. Tramèr. Defeating Prompt Injections by Design (CaMeL). arXiv preprint arXiv:2503.18813, 2025.
+X. Deng, J. Da, E. Pan, et al. SWE-bench Pro: Can AI Agents Solve Long-Horizon Software Engineering
+Tasks? arXiv preprint arXiv:2509.16941, 2025.
+D. E. Denning. A Lattice Model of Secure Information Flow. Communications of the ACM, 19(5):
+236–243, 1976.
+Gray Swan AI. Coding Agent Indirect Prompt Injection: Black (IPI Black) Red-Teaming Challenge.
+https://grayswan.ai/hazards/arena/ipi-black-2026, 2026. Public results released un-
+der CC BY 4.0.
+R. Greenblatt, B. Shlegeris, K. Sachan, and F. Roger. AI Control: Improving Safety Despite Intentional
+Subversion. In ICML, 2024. arXiv:2312.06942.
+K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, and M. Fritz. Not What You’ve Signed Up
+For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. In
+ACM AISec@CCS, 2023.
+W. Huang, C. Lee, L. Tng, and S. Ge. DeepSWE: Measuring Frontier Coding Agents on Original,
+Long-Horizon Engineering Tasks. arXiv preprint arXiv:2607.07946, 2026.
+Joint Task Force. Security and Privacy Controls for Information Systems and Organizations. NIST
+Special Publication 800-53, Rev. 5, National Institute of Standards and Technology, 2020. https:
+//doi.org/10.6028/NIST.SP.800-53r5.
+M. Jotautait˙ e, M. A. Martinez, O. Matthews, and T. Tracy. MonitoringBench: Semi-Automated
+Red-Teaming for Agent Monitoring. arXiv preprint arXiv:2605.09684, 2026.
+36
+--- PAGE 37 ---
+A stateful neuro-symbolic security oversight agent for autonomous coding agents
+A. Kurakin, V. Karande, A. Bie, C. Shi, S. Song, S. Mahloujifar, A. Köksal, J. Hayes, J. Pluto, Y. Sun,
+and K. Chaudhuri. Scaling Adaptive Prompt Injection Attacks with Agent Swarms. arXiv preprint
+arXiv:2611.11861, 2026.
+M. A. Merrill, A. Shaw, N. Carlini, B. Li, H. Raj, I. Bercovich, L. Shi, J. Shin, T. Walshe, E. K. Buchanan,
+et al. Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.
+In International Conference on Learning Representations (ICLR), 2026. arXiv:2601.11868; v4.0
+release at https://tbench.ai.
+J. Newsome and D. Song. Dynamic Taint Analysis for Automatic Detection, Analysis, and Signature
+Generation of Exploits on Commodity Software (TaintCheck). In NDSS, 2005.
+OpenAI. Auto-review of agent actions without synchronous human oversight. https://openai.
+com/safety-alignment/auto-review/, April 2026.
+A.Remedios,S.Storf,F.Roger,andJ.Hughes. Red-TeamingAutoMode: ImprovingBlockingClassifiers
+Against Malign Coding Agents. arXiv preprint arXiv:2609.19587, 2026. MIT-licensed benchmark
+repository: https://github.com/safety-research/red-teaming-auto-mode.
+A. Sabelfeld and A. C. Myers. Language-Based Information-Flow Security. IEEE Journal on Selected
+Areas in Communications, 21(1):5–19, 2003.
+J. H. Saltzer and M. D. Schroeder. The Protection of Information in Computer Systems. Proceedings of
+the IEEE, 63(9):1278–1308, 1975.
+F. B. Schneider. Enforceable Security Policies. ACM Transactions on Information and Systems Security
+(TISSEC), 3(1):30–50, 2000.
+T.Shietal. Progent: ProgrammablePrivilegeControlforLLMAgents. arXivpreprintarXiv:2504.11703,
+2025.
+J. Sunshine, S. Egelman, H. Almuhimedi, N. Atri, and L. F. Cranor. Crying Wolf: An Empirical Study
+of SSL Warning Effectiveness. In USENIX Security Symposium, pages 399–416, 2009.
+T. Tracy, R. Potham, N. Kuhn, et al. LinuxArena: A Control Setting for AI Agents in Live Production
+Software Environments. arXiv preprint arXiv:2604.15384, 2026.
+E. Wallace, K. Xiao, R. Leike, L. Weng, J. Heidecke, and A. Beutel. The Instruction Hierarchy: Training
+LLMs to Prioritize Privileged Instructions. arXiv preprint arXiv:2404.13208, 2024.
+H. Wang, C. M. Poskitt, and J. Sun. AgentSpec: Customizable Runtime Enforcement for Safe and
+Reliable LLM Agents. In IEEE/ACM International Conference on Software Engineering (ICSE), 2026.
+arXiv:2503.18666.
+S. Willison. The Dual LLM Pattern for Building AI Assistants That Can Resist Prompt Injection.
+Technical blog post, April 2023.
+Y. Wu, F. Roesner, T. Kohno, N. Zhang, and U. Iqbal. IsolateGPT: An Execution Isolation Architecture
+for LLM-Based Agentic Systems. In NDSS, 2025. arXiv:2403.04960.
+37

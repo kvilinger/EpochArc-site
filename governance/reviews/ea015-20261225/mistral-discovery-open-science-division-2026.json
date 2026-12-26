@@ -1,0 +1,154 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "mistral-discovery-open-science-division-2026",
+  "subjectDigest": "e981ba635763f3713b2e32a5254af0c2022210d38ee0aef60577b47da8b32c01",
+  "inputsDigest": "bd1333474f73bc73b346f8f9f21263f10a8bee5f7ce882d4eead1496a44b964c",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "mistral-discovery-open-science-unit-20261222",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c01-fact"
+  ],
+  "identity": {
+    "seriesId": "mistral-open-science-initiatives",
+    "action": "mistral-launches-mistral-discovery-scientific-research-division",
+    "stage": "announced",
+    "dateBasis": "2026-12-22 official publication date on mistral.ai/news/mistral-discovery/.",
+    "deduplicationReason": "Distinct organizational and open-science research division launch on Dec 22, separate from Dec 17 Mistral 5 Nano/Flash open-weight release.",
+    "comparedEventIds": [
+      "mistral-5-nano-flash-nvidia-open-weights-2026",
+      "anthropic-claude-conjectures-biology-grants-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "capability",
+    "reason": "Core action is launching a dedicated fundamental scientific AI research division targeting physical simulation and open-science methods."
+  },
+  "significance": {
+    "rationale": "Organizational launch and partnership statement of intent without independently replicated scientific breakthroughs or two independent follow-on works.",
+    "whyNotHigher": "No previously infeasible scientific task has been independently replicated by Mistral Discovery yet, and the CERN effort is at the statement-of-intent stage.",
+    "whyNotLower": "Formally establishes an institutional open-science AI research division backed by CERN, CNRS, INRIA, ASML, and Samsung.",
+    "comparisonEventIds": [
+      "mistral-5-nano-flash-nvidia-open-weights-2026",
+      "discovery-loop-1-2b-seed-jeff-dean-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-CAPABILITY",
+        "criteria": {
+          "previously_infeasible_task": {
+            "value": false,
+            "rationale": "Announcement establishes a research unit and partnerships rather than proving a previously infeasible scientific task.",
+            "evidenceIds": [
+              "c01-ev-mistral-1"
+            ]
+          },
+          "comparable_baseline": {
+            "value": null,
+            "rationale": "No standalone scientific discovery benchmark evaluated externally yet.",
+            "evidenceIds": [
+              "c01-ev-mistral-2"
+            ]
+          },
+          "independent_replication": {
+            "value": false,
+            "rationale": "No independent replication of standalone Mistral Discovery research exists as of 2026-12-25.",
+            "evidenceIds": [
+              "c01-ev-sr-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Official Mistral AI announcement corroborated by independent tech reporting from Silicon Republic; scientific outputs remain forthcoming.",
+    "evidenceIds": [
+      "c01-ev-mistral-1",
+      "c01-ev-sr-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No significant public controversy documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "CERN partnership is documented at the statement-of-intent stage without published trained model checkpoints or peer-reviewed physics papers."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for mistral-discovery-open-science-division-2026."
+  },
+  "evidence": [
+    {
+      "id": "c01-ev-mistral-1",
+      "sourceId": "ea015-c01-mistral",
+      "claimId": "c01-fact",
+      "originId": "mistral-2026-12-22-discovery",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Opening paragraph",
+      "quote": "Today, we are announcing Mistral Discovery , a new research team and partnership inside Mistral dedicated to scientific discovery. We are bringing together domain scientists, AI researchers, and engineers to work on hard fundamental problems, in the spirit of Bell Labs.",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c01_mistral.txt",
+      "sha256": "0c069b93dcd64056e057db772bd1a6a253d1f7d694904f60f6ab31e07df2bc6a"
+    },
+    {
+      "id": "c01-ev-mistral-2",
+      "sourceId": "ea015-c01-mistral",
+      "claimId": "c01-limitation",
+      "originId": "mistral-2026-12-22-discovery",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Partnerships section",
+      "quote": "Through partnerships with CNRS, INRIA, universities, CERN, ASML and Samsung, we lay the groundwork for new research tools across science and industry, while letting their hardest problems feed back into our research. With CERN, Mistral signed a statement of intent to build a specialized physical model trained on billions of simulated LHC collisions to help drive particle physics and the design of the next detector",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c01_mistral.txt",
+      "sha256": "0c069b93dcd64056e057db772bd1a6a253d1f7d694904f60f6ab31e07df2bc6a"
+    },
+    {
+      "id": "c01-ev-sr-1",
+      "sourceId": "ea015-c01-siliconrepublic",
+      "claimId": "c01-fact",
+      "originId": "mistral-2026-12-22-discovery",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraphs 1-3",
+      "quote": "The new team, which has already been operating for a few months, consists of about a dozen domain experts, AI researchers and engineers. It has already helped the company advance some of the scientific capabilities in its recent models, the company said.",
+      "url": "https://www.siliconrepublic.com/innovation/frances-mistral-hiring-ai-researchers-to-join-scientific-wing",
+      "artifact": "governance/evidence/ea015-20261225/sources/c01_siliconrepublic.txt",
+      "sha256": "7cc80f49171185e6156b42cd79454e5034efe6c09e82fce6e174eba40fbc3b5d"
+    },
+    {
+      "id": "c01-ev-sr-2",
+      "sourceId": "ea015-c01-siliconrepublic",
+      "claimId": "c01-limitation",
+      "originId": "mistral-2026-12-22-discovery",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraph 2",
+      "quote": "Designed after Bell Labs, the pioneering American research facility, Mistral Discovery wants to advance the scientific field in areas such as quantum and material science with applications across clean energy, chemical engineering and drug discovery.",
+      "url": "https://www.siliconrepublic.com/innovation/frances-mistral-hiring-ai-researchers-to-join-scientific-wing",
+      "artifact": "governance/evidence/ea015-20261225/sources/c01_siliconrepublic.txt",
+      "sha256": "7cc80f49171185e6156b42cd79454e5034efe6c09e82fce6e174eba40fbc3b5d"
+    }
+  ]
+}

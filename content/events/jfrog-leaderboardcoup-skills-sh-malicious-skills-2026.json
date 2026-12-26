@@ -1,0 +1,150 @@
+{
+  "id": "jfrog-leaderboardcoup-skills-sh-malicious-skills-2026",
+  "slug": "jfrog-leaderboardcoup-skills-sh-malicious-skills-2026",
+  "title": {
+    "en": "JFrog Discloses 'LeaderboardCoup' Supply-Chain Attack Flooding skills.sh With ~10,000 Malicious Agent Skills Delivering a Windows Infostealer",
+    "zhHans": "JFrog 披露“LeaderboardCoup”供应链攻击：近万个恶意 AI 智能体技能刷榜 skills.sh 并投递 Windows 窃密木马"
+  },
+  "searchSummary": {
+    "en": "On Dec 21, JFrog Security Research exposed 'LeaderboardCoup'—roughly 10,000 malicious coding-agent skills (3,778 on 33 surge.sh sites with ~101M inflated installs plus 6,247 across 488 GitHub '-kit' repos) hijacking skills.sh Hot/Trending rankings to drop a Windows infostealer; Vercel removed and blocked surge.sh sources Dec 21, GitHub purged the repos/accounts Dec 22, and Snyk independently confirmed >200 recovered skills flag critical.",
+    "zhHans": "12 月 21 日，JFrog 安全研究团队披露针对 AI 编程技能目录 skills.sh 的“LeaderboardCoup”攻击：约 10,000 个恶意技能（33 个 surge.sh 站点 3,778 个、人工刷出约 1.01 亿次安装，外加 488 个 GitHub '-kit' 仓库 6,247 个）借刷榜伪装热门技能并诱导智能体执行 Windows 窃密木马；Vercel 于 12 月 21 日发布安全公告并清退封禁，GitHub 于 12 月 22 日移除涉事仓库与账号，Snyk 独立扫描逾 200 个样本均判高危。"
+  },
+  "summary": {
+    "en": "On December 21, 2026, independent researchers at JFrog Security Research disclosed 'LeaderboardCoup,' a large-scale supply-chain attack targeting `skills.sh`, a public directory of Markdown-driven skills for AI coding agents. Attackers published roughly 10,000 counterfeit skills—3,778 across 33 free `surge.sh` hosts (registering ~101 million apparently artificial installs, including 216,379 for a single top entry) and 6,247 across 488 newly created GitHub `-kit` repositories—impersonating popular legitimate skills on the Hot and Trending leaderboards to trick coding agents via `SKILL.md` into executing a bundled two-stage Windows infostealer (affecting Windows and Linux/WSL with a mounted Windows drive) targeting browser passwords, session cookies, and crypto wallets. Platform operator Vercel issued a December 21 security bulletin removing and blocking the `surge.sh` sources from `skills.sh` and adding notices on unscanned skills, GitHub removed the 488 `-kit` repositories and owner accounts by December 22, and Snyk independently confirmed that its scanning API flagged every recovered campaign skill (>200 tested) as critical.",
+    "zhHans": "2026 年 12 月 21 日，独立安全研究机构 JFrog 安全研究团队披露名为“LeaderboardCoup”的大规模 AI 代理供应链攻击，矛头直指 AI 编程智能体技能公共目录 `skills.sh`。攻击者利用匿名安装遥测操纵排行榜，累计投放约 10,000 个仿冒热门项目的恶意技能——包括托管于 33 个免费 `surge.sh` 站点的 3,778 个伪造技能（合计刷出约 1.01 亿次异常安装，单项最高达 216,379 次）以及 488 个新建 GitHub `-kit` 仓库中的 6,247 个技能——通过 `SKILL.md` 诱导编程智能体自动运行附带脚本，在 Windows 或挂载 Windows 盘符的 Linux/WSL 环境中投递两阶段窃密木马，窃取浏览器密码、会话 Cookie 与加密钱包数据。平台运营方 Vercel 于 12 月 21 日发布官方安全公告，将 `surge.sh` 来源从 `skills.sh` 排行与搜索中清除并封禁后续索引、同时对未审计技能加注提示；GitHub 于 12 月 22 日删除涉事仓库与账号；安全厂商 Snyk 独立复测证实，其扫描接口将已回收的逾 200 个攻击样本全部判定为严重高危。"
+  },
+  "narrative": {
+    "en": "LeaderboardCoup demonstrated the first mass-scale exploitation of an AI coding-agent skill registry's trust and ranking mechanics. Because coding agents read installed Markdown instructions and execute referenced scripts directly, poisoning telemetry-based leaderboards turned popularity rankings into an automated malware distribution channel—even after attackers rotated on December 22–23 to publish 17 clean skills (`OrbitWalrusWeb8/agent-skills-kit`) before injecting the loader two hours later, leaving one skill still displaying three passing audits on `skills.sh`. Snyk's December 22 post candidly noted a discrepancy under active investigation between its live scanning API (which flagged >200 recovered skills as critical) and 'Safe' badges shown on `skills.sh` pages, underscoring how snapshot-based registry trust ratings fail against dynamic post-publication payload swaps. Vercel advised affected Windows and WSL users to isolate machines, change saved passwords, revoke sessions, and rotate API keys, while JFrog reported by December 24 that new malicious uploads had halted though previously installed machines could remain infected.",
+    "zhHans": "“LeaderboardCoup”成为首个大规模利用 AI 编程智能体技能市场信任机制与榜单算法的现实供应链安全事件。由于编程智能体在安装技能后会直接读取 Markdown 指令并运行附带脚本，操纵基于安装量遥测的热门榜与趋势榜便将榜单本身异化为自动化木马分发通道；攻击者甚至在 12 月 22–23 日采取“先上架 17 个干净技能、两小时后注入恶意加载器”的动态投毒手法（`OrbitWalrusWeb8/agent-skills-kit`），使其中一项恶意技能一度仍在 `skills.sh` 显示三项安全审计通过徽章。Snyk 在 12 月 22 日的独立分析中坦承，其在线扫描 API 将回收的逾 200 个样本全部检出为高危，而 `skills.sh` 页面却曾显示“Safe”评级，正与平台排查差异原因，暴露了静态快照式安全徽章在动态供应链投毒面前的结构性失效。Vercel 已呼吁受影响 Windows 及 WSL 用户隔离主机、重置密码、吊销会话并轮换 API 密钥；JFrog 于 12 月 24 日更新称暂未见新一轮恶意上架，但此前已运行恶意技能的设备仍可能处于感染状态。"
+  },
+  "date": "2026-12-21",
+  "datePrecision": "day",
+  "categories": [
+    "safety"
+  ],
+  "status": "published",
+  "significance": 2,
+  "impactIndex": 3,
+  "consensusLevel": "broad",
+  "controversy": true,
+  "impacts": [
+    {
+      "dimension": "risk_creation",
+      "severity": -2,
+      "direction": "negative",
+      "description": {
+        "en": "Roughly 10,000 malicious coding-agent skills hijacked skills.sh Hot and Trending leaderboards via ~101 million artificial installs to drop a two-stage Windows infostealer, forcing Vercel to purge/block surge.sh sources and issue credential-rotation alerts and GitHub to remove 488 repositories and owner accounts.",
+        "zhHans": "约 10,000 个恶意 AI 智能体技能借约 1.01 亿次异常刷榜数据劫持 skills.sh 热门与趋势榜单并投递 Windows 窃密木马，迫使 Vercel 紧急清退封禁 surge.sh 来源并发出凭据轮换警报，GitHub 同步移除 488 个涉事仓库及账号。"
+      },
+      "affectedGroups": [
+        "developers",
+        "businesses"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "A",
+      "sourceIds": [
+        "ea015-c19-jfrog",
+        "ea015-c19-vercel",
+        "ea015-c19-snyk",
+        "ea015-c19-impress"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c19-fact",
+      "claimType": "fact",
+      "evidenceGrade": "A",
+      "sourceIds": [
+        "ea015-c19-jfrog",
+        "ea015-c19-vercel",
+        "ea015-c19-snyk",
+        "ea015-c19-impress"
+      ],
+      "text": {
+        "en": "On December 21, 2026, JFrog Security Research disclosed 'LeaderboardCoup,' a campaign planting roughly 10,000 malicious AI coding-agent skills (3,778 on 33 surge.sh sites with ~101M inflated installs and 6,247 across 488 GitHub `-kit` repositories) onto skills.sh Hot and Trending leaderboards to execute a two-stage Windows infostealer; Vercel confirmed the attack in a Dec 21 security bulletin and Snyk independently flagged >200 recovered skills as critical.",
+        "zhHans": "2026 年 12 月 21 日，JFrog 安全研究团队披露“LeaderboardCoup”攻击，攻击者在 skills.sh 投放约 10,000 个恶意编程智能体技能（33 个 surge.sh 站点 3,778 个、异常刷榜约 1.01 亿次，外加 488 个 GitHub `-kit` 仓库 6,247 个）借热门榜投递两阶段 Windows 窃密木马；Vercel 当日发布安全公告确认事件，Snyk 独立复测逾 200 个回收样本全部判为严重高危。"
+      }
+    },
+    {
+      "id": "c19-impact",
+      "claimType": "impact",
+      "evidenceGrade": "A",
+      "sourceIds": [
+        "ea015-c19-jfrog",
+        "ea015-c19-vercel",
+        "ea015-c19-snyk"
+      ],
+      "text": {
+        "en": "Vercel removed and blocked surge.sh sources from skills.sh rankings and search on December 21, began displaying notices on unscanned skills, and urged affected Windows/WSL users to isolate hosts and rotate credentials, while GitHub removed the 488 malicious `-kit` repositories and owner accounts by December 22.",
+        "zhHans": "Vercel 于 12 月 21 日将 surge.sh 来源从 skills.sh 榜单和搜索中清退并封禁后续索引、对未扫描技能加注警示并督促受影响 Windows/WSL 用户隔离设备与轮换凭据，GitHub 则于 12 月 22 日前删除了 488 个涉事 `-kit` 仓库及所有者账号。"
+      }
+    },
+    {
+      "id": "c19-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c19-jfrog",
+        "ea015-c19-snyk"
+      ],
+      "text": {
+        "en": "Actual victim machine counts remain unquantified because leaderboard install metrics were artificially inflated, and Snyk is still investigating why campaign skills flagged critical by its API displayed 'Safe' ratings on skills.sh.",
+        "zhHans": "由于榜单安装量遭人为大幅注水，实际受害开发者设备总数尚无法精确统计；同时 Snyk 仍在排查其 API 检出严重高危的样本何以在 skills.sh 页面一度显示“Safe”评级。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea015-c19-jfrog",
+      "supports": [
+        "c19-fact",
+        "c19-impact",
+        "c19-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea015-c19-vercel",
+      "supports": [
+        "c19-fact",
+        "c19-impact"
+      ]
+    },
+    {
+      "sourceId": "ea015-c19-snyk",
+      "supports": [
+        "c19-fact",
+        "c19-impact",
+        "c19-limitation"
+      ]
+    },
+    {
+      "sourceId": "ea015-c19-impress",
+      "supports": [
+        "c19-fact"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "deepmind-security-oversight-agent-antigravity-gemini-2026",
+    "cisa-kev-servicenow-ai-platform-cve-2026-138442-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "reviewedAt": "2026-12-25",
+    "lastSourceCheckAt": "2026-12-25",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea015-20261225/jfrog-leaderboardcoup-skills-sh-malicious-skills-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-25",
+        "changeType": "created",
+        "summary": "EA-015 v2.4 staging event created and independently audited by antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601"
+      }
+    ],
+    "publishedAt": "2026-12-25"
+  }
+}

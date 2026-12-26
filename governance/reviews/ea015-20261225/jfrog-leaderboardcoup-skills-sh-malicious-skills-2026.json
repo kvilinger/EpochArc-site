@@ -1,0 +1,265 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "jfrog-leaderboardcoup-skills-sh-malicious-skills-2026",
+  "subjectDigest": "0452c099ca5f0bc89a35061a33af880dd36fde20be08f128e08ee4b2ca200f12",
+  "inputsDigest": "5cb03f3a269b6514463254c68381aa5364b0c728e0098af640ca99d5798620bf",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "jfrog-leaderboardcoup-skills-sh-campaign-20261221",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c19-fact"
+  ],
+  "identity": {
+    "seriesId": "ai-agent-skill-supply-chain-incidents",
+    "action": "jfrog-discloses-leaderboardcoup-skills-sh-malicious-campaign-and-platform-takedowns",
+    "stage": "incident",
+    "dateBasis": "2026-12-21 disclosure date of both JFrog Security Research report and Vercel official security bulletin (with Dec 22 Snyk scan verification and GitHub removals).",
+    "deduplicationReason": "First large-scale AI coding-agent skill-registry leaderboard poisoning and infostealer campaign disclosed Dec 21; no prior event exists.",
+    "comparedEventIds": [
+      "anthropic-third-party-cyber-evaluation-incidents-2026",
+      "cloudflare-glm53-kv-cache-exposure-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "safety",
+    "reason": "Core action is a documented real-world AI agent supply-chain security incident with independent multi-vendor investigation and multi-platform external remediation."
+  },
+  "significance": {
+    "rationale": "Satisfies all three v2.4 L2-SAFETY criteria: documented real-world incident (~10,000 malicious coding-agent skills poisoning skills.sh leaderboards and dropping a Windows infostealer), concrete external remedial action (Vercel Dec 21 security bulletin, surge.sh delisting/blocking, unscanned skill warnings, and GitHub Dec 22 removal of 488 repos/accounts), and independent multi-party investigation (unaffiliated discovery by JFrog Security Research plus independent scan confirmation of >200 recovered skills by Snyk).",
+    "whyNotHigher": "L3 requires >=365 days of observed cross-category structural change; long-term registry governance and total victim counts are still unfolding four days after disclosure.",
+    "whyNotLower": "Meets every threshold of L2-SAFETY with Grade A evidence across four distinct origins (JFrog, Vercel, Snyk, Impress), establishing a landmark supply-chain failure mode for Markdown-driven AI coding-agent registries.",
+    "comparisonEventIds": [
+      "anthropic-third-party-cyber-evaluation-incidents-2026",
+      "anthropic-expanded-cyber-alignment-assessment-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-SAFETY",
+        "criteria": {
+          "documented_incident": {
+            "value": true,
+            "rationale": "Approximately 10,000 malicious coding-agent skills (3,778 on 33 surge.sh sites with ~101M artificial installs + 6,247 across 488 GitHub `-kit` repos) poisoned skills.sh Hot/Trending rankings and delivered a two-stage Windows infostealer.",
+            "evidenceIds": [
+              "c19-ev-jf-1",
+              "c19-ev-vc-1"
+            ]
+          },
+          "external_remedial_action": {
+            "value": true,
+            "rationale": "Vercel published a Dec 21 security bulletin, removed and blocked surge.sh sources from skills.sh rankings/search, added notices for unscanned skills, and issued credential-rotation guidance; GitHub removed the 488 `-kit` repositories and owner accounts by Dec 22.",
+            "evidenceIds": [
+              "c19-ev-vc-2",
+              "c19-ev-snyk-2",
+              "c19-ev-jf-2"
+            ]
+          },
+          "independent_investigation": {
+            "value": true,
+            "rationale": "Independently discovered, enumerated, and documented by unaffiliated JFrog Security Research, with independent technical scan verification of >200 recovered skills by Snyk and press corroboration by Impress.",
+            "evidenceIds": [
+              "c19-ev-jf-1",
+              "c19-ev-snyk-1",
+              "c19-ev-imp-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "risk_creation",
+      "observation": "observed",
+      "evidenceIds": [
+        "c19-ev-jf-1",
+        "c19-ev-vc-1",
+        "c19-ev-vc-2",
+        "c19-ev-snyk-1",
+        "c19-ev-snyk-2",
+        "c19-ev-imp-1"
+      ],
+      "observedSince": "2026-12-21",
+      "observedUntil": "2026-12-25",
+      "baseline": "Developers relied on skills.sh Hot/Trending rankings and automated security audit badges to install third-party Markdown skills into autonomous coding agents.",
+      "outcome": "Attackers flooded skills.sh with ~10,000 malicious skills (~101M inflated installs) delivering a Windows infostealer and bypassing stale badges, forcing emergency Vercel delistings/blocks, unscanned warnings, credential-rotation advisories, and GitHub takedowns of 488 repos.",
+      "materialChange": true
+    }
+  ],
+  "consensus": {
+    "level": "broad",
+    "reason": "Four distinct origins—independent discoverer JFrog, platform operator Vercel, independent scanner Snyk (>200 recovered skills flagged critical), and Impress tech press—converge on the campaign scope, payload, and takedowns.",
+    "evidenceIds": [
+      "c19-ev-jf-2",
+      "c19-ev-vc-2",
+      "c19-ev-snyk-2"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Exposed a major audit-badge discrepancy under investigation between Snyk's live API (flagging recovered campaign skills critical) and 'Safe' badges displayed on skills.sh, plus post-publication clean-to-malicious payload swaps.",
+    "evidenceIds": [
+      "c19-ev-snyk-1",
+      "c19-ev-jf-3"
+    ]
+  },
+  "limitations": [
+    "True number of compromised developer endpoints is unknown due to artificially inflated CLI telemetry counts (~101M installs)."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for jfrog-leaderboardcoup-skills-sh-malicious-skills-2026."
+  },
+  "evidence": [
+    {
+      "id": "c19-ev-jf-1",
+      "sourceId": "ea015-c19-jfrog",
+      "claimId": "c19-fact",
+      "originId": "jfrog-2026-12-21-leaderboardcoup",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Key points summary",
+      "quote": "About 10,000 malicious skills in total , made up of:\n3,778 fake skills on 33 free surge.sh sites. They filled the top of the skills.sh Hot list, with about 101 million installs in total (counts that look artificial), and 216,379 for the top skill alone.",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c19_jfrog.txt",
+      "sha256": "4bd54e8aff008006b8c1c6eb35753a0a361e9d9d075153f52e6e19520a65313d"
+    },
+    {
+      "id": "c19-ev-jf-2",
+      "sourceId": "ea015-c19-jfrog",
+      "claimId": "c19-impact",
+      "originId": "jfrog-2026-12-21-leaderboardcoup",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "Platform remediation update",
+      "quote": "The surge.sh skills are no longer listed on skills.sh. We are grateful to Vercel for its quick response and action ( security bulletin ). Skills from our GitHub -kit repositories are still listed in Trending and Hot, but they can no longer be installed, because these repositories and their owner accounts have been removed.",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c19_jfrog.txt",
+      "sha256": "4bd54e8aff008006b8c1c6eb35753a0a361e9d9d075153f52e6e19520a65313d"
+    },
+    {
+      "id": "c19-ev-jf-3",
+      "sourceId": "ea015-c19-jfrog",
+      "claimId": "c19-limitation",
+      "originId": "jfrog-2026-12-21-leaderboardcoup",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Telemetry caveat",
+      "quote": "We can't prove these numbers are fake, since we can't see the telemetry behind them, and we don't know the mechanism.",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c19_jfrog.txt",
+      "sha256": "4bd54e8aff008006b8c1c6eb35753a0a361e9d9d075153f52e6e19520a65313d"
+    },
+    {
+      "id": "c19-ev-vc-1",
+      "sourceId": "ea015-c19-vercel",
+      "claimId": "c19-fact",
+      "originId": "vercel-2026-12-21-skills-sh-bulletin",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Bulletin overview",
+      "quote": "Malicious third-party skills appeared on the Hot and Trending lists on skills.sh under the same names as popular, legitimate skills. The malicious copies instructed coding agents to run a script that can steal browser passwords, session cookies, and wallet data on Windows.",
+      "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+      "artifact": "governance/evidence/ea015-20261225/sources/c19_vercel.txt",
+      "sha256": "f050e0a0b2b8f535dd7f284ae252ca1ccbbe692020e3c3b12d7b095b5efb7416"
+    },
+    {
+      "id": "c19-ev-vc-2",
+      "sourceId": "ea015-c19-vercel",
+      "claimId": "c19-impact",
+      "originId": "vercel-2026-12-21-skills-sh-bulletin",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Vercel's response section",
+      "quote": "Vercel has removed surge.sh sources from the skills.sh leaderboards and search results and blocked them from future indexing. We are investigating additional skills hosted on GitHub. Removing a listing does not remove a skill from your machine.",
+      "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+      "artifact": "governance/evidence/ea015-20261225/sources/c19_vercel.txt",
+      "sha256": "f050e0a0b2b8f535dd7f284ae252ca1ccbbe692020e3c3b12d7b095b5efb7416"
+    },
+    {
+      "id": "c19-ev-vc-3",
+      "sourceId": "ea015-c19-vercel",
+      "claimId": "c19-impact",
+      "originId": "vercel-2026-12-21-skills-sh-bulletin",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Remediation guidance",
+      "quote": "On Windows or Linux with a mounted Windows drive, including WSL , treat the machine as potentially compromised. Isolate it from the network. From a clean device, change passwords saved in the affected browser, revoke active sessions, and rotate API keys and tokens",
+      "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+      "artifact": "governance/evidence/ea015-20261225/sources/c19_vercel.txt",
+      "sha256": "f050e0a0b2b8f535dd7f284ae252ca1ccbbe692020e3c3b12d7b095b5efb7416"
+    },
+    {
+      "id": "c19-ev-snyk-1",
+      "sourceId": "ea015-c19-snyk",
+      "claimId": "c19-fact",
+      "originId": "snyk-2026-12-22-leaderboardcoup-scans",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "TL;DR scan findings",
+      "quote": "JFrog reports that many campaign skills carried a Safe rating from Snyk on skills.sh. In our own testing, Snyk's scanning API flags every campaign skill we've recovered as critical, more than 200 so far.",
+      "url": "https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c19_snyk.txt",
+      "sha256": "f3c02b07004b265d09286becf878b14c33df440b22f4a994a257ff9be2800cff"
+    },
+    {
+      "id": "c19-ev-snyk-2",
+      "sourceId": "ea015-c19-snyk",
+      "claimId": "c19-impact",
+      "originId": "snyk-2026-12-22-leaderboardcoup-scans",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "independent_verification",
+      "locator": "What our scans show",
+      "quote": "we pieced together more than 200 of its skills from several sources. Our scanning API, the same one that produces Snyk's audits on skills.sh, flags every one of them as critical.",
+      "url": "https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c19_snyk.txt",
+      "sha256": "f3c02b07004b265d09286becf878b14c33df440b22f4a994a257ff9be2800cff"
+    },
+    {
+      "id": "c19-ev-snyk-3",
+      "sourceId": "ea015-c19-snyk",
+      "claimId": "c19-limitation",
+      "originId": "snyk-2026-12-22-leaderboardcoup-scans",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "TL;DR audit-badge investigation",
+      "quote": "We're working with the skills.sh team to understand the difference and will update this post as we confirm.",
+      "url": "https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c19_snyk.txt",
+      "sha256": "f3c02b07004b265d09286becf878b14c33df440b22f4a994a257ff9be2800cff"
+    },
+    {
+      "id": "c19-ev-imp-1",
+      "sourceId": "ea015-c19-impress",
+      "claimId": "c19-fact",
+      "originId": "jfrog-2026-12-21-leaderboardcoup",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Lead paragraph",
+      "quote": "JFrogのセキュリティ研究チーム（Yair Benamou氏およびDavid Cohen氏）とVercelのセキュリティチームは12月21日、コーディングエージェント向けスキルのディレクトリ「skills.sh」を標的とした大規模な攻撃キャンペーンに関する情報をそれぞれ公開した。",
+      "url": "https://forest.watch.impress.co.jp/docs/news/2167074.html",
+      "artifact": "governance/evidence/ea015-20261225/sources/c19_impress.txt",
+      "sha256": "fe2e9715d153e0016617472cbeb3ba165447fe0d91b9ad77796baa9d6ca70044"
+    }
+  ]
+}

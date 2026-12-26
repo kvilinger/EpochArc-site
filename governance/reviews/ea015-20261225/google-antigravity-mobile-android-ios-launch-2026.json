@@ -1,0 +1,177 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "google-antigravity-mobile-android-ios-launch-2026",
+  "subjectDigest": "2a94368eeadb2095034df3964b54b4852d7ec6f1b835d6b8082730fc9b920b2f",
+  "inputsDigest": "7a3951b5c5018b872177bf9831e2321e1289f20aa0cdaf7e52d69814becea9e2",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "google-antigravity-android-ios-mobile-20261221",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c09-fact"
+  ],
+  "identity": {
+    "seriesId": "google-antigravity-platform",
+    "action": "google-launches-antigravity-native-mobile-app-android-ios",
+    "stage": "available",
+    "dateBasis": "2026-12-21 official Antigravity blog date and 9to5Google launch report.",
+    "deduplicationReason": "First native Android and iOS mobile release of Google Antigravity on Dec 21; distinct from DeepMind's Security Oversight Agent rollout.",
+    "comparedEventIds": [
+      "openai-skydive-realtime-desktop-control-2026",
+      "github-copilot-fusion-ga-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "product",
+    "reason": "Core action is launching a new native mobile client expanding platform accessibility and control modalities for autonomous coding agents."
+  },
+  "significance": {
+    "rationale": "Mobile form-factor launch without verified active-user scale (>=1M) or two unaffiliated production organization adoption cases.",
+    "whyNotHigher": "Neither L2-PRODUCT-SCALE nor L2-PRODUCT thresholds are satisfied as of 2026-12-25.",
+    "whyNotLower": "Expands asynchronous cloud and local coding-agent supervision to native Android and iOS clients with actionable push approvals.",
+    "comparisonEventIds": [
+      "openai-skydive-realtime-desktop-control-2026",
+      "github-copilot-fusion-ga-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-PRODUCT",
+        "criteria": {
+          "new_workflow": {
+            "value": false,
+            "rationale": "Extends existing Antigravity remote agent supervision from web/desktop to native mobile.",
+            "evidenceIds": [
+              "c09-ev-9to5-1"
+            ]
+          },
+          "unaffiliated_production_organizations": {
+            "value": 0,
+            "rationale": "No two unaffiliated organizations have documented production adoption yet.",
+            "evidenceIds": [
+              "c09-ev-gplay-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "access_democratization",
+      "observation": "observed",
+      "evidenceIds": [
+        "c09-ev-ag-1",
+        "c09-ev-gplay-2",
+        "c09-ev-9to5-1"
+      ],
+      "observedSince": "2026-12-21",
+      "observedUntil": "2026-12-25",
+      "baseline": "Mobile Antigravity supervision previously relied on the web interface at antigravity.google.com/remote without native push alerts.",
+      "outcome": "Native Android and iOS clients launched on Dec 21 with cloud Remote Agents and lock-screen approval notifications outside EEA/UK/CH.",
+      "materialChange": false
+    }
+  ],
+  "consensus": {
+    "level": "emerging",
+    "reason": "Google's Antigravity blog, Google Play store listing, and independent 9to5Google coverage align on launch date, features, and EEA/UK/CH unavailability.",
+    "evidenceIds": [
+      "c09-ev-ag-1",
+      "c09-ev-gplay-1",
+      "c09-ev-9to5-1"
+    ]
+  },
+  "dispute": {
+    "exists": false,
+    "reason": "No public controversy documented as of 2026-12-25.",
+    "evidenceIds": []
+  },
+  "limitations": [
+    "Mobile app is temporarily excluded from the EEA, UK, and Switzerland at launch."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for google-antigravity-mobile-android-ios-launch-2026."
+  },
+  "evidence": [
+    {
+      "id": "c09-ev-ag-1",
+      "sourceId": "ea015-c09-ag-blog",
+      "claimId": "c09-fact",
+      "originId": "google-2026-12-21-antigravity-mobile",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Remote agents section",
+      "quote": "With remote agents , no laptop is required. Kick off tasks in isolated, Google-managed environments, watch live app and browser previews inside the app, and keep building even with the computer closed.",
+      "url": "https://antigravity.google/blog/antigravity-mobile/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c09_ag_blog.txt",
+      "sha256": "3cec22cde2943220828da5c8f99b03609d1ca3ffaa9bee18551caa2dcaa2c6e1"
+    },
+    {
+      "id": "c09-ev-gplay-1",
+      "sourceId": "ea015-c09-gplay",
+      "claimId": "c09-limitation",
+      "originId": "google-2026-12-21-antigravity-mobile",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Google Play app description",
+      "quote": "The mobile app is temporarily unavailable in the EEA, UK, and CH. During this time, only the Googlebook app is supported in these regions.",
+      "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.antigravity&hl=en",
+      "artifact": "governance/evidence/ea015-20261225/sources/c09_google_blog.txt",
+      "sha256": "4ef7b609e853ac8bf915658fe609d2dee6314e77ceca211845cdd359f330c9fa"
+    },
+    {
+      "id": "c09-ev-gplay-2",
+      "sourceId": "ea015-c09-gplay",
+      "claimId": "c09-impact",
+      "originId": "google-2026-12-21-antigravity-mobile",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Google Play app description",
+      "quote": "Manage your agents from anywhere. Build locally or remotely, watch live progress, and guide your agents in real time.",
+      "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.antigravity&hl=en",
+      "artifact": "governance/evidence/ea015-20261225/sources/c09_google_blog.txt",
+      "sha256": "4ef7b609e853ac8bf915658fe609d2dee6314e77ceca211845cdd359f330c9fa"
+    },
+    {
+      "id": "c09-ev-9to5-1",
+      "sourceId": "ea015-c09-9to5",
+      "claimId": "c09-fact",
+      "originId": "google-2026-12-21-antigravity-mobile",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraphs 3-4",
+      "quote": "This native client replaces antigravity.google.com/remote and includes push notifications that jump you “straight into a thread the moment input is needed.”",
+      "url": "https://9to5google.com/2026/12/21/google-antigravity-android-iphone/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c09_9to5.txt",
+      "sha256": "979f02292fb362434bb68c35a3b2711dd0f98ed2c36ab50a826623784e6ce1b0"
+    },
+    {
+      "id": "c09-ev-9to5-2",
+      "sourceId": "ea015-c09-9to5",
+      "claimId": "c09-impact",
+      "originId": "google-2026-12-21-antigravity-mobile",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraph 4",
+      "quote": "Native push notifications trigger only when an agent is blocked or finished, even while the device is locked.",
+      "url": "https://9to5google.com/2026/12/21/google-antigravity-android-iphone/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c09_9to5.txt",
+      "sha256": "979f02292fb362434bb68c35a3b2711dd0f98ed2c36ab50a826623784e6ce1b0"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "policyVersion": "2.4",
+  "policyDigest": "cadc24d64d4f0b81066fd3c470d788359a0dc19550d7a61a1aa61e024e9552ce",
+  "kind": "event",
+  "subjectId": "amsterdam-court-bans-meta-smart-glasses-ai-training-2026",
+  "subjectDigest": "617c1a0c6199d523b985b13f96fdebaa08ce3a1ff4e586aaf3c069664a165b39",
+  "inputsDigest": "8563a7130f0e3b85588b2616a061bf075ca51197685e716b1ad110b00e25c4bc",
+  "evidenceCutoff": "2026-12-25",
+  "runId": "latest-data-full-2026-12-25",
+  "candidateId": "amsterdam-court-bans-meta-smart-glasses-20261224",
+  "runDigest": "16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4",
+  "preparedBy": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "model": "gemini-4-neon-high",
+  "reviewedBy": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewMethod": "independent_model",
+  "producerSessionId": "eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+  "reviewerSessionId": "8535ea64-d45b-4bab-a7c0-02fb03e97601",
+  "reviewerModel": "gemini-4-neon-high",
+  "coreFactClaimIds": [
+    "c12-fact"
+  ],
+  "identity": {
+    "seriesId": "eu-wearable-ai-privacy-enforcement",
+    "action": "amsterdam-district-court-enjoins-meta-smart-glasses-sales-and-ai-training",
+    "stage": "judgment",
+    "dateBasis": "2026-12-24 official judgment publication date on De Rechtspraak (`24-12-2026`) for ECLI:NL:RBAMS:2026:12601 and 12602.",
+    "deduplicationReason": "First judicial sales ban and GDPR AI-training injunction against Meta smart glasses on Dec 24; no prior event exists.",
+    "comparedEventIds": [
+      "eu-ai-act-nudification-ban-watermark-effective-2026",
+      "california-ag-openai-suit-2026"
+    ],
+    "decision": "new"
+  },
+  "classification": {
+    "primary": "governance",
+    "reason": "Primary action is a pair of binding judicial preliminary injunctions enforcing privacy tort and GDPR obligations; secondary commerce claim reflects the immediate national retail sales ban.",
+    "secondaryClaimId": "c12-impact"
+  },
+  "significance": {
+    "rationale": "High-impact national judicial injunction backed by €100k/day penalties, kept at L1 under strict v2.4 L2-GOVERNANCE because preliminary relief (*kort geding*) binds only named Meta defendants rather than applying beyond named parties as a general statutory/appellate precedent, and formal independent legal commentary beyond tech press is not yet archived.",
+    "whyNotHigher": "Under v2.4 L2-GOVERNANCE, `applies_beyond_named_parties` is false for a first-instance preliminary injunction directed solely at named Meta entities (with Luxottica dismissed and appeal pending), and independent scholarly/law-firm legal analysis is not yet archived.",
+    "whyNotLower": "Direct full court judgments (`ECLI:NL:RBAMS:2026:12601` & `12602`) establish an immediately effective commercial sales ban and GDPR AI-training prohibition backed by up to €10M in penalties.",
+    "comparisonEventIds": [
+      "eu-ai-act-nudification-ban-watermark-effective-2026",
+      "california-ag-openai-suit-2026"
+    ],
+    "routes": [
+      {
+        "ruleId": "L2-GOVERNANCE",
+        "criteria": {
+          "binding_or_precedential_action": {
+            "value": true,
+            "rationale": "Immediately effective preliminary injunctions backed by €100,000/day penalties (capped at €10M) starting Jan 18, 2027.",
+            "evidenceIds": [
+              "c12-ev-12601-1",
+              "c12-ev-12602-1"
+            ]
+          },
+          "applies_beyond_named_parties": {
+            "value": false,
+            "rationale": "Summary *kort geding* orders bind named Meta entities MPT Ltd and Meta Platforms Ireland (claims against Luxottica were dismissed) and are under appeal, rather than binding all wearable vendors generally.",
+            "evidenceIds": [
+              "c12-ev-12601-2",
+              "c12-ev-nlt-1"
+            ]
+          },
+          "independent_legal_analysis": {
+            "value": null,
+            "rationale": "Tech and news reporting archived (TechCrunch, NL Times, Engadget), but no independent legal-scholarly or law-firm commentary was archived as of 2026-12-25.",
+            "evidenceIds": [
+              "c12-ev-tc-1",
+              "c12-ev-eng-1"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "impactBasis": [
+    {
+      "dimension": "economic_disruption",
+      "observation": "observed",
+      "evidenceIds": [
+        "c12-ev-12601-1",
+        "c12-ev-tc-1",
+        "c12-ev-nlt-1"
+      ],
+      "observedSince": "2026-12-24",
+      "observedUntil": "2026-12-25",
+      "baseline": "Meta smart glasses (Ray-Ban and Oakley AI lines) were lawfully offered for retail sale in the Netherlands.",
+      "outcome": "Amsterdam District Court immediately prohibited MPT Ltd from offering Meta smart glasses in the Netherlands, backed by €100,000/day fines (up to €10M) from January 18, 2027.",
+      "materialChange": true
+    }
+  ],
+  "consensus": {
+    "level": "debated",
+    "reason": "Full official Dutch court judgments (`ECLI:NL:RBAMS:2026:12601` & `12602`) and independent reporting by TechCrunch, NL Times, and Engadget confirm the orders; Meta disputes the ruling and announced an appeal.",
+    "evidenceIds": [
+      "c12-ev-12601-1",
+      "c12-ev-12602-1",
+      "c12-ev-tc-1",
+      "c12-ev-nlt-1"
+    ]
+  },
+  "dispute": {
+    "exists": true,
+    "reason": "Meta strongly disagreed with the court's privacy and manufacturer-liability findings and announced plans to appeal; co-defendant Luxottica prevailed against the plaintiffs.",
+    "evidenceIds": [
+      "c12-ev-12601-2",
+      "c12-ev-nlt-1",
+      "c12-ev-eng-1"
+    ]
+  },
+  "limitations": [
+    "Both judgments are Dutch-language first-instance preliminary relief orders (*kort geding*) subject to appeal; Guardian returned HTTP 403 during Confirm and was not bypassed."
+  ],
+  "languageReview": {
+    "factsAligned": true,
+    "notes": "Verified EN and zhHans parity across title, searchSummary, summary, narrative, claims, and impacts for amsterdam-court-bans-meta-smart-glasses-ai-training-2026."
+  },
+  "evidence": [
+    {
+      "id": "c12-ev-12601-1",
+      "sourceId": "ea015-c12-ecli-12601",
+      "claimId": "c12-fact",
+      "originId": "nl-rbams-2026-12-24-meta-smart-glasses",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Section 5.1 Dictum",
+      "quote": "verbiedt MPT Ltd met onmiddellijke ingang om in Nederland de Meta-bril, zoals gedefinieerd onder 2.3 aan te bieden en/of via derden aan te doen bieden aan het publiek,",
+      "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBAMS:2026:12601",
+      "artifact": "governance/evidence/ea015-20261225/sources/c12_ecli_12601.txt",
+      "sha256": "26184f9c3ae939e0f93ba28964fb7f4044604baf6bf1266b45df7439dc7d60b0"
+    },
+    {
+      "id": "c12-ev-12601-2",
+      "sourceId": "ea015-c12-ecli-12601",
+      "claimId": "c12-limitation",
+      "originId": "nl-rbams-2026-12-24-meta-smart-glasses",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Section 4.76 Costs ruling",
+      "quote": "Offlimits en Firewall zijn ten aanzien van Luxottica in het ongelijk gesteld en moeten daarom de proceskosten (inclusief nakosten) aan de zijde van Luxottica betalen.",
+      "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBAMS:2026:12601",
+      "artifact": "governance/evidence/ea015-20261225/sources/c12_ecli_12601.txt",
+      "sha256": "26184f9c3ae939e0f93ba28964fb7f4044604baf6bf1266b45df7439dc7d60b0"
+    },
+    {
+      "id": "c12-ev-12601-3",
+      "sourceId": "ea015-c12-ecli-12601",
+      "claimId": "c12-impact",
+      "originId": "nl-rbams-2026-12-24-meta-smart-glasses",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Section 4.74 Grace period",
+      "quote": "De toe te wijzen verboden zullen onmiddellijk ingaan. Aannemelijk is dat het uit de handel nemen van de Meta-bril enige voeten in aarde zal hebben en dat het opstellen van de schriftelijke bevestiging enige tijd in beslag neemt. Meta dient zich ervoor in te spannen om zo snel mogelijk aan de opgelegde verboden te voldoen, maar zal geen dwangsommen verbeuren vóór 18 januari 2027.",
+      "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBAMS:2026:12601",
+      "artifact": "governance/evidence/ea015-20261225/sources/c12_ecli_12601.txt",
+      "sha256": "26184f9c3ae939e0f93ba28964fb7f4044604baf6bf1266b45df7439dc7d60b0"
+    },
+    {
+      "id": "c12-ev-12602-1",
+      "sourceId": "ea015-c12-ecli-12602",
+      "claimId": "c12-fact",
+      "originId": "nl-rbams-2026-12-24-meta-smart-glasses",
+      "accessedAt": "2026-12-25",
+      "relationship": "primary",
+      "verification": "direct",
+      "locator": "Section 5.1 Dictum",
+      "quote": "verbiedt Meta Ierland met behulp van de Meta-bril vastgelegd beeld- en/of geluidsmateriaal met gegevens die herleidbaar zijn tot natuurlijke personen die in Nederland woonachtig zijn, inclusief gezichtskenmerken, te verwerken of verder te verwerken,",
+      "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBAMS:2026:12602",
+      "artifact": "governance/evidence/ea015-20261225/sources/c12_ecli_12602.txt",
+      "sha256": "3cae95bf369a23223bb2638ef8a048707682670112ed3ce9a9e5ee67d42f5430"
+    },
+    {
+      "id": "c12-ev-tc-1",
+      "sourceId": "ea015-c12-techcrunch",
+      "claimId": "c12-impact",
+      "originId": "nl-rbams-2026-12-24-meta-smart-glasses",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraph 4",
+      "quote": "Meta is also no longer allowed to “process or use recordings of individuals residing in the Netherlands for the purpose of training AI models,” according to the ruling.",
+      "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
+      "artifact": "governance/evidence/ea015-20261225/sources/c12_techcrunch.txt",
+      "sha256": "74aa9ab5b21e46613d5bf6c6382f2ef541313cd5e090c96300281481ab6f1309"
+    },
+    {
+      "id": "c12-ev-nlt-1",
+      "sourceId": "ea015-c12-nltimes",
+      "claimId": "c12-fact",
+      "originId": "nltimes-2026-12-24-meta-glasses-ban",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraph 2",
+      "quote": "Meta risks daily fines of 100,000 euros if it does not comply with the ruling by January 18. The penalty will take effect on that date and can reach a total of 10 million euros. Meta said it will appeal the ruling.",
+      "url": "https://nltimes.nl/2026/12/24/meta-barred-selling-smart-glasses-netherlands-privacy-risks",
+      "artifact": "governance/evidence/ea015-20261225/sources/c12_nltimes.txt",
+      "sha256": "fedaae6f2286b7c49080a20c87c0414da8347ac9140fc799a883dd819a452cde"
+    },
+    {
+      "id": "c12-ev-nlt-2",
+      "sourceId": "ea015-c12-nltimes",
+      "claimId": "c12-limitation",
+      "originId": "nltimes-2026-12-24-meta-glasses-ban",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Body paragraph 2",
+      "quote": "Meta said it will appeal the ruling.",
+      "url": "https://nltimes.nl/2026/12/24/meta-barred-selling-smart-glasses-netherlands-privacy-risks",
+      "artifact": "governance/evidence/ea015-20261225/sources/c12_nltimes.txt",
+      "sha256": "fedaae6f2286b7c49080a20c87c0414da8347ac9140fc799a883dd819a452cde"
+    },
+    {
+      "id": "c12-ev-eng-1",
+      "sourceId": "ea015-c12-engadget",
+      "claimId": "c12-impact",
+      "originId": "engadget-2026-12-24-meta-glasses-ban",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Final paragraph",
+      "quote": "Meta claimed that smart glasses users should be responsible for any misuse of the devices, but the judge rejected that argument. The company plans to appeal the ruling.",
+      "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns",
+      "artifact": "governance/evidence/ea015-20261225/sources/c12_engadget.txt",
+      "sha256": "c62927869f1d723ca8cded017232a0e2eedaf26983e0a52ae7f49af0c56fd7a4"
+    },
+    {
+      "id": "c12-ev-eng-2",
+      "sourceId": "ea015-c12-engadget",
+      "claimId": "c12-limitation",
+      "originId": "engadget-2026-12-24-meta-glasses-ban",
+      "accessedAt": "2026-12-25",
+      "relationship": "independent",
+      "verification": "reported",
+      "locator": "Final paragraph",
+      "quote": "The company plans to appeal the ruling.",
+      "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns",
+      "artifact": "governance/evidence/ea015-20261225/sources/c12_engadget.txt",
+      "sha256": "c62927869f1d723ca8cded017232a0e2eedaf26983e0a52ae7f49af0c56fd7a4"
+    }
+  ]
+}

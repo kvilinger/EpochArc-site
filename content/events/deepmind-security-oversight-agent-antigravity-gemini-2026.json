@@ -1,0 +1,139 @@
+{
+  "id": "deepmind-security-oversight-agent-antigravity-gemini-2026",
+  "slug": "deepmind-security-oversight-agent-antigravity-gemini-2026",
+  "title": {
+    "en": "Google DeepMind Rolls Out Hybrid Neuro-Symbolic Security Oversight Agent for Antigravity and Gemini Code Execution",
+    "zhHans": "Google DeepMind 发布并上线混合神经符号“安全监督智能体”，实时防护 Antigravity 与 Gemini 代码执行"
+  },
+  "searchSummary": {
+    "en": "On Dec 21, Google DeepMind published a 37-page technical white paper and began rolling out its hybrid rule-plus-LLM Security Oversight Agent to Google Antigravity Auto mode and Gemini app code execution, reporting ~99% non-interruption across tens of millions of internal developer actions and nearly 3x fewer prompt-injection attacks in Gray Swan AI testing.",
+    "zhHans": "12 月 21 日，Google DeepMind 发布 37 页白皮书并将混合规则与大模型推理的“安全监督智能体”逐步上线至 Antigravity 自动模式及 Gemini 应用代码执行；谷歌称该机制已在数千万次内部开发动作中实现近 99% 无打断放行，并在 Gray Swan AI 第三方测试中将提示词注入成功攻击减少近 3 倍。"
+  },
+  "summary": {
+    "en": "On December 21, 2026, Google DeepMind published an early assessment and 37-page technical white paper introducing its Security Oversight Agent—a runtime defense layer that mediates autonomous AI agent actions (Allow, Ask, or Deny) before execution by combining deterministic security rules and ecosystem tools with selective LLM reasoning. After protecting tens of millions of live internal Google developer actions while allowing nearly 99% of routine actions to pass without interruption, DeepMind began an initial external rollout for individuals in Google Antigravity's Auto mode and for code execution in the Gemini app. In third-party evaluations conducted by Gray Swan AI on an agent using Gemini 3.8 Flash, pairing the oversight agent with existing safeguards cut successful prompt-injection attacks by nearly 3x compared with baseline safeguards alone.",
+    "zhHans": "2026 年 12 月 21 日，Google DeepMind 发布早期评估博客与 37 页技术白皮书，推出面向自主 AI 智能体的实时运行时防线“安全监督智能体（Security Oversight Agent）”。该架构将确定性安全规则、生态安全工具与选择性大模型语义推理相结合，在智能体执行命令、读写文件或外发数据前实时作出放行（Allow）、人工确认（Ask）或阻断（Deny）决策。在保护谷歌内部数千万次开发者实时动作且实现近 99% 常规操作无感放行后，该系统已启动向个人用户的首批推送，覆盖 Google Antigravity 自动模式及 Gemini 应用代码执行；第三方机构 Gray Swan AI 基于 Gemini 3.8 Flash 智能体的测试显示，叠加该监督层可将提示词注入攻击成功率较既有护栏单独运行降低近 3 倍。"
+  },
+  "narrative": {
+    "en": "As autonomous coding agents read untrusted repositories and web pages while holding shell and credential access, indirect prompt injection has become a primary operational threat. DeepMind's hybrid design argues that neither rigid static policies nor standalone LLM judges suffice alone. Independent analysis from AI Governance emphasized the significance of the third-party Gray Swan benchmark, while cautioning that Google's 99% non-interruption rate reflects Google's own internal developer environment and cannot be assumed by external enterprises without local validation.",
+    "zhHans": "随着自主编程智能体在持有终端与凭证权限的同时频繁读取外部代码库与网页，间接提示词注入已成为核心安全威胁。DeepMind 的混合神经符号设计旨在克服纯静态规则僵化与纯大模型监控易受欺骗的双重短板。独立治理分析站点 AI Governance 肯定了第三方测试的参考价值，但也提醒近 99% 的无打断率测自谷歌内部开发环境，外部企业不能未经实测即假定可获得同等体验。"
+  },
+  "date": "2026-12-21",
+  "datePrecision": "day",
+  "categories": [
+    "safety"
+  ],
+  "status": "published",
+  "significance": 1,
+  "impactIndex": 2,
+  "consensusLevel": "emerging",
+  "controversy": false,
+  "impacts": [
+    {
+      "dimension": "paradigm_shift",
+      "severity": 1,
+      "direction": "positive",
+      "description": {
+        "en": "Google DeepMind deployed a hybrid neuro-symbolic runtime oversight layer mediating autonomous tool execution across tens of millions of internal developer actions (~99% non-interruption) and began rolling it out publicly to Antigravity Auto mode and Gemini app code execution.",
+        "zhHans": "Google DeepMind 将混合神经符号运行时监督层应用于数千万次内部开发动作（近 99% 无打断）并启动向 Antigravity 自动模式及 Gemini 代码执行公推，探索工具调用边界的实时拦截范式。"
+      },
+      "affectedGroups": [
+        "developers",
+        "consumers"
+      ],
+      "timeframe": "immediate",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c17-deepmind-blog",
+        "ea015-c17-deepmind-pdf",
+        "ea015-c17-aigov"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c17-fact",
+      "claimType": "fact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c17-deepmind-blog",
+        "ea015-c17-deepmind-pdf",
+        "ea015-c17-aigov"
+      ],
+      "text": {
+        "en": "On December 21, 2026, Google DeepMind published a 37-page white paper and began rolling out its hybrid rule-and-LLM Security Oversight Agent to Google Antigravity Auto mode and Gemini code execution, reporting ~99% non-interruption across tens of millions of internal developer actions and nearly 3x fewer successful prompt-injection attacks in Gray Swan AI testing.",
+        "zhHans": "2026 年 12 月 21 日，Google DeepMind 发布 37 页白皮书并启动向 Google Antigravity 自动模式及 Gemini 代码执行推送混合规则与大模型“安全监督智能体”，报告在数千万次内部开发动作中实现近 99% 无打断，并在 Gray Swan AI 测试中将提示词注入攻击减少近 3 倍。"
+      }
+    },
+    {
+      "id": "c17-impact",
+      "claimType": "impact",
+      "evidenceGrade": "B",
+      "sourceIds": [
+        "ea015-c17-deepmind-blog",
+        "ea015-c17-aigov"
+      ],
+      "text": {
+        "en": "Runtime action mediation combining fast deterministic rules with selective AI reasoning moved into live consumer and developer agent products, challenging reliance on model-level safeguards alone.",
+        "zhHans": "结合确定性规则与选择性 AI 推理的运行时动作拦截机制正式进入面向开发者与消费者的实时智能体产品，推动行业超越单一模型层护栏。"
+      }
+    },
+    {
+      "id": "c17-limitation",
+      "claimType": "limitation",
+      "evidenceGrade": "C",
+      "sourceIds": [
+        "ea015-c17-aigov"
+      ],
+      "text": {
+        "en": "The 99% non-interruption figure was measured inside Google's internal developer workflows rather than across unaffiliated external enterprises, and external public rollout is still in an initial phased stage.",
+        "zhHans": "近 99% 无打断率测自谷歌内部开发工作流而非外部独立企业，且面向公众的产品部署仍处于初期分阶段推送阶段。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ea015-c17-deepmind-blog",
+      "supports": [
+        "c17-fact",
+        "c17-impact"
+      ]
+    },
+    {
+      "sourceId": "ea015-c17-deepmind-pdf",
+      "supports": [
+        "c17-fact"
+      ]
+    },
+    {
+      "sourceId": "ea015-c17-aigov",
+      "supports": [
+        "c17-fact",
+        "c17-impact",
+        "c17-limitation"
+      ]
+    }
+  ],
+  "relatedEvents": [
+    "google-antigravity-mobile-android-ios-launch-2026",
+    "openai-cisco-shirudo-2026",
+    "jfrog-leaderboardcoup-skills-sh-malicious-skills-2026"
+  ],
+  "editorial": {
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "reviewedAt": "2026-12-25",
+    "lastSourceCheckAt": "2026-12-25",
+    "curator": "antigravity-main:eb6ae22d-7536-4f8e-b871-01e5e0f2b878",
+    "reviewer": "antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601",
+    "reviewProvenance": "v2.4",
+    "reviewRecord": "governance/reviews/ea015-20261225/deepmind-security-oversight-agent-antigravity-gemini-2026.json",
+    "changeLog": [
+      {
+        "date": "2026-12-25",
+        "changeType": "created",
+        "summary": "EA-015 v2.4 staging event created and independently audited by antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601"
+      }
+    ],
+    "publishedAt": "2026-12-25"
+  }
+}
