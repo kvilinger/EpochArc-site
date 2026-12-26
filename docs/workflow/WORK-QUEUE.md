@@ -1,6 +1,6 @@
 # 当前工作清单与接手状态
 
-最后核对：**2026-12-22 UTC**。维护者：当前协调 Agent；任务 owner 另记。
+最后核对：**2026-12-26 UTC**。维护者：当前协调 Agent；任务 owner 另记。
 
 这是当前待办的唯一索引，不是编辑规则、自动调度器或发布授权。规则见 [EDITORIAL-STANDARD](EDITORIAL-STANDARD.md)，执行见 [WORKFLOW](WORKFLOW.md)，认领规则见 [根目录 AGENTS.md](../../AGENTS.md)。旧批次中的 status/progress/README 只是当时快照；冲突时核对 Git、实际批准及发布报告，不能按文件名猜测。
 
@@ -36,6 +36,20 @@
 ## 当前任务卡
 
 状态与认领字段定义见文末。优先顺序不是执行授权。
+
+### EA-015：新一轮增量发现与内容生产（2026-12-21 至 2026-12-25 UTC）
+
+- status：`done`
+- 最新授权：2026-12-26T14:03:13Z（本地 2026-12-26T22:03:13+08:00）用户明确回复「批准」，批准 `EA015_EXACT_APPROVAL_REQUEST.json`（SHA-256: `ddf634967fae3c9d60b902f73b9796b4088fb0628a8a921851470038bdfe49ae`）对应的全部 24 条事件、68 条新来源及白名单提交/推送/线上核验
+- owner / claimedAtUTC：antigravity-eb6ae22d / 2026-12-25T01:08:35Z
+- baseCommit / workspace：发布父提交 `a9077bba85f53ec567a606269b8da5d1ee7bfe20` / `/Users/gang/pi-cwd-20260526/epocharc-workspace/active/2026-12-21-to-2026-12-25-discover/`
+- 已完成、精确批准、推送并公网核验（勿重复发布）：
+  - **正式内容与治理记录**：写入 24 条 `status: "published"`（`publishedAt: "2026-12-25"`）新事件（含 1 条 L2：`jfrog-leaderboardcoup-skills-sh-malicious-skills-2026` [`L2-SAFETY`, idx 3]，与 23 条 L1 [10 条有实质影响分 + 13 条零外部影响，合计 11 计分 / 13 零分]），尾部追加 68 条 `ea015-*` 来源（存量 1,008 条零改动，合计 1,076 条），写入 `governance/runs/latest-data-full-2026-12-25.json`（`runDigest`: `16536dc45320b8969523c4a209055867a80933fb601dfe1f1a7d1908b0b12fc4`）、24 份 `governance/reviews/ea015-20261225/*.json`、冻结证据 `governance/evidence/ea015-20261225/`（139/139 逐字校验原句）、真实人工批准上下文 `governance/evidence/2026-12-26/human/ea015-24-exact-approval-context.json`（SHA-256: `71171b95727a6a2296ca19aeab52628b84917915209d4b721632c6fce7bce1f8`）及 24 份 `governance/approvals/*.json`（`approvedAt: "2026-12-26"`）。另按 `EVID-03`/`IDENT-01` 如实跳过 1 项超窗候选（`thinking-machines-lab-inkling-interaction-20261217`，一手页标注 `2026-12-17`）并留置 1 项（`spacex-reported-250b-nvidia-chips-2027-20261223`，单一付费墙匿名信源未获 SpaceX/英伟达证实）。
+  - **独立复核与正式库验收**：独立只读子会话 `antigravity-subagent:8535ea64-d45b-4bab-a7c0-02fb03e97601`（模型 `gemini-4-neon-high`，同模型家族独立只读会话，非跨模型标定实验）经 Round 1 `REVISE`（7 项阻断问题 + 6 项建议全量修订）→ Round 2 签发 **`ACCEPT`**（0 阻断项，`bilingualParity: true`，`provenanceIntegrity: true`，`l2Justified: true`）；正式仓库执行 `python3 -B scripts/validate_all.py`（0 错误，360 事件 / 1,076 来源 / 4 方向 / 6 主线，6 历史警告）、`report_impact_batch.py`（`flags: []`）、`npm run test:editorial`（75/75）、`npm run test:impact-ui`（6/6）、`npm run build`（374 EN + 374 zh-hans 页 / 748 sitemap URL / 257,149 B `rss.xml`）及 `npm run test:seo`（10/10）全部通过。
+  - **白名单提交与推送**：148 路径白名单提交并推送至 `origin/main`：**`ef3a23b31d4d829c949dbe99627bf7a17d1fc63a`**。
+  - **公网核验（`2026-12-26T14:06:40Z`，严格 HTTPS TLS，报告 `production-verification.json`、`release-report.json`）**：`data/events.json`（360 条）、`data/events_summary.json`（360 条）、`data/sources.json`（1,076 条）、`rss.xml`（360 条）与 `sitemap.xml`（748 URL，含全部 48 个新增双语路由）5 份核心文件 SHA-256 与构建产物 **100% 字节级一致**（`exactMatch: true`）；50/50 双语页面（2 个首页 + 48 个新事件中英文详情页）均返回 HTTP 200 且 canonical 与标题匹配；4/4 `/governance/*` 探测返回 HTTP 404，治理材料未公开暴露。
+- blocker：无
+- nextAction：无（本批次已结案上线；勿重复发布；下一次增量发现请从 `2026-12-25` 起算）
 
 ### EA-014：新一轮增量发现与内容生产（2026-12-13 至 2026-12-21 UTC）
 
@@ -241,6 +255,10 @@
 | EA-008 前端 P0 止血与工作树/生成物收敛 | done | 本机 `main` 已对齐远端并完成生成物去跟踪、首页筛选修复、空影响展示、HTML 瘦身与公网核验 |
 | EA-010 6 条专题叙事与 4 条方向 v2.4 更新 | done | 提交 `902e7bdc88d8d60ac97da907d53d525df2239574`；`W/active/2026-11-27-arcs-directions-update/production-verification.json` 记载 7 份数据 SHA-256 与 24 双语页核验 |
 | EA-011 增量 15 条（2026-11-24..30） | done | 提交 `e29f15db22b91cdbfda8b2206b7906cd2d9a7be1`；`W/active/2026-11-26-to-2026-11-30-discover/release-report.json` 与 `production-verification.json` 记载 266 条公开数据、814 来源与 32 双语页核验 |
+| EA-012 增量 20 条（2026-11-30..12-07） | done | 提交 `927634a9424bba11eeb3d33e4624c4579170281f`；`W/active/2026-11-30-to-2026-12-07-discover/release-report.json` 与 `production-verification.json` 记载 286 条公开数据、874 来源与 42 双语页核验 |
+| EA-013 增量 23 条（2026-12-07..13） | done | 提交 `4f18ecc7a7073db531b844e8765f8deeb96f1eb5`；`W/active/2026-12-07-to-2026-12-13-discover/release-report.json` 与 `production-verification.json` 记载 309 条公开数据、932 来源与 48 双语页核验 |
+| EA-014 增量 27 条（2026-12-13..21） | done | 提交 `04ffddd0198542be1cd0c25cbd6ccb1bf085f896`；`W/active/2026-12-13-to-2026-12-21-discover/release-report.json` 与 `production-verification.json` 记载 336 条公开数据、1,008 来源与 56 双语页核验 |
+| EA-015 增量 24 条（2026-12-21..25） | done | 提交 `ef3a23b31d4d829c949dbe99627bf7a17d1fc63a`；`W/active/2026-12-21-to-2026-12-25-discover/release-report.json` 与 `production-verification.json` 记载 360 条公开数据、1,076 来源与 50 双语页核验 |
 
 这些是已有发布记录，不是本次重新请求公开站点的结果；之后若怀疑漂移，另做明确的线上核验。
 
